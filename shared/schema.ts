@@ -59,6 +59,10 @@ export const canvasSchema = z.object({
   brandLanguage: z.string().optional(),
   brandTone: z.string().optional(),
   brandPurpose: z.string().optional(),
+  
+  // Bloco Estratégia de Canais
+  instagramObjective: z.string().optional(),
+  instagramStrategy: z.string().optional(),
 });
 
 // Campaign Schema Structure
