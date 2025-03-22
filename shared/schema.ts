@@ -33,6 +33,8 @@ export const canvasSchema = z.object({
   
   // Novos campos para o Canvas de Marketing Digital
   // Bloco Mercado
+  strengths: z.string().optional(),
+  weaknesses: z.string().optional(),
   opportunities: z.string().optional(),
   threats: z.string().optional(),
   mainCompetitors: z.string().optional(),

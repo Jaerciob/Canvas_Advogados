@@ -168,17 +168,17 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           </div>
           
           <div className="block-content">
-            {/* Ameaças e Oportunidades */}
+            {/* Matriz SWOT */}
             <div className="card">
               <div className="card-header">
                 <span className="icon">
                   <FontAwesomeIcon icon={faChartLine} />
                 </span>
-                <h4>Ameaças e Oportunidades</h4>
+                <h4>Matriz SWOT</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Oportunidades e Ameaças</Label>
+                  <Label>Análise SWOT (Forças, Fraquezas, Oportunidades e Ameaças)</Label>
                 </div>
                 <div className="flex gap-2">
                   <Button 
@@ -186,7 +186,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=4Y-tjhZvCQg', '_blank')}
+                    onClick={() => window.open('/swot-learning', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -204,14 +204,28 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 </div>
               </div>
 
-              <Label>Oportunidades:</Label>
+              <Label>Forças (Strengths):</Label>
+              <Textarea
+                value={localCanvas.strengths || ""}
+                onChange={(e) => handleTextChange("strengths", e.target.value)}
+                placeholder="Ex: Equipe qualificada, tecnologia proprietária, base de clientes fiel"
+                className="mt-1 mb-2"
+              />
+              <Label>Fraquezas (Weaknesses):</Label>
+              <Textarea
+                value={localCanvas.weaknesses || ""}
+                onChange={(e) => handleTextChange("weaknesses", e.target.value)}
+                placeholder="Ex: Recursos limitados, baixa presença digital, processos manuais"
+                className="mt-1 mb-2"
+              />
+              <Label>Oportunidades (Opportunities):</Label>
               <Textarea
                 value={localCanvas.opportunities || ""}
                 onChange={(e) => handleTextChange("opportunities", e.target.value)}
                 placeholder="Ex: Crescimento do mercado digital, novas tecnologias emergentes, demanda por soluções personalizadas"
                 className="mt-1 mb-2"
               />
-              <Label>Ameaças:</Label>
+              <Label>Ameaças (Threats):</Label>
               <Textarea
                 value={localCanvas.threats || ""}
                 onChange={(e) => handleTextChange("threats", e.target.value)}
