@@ -1,10 +1,150 @@
-import express, { type Express } from "express";
+import express, { type Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertMarketingPlanSchema, marketingPlanSchema, canvasSchema, campaignSchema, implementationSchema, evaluationSchema } from "@shared/schema";
+import { insertMarketingPlanSchema, marketingPlanSchema, canvasSchema, insertUserSchema } from "@shared/schema";
 import { z } from "zod";
+import session from "express-session";
+import passport from "passport";
+import { Strategy as LocalStrategy } from "passport-local";
+import MemoryStore from "memorystore";
+import { nanoid } from "nanoid";
 
 export async function registerRoutes(app: Express): Promise<Server> {
+  // Configuração do session store
+  const SessionStore = MemoryStore(session);
+  
+  // Configuração da sessão
+  app.use(session({
+    secret: process.env.SESSION_SECRET || 'marketing-pro-secret',
+    resave: false,
+    saveUninitialized: false,
+    store: new SessionStore({
+      checkPeriod: 86400000 // prune expired entries every 24h
+    }),
+    cookie: {
+      maxAge: 24 * 60 * 60 * 1000, // 24 horas
+      secure: process.env.NODE_ENV === 'production',
+      httpOnly: true
+    }
+  }));
+  
+  // Inicialização do Passport
+  app.use(passport.initialize());
+  app.use(passport.session());
+  
+  // Estratégia local do Passport
+  passport.use(new LocalStrategy(async (username, password, done) => {
+    try {
+      const user = await storage.getUserByUsername(username);
+      
+      if (!user) {
+        return done(null, false, { message: 'Usuário não encontrado' });
+      }
+      
+      // Em uma aplicação real, você deve usar bcrypt para comparar senhas
+      if (user.password !== password) {
+        return done(null, false, { message: 'Senha incorreta' });
+      }
+      
+      return done(null, user);
+    } catch (error) {
+      return done(error);
+    }
+  }));
+  
+  // Serialização e deserialização do usuário para a sessão
+  passport.serializeUser((user: any, done) => {
+    done(null, user.id);
+  });
+  
+  passport.deserializeUser(async (id: number, done) => {
+    try {
+      const user = await storage.getUser(id);
+      done(null, user);
+    } catch (error) {
+      done(error);
+    }
+  });
+  
+  // Middleware para verificar se o usuário está autenticado
+  const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
+    if (req.isAuthenticated()) {
+      return next();
+    }
+    res.status(401).json({ message: 'Usuário não autenticado' });
+  };
+  
+  // Rota de registro
+  app.post('/api/auth/register', async (req, res) => {
+    try {
+      const userData = insertUserSchema.parse(req.body);
+      
+      // Verificar se o usuário já existe
+      const existingUser = await storage.getUserByUsername(userData.username);
+      if (existingUser) {
+        return res.status(400).json({ message: 'Nome de usuário já existe' });
+      }
+      
+      // Em uma aplicação real, você deve fazer hash da senha com bcrypt
+      const user = await storage.createUser(userData);
+      
+      // Remover a senha da resposta
+      const { password, ...userWithoutPassword } = user;
+      
+      res.status(201).json(userWithoutPassword);
+    } catch (error) {
+      console.error(error);
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ message: error.message });
+      }
+      res.status(500).json({ message: 'Erro ao registrar usuário' });
+    }
+  });
+  
+  // Rota de login
+  app.post('/api/auth/login', (req, res, next) => {
+    passport.authenticate('local', (err, user, info) => {
+      if (err) {
+        return next(err);
+      }
+      
+      if (!user) {
+        return res.status(401).json({ message: info.message });
+      }
+      
+      req.logIn(user, (err) => {
+        if (err) {
+          return next(err);
+        }
+        
+        // Remover a senha da resposta
+        const { password, ...userWithoutPassword } = user;
+        
+        return res.json(userWithoutPassword);
+      });
+    })(req, res, next);
+  });
+  
+  // Rota de logout
+  app.post('/api/auth/logout', (req, res) => {
+    req.logout((err) => {
+      if (err) {
+        return res.status(500).json({ message: 'Erro ao fazer logout' });
+      }
+      res.json({ message: 'Logout realizado com sucesso' });
+    });
+  });
+  
+  // Rota para verificar se o usuário está autenticado
+  app.get('/api/auth/status', (req, res) => {
+    if (req.isAuthenticated()) {
+      // Remover a senha da resposta
+      const { password, ...userWithoutPassword } = req.user as any;
+      return res.json(userWithoutPassword);
+    }
+    res.status(401).json({ message: 'Usuário não autenticado' });
+  });
+  
   // Create a new marketing plan
   app.post("/api/marketing-plans", async (req, res) => {
     try {

@@ -7,7 +7,10 @@ import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
 import SwotAnalysis from "@/pages/swot-analysis";
 import CompetitorAnalysis from "@/pages/competitor-analysis";
-import { useEffect } from "react";
+import Login from "@/pages/login";
+import Register from "@/pages/register";
+import { useEffect, useState } from "react";
+import { apiRequest } from "./lib/queryClient";
 
 function Router() {
   const [location] = useLocation();
