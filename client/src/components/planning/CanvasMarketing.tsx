@@ -11,19 +11,20 @@ import {
   TrendingUp,
   Trophy
 } from "lucide-react";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { 
+  faChartLine, 
+  faTrophy, 
+  faChartBar,
+  faComment
+} from "@fortawesome/free-solid-svg-icons";
+import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { 
-  faChartLine, 
-  faTrophy, 
-  faComment,
-  faChartBar
-} from "@fortawesome/free-solid-svg-icons";
 
 // Estilos CSS específicos para o componente
 import "./CanvasMarketing.css";
@@ -154,7 +155,8 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
         </div>
       </div>
 
-      <div id="canvas-marketing-digital" className="blocks-container">
+      {/* Blocos principais lado a lado */}
+      <div id="canvas-marketing-digital" className="main-blocks">
         {/* BLOCO 1: MERCADO */}
         <div className="block market-block">
           <div className="block-header">
@@ -585,6 +587,50 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   onChange={(e) => handleTextChange("content", e.target.value)}
                   placeholder="Descreva sua estratégia de conteúdo para cada canal..."
                   className="mt-1 min-h-[100px]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      {/* BLOCO 4: ESTRATÉGIA DE CANAIS - Horizontal abaixo dos outros blocos */}
+      <div className="block channels-block mt-6">
+        <div className="block-header">
+          <h3>Estratégia de Canais</h3>
+          <div className="block-subtitle">Personalize sua Abordagem em Cada Canal</div>
+        </div>
+        
+        <div className="block-content">
+          {/* Container para os canais */}
+          <div className="channel-strategy-container">
+            {/* Instagram */}
+            <div className="channel-strategy-card">
+              <div className="channel-header">
+                <div className="channel-icon instagram-icon">
+                  <FontAwesomeIcon icon={faInstagram} />
+                </div>
+                <h4>Instagram</h4>
+              </div>
+              
+              <div className="mb-4">
+                <Label className="mb-2">Objetivo no Instagram:</Label>
+                <Textarea
+                  value={localCanvas.instagramObjective || ""}
+                  onChange={(e) => handleTextChange("instagramObjective", e.target.value)}
+                  placeholder="Ex: Aumentar o engajamento da audiência e criar comunidade ao redor da marca"
+                  className="mt-1"
+                />
+              </div>
+              
+              <div>
+                <Label className="mb-2">Estratégia no Instagram:</Label>
+                <Textarea
+                  value={localCanvas.instagramStrategy || ""}
+                  onChange={(e) => handleTextChange("instagramStrategy", e.target.value)}
+                  placeholder="Ex: Publicar conteúdo educativo 2x por semana, histórias diárias dos bastidores, 1 live mensal com especialistas"
+                  className="mt-1"
+                  rows={4}
                 />
               </div>
             </div>
