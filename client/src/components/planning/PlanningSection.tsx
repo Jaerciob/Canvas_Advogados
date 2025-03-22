@@ -44,8 +44,8 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
   });
 
   useEffect(() => {
-    if (marketingPlan?.canvas && !isPlanLoading) {
-      setCanvasData(marketingPlan.canvas);
+    if (marketingPlan && 'canvas' in marketingPlan && !isPlanLoading) {
+      setCanvasData(marketingPlan.canvas as Canvas);
     }
   }, [marketingPlan, isPlanLoading]);
 

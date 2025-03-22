@@ -5,6 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
+import SwotAnalysis from "@/pages/swot-analysis";
 import { useEffect } from "react";
 
 function Router() {
@@ -18,6 +19,7 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/swot-analysis" component={SwotAnalysis} />
       <Route component={NotFound} />
     </Switch>
   );

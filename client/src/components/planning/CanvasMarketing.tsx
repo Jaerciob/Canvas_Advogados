@@ -16,7 +16,9 @@ import {
   faChartLine, 
   faTrophy, 
   faChartBar,
-  faComment
+  faComment,
+  faPlay,
+  faChartPie
 } from "@fortawesome/free-solid-svg-icons";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { Button } from "@/components/ui/button";
@@ -173,6 +175,34 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 </span>
                 <h4>Ameaças e Oportunidades</h4>
               </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Oportunidades e Ameaças</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=4Y-tjhZvCQg', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/swot-analysis', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartPie} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
+              </div>
+
               <Label>Oportunidades:</Label>
               <Textarea
                 value={localCanvas.opportunities || ""}
