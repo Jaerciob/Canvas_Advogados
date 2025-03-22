@@ -8,6 +8,7 @@ import Dashboard from "@/pages/dashboard";
 import SwotAnalysis from "@/pages/swot-analysis";
 import CompetitorAnalysis from "@/pages/competitor-analysis";
 import PersonaGenerator from "@/pages/persona-generator";
+import SwotLearningPage from "@/pages/swot-learning";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import { useEffect, useState } from "react";
@@ -26,6 +27,8 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/swot-analysis" component={SwotAnalysis} />
       <Route path="/competitor-analysis" component={CompetitorAnalysis} />
+      <Route path="/persona-generator" component={PersonaGenerator} />
+      <Route path="/swot-learning" component={SwotLearningPage} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route component={NotFound} />
