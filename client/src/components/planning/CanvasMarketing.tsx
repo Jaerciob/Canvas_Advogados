@@ -7,7 +7,9 @@ import {
   Save,
   PlusCircle,
   Download,
-  Info
+  Info,
+  TrendingUp,
+  Trophy
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
@@ -15,6 +17,13 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import { 
+  faChartLine, 
+  faTrophy, 
+  faComment,
+  faChartBar
+} from "@fortawesome/free-solid-svg-icons";
 
 // Estilos CSS específicos para o componente
 import "./CanvasMarketing.css";
@@ -157,7 +166,9 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             {/* Ameaças e Oportunidades */}
             <div className="card">
               <div className="card-header">
-                <span className="icon"><i className="fas fa-chart-line"></i></span>
+                <span className="icon">
+                  <FontAwesomeIcon icon={faChartLine} />
+                </span>
                 <h4>Ameaças e Oportunidades</h4>
               </div>
               <Label>Oportunidades:</Label>
@@ -179,7 +190,9 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             {/* Principal Competidor e Diferenciais */}
             <div className="card">
               <div className="card-header">
-                <span className="icon"><i className="fas fa-trophy"></i></span>
+                <span className="icon">
+                  <FontAwesomeIcon icon={faTrophy} />
+                </span>
                 <h4>Competidores e Diferenciais</h4>
               </div>
               <Label>Principais Competidores:</Label>
@@ -329,7 +342,9 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             {/* Indicadores */}
             <div className="card">
               <div className="card-header">
-                <span className="icon"><i className="fas fa-chart-bar"></i></span>
+                <span className="icon">
+                  <FontAwesomeIcon icon={faChartBar} />
+                </span>
                 <h4>Indicadores</h4>
               </div>
               <Label>KPIs de Aquisição:</Label>
@@ -382,7 +397,9 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             {/* Mensagem */}
             <div className="card">
               <div className="card-header">
-                <span className="icon"><i className="fas fa-comment-alt"></i></span>
+                <span className="icon">
+                  <FontAwesomeIcon icon={faComment} />
+                </span>
                 <h4>Mensagem</h4>
               </div>
               <Label>Mensagem Principal:</Label>

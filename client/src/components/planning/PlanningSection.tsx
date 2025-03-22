@@ -19,6 +19,28 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
     content: "",
     differentiator: "",
     metrics: "",
+    opportunities: "",
+    threats: "",
+    mainCompetitors: "",
+    competitiveEdge: "",
+    personaName: "",
+    demographics: "",
+    behaviors: "",
+    pains: "",
+    budget: "",
+    awarenessGoals: "",
+    considerationGoals: "",
+    purchaseGoals: "",
+    acquisitionKPIs: "",
+    engagementKPIs: "",
+    positioning: "",
+    mainMessage: "",
+    secondaryMessages: "",
+    callsToAction: "",
+    brandPersonality: "",
+    brandLanguage: "",
+    brandTone: "",
+    brandPurpose: ""
   });
 
   useEffect(() => {
