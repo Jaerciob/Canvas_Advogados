@@ -227,6 +227,34 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 </span>
                 <h4>Competidores e Diferenciais</h4>
               </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Competidores e Diferenciais</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw&t=32s', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/competitor-analysis', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartBar} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
+              </div>
+
               <Label>Principais Competidores:</Label>
               <Textarea
                 value={localCanvas.mainCompetitors || ""}

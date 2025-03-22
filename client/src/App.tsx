@@ -6,6 +6,7 @@ import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
 import SwotAnalysis from "@/pages/swot-analysis";
+import CompetitorAnalysis from "@/pages/competitor-analysis";
 import { useEffect } from "react";
 
 function Router() {
@@ -20,6 +21,7 @@ function Router() {
       <Route path="/" component={Home} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/swot-analysis" component={SwotAnalysis} />
+      <Route path="/competitor-analysis" component={CompetitorAnalysis} />
       <Route component={NotFound} />
     </Switch>
   );
