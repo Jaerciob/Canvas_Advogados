@@ -103,7 +103,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Rota de login
   app.post('/api/auth/login', (req, res, next) => {
-    passport.authenticate('local', (err, user, info) => {
+    passport.authenticate('local', (err: any, user: any, info: { message: string }) => {
       if (err) {
         return next(err);
       }
@@ -112,9 +112,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ message: info.message });
       }
       
-      req.logIn(user, (err) => {
-        if (err) {
-          return next(err);
+      req.logIn(user, (loginErr: any) => {
+        if (loginErr) {
+          return next(loginErr);
         }
         
         // Remover a senha da resposta
@@ -127,7 +127,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Rota de logout
   app.post('/api/auth/logout', (req, res) => {
-    req.logout((err) => {
+    req.logout((err: any) => {
       if (err) {
         return res.status(500).json({ message: 'Erro ao fazer logout' });
       }

@@ -25,6 +25,8 @@ function Router() {
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/swot-analysis" component={SwotAnalysis} />
       <Route path="/competitor-analysis" component={CompetitorAnalysis} />
+      <Route path="/login" component={Login} />
+      <Route path="/register" component={Register} />
       <Route component={NotFound} />
     </Switch>
   );
