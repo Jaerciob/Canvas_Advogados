@@ -18,7 +18,8 @@ import {
   faChartBar,
   faComment,
   faPlay,
-  faChartPie
+  faChartPie,
+  faUser
 } from "@fortawesome/free-solid-svg-icons";
 import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { Button } from "@/components/ui/button";
@@ -276,6 +277,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               <div className="card-header">
                 <span className="icon-persona">👤</span>
                 <h4>Persona</h4>
+              </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Persona</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/persona-generator', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faUser} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
               </div>
               <div className="flex items-center gap-1 mb-1">
                 <Label>Nome da Persona:</Label>

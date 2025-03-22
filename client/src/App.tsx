@@ -7,6 +7,7 @@ import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
 import SwotAnalysis from "@/pages/swot-analysis";
 import CompetitorAnalysis from "@/pages/competitor-analysis";
+import PersonaGenerator from "@/pages/persona-generator";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import { useEffect, useState } from "react";
