@@ -1,0 +1,579 @@
+import { useState, useEffect, useRef } from "react";
+import { useMarketingPlan } from "@/hooks/use-marketing-plan";
+import { Canvas } from "@shared/schema";
+import { useToast } from "@/hooks/use-toast";
+import { exportToPdf } from "@/utils/pdf-export";
+import {
+  Save,
+  PlusCircle,
+  Download,
+  Info
+} from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import { Checkbox } from "@/components/ui/checkbox";
+import { Label } from "@/components/ui/label";
+import { Textarea } from "@/components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+
+// Estilos CSS específicos para o componente
+import "./CanvasMarketing.css";
+
+type CanvasMarketingProps = {
+  onSave: (canvas: Canvas) => void;
+  canvasData: Canvas;
+};
+
+export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingProps) {
+  const { toast } = useToast();
+  const canvasRef = useRef<HTMLDivElement>(null);
+  const [localCanvas, setLocalCanvas] = useState<Canvas>(canvasData);
+  const [brandPersonality, setBrandPersonality] = useState<string>("");
+  const [brandLanguage, setBrandLanguage] = useState<string>("");
+  const [brandTone, setBrandTone] = useState<string>("");
+  
+  // Lista de canais disponíveis
+  const [availableChannels, setAvailableChannels] = useState<string[]>([
+    "Instagram", 
+    "Facebook", 
+    "LinkedIn", 
+    "YouTube", 
+    "TikTok", 
+    "Email", 
+    "Google Ads",
+    "SEO",
+    "Blog"
+  ]);
+  
+  // Estado para mostrar/esconder dropdown de canais
+  const [showChannelDropdown, setShowChannelDropdown] = useState(false);
+  
+  // Canais atualmente adicionados
+  const [selectedChannels, setSelectedChannels] = useState<string[]>(
+    canvasData.channels || []
+  );
+
+  useEffect(() => {
+    // Atualizar canais no estado local do canvas
+    setLocalCanvas(prev => ({
+      ...prev,
+      channels: selectedChannels
+    }));
+  }, [selectedChannels]);
+
+  const handleTextChange = (field: keyof Canvas, value: string) => {
+    setLocalCanvas(prev => ({
+      ...prev,
+      [field]: value
+    }));
+  };
+
+  const handleToggleChannel = (channel: string) => {
+    setSelectedChannels(prev => {
+      if (prev.includes(channel)) {
+        return prev.filter(c => c !== channel);
+      } else {
+        return [...prev, channel];
+      }
+    });
+  };
+
+  const handleCustomChannelAdd = (channel: string) => {
+    if (!availableChannels.includes(channel)) {
+      setAvailableChannels(prev => [...prev, channel]);
+    }
+    handleToggleChannel(channel);
+    setShowChannelDropdown(false);
+  };
+
+  const handleExportPdf = async () => {
+    if (canvasRef.current) {
+      await exportToPdf(
+        "canvas-marketing-digital",
+        "Canvas de Marketing Digital"
+      );
+      
+      toast({
+        title: "PDF gerado com sucesso!",
+        description: "O Canvas de Marketing Digital foi exportado como PDF.",
+      });
+    }
+  };
+
+  const handleSaveCanvas = () => {
+    onSave(localCanvas);
+    toast({
+      title: "Canvas salvo com sucesso!",
+      description: "Seu Canvas de Marketing Digital foi salvo.",
+    });
+  };
+
+  return (
+    <div className="canvas-marketing-wrapper" ref={canvasRef}>
+      <div className="canvas-actions mb-6 flex justify-between items-center">
+        <h2 className="text-2xl font-bold text-primary">Canvas de Marketing Digital</h2>
+        
+        <div className="flex space-x-2">
+          <TooltipProvider>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <Button 
+                  variant="outline" 
+                  size="sm" 
+                  className="flex items-center gap-1"
+                  onClick={handleExportPdf}
+                >
+                  <Download className="h-4 w-4" />
+                  Exportar PDF
+                </Button>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>Exportar o canvas como PDF</p>
+              </TooltipContent>
+            </Tooltip>
+          </TooltipProvider>
+          
+          <Button 
+            variant="default" 
+            size="sm"
+            className="flex items-center gap-1"
+            onClick={handleSaveCanvas}
+          >
+            <Save className="h-4 w-4" />
+            Salvar Canvas
+          </Button>
+        </div>
+      </div>
+
+      <div id="canvas-marketing-digital" className="blocks-container">
+        {/* BLOCO 1: MERCADO */}
+        <div className="block market-block">
+          <div className="block-header">
+            <h3>Mercado</h3>
+            <div className="block-subtitle">Entenda o Mercado</div>
+          </div>
+          
+          <div className="block-content">
+            {/* Ameaças e Oportunidades */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon"><i className="fas fa-chart-line"></i></span>
+                <h4>Ameaças e Oportunidades</h4>
+              </div>
+              <Label>Oportunidades:</Label>
+              <Textarea
+                value={localCanvas.opportunities || ""}
+                onChange={(e) => handleTextChange("opportunities", e.target.value)}
+                placeholder="Ex: Crescimento do mercado digital, novas tecnologias emergentes, demanda por soluções personalizadas"
+                className="mt-1 mb-2"
+              />
+              <Label>Ameaças:</Label>
+              <Textarea
+                value={localCanvas.threats || ""}
+                onChange={(e) => handleTextChange("threats", e.target.value)}
+                placeholder="Ex: Aumento da concorrência, mudanças regulatórias, instabilidade econômica"
+                className="mt-1"
+              />
+            </div>
+
+            {/* Principal Competidor e Diferenciais */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon"><i className="fas fa-trophy"></i></span>
+                <h4>Competidores e Diferenciais</h4>
+              </div>
+              <Label>Principais Competidores:</Label>
+              <Textarea
+                value={localCanvas.mainCompetitors || ""}
+                onChange={(e) => handleTextChange("mainCompetitors", e.target.value)}
+                placeholder="Ex: Empresa X, Empresa Y, Empresa Z"
+                className="mt-1 mb-2"
+              />
+              <Label>Diferenciais Competitivos:</Label>
+              <Textarea
+                value={localCanvas.competitiveEdge || ""}
+                onChange={(e) => handleTextChange("competitiveEdge", e.target.value)}
+                placeholder="Ex: Atendimento personalizado, tecnologia proprietária, equipe especializada, preço competitivo"
+                className="mt-1"
+              />
+            </div>
+
+            {/* Persona */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon-persona">👤</span>
+                <h4>Persona</h4>
+              </div>
+              <div className="flex items-center gap-1 mb-1">
+                <Label>Nome da Persona:</Label>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Info size={14} className="text-muted-foreground cursor-help" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p className="max-w-xs">Defina um nome fictício que represente seu cliente ideal</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
+              </div>
+              <Textarea
+                value={localCanvas.personaName || ""}
+                onChange={(e) => handleTextChange("personaName", e.target.value)}
+                placeholder="Ex: Maria, 35 anos, gerente de marketing"
+                className="mt-1 mb-2"
+              />
+              <Label>Dados Demográficos:</Label>
+              <Textarea
+                value={localCanvas.demographics || ""}
+                onChange={(e) => handleTextChange("demographics", e.target.value)}
+                placeholder="Ex: Mulher, 30-40 anos, renda média-alta, área urbana"
+                className="mt-1 mb-2"
+              />
+              <Label>Comportamentos:</Label>
+              <Textarea
+                value={localCanvas.behaviors || ""}
+                onChange={(e) => handleTextChange("behaviors", e.target.value)}
+                placeholder="Ex: Busca constantemente conhecimento, prioriza eficiência, valoriza qualidade"
+                className="mt-1 mb-2"
+              />
+              <Label>Dores e Necessidades:</Label>
+              <Textarea
+                value={localCanvas.pains || ""}
+                onChange={(e) => handleTextChange("pains", e.target.value)}
+                placeholder="Ex: Precisa de resultados rápidos, dificuldade em mensurar ROI, falta de tempo"
+                className="mt-1 mb-2"
+              />
+              <Label>Objetivos:</Label>
+              <Textarea
+                value={localCanvas.personas || ""}
+                onChange={(e) => handleTextChange("personas", e.target.value)}
+                placeholder="Ex: Aumentar conversões, otimizar investimentos, demonstrar resultados"
+                className="mt-1"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* BLOCO 2: OBJETIVOS */}
+        <div className="block goals-block">
+          <div className="block-header">
+            <h3>Objetivos</h3>
+            <div className="block-subtitle">Defina Onde Quer Chegar</div>
+          </div>
+          
+          <div className="block-content">
+            {/* Objetivos Principais */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon-objective">🏆</span>
+                <h4>Objetivos Principais</h4>
+              </div>
+              <Textarea
+                value={localCanvas.objectives || ""}
+                onChange={(e) => handleTextChange("objectives", e.target.value)}
+                placeholder="Ex:
+1. Aumentar vendas online em 30% nos próximos 6 meses
+2. Melhorar reconhecimento da marca em 40%
+3. Expandir base de clientes em novos segmentos
+4. Lançar 2 novos produtos/serviços no mercado"
+                className="mt-1 min-h-[120px]"
+              />
+            </div>
+
+            {/* Funil de Vendas */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon-funnel">⏳</span>
+                <h4>Funil de Vendas</h4>
+              </div>
+              <Label>Orçamento:</Label>
+              <Textarea
+                value={localCanvas.budget || ""}
+                onChange={(e) => handleTextChange("budget", e.target.value)}
+                placeholder="Ex: R$ 10.000/mês"
+                className="mt-1 mb-4"
+              />
+              <div className="funnel-section awareness">
+                <strong>Atrair</strong>
+                <Label className="text-sm">Objetivos:</Label>
+                <Textarea
+                  value={localCanvas.awarenessGoals || ""}
+                  onChange={(e) => handleTextChange("awarenessGoals", e.target.value)}
+                  placeholder="Gerar tráfego, Aumentar alcance"
+                  className="mt-1 bg-white text-black"
+                />
+              </div>
+              <div className="funnel-section consideration">
+                <strong>Construir Relacionamento</strong>
+                <Label className="text-sm">Objetivos:</Label>
+                <Textarea
+                  value={localCanvas.considerationGoals || ""}
+                  onChange={(e) => handleTextChange("considerationGoals", e.target.value)}
+                  placeholder="Nutrir leads, Construir autoridade"
+                  className="mt-1 bg-white text-black"
+                />
+              </div>
+              <div className="funnel-section purchase">
+                <strong>Vender</strong>
+                <Label className="text-sm">Objetivos:</Label>
+                <Textarea
+                  value={localCanvas.purchaseGoals || ""}
+                  onChange={(e) => handleTextChange("purchaseGoals", e.target.value)}
+                  placeholder="Converter leads, Aumentar ticket médio"
+                  className="mt-1 bg-white text-black"
+                />
+              </div>
+            </div>
+
+            {/* Indicadores */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon"><i className="fas fa-chart-bar"></i></span>
+                <h4>Indicadores</h4>
+              </div>
+              <Label>KPIs de Aquisição:</Label>
+              <Textarea
+                value={localCanvas.acquisitionKPIs || ""}
+                onChange={(e) => handleTextChange("acquisitionKPIs", e.target.value)}
+                placeholder="Ex: Custo por lead, Taxa de conversão, CTR, Alcance"
+                className="mt-1 mb-2"
+              />
+              <Label>KPIs de Engajamento:</Label>
+              <Textarea
+                value={localCanvas.engagementKPIs || ""}
+                onChange={(e) => handleTextChange("engagementKPIs", e.target.value)}
+                placeholder="Ex: Tempo no site, Taxa de abertura, Taxa de cliques, Comentários"
+                className="mt-1 mb-2"
+              />
+              <Label>KPIs de Conversão:</Label>
+              <Textarea
+                value={localCanvas.metrics || ""}
+                onChange={(e) => handleTextChange("metrics", e.target.value)}
+                placeholder="Ex: Taxa de conversão, ROI, Custo por aquisição, LTV"
+                className="mt-1"
+              />
+            </div>
+          </div>
+        </div>
+
+        {/* BLOCO 3: ESTRATÉGIA */}
+        <div className="block strategy-block">
+          <div className="block-header">
+            <h3>Estratégia</h3>
+            <div className="block-subtitle">Defina Como Chegar</div>
+          </div>
+          
+          <div className="block-content">
+            {/* Frase de Posicionamento */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon-positioning">🎯</span>
+                <h4>Frase de Posicionamento</h4>
+              </div>
+              <Textarea
+                value={localCanvas.positioning || ""}
+                onChange={(e) => handleTextChange("positioning", e.target.value)}
+                placeholder="Ex: Para [sua persona] que busca [necessidade principal], [sua marca/produto] é a [categoria] que oferece [benefício principal] ao contrário de [concorrência] porque [diferencial único]."
+                className="mt-1"
+              />
+            </div>
+
+            {/* Mensagem */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon"><i className="fas fa-comment-alt"></i></span>
+                <h4>Mensagem</h4>
+              </div>
+              <Label>Mensagem Principal:</Label>
+              <Textarea
+                value={localCanvas.mainMessage || ""}
+                onChange={(e) => handleTextChange("mainMessage", e.target.value)}
+                placeholder="Ex: 'Transforme resultados com estratégias de marketing baseadas em dados'"
+                className="mt-1 mb-2"
+              />
+              <Label>Mensagens Secundárias:</Label>
+              <Textarea
+                value={localCanvas.secondaryMessages || ""}
+                onChange={(e) => handleTextChange("secondaryMessages", e.target.value)}
+                placeholder="Ex: 'Aumente suas vendas em 30% com nossas estratégias', 'Reduza custos de aquisição', 'Decisões baseadas em dados reais'"
+                className="mt-1 mb-2"
+              />
+              <Label>Chamadas para Ação (CTAs):</Label>
+              <Textarea
+                value={localCanvas.callsToAction || ""}
+                onChange={(e) => handleTextChange("callsToAction", e.target.value)}
+                placeholder="Ex: 'Comece agora', 'Agende uma demonstração', 'Baixe o guia gratuito'"
+                className="mt-1"
+              />
+            </div>
+
+            {/* Voz da Marca */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon-voice">🔊</span>
+                <h4>Voz da Marca</h4>
+              </div>
+              <div className="voice-grid">
+                <div className="mb-4">
+                  <Label className="mb-2">Personalidade:</Label>
+                  <Select 
+                    value={brandPersonality}
+                    onValueChange={value => {
+                      setBrandPersonality(value);
+                      handleTextChange("brandPersonality", value);
+                    }}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Selecione..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Confiável">Confiável</SelectItem>
+                      <SelectItem value="Inovadora">Inovadora</SelectItem>
+                      <SelectItem value="Empática">Empática</SelectItem>
+                      <SelectItem value="Divertida">Divertida</SelectItem>
+                      <SelectItem value="Séria">Séria</SelectItem>
+                      <SelectItem value="Desafiadora">Desafiadora</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="mb-4">
+                  <Label className="mb-2">Linguagem:</Label>
+                  <Select 
+                    value={brandLanguage}
+                    onValueChange={value => {
+                      setBrandLanguage(value);
+                      handleTextChange("brandLanguage", value);
+                    }}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Selecione..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Técnica">Técnica</SelectItem>
+                      <SelectItem value="Simples">Simples</SelectItem>
+                      <SelectItem value="Direta">Direta</SelectItem>
+                      <SelectItem value="Elaborada">Elaborada</SelectItem>
+                      <SelectItem value="Informal">Informal</SelectItem>
+                      <SelectItem value="Formal">Formal</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div className="mb-4">
+                  <Label className="mb-2">Tom:</Label>
+                  <Select 
+                    value={brandTone}
+                    onValueChange={value => {
+                      setBrandTone(value);
+                      handleTextChange("brandTone", value);
+                    }}
+                  >
+                    <SelectTrigger>
+                      <SelectValue placeholder="Selecione..." />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Profissional">Profissional</SelectItem>
+                      <SelectItem value="Amigável">Amigável</SelectItem>
+                      <SelectItem value="Inspirador">Inspirador</SelectItem>
+                      <SelectItem value="Provocativo">Provocativo</SelectItem>
+                      <SelectItem value="Educacional">Educacional</SelectItem>
+                      <SelectItem value="Motivacional">Motivacional</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+                
+                <div>
+                  <Label>Propósito:</Label>
+                  <Textarea
+                    value={localCanvas.brandPurpose || ""}
+                    onChange={(e) => handleTextChange("brandPurpose", e.target.value)}
+                    placeholder="Ex: Capacitar clientes a alcançarem resultados transformadores"
+                    className="mt-1"
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Canais */}
+            <div className="card">
+              <div className="card-header">
+                <h4>Canais</h4>
+              </div>
+              <div className="mb-4">
+                <Label className="mb-2">Selecione os canais de marketing:</Label>
+                <div className="grid grid-cols-2 gap-2">
+                  {availableChannels.map((channel) => (
+                    <div key={channel} className="flex items-center space-x-2">
+                      <Checkbox
+                        id={`channel-${channel.toLowerCase()}`}
+                        checked={selectedChannels.includes(channel)}
+                        onCheckedChange={() => handleToggleChannel(channel)}
+                      />
+                      <Label
+                        htmlFor={`channel-${channel.toLowerCase()}`}
+                        className="text-sm cursor-pointer"
+                      >
+                        {channel}
+                      </Label>
+                    </div>
+                  ))}
+                </div>
+                
+                <div className="mt-4">
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    onClick={() => setShowChannelDropdown(!showChannelDropdown)}
+                    className="flex items-center gap-2"
+                  >
+                    <PlusCircle className="h-4 w-4" />
+                    Adicionar Canal Personalizado
+                  </Button>
+                  
+                  {showChannelDropdown && (
+                    <div className="mt-2 p-4 border rounded-md">
+                      <div className="flex gap-2">
+                        <input
+                          type="text"
+                          className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
+                          placeholder="Nome do canal"
+                          id="customChannelName"
+                        />
+                        <Button
+                          type="button"
+                          size="sm"
+                          onClick={() => {
+                            const input = document.getElementById('customChannelName') as HTMLInputElement;
+                            if (input && input.value.trim()) {
+                              handleCustomChannelAdd(input.value.trim());
+                              input.value = '';
+                            }
+                          }}
+                        >
+                          Adicionar
+                        </Button>
+                      </div>
+                    </div>
+                  )}
+                </div>
+              </div>
+              
+              <div className="mt-4">
+                <Label>Estratégia de Conteúdo:</Label>
+                <Textarea
+                  value={localCanvas.content || ""}
+                  onChange={(e) => handleTextChange("content", e.target.value)}
+                  placeholder="Descreva sua estratégia de conteúdo para cada canal..."
+                  className="mt-1 min-h-[100px]"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

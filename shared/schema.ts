@@ -23,12 +23,42 @@ export const marketingPlans = pgTable("marketing_plans", {
 
 // Canvas Schema Structure
 export const canvasSchema = z.object({
+  // Campos originais
   personas: z.string().optional(),
   objectives: z.string().optional(),
   channels: z.array(z.string()).optional(),
   content: z.string().optional(),
   differentiator: z.string().optional(),
   metrics: z.string().optional(),
+  
+  // Novos campos para o Canvas de Marketing Digital
+  // Bloco Mercado
+  opportunities: z.string().optional(),
+  threats: z.string().optional(),
+  mainCompetitors: z.string().optional(),
+  competitiveEdge: z.string().optional(),
+  personaName: z.string().optional(),
+  demographics: z.string().optional(),
+  behaviors: z.string().optional(),
+  pains: z.string().optional(),
+  
+  // Bloco Objetivos
+  budget: z.string().optional(),
+  awarenessGoals: z.string().optional(),
+  considerationGoals: z.string().optional(),
+  purchaseGoals: z.string().optional(),
+  acquisitionKPIs: z.string().optional(),
+  engagementKPIs: z.string().optional(),
+  
+  // Bloco Estratégia
+  positioning: z.string().optional(),
+  mainMessage: z.string().optional(),
+  secondaryMessages: z.string().optional(),
+  callsToAction: z.string().optional(),
+  brandPersonality: z.string().optional(),
+  brandLanguage: z.string().optional(),
+  brandTone: z.string().optional(),
+  brandPurpose: z.string().optional(),
 });
 
 // Campaign Schema Structure
