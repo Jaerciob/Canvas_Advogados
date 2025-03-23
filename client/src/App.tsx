@@ -11,6 +11,7 @@ import PersonaGenerator from "@/pages/persona-generator";
 import SwotLearningPage from "@/pages/swot-learning";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
+import About from "@/pages/about";
 import { useEffect, useState } from "react";
 import { apiRequest } from "./lib/queryClient";
 
@@ -24,6 +25,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Home} />
+      <Route path="/about" component={About} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/swot-analysis" component={SwotAnalysis} />
       <Route path="/competitor-analysis" component={CompetitorAnalysis} />

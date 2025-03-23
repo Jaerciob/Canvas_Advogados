@@ -60,6 +60,11 @@ export default function Header() {
               </Link>
             </div>
             <nav className="hidden sm:ml-6 sm:flex sm:space-x-8">
+              <Link href="/about">
+                <a className={`${location === "/about" ? "border-primary text-primary" : "border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300"} inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium`}>
+                  Sobre
+                </a>
+              </Link>
               <Link href="/dashboard">
                 <a className={`${location === "/dashboard" ? "border-primary text-primary" : "border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300"} inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium`}>
                   Dashboard
@@ -73,11 +78,6 @@ export default function Header() {
               <Link href="/resources">
                 <a className={`${location === "/resources" ? "border-primary text-primary" : "border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300"} inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium`}>
                   Recursos
-                </a>
-              </Link>
-              <Link href="/support">
-                <a className={`${location === "/support" ? "border-primary text-primary" : "border-transparent text-neutral-500 hover:text-neutral-700 hover:border-neutral-300"} inline-flex items-center px-1 pt-1 border-b-2 text-sm font-medium`}>
-                  Suporte
                 </a>
               </Link>
             </nav>
