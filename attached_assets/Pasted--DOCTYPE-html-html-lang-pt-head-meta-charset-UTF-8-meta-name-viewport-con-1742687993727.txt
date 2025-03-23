@@ -1,0 +1,545 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aprenda Análise SWOT</title>
+    <style>
+        /* Reset global para o módulo */
+        .swot-analysis-2024 {
+            all: initial;
+            font-family: 'Inter', sans-serif;
+        }
+
+        .swot-analysis-2024 * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        /* Container principal */
+        .swot-analysis-2024 .sa24-container {
+            width: 100%;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 1rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="swot-analysis-2024">
+        <div class="sa24-container">
+            <swot-learning-2024></swot-learning-2024>
+        </div>
+    </div>
+
+    <script>
+        class SwotLearning2024 extends HTMLElement {
+            constructor() {
+                super();
+                this.attachShadow({ mode: 'open' });
+
+                this.shadowRoot.innerHTML = `
+                    <style>
+                        :host {
+                            display: block;
+                            width: 100%;
+                            --strengths-color: #28a745;
+                            --weaknesses-color: #dc3545;
+                            --opportunities-color: #007bff;
+                            --threats-color: #ffc107;
+                            --border-color: #ddd;
+                            --text-color: #333;
+                            --hover-color: #004494;
+                        }
+
+                        .sa24-container {
+                            background-color: #f8f9fa;
+                            padding: clamp(10px, 3vw, 20px);
+                            border: 2px solid var(--border-color);
+                            border-radius: 10px;
+                            width: 100%;
+                            margin: auto;
+                            text-align: center;
+                        }
+
+                        .sa24-tabs {
+                            display: flex;
+                            flex-wrap: wrap;
+                            gap: clamp(5px, 1vw, 10px);
+                            justify-content: center;
+                            margin-bottom: 20px;
+                            border-bottom: 2px solid var(--border-color);
+                            padding-bottom: 10px;
+                        }
+
+                        .sa24-tab {
+                            padding: clamp(8px, 2vw, 10px);
+                            cursor: pointer;
+                            border: 1px solid transparent;
+                            border-radius: 5px;
+                            transition: all 0.3s ease;
+                            color: #ffffff;
+                            font-weight: bold;
+                            text-align: center;
+                            font-size: clamp(12px, 2.5vw, 16px);
+                            flex: 1;
+                            min-width: min(120px, 100%);
+                            max-width: 200px;
+                        }
+
+                        .sa24-tab:nth-child(1) { background-color: var(--strengths-color); }
+                        .sa24-tab:nth-child(2) { background-color: var(--weaknesses-color); }
+                        .sa24-tab:nth-child(3) { background-color: var(--opportunities-color); }
+                        .sa24-tab:nth-child(4) { background-color: var(--threats-color); color: #000000; }
+
+                        .sa24-tab.active {
+                            background: #ffffff;
+                            color: var(--text-color);
+                            border-color: var(--border-color);
+                            box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
+                        }
+
+                        .sa24-content {
+                            display: none;
+                            padding: clamp(10px, 3vw, 20px);
+                            border: 1px solid var(--border-color);
+                            border-radius: 5px;
+                            background: #ffffff;
+                            min-height: 200px;
+                            text-align: left;
+                        }
+
+                        .sa24-content.active { display: block; }
+
+                        .sa24-buttons {
+                            display: flex;
+                            flex-wrap: wrap;
+                            justify-content: center;
+                            gap: clamp(8px, 2vw, 15px);
+                            margin: clamp(15px, 4vw, 25px) 0;
+                        }
+
+                        .sa24-button {
+                            padding: clamp(8px, 2vw, 10px) clamp(15px, 3vw, 20px);
+                            border-radius: 6px;
+                            cursor: pointer;
+                            font-weight: 600;
+                            transition: all 0.3s ease;
+                            background-color: #f8f9fa;
+                            font-size: clamp(12px, 2.5vw, 16px);
+                            min-width: min(120px, 100%);
+                        }
+
+                        .sa24-button[data-tab="strengths"] {
+                            border: 2px solid var(--strengths-color);
+                            color: var(--strengths-color);
+                        }
+                        .sa24-button[data-tab="weaknesses"] {
+                            border: 2px solid var(--weaknesses-color);
+                            color: var(--weaknesses-color);
+                        }
+                        .sa24-button[data-tab="opportunities"] {
+                            border: 2px solid var(--opportunities-color);
+                            color: var(--opportunities-color);
+                        }
+                        .sa24-button[data-tab="threats"] {
+                            border: 2px solid var(--threats-color);
+                            color: var(--threats-color);
+                        }
+
+                        .sa24-button:hover[data-tab="strengths"] {
+                            background-color: var(--strengths-color);
+                            color: white;
+                        }
+                        .sa24-button:hover[data-tab="weaknesses"] {
+                            background-color: var(--weaknesses-color);
+                            color: white;
+                        }
+                        .sa24-button:hover[data-tab="opportunities"] {
+                            background-color: var(--opportunities-color);
+                            color: white;
+                        }
+                        .sa24-button:hover[data-tab="threats"] {
+                            background-color: var(--threats-color);
+                            color: white;
+                        }
+
+                        .sa24-info-box {
+                            background: #f5f5f5;
+                            padding: clamp(12px, 3vw, 16px);
+                            border-radius: 5px;
+                            margin-top: clamp(8px, 2vw, 10px);
+                            font-size: clamp(12px, 2.5vw, 14px);
+                            display: none;
+                            border-left: 4px solid #ccc;
+                        }
+
+                        .sa24-info-box#conceito-strengths,
+                        .sa24-info-box#exemplos-strengths {
+                            border-left-color: var(--strengths-color);
+                        }
+                        
+                        .sa24-info-box#conceito-weaknesses,
+                        .sa24-info-box#exemplos-weaknesses {
+                            border-left-color: var(--weaknesses-color);
+                        }
+                        
+                        .sa24-info-box#conceito-opportunities,
+                        .sa24-info-box#exemplos-opportunities {
+                            border-left-color: var(--opportunities-color);
+                        }
+                        
+                        .sa24-info-box#conceito-threats,
+                        .sa24-info-box#exemplos-threats {
+                            border-left-color: var(--threats-color);
+                        }
+
+                        .sa24-info-box.active { display: block; }
+
+                        .sa24-video-container {
+                            display: none;
+                            text-align: center;
+                            margin-top: 20px;
+                            position: relative;
+                            padding-bottom: 56.25%;
+                            height: 0;
+                            overflow: hidden;
+                        }
+
+                        .sa24-video-container.active { display: block; }
+
+                        .sa24-video-container iframe {
+                            position: absolute;
+                            top: 0;
+                            left: 0;
+                            width: 100%;
+                            height: 100%;
+                        }
+
+                        .sa24-title {
+                            font-size: clamp(20px, 4vw, 28px);
+                            font-weight: bold;
+                            margin-bottom: clamp(15px, 3vw, 20px);
+                            color: #333;
+                            display: flex;
+                            align-items: center;
+                            justify-content: center;
+                            gap: 10px;
+                        }
+                        
+                        .sa24-circle-number {
+                            display: inline-flex;
+                            align-items: center;
+                            justify-content: center;
+                            width: 30px;
+                            height: 30px;
+                            background-color: #333;
+                            color: white;
+                            border-radius: 50%;
+                            font-weight: bold;
+                            font-size: 18px;
+                        }
+
+                        .sa24-content h2 {
+                            font-size: clamp(16px, 3vw, 22px);
+                            margin-bottom: 10px;
+                        }
+
+                        .sa24-content p {
+                            font-size: clamp(14px, 2.5vw, 16px);
+                            line-height: 1.5;
+                            margin-bottom: 15px;
+                        }
+
+                        .sa24-matrix {
+                            display: grid;
+                            grid-template-columns: 1fr 1fr;
+                            grid-template-rows: 1fr 1fr;
+                            gap: 10px;
+                            margin: 20px 0;
+                        }
+
+                        .sa24-matrix-item {
+                            padding: 15px;
+                            border-radius: 5px;
+                            color: white;
+                            font-weight: bold;
+                        }
+                        
+                        .sa24-matrix-item:nth-child(1) {
+                            background-color: var(--strengths-color);
+                        }
+                        
+                        .sa24-matrix-item:nth-child(2) {
+                            background-color: var(--weaknesses-color);
+                        }
+                        
+                        .sa24-matrix-item:nth-child(3) {
+                            background-color: var(--opportunities-color);
+                        }
+                        
+                        .sa24-matrix-item:nth-child(4) {
+                            background-color: var(--threats-color);
+                            color: #000000;
+                        }
+
+                        .sa24-list {
+                            list-style-type: none;
+                            padding-left: 20px;
+                            margin-bottom: 15px;
+                        }
+
+                        .sa24-list li {
+                            position: relative;
+                            padding-left: 25px;
+                            margin-bottom: 8px;
+                            line-height: 1.5;
+                        }
+
+                        .sa24-list li:before {
+                            content: "✓";
+                            position: absolute;
+                            left: 0;
+                            color: #333;
+                            font-weight: bold;
+                        }
+
+                        @media (max-width: 480px) {
+                            .sa24-buttons {
+                                flex-direction: column;
+                                align-items: stretch;
+                            }
+
+                            .sa24-button {
+                                width: 100%;
+                            }
+
+                            .sa24-tabs {
+                                flex-direction: column;
+                            }
+
+                            .sa24-tab {
+                                max-width: 100%;
+                            }
+                            
+                            .sa24-matrix {
+                                grid-template-columns: 1fr;
+                                grid-template-rows: repeat(4, 1fr);
+                            }
+                        }
+                    </style>
+
+                    <div class="sa24-container">
+                        <h1 class="sa24-title">Aprenda Análise SWOT</h1>
+                        
+                        <div id="overview" class="sa24-content active">
+                            <h2>O que é Análise SWOT?</h2>
+                            <p>A análise SWOT é uma ferramenta estratégica utilizada para avaliar os pontos fortes, pontos fracos, oportunidades e ameaças de um negócio, projeto ou situação.</p>
+                            
+                            <div class="sa24-matrix">
+                                <div class="sa24-matrix-item">S - Strengths<br>(Pontos Fortes)</div>
+                                <div class="sa24-matrix-item">W - Weaknesses<br>(Pontos Fracos)</div>
+                                <div class="sa24-matrix-item">O - Opportunities<br>(Oportunidades)</div>
+                                <div class="sa24-matrix-item">T - Threats<br>(Ameaças)</div>
+                            </div>
+                            
+                            <p>Clique nos elementos abaixo para entender cada componente da análise SWOT:</p>
+                        </div>
+                        
+                        <div class="sa24-tabs">
+                            <div class="sa24-tab" data-tab="strengths">Forças</div>
+                            <div class="sa24-tab" data-tab="weaknesses">Fraquezas</div>
+                            <div class="sa24-tab" data-tab="opportunities">Oportunidades</div>
+                            <div class="sa24-tab" data-tab="threats">Ameaças</div>
+                        </div>
+
+                        <div id="strengths" class="sa24-content">
+                            <h2>Pontos Fortes</h2>
+                            <p>Os pontos fortes são características internas positivas que diferenciam sua empresa da concorrência e contribuem para o seu sucesso.</p>
+                            <div class="sa24-buttons">
+                                <button class="sa24-button" data-action="conceito" data-tab="strengths">Conceito</button>
+                                <button class="sa24-button" data-action="exemplos" data-tab="strengths">Exemplos</button>
+                                <button class="sa24-button" data-action="video" data-tab="strengths">▶ Vídeo</button>
+                            </div>
+                            <div class="sa24-info-box" id="conceito-strengths">
+                                <h3>Conceito de Pontos Fortes</h3>
+                                <p>Pontos fortes são fatores internos que você controla e que proporcionam vantagens competitivas. Eles representam o que sua empresa faz bem e o que a diferencia dos concorrentes.</p>
+                                <p>Ao identificar seus pontos fortes, você está reconhecendo recursos, capacidades, habilidades e outros aspectos positivos que podem ser utilizados para alcançar objetivos estratégicos.</p>
+                            </div>
+                            <div class="sa24-info-box" id="exemplos-strengths">
+                                <h3>Exemplos de Pontos Fortes</h3>
+                                <ul class="sa24-list">
+                                    <li><strong>Apple:</strong> Design inovador e ecossistema de produtos integrados</li>
+                                    <li><strong>Google:</strong> Algoritmo de busca avançado e domínio no mercado de publicidade online</li>
+                                    <li><strong>Amazon:</strong> Infraestrutura logística superior e ampla variedade de produtos</li>
+                                    <li><strong>Netflix:</strong> Conteúdo original exclusivo e interface de usuário intuitiva</li>
+                                    <li><strong>Toyota:</strong> Sistema de produção eficiente e reputação de confiabilidade</li>
+                                    <li><strong>Coca-Cola:</strong> Reconhecimento global da marca e extensa rede de distribuição</li>
+                                    <li><strong>Nike:</strong> Parcerias com atletas de elite e forte apelo emocional da marca</li>
+                                    <li><strong>Microsoft:</strong> Domínio no mercado de software empresarial e ampla base de usuários</li>
+                                </ul>
+                            </div>
+                            <div class="sa24-video-container" id="video-strengths">
+                                <iframe src="https://www.youtube.com/embed/X47KoHjK09s" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <div id="weaknesses" class="sa24-content">
+                            <h2>Pontos Fracos</h2>
+                            <p>Os pontos fracos são características internas negativas que podem prejudicar o desempenho da sua empresa e precisam ser abordados.</p>
+                            <div class="sa24-buttons">
+                                <button class="sa24-button" data-action="conceito" data-tab="weaknesses">Conceito</button>
+                                <button class="sa24-button" data-action="exemplos" data-tab="weaknesses">Exemplos</button>
+                                <button class="sa24-button" data-action="video" data-tab="weaknesses">▶ Vídeo</button>
+                            </div>
+                            <div class="sa24-info-box" id="conceito-weaknesses">
+                                <h3>Conceito de Pontos Fracos</h3>
+                                <p>Pontos fracos são fatores internos que dificultam o alcance dos objetivos da empresa. São desvantagens ou limitações que colocam a organização em desvantagem competitiva.</p>
+                                <p>Identificar pontos fracos requer autocrítica e honestidade. Esta análise permite que você desenvolva estratégias para minimizar ou eliminar essas fraquezas, transformando-as em pontos fortes quando possível.</p>
+                            </div>
+                            <div class="sa24-info-box" id="exemplos-weaknesses">
+                                <h3>Exemplos de Pontos Fracos</h3>
+                                <ul class="sa24-list">
+                                    <li><strong>Twitter/X:</strong> Instabilidade no modelo de negócios e desafios de monetização</li>
+                                    <li><strong>Nokia:</strong> Falha em adaptar-se rapidamente às mudanças no mercado de smartphones</li>
+                                    <li><strong>Blockbuster:</strong> Resistência à inovação diante de novos modelos de negócio</li>
+                                    <li><strong>BlackBerry:</strong> Foco excessivo em clientes corporativos ignorando o mercado consumidor</li>
+                                    <li><strong>GameStop:</strong> Dependência excessiva de um modelo de negócio físico cada vez mais obsoleto</li>
+                                    <li><strong>Yahoo:</strong> Gestão inconsistente e falta de foco estratégico claro</li>
+                                    <li><strong>Sears:</strong> Infraestrutura de varejo antiga e custos operacionais elevados</li>
+                                    <li><strong>Wells Fargo:</strong> Problemas de cultura corporativa e danos à reputação por escândalos</li>
+                                </ul>
+                            </div>
+                            <div class="sa24-video-container" id="video-weaknesses">
+                                <iframe src="https://www.youtube.com/embed/X47KoHjK09s" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+
+                        <div id="opportunities" class="sa24-content">
+                            <h2>Oportunidades</h2>
+                            <p>As oportunidades são condições externas favoráveis que podem beneficiar sua empresa se forem aproveitadas estrategicamente.</p>
+                            <div class="sa24-buttons">
+                                <button class="sa24-button" data-action="conceito" data-tab="opportunities">Conceito</button>
+                                <button class="sa24-button" data-action="exemplos" data-tab="opportunities">Exemplos</button>
+                                <button class="sa24-button" data-action="video" data-tab="opportunities">▶ Vídeo</button>
+                            </div>
+                            <div class="sa24-info-box" id="conceito-opportunities">
+                                <h3>Conceito de Oportunidades</h3>
+                                <p>Oportunidades são fatores externos favoráveis que sua empresa pode explorar para obter vantagens competitivas. Diferente dos pontos fortes, você não controla as oportunidades, mas pode aproveitá-las.</p>
+                                <p>Identificar oportunidades requer atenção constante ao ambiente externo, incluindo tendências de mercado, mudanças no comportamento do consumidor, avanços tecnológicos e alterações no cenário competitivo.</p>
+                            </div>
+                            <div class="sa24-info-box" id="exemplos-opportunities">
+                                <h3>Exemplos de Oportunidades</h3>
+                                <ul class="sa24-list">
+                                    <li><strong>Tesla:</strong> Crescente demanda global por veículos elétricos e energia limpa</li>
+                                    <li><strong>Pfizer:</strong> Expansão para mercados de países em desenvolvimento com novas vacinas</li>
+                                    <li><strong>Disney:</strong> Crescimento do streaming e aquisição de propriedades intelectuais valiosas</li>
+                                    <li><strong>Starbucks:</strong> Expansão em mercados emergentes como Índia e China</li>
+                                    <li><strong>Zoom:</strong> Mudança global para trabalho remoto e reuniões virtuais</li>
+                                    <li><strong>Airbnb:</strong> Mudanças nas preferências de viagem pós-pandemia e estadias de longo prazo</li>
+                                    <li><strong>Walmart:</strong> Integração de serviços de saúde com operações de varejo existentes</li>
+                                    <li><strong>Spotify:</strong> Expansão para o mercado de podcasts e conteúdo exclusivo</li>
+                                </ul>
+                            </div>
+                            <div class="sa24-video-container" id="video-opportunities">
+                                <iframe src="https://www.youtube.com/embed/X47KoHjK09s" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                        
+                        <div id="threats" class="sa24-content">
+                            <h2>Ameaças</h2>
+                            <p>As ameaças são condições externas desfavoráveis que podem prejudicar sua empresa se não forem identificadas e gerenciadas adequadamente.</p>
+                            <div class="sa24-buttons">
+                                <button class="sa24-button" data-action="conceito" data-tab="threats">Conceito</button>
+                                <button class="sa24-button" data-action="exemplos" data-tab="threats">Exemplos</button>
+                                <button class="sa24-button" data-action="video" data-tab="threats">▶ Vídeo</button>
+                            </div>
+                            <div class="sa24-info-box" id="conceito-threats">
+                                <h3>Conceito de Ameaças</h3>
+                                <p>Ameaças são fatores externos negativos que podem representar obstáculos para o sucesso da empresa. São elementos do ambiente que você não controla, mas que podem impactar negativamente seu negócio.</p>
+                                <p>Identificar ameaças permite que você desenvolva estratégias defensivas para minimizar seus impactos potenciais. Em alguns casos, com a estratégia correta, ameaças podem até ser convertidas em oportunidades.</p>
+                            </div>
+                            <div class="sa24-info-box" id="exemplos-threats">
+                                <h3>Exemplos de Ameaças</h3>
+                                <ul class="sa24-list">
+                                    <li><strong>Meta (Facebook):</strong> Regulamentações mais rígidas de privacidade e proteção de dados</li>
+                                    <li><strong>Uber:</strong> Novas leis trabalhistas que exigem classificar motoristas como funcionários</li>
+                                    <li><strong>Intel:</strong> Concorrência acirrada da AMD e Apple com seus próprios chips</li>
+                                    <li><strong>McDonald's:</strong> Tendências crescentes para alimentação saudável e sustentável</li>
+                                    <li><strong>Petrobras:</strong> Transição global para fontes de energia renovável</li>
+                                    <li><strong>Boeing:</strong> Problemas de reputação após acidentes e questões de segurança</li>
+                                    <li><strong>Bancos tradicionais:</strong> Crescimento das fintechs e novos modelos financeiros digitais</li>
+                                    <li><strong>Hotéis tradicionais:</strong> Disrupção causada por plataformas como Airbnb e VRBO</li>
+                                </ul>
+                            </div>
+                            <div class="sa24-video-container" id="video-threats">
+                                <iframe src="https://www.youtube.com/embed/X47KoHjK09s" frameborder="0" allowfullscreen></iframe>
+                            </div>
+                        </div>
+                    </div>
+                `;
+                this.initEvents();
+            }
+
+            initEvents() {
+                // Mostrar a visão geral por padrão
+                const overviewContent = this.shadowRoot.getElementById('overview');
+                if (overviewContent) {
+                    overviewContent.classList.add('active');
+                }
+
+                // Controle das tabs
+                this.shadowRoot.querySelectorAll('.sa24-tab').forEach(tab => {
+                    tab.addEventListener('click', () => {
+                        // Remove a visão geral
+                        const overviewContent = this.shadowRoot.getElementById('overview');
+                        if (overviewContent) {
+                            overviewContent.classList.remove('active');
+                        }
+                        
+                        this.shadowRoot.querySelectorAll('.sa24-tab').forEach(t => t.classList.remove('active'));
+                        this.shadowRoot.querySelectorAll('.sa24-content').forEach(tc => tc.classList.remove('active'));
+                        
+                        tab.classList.add('active');
+                        const activeContent = this.shadowRoot.getElementById(tab.dataset.tab);
+                        if (activeContent) {
+                            activeContent.classList.add('active');
+                        }
+
+                        // Esconde todas as info-boxes e video-containers
+                        this.shadowRoot.querySelectorAll('.sa24-info-box, .sa24-video-container').forEach(el => {
+                            el.classList.remove('active');
+                        });
+                    });
+                });
+
+                // Controle dos botões de ação
+                this.shadowRoot.querySelectorAll('.sa24-button').forEach(button => {
+                    button.addEventListener('click', () => {
+                        const tabId = button.dataset.tab;
+                        const action = button.dataset.action;
+                        const targetElement = this.shadowRoot.getElementById(`${action}-${tabId}`);
+                        
+                        if (targetElement) {
+                            const isActive = targetElement.classList.contains('active');
+                            
+                            // Esconde todos os elementos do mesmo tipo na mesma tab
+                            this.shadowRoot.querySelectorAll(`.sa24-info-box[id*="-${tabId}"], .sa24-video-container[id*="-${tabId}"]`).forEach(el => {
+                                el.classList.remove('active');
+                            });
+                            
+                            // Se não estava ativo, ativa
+                            if (!isActive) {
+                                targetElement.classList.add('active');
+                            }
+                        }
+                    });
+                });
+            }
+        }
+        
+        customElements.define('swot-learning-2024', SwotLearning2024);
+    </script>
+</body>
+</html>
