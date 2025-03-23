@@ -1,0 +1,33 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary: #0367A6;
+  --secondary: #F2A007;
+  --accent: #BF5B04;
+  --background: #010D26;
+  --foreground: #ffffff;
+  --muted: #555555;
+  --dark-blue: #022859;
+}
+
+body {
+  background-color: var(--background);
+  color: var(--foreground);
+}
+
+.btn-primary {
+  background-color: var(--primary);
+  color: var(--foreground);
+}
+
+.btn-secondary {
+  background-color: var(--secondary);
+  color: var(--background);
+}
+
+.text-accent {
+  color: var(--accent);
+}
