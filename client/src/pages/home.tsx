@@ -100,8 +100,8 @@ export default function Home() {
                 <div className="hidden md:block">
                   <div className="bg-[#0367A6]/10 p-6 rounded-lg border border-[#0367A6]/20 shadow-xl">
                     <img 
-                      src="/canvas-preview.svg" 
-                      alt="Canvas de Marketing Digital" 
+                      src="/canvas-marketing.svg" 
+                      alt="Canvas de Marketing Exponencial" 
                       className="w-full rounded-md"
                       // Fallback se a imagem não existir
                       onError={(e) => {
@@ -133,7 +133,7 @@ export default function Home() {
                     </div>
                     <h3 className="text-xl font-bold mb-2 text-[#010D26]">1. Planejamento</h3>
                     <p className="text-gray-600">
-                      Utilize o Canvas de Marketing Digital para estruturar sua estratégia completa, 
+                      Utilize o Canvas de Marketing Exponencial para estruturar sua estratégia completa, 
                       definindo mercado, objetivos e táticas.
                     </p>
                   </CardContent>
@@ -177,6 +177,475 @@ export default function Home() {
                     </p>
                   </CardContent>
                 </Card>
+              </div>
+            </div>
+          </section>
+          
+          {/* Entenda Cada Etapa */}
+          <section className="py-20 bg-gray-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl font-bold text-[#010D26] mb-4">Entenda + Cada Etapa</h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  Conheça em detalhes como cada etapa da metodologia funciona e como ela pode 
+                  transformar sua estratégia de marketing digital.
+                </p>
+              </div>
+              
+              <div className="grid grid-cols-1 gap-12 mt-12">
+                {/* Etapa 1 - Planejamento */}
+                <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                  <div className="grid grid-cols-1 md:grid-cols-2">
+                    <div className="p-8 flex flex-col justify-center">
+                      <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
+                        <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">1</span>
+                        Canvas de Marketing Exponencial
+                      </h3>
+                      <p className="text-gray-600 mb-4">
+                        Nosso canvas revolucionário é estruturado em três blocos principais horizontais que facilitam 
+                        a visualização da sua estratégia:
+                      </p>
+                      <ul className="space-y-3">
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Mercado:</span> Mapeie ameaças, oportunidades, análise de competidores e entenda sua persona ideal.
+                          </div>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Objetivos:</span> Defina metas claras, estruture o funil de vendas e estabeleça indicadores chave.
+                          </div>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Estratégia:</span> Trabalhe seu posicionamento, mensagem e determine a voz da sua marca.
+                          </div>
+                        </li>
+                      </ul>
+                      <p className="text-gray-600 mt-4">
+                        Na base do canvas, você define a estratégia para cada canal de marketing, 
+                        conectando-os com seus objetivos e público-alvo.
+                      </p>
+                    </div>
+                    <div className="bg-[#f5f7fa] p-8 flex items-center justify-center">
+                      <img 
+                        src="/canvas-marketing.svg" 
+                        alt="Canvas de Marketing Exponencial" 
+                        className="max-w-full rounded shadow-md"
+                      />
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Etapa 2 - Campanhas */}
+                <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                  <div className="grid grid-cols-1 md:grid-cols-2">
+                    <div className="bg-[#f5f7fa] p-8 flex items-center justify-center order-2 md:order-1">
+                      <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
+                        <h4 className="text-xl font-bold text-[#0367A6] mb-4">Elementos da Campanha</h4>
+                        <ul className="space-y-4">
+                          <li className="border-b pb-2">
+                            <span className="font-bold">🎯 Objetivo:</span> Aumentar leads qualificados
+                          </li>
+                          <li className="border-b pb-2">
+                            <span className="font-bold">👥 Público-alvo:</span> Gestores de marketing em PMEs
+                          </li>
+                          <li className="border-b pb-2">
+                            <span className="font-bold">📋 Canais:</span> Instagram, LinkedIn, Email
+                          </li>
+                          <li className="border-b pb-2">
+                            <span className="font-bold">⏱️ Duração:</span> 3 meses (Abr-Jun 2025)
+                          </li>
+                          <li>
+                            <span className="font-bold">📊 Métricas:</span> CTR, conversões, CAC
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                    <div className="p-8 flex flex-col justify-center order-1 md:order-2">
+                      <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
+                        <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">2</span>
+                        Estruturação de Campanhas
+                      </h3>
+                      <p className="text-gray-600 mb-4">
+                        Esta etapa conecta seu planejamento estratégico com ações táticas específicas, organizadas em 
+                        campanhas bem definidas:
+                      </p>
+                      <ul className="space-y-3">
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Objetivos específicos:</span> Cada campanha tem metas mensuráveis e prazos definidos, alinhados com sua estratégia geral.
+                          </div>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Segmentação:</span> Direcione suas comunicações para personas específicas em cada fase do funil.
+                          </div>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Matriz de canais:</span> Selecione os canais mais eficazes para cada objetivo e segmento.
+                          </div>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Etapa 3 - Implementação */}
+                <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                  <div className="grid grid-cols-1 md:grid-cols-2">
+                    <div className="p-8 flex flex-col justify-center">
+                      <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
+                        <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">3</span>
+                        Implementação Prática
+                      </h3>
+                      <p className="text-gray-600 mb-4">
+                        Transforme planos em ações com nossa metodologia de execução estruturada:
+                      </p>
+                      <ul className="space-y-3">
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Checklists dinâmicos:</span> Crie e gerencie listas de tarefas com status, prazos e responsáveis.
+                          </div>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Matriz de priorização:</span> Organize suas atividades conforme impacto e urgência.
+                          </div>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Cronograma visual:</span> Visualize todas as etapas em um calendário integrado.
+                          </div>
+                        </li>
+                      </ul>
+                      <p className="text-gray-600 mt-4">
+                        Nosso sistema de notificações e lembretes mantém todos no time alinhados e focados nos prazos.
+                      </p>
+                    </div>
+                    <div className="bg-[#f5f7fa] p-8 flex items-center justify-center">
+                      <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
+                        <h4 className="text-xl font-bold text-[#0367A6] mb-4 flex justify-between">
+                          <span>Checklist de Implementação</span>
+                          <span className="text-sm text-[#F2A007]">75% concluído</span>
+                        </h4>
+                        <ul className="space-y-3">
+                          <li className="flex items-center">
+                            <div className="bg-green-100 text-green-500 p-1 rounded-md mr-3">
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                            <span className="line-through text-gray-500">Criar conteúdos para Instagram</span>
+                          </li>
+                          <li className="flex items-center">
+                            <div className="bg-green-100 text-green-500 p-1 rounded-md mr-3">
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                            <span className="line-through text-gray-500">Configurar anúncios LinkedIn</span>
+                          </li>
+                          <li className="flex items-center">
+                            <div className="bg-green-100 text-green-500 p-1 rounded-md mr-3">
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                            <span className="line-through text-gray-500">Preparar sequência de emails</span>
+                          </li>
+                          <li className="flex items-center">
+                            <div className="bg-gray-200 p-1 rounded-md mr-3">
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                            <span>Criar landing page de conversão</span>
+                          </li>
+                          <li className="flex items-center opacity-50">
+                            <div className="bg-gray-200 p-1 rounded-md mr-3">
+                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 9a1 1 0 00-1 1v2a1 1 0 001 1h4a1 1 0 001-1v-2a1 1 0 00-1-1H8z" clipRule="evenodd" />
+                              </svg>
+                            </div>
+                            <span>Configurar automações de CRM</span>
+                          </li>
+                        </ul>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                
+                {/* Etapa 4 - Avaliação */}
+                <div className="bg-white rounded-lg shadow-lg overflow-hidden">
+                  <div className="grid grid-cols-1 md:grid-cols-2">
+                    <div className="bg-[#f5f7fa] p-8 flex items-center justify-center order-2 md:order-1">
+                      <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
+                        <h4 className="text-xl font-bold text-[#0367A6] mb-4">Painel de Resultados</h4>
+                        <div className="space-y-4">
+                          <div>
+                            <div className="flex justify-between text-sm mb-1">
+                              <span className="font-medium">Novas Leads</span>
+                              <span className="text-green-600 font-medium">128/100 (↑28%)</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2.5">
+                              <div className="bg-green-600 h-2.5 rounded-full" style={{width: '128%'}}></div>
+                            </div>
+                          </div>
+                          <div>
+                            <div className="flex justify-between text-sm mb-1">
+                              <span className="font-medium">Taxa de Conversão</span>
+                              <span className="text-yellow-500 font-medium">2.4%/3.0% (↓20%)</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2.5">
+                              <div className="bg-yellow-500 h-2.5 rounded-full" style={{width: '80%'}}></div>
+                            </div>
+                          </div>
+                          <div>
+                            <div className="flex justify-between text-sm mb-1">
+                              <span className="font-medium">Custo por Aquisição</span>
+                              <span className="text-green-600 font-medium">R$42/R$50 (↓16%)</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2.5">
+                              <div className="bg-green-600 h-2.5 rounded-full" style={{width: '84%'}}></div>
+                            </div>
+                          </div>
+                          <div>
+                            <div className="flex justify-between text-sm mb-1">
+                              <span className="font-medium">Engajamento</span>
+                              <span className="text-red-500 font-medium">3.2%/5.0% (↓36%)</span>
+                            </div>
+                            <div className="w-full bg-gray-200 rounded-full h-2.5">
+                              <div className="bg-red-500 h-2.5 rounded-full" style={{width: '64%'}}></div>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                    <div className="p-8 flex flex-col justify-center order-1 md:order-2">
+                      <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
+                        <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">4</span>
+                        Avaliação de Resultados
+                      </h3>
+                      <p className="text-gray-600 mb-4">
+                        Feche o ciclo de sua estratégia analisando os resultados e extraindo insights valiosos:
+                      </p>
+                      <ul className="space-y-3">
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Painéis personalizados:</span> Visualize seus KPIs mais importantes em tempo real, comparando resultados com metas.
+                          </div>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Análise de atribuição:</span> Entenda quais canais e ações geraram mais resultados para seu negócio.
+                          </div>
+                        </li>
+                        <li className="flex items-start">
+                          <span className="text-[#F2A007] font-bold mr-2">•</span>
+                          <div>
+                            <span className="font-semibold text-[#010D26]">Registro de aprendizados:</span> Documente insights e oportunidades de melhoria para futuras campanhas.
+                          </div>
+                        </li>
+                      </ul>
+                      <p className="text-gray-600 mt-4">
+                        Exporte relatórios completos para apresentações ou compartilhe diretamente com stakeholders.
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          
+          {/* Seção de Preços */}
+          <section className="py-20 bg-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl font-bold text-[#010D26] mb-4">Planos e Preços</h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  Escolha o plano ideal para suas necessidades de marketing digital
+                </p>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                {/* Plano Grátis */}
+                <div className="border rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+                  <div className="bg-[#0367A6]/10 p-6 text-center">
+                    <h3 className="text-xl font-bold text-[#010D26]">Plano Grátis</h3>
+                    <div className="mt-4 text-4xl font-bold text-[#0367A6]">R$ 0</div>
+                    <p className="text-gray-600 mt-2">Acesso básico</p>
+                  </div>
+                  <div className="p-6">
+                    <ul className="space-y-4">
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Conteúdos educativos</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Videoaulas explicativas</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Exemplos práticos</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Canvas de Marketing Exponencial</span>
+                      </li>
+                      <li className="flex items-start opacity-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-300 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                        </svg>
+                        <span>Planejamento com IA</span>
+                      </li>
+                      <li className="flex items-start opacity-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-300 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                        </svg>
+                        <span>Módulos avançados</span>
+                      </li>
+                    </ul>
+                    <Button 
+                      className="w-full mt-8 bg-[#0367A6] hover:bg-[#022859]"
+                      onClick={handleStartCreatePlan}
+                    >
+                      Comece Grátis
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Plano Plus */}
+                <div className="border border-[#F2A007] rounded-lg overflow-hidden shadow-lg relative transition-all duration-300 hover:shadow-xl">
+                  <div className="absolute top-0 right-0 bg-[#F2A007] text-white px-3 py-1 text-sm font-semibold">
+                    POPULAR
+                  </div>
+                  <div className="bg-[#F2A007]/10 p-6 text-center">
+                    <h3 className="text-xl font-bold text-[#010D26]">Plano Plus</h3>
+                    <div className="mt-4 text-4xl font-bold text-[#F2A007]">R$ 49,90</div>
+                    <p className="text-gray-600 mt-2">por mês</p>
+                  </div>
+                  <div className="p-6">
+                    <ul className="space-y-4">
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span><strong>Tudo do plano Grátis</strong></span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span><strong>Planejamento com IA</strong></span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Geração de Personas automatizada</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Análise SWOT inteligente</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Sugestão de canais e táticas</span>
+                      </li>
+                      <li className="flex items-start opacity-50">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-300 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+                        </svg>
+                        <span>Módulos avançados de campanha</span>
+                      </li>
+                    </ul>
+                    <Button 
+                      className="w-full mt-8 bg-[#F2A007] hover:bg-[#BF5B04]"
+                    >
+                      Assinar Plus
+                    </Button>
+                  </div>
+                </div>
+                
+                {/* Plano Pro */}
+                <div className="border rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
+                  <div className="bg-[#022859]/10 p-6 text-center">
+                    <h3 className="text-xl font-bold text-[#010D26]">Plano Pro</h3>
+                    <div className="mt-4 text-4xl font-bold text-[#022859]">R$ 99,00</div>
+                    <p className="text-gray-600 mt-2">por mês</p>
+                  </div>
+                  <div className="p-6">
+                    <ul className="space-y-4">
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span><strong>Tudo do plano Plus</strong></span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span><strong>Acesso a todos os módulos:</strong></span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Campanhas</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Implementação</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Avaliação</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
+                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                        </svg>
+                        <span>Relatórios avançados</span>
+                      </li>
+                    </ul>
+                    <Button 
+                      className="w-full mt-8 bg-[#022859] hover:bg-[#010D26]"
+                    >
+                      Assinar Pro
+                    </Button>
+                  </div>
+                </div>
               </div>
             </div>
           </section>

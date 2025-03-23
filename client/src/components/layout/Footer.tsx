@@ -7,11 +7,11 @@ export default function Footer() {
         <div className="flex flex-col md:flex-row justify-between items-center">
           <div className="mb-6 md:mb-0">
             <Link href="/">
-              <span className="text-[#F2A007] font-bold text-xl cursor-pointer hover:text-white transition-colors">
-                MarketingPro
-              </span>
+              <div className="flex items-center">
+                <img src="/logo.svg" alt="Marketing Exponencial" className="h-16 mb-2" />
+              </div>
             </Link>
-            <p className="text-sm text-gray-300 mt-2">Sua plataforma completa de estratégia de marketing digital</p>
+            <p className="text-sm text-gray-300 mt-2">Sua plataforma completa de estratégia de marketing digital potencializada por IA</p>
           </div>
           <div className="flex space-x-6">
             <a href="#" className="text-gray-300 hover:text-[#F2A007] transition-colors">
@@ -69,7 +69,7 @@ export default function Footer() {
         
         <div className="mt-10 border-t border-[#0367A6]/20 pt-8 flex flex-col md:flex-row items-center justify-between">
           <p className="text-sm text-gray-400">
-            &copy; {new Date().getFullYear()} MarketingPro. Todos os direitos reservados.
+            &copy; {new Date().getFullYear()} Marketing Exponencial. Todos os direitos reservados.
           </p>
           <div className="mt-4 md:mt-0">
             <a href="#" className="inline-block bg-[#0367A6] hover:bg-[#022859] text-white py-2 px-4 rounded-md transition-colors">

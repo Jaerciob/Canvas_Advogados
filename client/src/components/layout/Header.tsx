@@ -62,9 +62,9 @@ export default function Header() {
           <div className="flex items-center">
             <div className="flex-shrink-0 flex items-center">
               <Link href="/">
-                <span className="text-[#F2A007] font-bold text-xl cursor-pointer hover:text-white transition-colors">
-                  MarketingPro
-                </span>
+                <div className="flex items-center">
+                  <img src="/logo.svg" alt="Marketing Exponencial" className="h-12 mr-2" />
+                </div>
               </Link>
             </div>
 
