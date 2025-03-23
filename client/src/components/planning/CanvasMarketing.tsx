@@ -159,7 +159,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
       </div>
 
       {/* Blocos principais lado a lado */}
-      <div id="canvas-marketing-digital" className="main-blocks">
+      <div id="canvas-marketing-digital" className="blocks-container">
         {/* BLOCO 1: MERCADO */}
         <div className="block market-block">
           <div className="block-header">
