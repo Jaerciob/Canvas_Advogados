@@ -70,25 +70,17 @@ export default function Header() {
 
             {/* Menu desktop */}
             <nav className="hidden md:ml-8 md:flex md:space-x-6">
-              <Link href="/about">
-                <a className={`${location === "/about" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                  Sobre
-                </a>
+              <Link href="/about" className={`${location === "/about" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Sobre
               </Link>
-              <Link href="/dashboard">
-                <a className={`${location === "/dashboard" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                  Dashboard
-                </a>
+              <Link href="/dashboard" className={`${location === "/dashboard" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Dashboard
               </Link>
-              <Link href="/projects">
-                <a className={`${location === "/projects" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                  Meus Projetos
-                </a>
+              <Link href="/projects" className={`${location === "/projects" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Meus Projetos
               </Link>
-              <Link href="/resources">
-                <a className={`${location === "/resources" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                  Recursos
-                </a>
+              <Link href="/resources" className={`${location === "/resources" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Recursos
               </Link>
             </nav>
           </div>
@@ -163,25 +155,17 @@ export default function Header() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#022859] text-white">
           <div className="px-4 pt-2 pb-3 space-y-1 border-t border-[#0367A6]/20">
-            <Link href="/about">
-              <a className={`${location === "/about" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                Sobre
-              </a>
+            <Link href="/about" className={`${location === "/about" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Sobre
             </Link>
-            <Link href="/dashboard">
-              <a className={`${location === "/dashboard" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                Dashboard
-              </a>
+            <Link href="/dashboard" className={`${location === "/dashboard" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Dashboard
             </Link>
-            <Link href="/projects">
-              <a className={`${location === "/projects" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                Meus Projetos
-              </a>
+            <Link href="/projects" className={`${location === "/projects" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Meus Projetos
             </Link>
-            <Link href="/resources">
-              <a className={`${location === "/resources" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                Recursos
-              </a>
+            <Link href="/resources" className={`${location === "/resources" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Recursos
             </Link>
             
             {/* Área de usuário para mobile */}
@@ -206,15 +190,11 @@ export default function Header() {
                   </div>
                 ) : (
                   <div className="space-y-2 px-3">
-                    <Link href="/login">
-                      <a className="block bg-[#0367A6] hover:bg-[#0367A6]/80 text-center text-white p-2 rounded-md font-medium transition-colors">
-                        Entrar
-                      </a>
+                    <Link href="/login" className="block bg-[#0367A6] hover:bg-[#0367A6]/80 text-center text-white p-2 rounded-md font-medium transition-colors">
+                      Entrar
                     </Link>
-                    <Link href="/register">
-                      <a className="block bg-[#F2A007] hover:bg-[#BF5B04] text-center text-white p-2 rounded-md font-medium transition-colors">
-                        Cadastrar
-                      </a>
+                    <Link href="/register" className="block bg-[#F2A007] hover:bg-[#BF5B04] text-center text-white p-2 rounded-md font-medium transition-colors">
+                      Cadastrar
                     </Link>
                   </div>
                 )}
