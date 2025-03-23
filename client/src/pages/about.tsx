@@ -12,25 +12,28 @@ export default function About() {
       <Header />
       <main className="flex-1 container mx-auto px-4 py-8">
         <div className="max-w-4xl mx-auto">
-          <h1 className="text-4xl font-bold mb-6 text-center text-primary">
-            Marketing Pro - Seu Parceiro de Marketing Digital
-          </h1>
-          
-          <div className="mb-10 text-center">
-            <p className="text-xl mb-6">
-              Uma plataforma completa para desenvolver, implementar e avaliar estratégias de marketing digital eficazes.
-            </p>
-            <div className="flex justify-center gap-4 flex-wrap">
-              <Link href="/register">
-                <Button size="lg" className="font-semibold">
-                  Comece Gratuitamente
-                </Button>
-              </Link>
-              <Link href="/login">
-                <Button variant="outline" size="lg" className="font-semibold">
-                  Faça Login
-                </Button>
-              </Link>
+          {/* Banner Hero */}
+          <div className="bg-[#010D26] text-white rounded-lg p-8 mb-12 gradient-bg">
+            <h1 className="text-4xl md:text-5xl font-bold mb-6 text-center">
+              <span className="text-[#F2A007]">Marketing</span>Pro - <span className="text-gradient">Seu Parceiro de Marketing Digital</span>
+            </h1>
+            
+            <div className="mb-10 text-center">
+              <p className="text-xl mb-8 max-w-2xl mx-auto">
+                Uma plataforma completa para desenvolver, implementar e avaliar estratégias de marketing digital eficazes.
+              </p>
+              <div className="flex justify-center gap-4 flex-wrap">
+                <Link href="/register">
+                  <Button size="lg" className="font-semibold bg-[#F2A007] hover:bg-[#BF5B04] text-white border-none">
+                    Comece Gratuitamente
+                  </Button>
+                </Link>
+                <Link href="/login">
+                  <Button variant="outline" size="lg" className="font-semibold border-[#0367A6] text-white hover:bg-[#0367A6]/20">
+                    Faça Login
+                  </Button>
+                </Link>
+              </div>
             </div>
           </div>
 

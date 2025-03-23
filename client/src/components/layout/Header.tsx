@@ -1,39 +1,228 @@
-
-import { Link } from "wouter";
+import { Link, useLocation } from "wouter";
+import { useState, useEffect } from "react";
+import { apiRequest } from "@/lib/queryClient";
+import { Button } from "@/components/ui/button";
+import { useToast } from "@/hooks/use-toast";
 
 export default function Header() {
+  const [location, navigate] = useLocation();
+  const [user, setUser] = useState<{ id: number; username: string } | null>(null);
+  const [isLoading, setIsLoading] = useState(true);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { toast } = useToast();
+
+  useEffect(() => {
+    const checkAuthStatus = async () => {
+      try {
+        const response = await apiRequest("GET", "/api/auth/status");
+        if (response.ok) {
+          const userData = await response.json();
+          setUser(userData);
+        }
+      } catch (error) {
+        console.error("Erro ao verificar status de autenticação:", error);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    checkAuthStatus();
+  }, [location]);
+
+  useEffect(() => {
+    // Fechar o menu mobile quando navegar para uma nova rota
+    setMobileMenuOpen(false);
+  }, [location]);
+
+  const handleLogout = async () => {
+    try {
+      const response = await apiRequest("POST", "/api/auth/logout");
+      if (response.ok) {
+        setUser(null);
+        toast({
+          title: "Logout realizado com sucesso",
+          description: "Você foi desconectado do sistema",
+        });
+        navigate("/");
+      }
+    } catch (error) {
+      console.error("Erro ao fazer logout:", error);
+      toast({
+        title: "Erro ao fazer logout",
+        description: "Ocorreu um erro ao tentar desconectar. Tente novamente.",
+        variant: "destructive",
+      });
+    }
+  };
+
   return (
-    <header className="bg-[#010D26] text-white">
-      <div className="container mx-auto px-4">
-        <div className="flex items-center justify-between h-16">
+    <header className="bg-[#010D26] text-white sticky top-0 z-50 header-shadow">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex justify-between h-16">
           <div className="flex items-center">
-            <Link href="/">
-              <div className="cursor-pointer">
-                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 150" className="h-12">
-                  <circle cx="60" cy="75" r="45" fill="#0a3463" />
-                  <g transform="translate(60, 75) rotate(20) translate(-60, -75)">
-                    <line x1="60" y1="45" x2="90" y2="75" stroke="#1a4a7a" strokeWidth="2.5" />
-                    <line x1="90" y1="75" x2="60" y2="105" stroke="#1a4a7a" strokeWidth="2.5" />
-                    <line x1="60" y1="105" x2="30" y2="75" stroke="#1a4a7a" strokeWidth="2.5" />
-                    <line x1="30" y1="75" x2="60" y2="45" stroke="#1a4a7a" strokeWidth="2.5" />
-                    <circle cx="60" cy="45" r="8" fill="#f7a707" />
-                    <circle cx="90" cy="75" r="8" fill="#f7a707" />
-                    <circle cx="60" cy="105" r="8" fill="#f7a707" />
-                    <circle cx="30" cy="75" r="8" fill="#f7a707" />
-                  </g>
-                  <text x="120" y="70" fontFamily="Arial, sans-serif" fontSize="32" fontWeight="bold" fill="#ffffff">
-                    Marketing
-                  </text>
-                  <line x1="120" y1="80" x2="285" y2="80" stroke="#ffffff" strokeWidth="2" />
-                  <text x="120" y="105" fontFamily="Arial, sans-serif" fontSize="22" fontWeight="bold">
-                    <tspan fill="#ffffff">EXPONENC</tspan><tspan fill="#f7a707">IA</tspan><tspan fill="#ffffff">L</tspan>
-                  </text>
+            <div className="flex-shrink-0 flex items-center">
+              <Link href="/">
+                <span className="text-[#F2A007] font-bold text-xl cursor-pointer hover:text-white transition-colors">
+                  MarketingPro
+                </span>
+              </Link>
+            </div>
+
+            {/* Menu desktop */}
+            <nav className="hidden md:ml-8 md:flex md:space-x-6">
+              <Link href="/about">
+                <a className={`${location === "/about" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                  Sobre
+                </a>
+              </Link>
+              <Link href="/dashboard">
+                <a className={`${location === "/dashboard" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                  Dashboard
+                </a>
+              </Link>
+              <Link href="/projects">
+                <a className={`${location === "/projects" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                  Meus Projetos
+                </a>
+              </Link>
+              <Link href="/resources">
+                <a className={`${location === "/resources" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                  Recursos
+                </a>
+              </Link>
+            </nav>
+          </div>
+
+          {/* Botão de menu mobile */}
+          <div className="md:hidden flex items-center">
+            <button 
+              type="button" 
+              className="text-white p-2"
+              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+              aria-label={mobileMenuOpen ? "Fechar menu" : "Abrir menu"}
+            >
+              {mobileMenuOpen ? (
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="h-6 w-6">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
                 </svg>
-              </div>
-            </Link>
+              ) : (
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" className="h-6 w-6">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
+                </svg>
+              )}
+            </button>
+          </div>
+
+          {/* Área de usuário */}
+          <div className="hidden md:flex items-center space-x-4">
+            {!isLoading && (
+              <>
+                {user ? (
+                  <div className="flex items-center gap-4">
+                    <span className="text-sm text-white">Olá, {user.username}</span>
+                    <Button 
+                      variant="ghost" 
+                      size="sm" 
+                      onClick={handleLogout}
+                      className="text-white hover:text-[#F2A007] transition-colors"
+                    >
+                      Sair
+                    </Button>
+                    <div className="h-8 w-8 rounded-full bg-[#0367A6] text-white flex items-center justify-center">
+                      <span className="font-medium">{user.username.charAt(0).toUpperCase()}</span>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="flex items-center gap-2">
+                    <Link href="/login">
+                      <Button 
+                        variant="ghost" 
+                        size="sm"
+                        className="text-white hover:text-[#F2A007] transition-colors"
+                      >
+                        Entrar
+                      </Button>
+                    </Link>
+                    <Link href="/register">
+                      <Button 
+                        size="sm"
+                        className="bg-[#F2A007] hover:bg-[#BF5B04] text-white transition-colors"
+                      >
+                        Cadastrar
+                      </Button>
+                    </Link>
+                  </div>
+                )}
+              </>
+            )}
           </div>
         </div>
       </div>
+
+      {/* Menu mobile */}
+      {mobileMenuOpen && (
+        <div className="md:hidden bg-[#022859] text-white">
+          <div className="px-4 pt-2 pb-3 space-y-1 border-t border-[#0367A6]/20">
+            <Link href="/about">
+              <a className={`${location === "/about" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                Sobre
+              </a>
+            </Link>
+            <Link href="/dashboard">
+              <a className={`${location === "/dashboard" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                Dashboard
+              </a>
+            </Link>
+            <Link href="/projects">
+              <a className={`${location === "/projects" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                Meus Projetos
+              </a>
+            </Link>
+            <Link href="/resources">
+              <a className={`${location === "/resources" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                Recursos
+              </a>
+            </Link>
+            
+            {/* Área de usuário para mobile */}
+            {!isLoading && (
+              <div className="pt-4 pb-3 border-t border-[#0367A6]/20">
+                {user ? (
+                  <div className="flex items-center px-3">
+                    <div className="flex-shrink-0">
+                      <div className="h-10 w-10 rounded-full bg-[#0367A6] text-white flex items-center justify-center">
+                        <span className="font-medium">{user.username.charAt(0).toUpperCase()}</span>
+                      </div>
+                    </div>
+                    <div className="ml-3">
+                      <div className="text-base font-medium">{user.username}</div>
+                      <button 
+                        onClick={handleLogout}
+                        className="mt-1 text-sm text-gray-200 hover:text-white transition-colors"
+                      >
+                        Sair
+                      </button>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="space-y-2 px-3">
+                    <Link href="/login">
+                      <a className="block bg-[#0367A6] hover:bg-[#0367A6]/80 text-center text-white p-2 rounded-md font-medium transition-colors">
+                        Entrar
+                      </a>
+                    </Link>
+                    <Link href="/register">
+                      <a className="block bg-[#F2A007] hover:bg-[#BF5B04] text-center text-white p-2 rounded-md font-medium transition-colors">
+                        Cadastrar
+                      </a>
+                    </Link>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
     </header>
   );
 }
