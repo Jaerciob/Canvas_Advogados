@@ -12,6 +12,9 @@ import SwotLearningPage from "@/pages/swot-learning";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import About from "@/pages/about";
+import IAM from "@/pages/iam";
+import Methodology from "@/pages/methodology";
+import Pricing from "@/pages/pricing";
 import { useEffect, useState } from "react";
 import { apiRequest } from "./lib/queryClient";
 
@@ -26,6 +29,9 @@ function Router() {
     <Switch>
       <Route path="/" component={Home} />
       <Route path="/about" component={About} />
+      <Route path="/iam" component={IAM} />
+      <Route path="/methodology" component={Methodology} />
+      <Route path="/pricing" component={Pricing} />
       <Route path="/dashboard" component={Dashboard} />
       <Route path="/swot-analysis" component={SwotAnalysis} />
       <Route path="/competitor-analysis" component={CompetitorAnalysis} />
