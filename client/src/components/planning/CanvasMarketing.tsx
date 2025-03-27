@@ -160,6 +160,39 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
 
       {/* Blocos principais lado a lado */}
       <div id="canvas-marketing-digital" className="blocks-container">
+        {/* BLOCO IAM */}
+        <div className="block iam-block mb-8 w-full">
+          <div className="block-header bg-[#0367A6]">
+            <h3>Conheça IAM: novo Gerente de Marketing Digital</h3>
+            <div className="block-subtitle">Revolucione seus resultados de marketing</div>
+          </div>
+          
+          <div className="block-content flex flex-row items-center p-6">
+            <div className="w-1/4 flex justify-center">
+              <img 
+                src="https://intents.com.br/wp-content/uploads/2024/05/Logo_v2_rounded.png" 
+                alt="IAM - Inteligência Artificial de Marketing" 
+                className="w-36 h-36 object-contain"
+              />
+            </div>
+            <div className="w-3/4 pl-6">
+              <p className="text-base leading-relaxed">
+                Olá, meu nome é IAM (Inteligência Artificial de Marketing), eu sou uma Meta IA criada pela integração 
+                das principais Inteligências Artificiais, ferramentas, metodologias e bases de dados focadas em ações 
+                de Marketing do mundo.
+              </p>
+              <div className="mt-4">
+                <Button 
+                  variant="outline" 
+                  className="border-[#0367A6] text-[#0367A6] hover:bg-[#0367A6] hover:text-white"
+                >
+                  Saiba mais sobre IAM
+                </Button>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* BLOCO 1: MERCADO */}
         <div className="block market-block">
           <div className="block-header">
