@@ -114,8 +114,63 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Principais recursos */}
+          {/* Conheça IAM */}
           <section className="py-20 bg-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl font-bold text-[#010D26] mb-4">
+                  Conheça IAM - Seu Novo Gerente de Marketing Digital
+                </h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  Revolucione seus resultados com a mais avançada Inteligência Artificial de Marketing
+                </p>
+              </div>
+              
+              <div className="bg-gradient-to-r from-[#f5f7fa] to-white rounded-xl shadow-lg overflow-hidden">
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
+                  <div className="flex flex-col justify-center">
+                    <div className="bg-white p-6 rounded-lg shadow-md">
+                      <p className="text-gray-700 italic border-l-4 border-[#0367A6] pl-4">
+                        "Olá, meu nome é IAM (Inteligência Artificial de Marketing), eu sou uma Meta IA criada pela 
+                        integração das principais Inteligências Artificiais, ferramentas, metodologias e bases de dados 
+                        focadas em ações de Marketing do mundo."
+                      </p>
+
+                      <div className="mt-6 space-y-4">
+                        <div className="grid grid-cols-2 gap-4">
+                          <div className="bg-[#0367A6]/10 p-4 rounded-lg text-center">
+                            <span className="font-bold text-[#0367A6] block mb-2">Aprenda</span>
+                            <p className="text-xs text-gray-600">
+                              Videoaulas explicativas sobre conceitos e estratégias
+                            </p>
+                          </div>
+                          <div className="bg-[#F2A007]/10 p-4 rounded-lg text-center">
+                            <span className="font-bold text-[#F2A007] block mb-2">Aplique</span>
+                            <p className="text-xs text-gray-600">
+                              Ferramentas práticas de análise e implementação
+                            </p>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-center justify-center">
+                    <div className="bg-white p-6 rounded-full shadow-lg h-64 w-64 flex items-center justify-center">
+                      <img 
+                        src="https://intents.com.br/wp-content/uploads/2024/05/Logo_v2_rounded.png" 
+                        alt="IAM - Inteligência Artificial de Marketing" 
+                        className="rounded-full h-56 w-56 object-cover"
+                      />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          {/* Principais recursos */}
+          <section className="py-20 bg-gray-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-16">
                 <h2 className="text-3xl font-bold text-[#010D26] mb-4">Metodologia Simplificada em 4 Etapas</h2>
@@ -181,72 +236,6 @@ export default function Home() {
             </div>
           </section>
 
-          {/* Conheça IAM */}
-          <section className="py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center mb-16">
-                <h2 className="text-3xl font-bold text-[#010D26] mb-4">
-                  Conheça IAM: Novo Gerente de Marketing Digital
-                </h2>
-                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                  Revolucione seus resultados com a mais avançada Inteligência Artificial de Marketing
-                </p>
-              </div>
-              
-              <div className="bg-gradient-to-r from-[#f5f7fa] to-white rounded-xl shadow-lg overflow-hidden">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
-                  <div className="flex flex-col justify-center">
-                    <div className="bg-white p-6 rounded-lg shadow-md">
-                      <p className="text-gray-700 italic border-l-4 border-[#0367A6] pl-4">
-                        "Olá, meu nome é IAM (Inteligência Artificial de Marketing), eu sou uma Meta IA criada pela 
-                        integração das principais Inteligências Artificiais, ferramentas, metodologias e bases de dados 
-                        focadas em ações de Marketing do mundo."
-                      </p>
-
-                      <div className="mt-6 space-y-4">
-                        <div className="bg-[#f5f7fa] p-4 rounded-lg">
-                          <h4 className="font-bold text-[#0367A6] mb-2">No Canvas Marketing Exponencial</h4>
-                          <p className="text-sm text-gray-600">
-                            Os campos do Canvas possuem exemplos que vão te guiar no desenvolvimento do seu 
-                            Plano de Marketing de Impacto. Clique em Aplique e conte comigo e nossas ferramentas 
-                            para te guiar na estruturação e desenvolvimento de cada parte do Plano. Clique em 
-                            Aprenda para entender a importância e o impacto destas informações na sua estratégia de 
-                            comunicação.
-                          </p>
-                        </div>
-                        
-                        <div className="grid grid-cols-2 gap-4">
-                          <div className="bg-[#0367A6]/10 p-4 rounded-lg text-center">
-                            <span className="font-bold text-[#0367A6] block mb-2">Aprenda</span>
-                            <p className="text-xs text-gray-600">
-                              Videoaulas explicativas sobre conceitos e estratégias
-                            </p>
-                          </div>
-                          <div className="bg-[#F2A007]/10 p-4 rounded-lg text-center">
-                            <span className="font-bold text-[#F2A007] block mb-2">Aplique</span>
-                            <p className="text-xs text-gray-600">
-                              Ferramentas práticas de análise e implementação
-                            </p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center justify-center">
-                    <div className="bg-white p-6 rounded-full shadow-lg h-64 w-64 flex items-center justify-center">
-                      <img 
-                        src="https://intents.com.br/wp-content/uploads/2024/05/Logo_v2_rounded.png" 
-                        alt="IAM - Inteligência Artificial de Marketing" 
-                        className="rounded-full h-56 w-56 object-cover"
-                      />
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
-          
           {/* Entenda Cada Etapa */}
           <section className="py-20 bg-gray-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
