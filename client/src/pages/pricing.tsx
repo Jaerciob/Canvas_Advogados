@@ -26,7 +26,7 @@ export default function Pricing() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Planos e <span className="text-[#F2A007]">Preços</span>
+                <span className="text-[#0367A6]">Planos e</span> <span className="text-[#F2A007]">Preços</span>
               </h1>
               <p className="text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
                 Escolha o plano ideal para suas necessidades de marketing digital

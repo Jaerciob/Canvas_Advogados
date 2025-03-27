@@ -16,11 +16,11 @@ export default function IAM() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                <span className="text-[#F2A007]">IAM</span> - Inteligência Artificial de Marketing
+                <span className="text-[#F2A007]">IAM</span> - Inteligência Artificial de <span className="text-[#0367A6]">Marketing</span>
               </h1>
               <p className="text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
-                Uma Meta IA criada pela integração das principais ferramentas de inteligência artificial, 
-                metodologias e bases de dados focadas em ações de Marketing do mundo.
+                Uma Meta IA criada pela integração das mais importantes ferramentas de inteligência artificial, 
+                agentes de IA, metodologias e bases de dados focadas em ações de Marketing do mundo.
               </p>
             </div>
           </div>
@@ -33,9 +33,9 @@ export default function IAM() {
               <div className="flex justify-center">
                 <div className="bg-white p-6 rounded-full shadow-lg h-72 w-72 flex items-center justify-center">
                   <img 
-                    src="https://intents.com.br/wp-content/uploads/2024/05/Logo_v2_rounded.png" 
+                    src="https://intents.com.br/wp-content/uploads/2025/03/IAM_Oficial.png" 
                     alt="IAM - Inteligência Artificial de Marketing" 
-                    className="rounded-full h-64 w-64 object-cover"
+                    className="rounded-full h-64 w-64 object-cover bg-white"
                   />
                 </div>
               </div>
@@ -55,10 +55,9 @@ export default function IAM() {
                   orientações práticas para impulsionar seus resultados.
                 </p>
                 <div className="bg-gray-100 p-6 rounded-lg border-l-4 border-[#0367A6]">
-                  <p className="text-gray-700 italic">
-                    "Olá, meu nome é IAM e sou especialista em transformar dados em estratégias de 
-                    marketing eficientes. Estou aqui para ajudar você a alcançar resultados extraordinários 
-                    com menos esforço e mais inteligência."
+                  <p className="text-gray-700">
+                    Meta IA integra ferramentas avançadas para fornecer insights estratégicos, 
+                    otimização de performance e automação inteligente para suas campanhas de marketing.
                   </p>
                 </div>
               </div>

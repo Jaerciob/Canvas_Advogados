@@ -24,7 +24,7 @@ export default function Methodology() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                Metodologia em <span className="text-[#F2A007]">4 Passos</span>
+                <span className="text-[#0367A6]">Metodologia em</span> <span className="text-[#F2A007]">4 Passos</span>
               </h1>
               <p className="text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
                 Uma abordagem estruturada e orientada por resultados para transformar

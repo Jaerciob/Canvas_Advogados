@@ -15,7 +15,7 @@ export default function About() {
           {/* Banner Hero */}
           <div className="bg-[#010D26] text-white rounded-lg p-8 mb-12 gradient-bg">
             <h1 className="text-4xl md:text-5xl font-bold mb-6 text-center">
-              <span className="text-[#F2A007]">Marketing</span>Pro - <span className="text-gradient">Seu Parceiro de Marketing Digital</span>
+              <span className="text-[#F2A007]">Marketing</span> Digital - <span className="text-gradient">Seu Parceiro de resultados de Marketing Digital</span>
             </h1>
             
             <div className="mb-10 text-center">

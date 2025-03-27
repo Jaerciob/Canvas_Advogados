@@ -75,7 +75,7 @@ export default function Home() {
                     <span className="text-[#0367A6]">Marketing</span> <span className="text-[#F2A007]">Exponencial</span>
                   </h1>
                   <p className="text-xl mb-8 text-gray-200">
-                    Crie estratégias eficientes de marketing digital usando a IAM (Inteligência Artificial de Marketing) 
+                    Crie estratégias eficientes de marketing digital usando a IAM (<span className="text-[#0367A6]">Inteligência Artificial</span> de <span className="text-[#F2A007]">Marketing</span>) 
                     em 4 passos, transformando dados em ações concretas e resultados mensuráveis para seu negócio.
                   </p>
                   <div className="flex flex-wrap gap-4">
@@ -122,7 +122,7 @@ export default function Home() {
                   Conheça IAM - Seu Novo Gerente de Marketing Digital
                 </h2>
                 <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                  Revolucione seus resultados com a mais avançada Inteligência Artificial de Marketing
+                  Revolucione seus resultados com a mais avançada <span className="text-[#0367A6]">Inteligência Artificial</span> de <span className="text-[#F2A007]">Marketing</span>
                 </p>
               </div>
               
@@ -131,32 +131,17 @@ export default function Home() {
                   <div className="flex flex-col justify-center">
                     <div className="bg-white p-6 rounded-lg shadow-md">
                       <p className="text-gray-700 italic border-l-4 border-[#0367A6] pl-4">
-                        "Olá, meu nome é IAM (Inteligência Artificial de Marketing), eu sou uma Meta IA criada pela 
+                        "Olá, meu nome é IAM (<span className="text-[#0367A6]">Inteligência Artificial</span> de <span className="text-[#F2A007]">Marketing</span>), eu sou uma Meta IA criada pela 
                         integração das principais Inteligências Artificiais, ferramentas, metodologias e bases de dados 
                         focadas em ações de Marketing do mundo."
                       </p>
 
-                      <div className="mt-6 space-y-4">
-                        <p className="text-sm text-gray-700 mb-4">
-                          Ao navegar pelo Canvas de Marketing Exponencial, você encontrará dois tipos de botões 
-                          interativos que transformam sua experiência de aprendizado:
+                      <div className="mt-6">
+                        <p className="text-sm text-gray-700">
+                          A IAM é uma Meta IA que integra diversas ferramentas de inteligência artificial
+                          para oferecer soluções completas de marketing, sempre aprendendo com seus dados e 
+                          otimizando suas estratégias.
                         </p>
-                        <div className="grid grid-cols-2 gap-4">
-                          <div className="bg-[#0367A6]/10 p-4 rounded-lg">
-                            <span className="font-bold text-[#0367A6] block mb-2 text-center">Aprenda</span>
-                            <p className="text-xs text-gray-600">
-                              Acesse videoaulas, tutoriais e materiais educativos sobre cada elemento do Canvas. 
-                              Entenda conceitos, metodologias e cases de sucesso para desenvolver seu conhecimento teórico.
-                            </p>
-                          </div>
-                          <div className="bg-[#F2A007]/10 p-4 rounded-lg">
-                            <span className="font-bold text-[#F2A007] block mb-2 text-center">Aplique</span>
-                            <p className="text-xs text-gray-600">
-                              Utilize ferramentas práticas para implementar o conhecimento em seu negócio: 
-                              geradores de personas, modelos de análise SWOT, criador de calendário de conteúdo e muito mais.
-                            </p>
-                          </div>
-                        </div>
                       </div>
                     </div>
                   </div>
@@ -164,9 +149,9 @@ export default function Home() {
                   <div className="flex items-center justify-center">
                     <div className="bg-white p-6 rounded-full shadow-lg h-64 w-64 flex items-center justify-center">
                       <img 
-                        src="https://intents.com.br/wp-content/uploads/2024/05/Logo_v2_rounded.png" 
+                        src="https://intents.com.br/wp-content/uploads/2025/03/IAM_Oficial.png" 
                         alt="IAM - Inteligência Artificial de Marketing" 
-                        className="rounded-full h-56 w-56 object-cover"
+                        className="rounded-full h-56 w-56 object-cover bg-white"
                       />
                     </div>
                   </div>
@@ -238,6 +223,32 @@ export default function Home() {
                     </p>
                   </CardContent>
                 </Card>
+              </div>
+              
+              <div className="mt-12 bg-white p-6 rounded-lg shadow-lg">
+                <h3 className="text-xl font-bold text-[#010D26] mb-4 text-center">
+                  Ferramentas de Aprendizado e Aplicação
+                </h3>
+                <p className="text-gray-600 mb-6 text-center max-w-3xl mx-auto">
+                  Em cada etapa da metodologia, você encontrará dois tipos de botões interativos 
+                  que transformam sua experiência de aprendizado:
+                </p>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                  <div className="bg-[#0367A6]/10 p-6 rounded-lg">
+                    <span className="font-bold text-[#0367A6] block mb-3 text-center text-xl">Aprenda</span>
+                    <p className="text-gray-600">
+                      Acesse videoaulas, tutoriais e materiais educativos sobre cada elemento do Canvas. 
+                      Entenda conceitos, metodologias e cases de sucesso para desenvolver seu conhecimento teórico.
+                    </p>
+                  </div>
+                  <div className="bg-[#F2A007]/10 p-6 rounded-lg">
+                    <span className="font-bold text-[#F2A007] block mb-3 text-center text-xl">Aplique</span>
+                    <p className="text-gray-600">
+                      Utilize ferramentas práticas para implementar o conhecimento em seu negócio: 
+                      geradores de personas, modelos de análise SWOT, criador de calendário de conteúdo e muito mais.
+                    </p>
+                  </div>
+                </div>
               </div>
             </div>
           </section>
