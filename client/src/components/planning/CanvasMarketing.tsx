@@ -169,11 +169,13 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           
           <div className="block-content flex flex-row items-center p-6">
             <div className="w-1/4 flex justify-center">
-              <img 
-                src="https://intents.com.br/wp-content/uploads/2024/05/Logo_v2_rounded.png" 
-                alt="IAM - Inteligência Artificial de Marketing" 
-                className="w-36 h-36 object-contain"
-              />
+              <div className="bg-white rounded-full p-2">
+                <img 
+                  src="https://intents.com.br/wp-content/uploads/2024/05/Logo_v2_rounded.png" 
+                  alt="IAM - Inteligência Artificial de Marketing" 
+                  className="w-32 h-32 object-contain bg-white rounded-full"
+                />
+              </div>
             </div>
             <div className="w-3/4 pl-6">
               <p className="text-base leading-relaxed">

@@ -136,31 +136,17 @@ export default function Home() {
                         focadas em ações de Marketing do mundo."
                       </p>
 
-                      <div className="mt-6 space-y-4">
-                        <div className="grid grid-cols-2 gap-4">
-                          <div className="bg-[#0367A6]/10 p-4 rounded-lg text-center">
-                            <span className="font-bold text-[#0367A6] block mb-2">Aprenda</span>
-                            <p className="text-xs text-gray-600">
-                              Videoaulas explicativas sobre conceitos e estratégias
-                            </p>
-                          </div>
-                          <div className="bg-[#F2A007]/10 p-4 rounded-lg text-center">
-                            <span className="font-bold text-[#F2A007] block mb-2">Aplique</span>
-                            <p className="text-xs text-gray-600">
-                              Ferramentas práticas de análise e implementação
-                            </p>
-                          </div>
-                        </div>
-                      </div>
+                      {/* Seções Aprenda e Aplique removidas */}
                     </div>
                   </div>
                   
                   <div className="flex items-center justify-center">
                     <div className="bg-white p-6 rounded-full shadow-lg h-64 w-64 flex items-center justify-center">
-                      <img 
-                        src="https://intents.com.br/wp-content/uploads/2024/05/Logo_v2_rounded.png" 
-                        alt="IAM - Inteligência Artificial de Marketing" 
-                        className="rounded-full h-56 w-56 object-cover"
+                      <div className="bg-white rounded-full p-2">
+                        <img 
+                          src="https://intents.com.br/wp-content/uploads/2024/05/Logo_v2_rounded.png" 
+                          alt="IAM - Inteligência Artificial de Marketing" 
+                          className="rounded-full h-52 w-52 object-contain bg-white"ver"
                       />
                     </div>
                   </div>
