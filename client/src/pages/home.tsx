@@ -76,7 +76,7 @@ export default function Home() {
                   </h1>
                   <p className="text-xl mb-8 text-gray-200">
                     Crie estratégias eficientes de marketing digital usando a IAM (Inteligência Artificial de Marketing) 
-                    em 4 passos, conectando objetivos, planejamento, implementação e análises em uma única plataforma.
+                    em 4 passos, transformando dados em ações concretas e resultados mensuráveis para seu negócio.
                   </p>
                   <div className="flex flex-wrap gap-4">
                     <Button 
@@ -137,17 +137,23 @@ export default function Home() {
                       </p>
 
                       <div className="mt-6 space-y-4">
+                        <p className="text-sm text-gray-700 mb-4">
+                          Ao navegar pelo Canvas de Marketing Exponencial, você encontrará dois tipos de botões 
+                          interativos que transformam sua experiência de aprendizado:
+                        </p>
                         <div className="grid grid-cols-2 gap-4">
-                          <div className="bg-[#0367A6]/10 p-4 rounded-lg text-center">
-                            <span className="font-bold text-[#0367A6] block mb-2">Aprenda</span>
+                          <div className="bg-[#0367A6]/10 p-4 rounded-lg">
+                            <span className="font-bold text-[#0367A6] block mb-2 text-center">Aprenda</span>
                             <p className="text-xs text-gray-600">
-                              Videoaulas explicativas sobre conceitos e estratégias
+                              Acesse videoaulas, tutoriais e materiais educativos sobre cada elemento do Canvas. 
+                              Entenda conceitos, metodologias e cases de sucesso para desenvolver seu conhecimento teórico.
                             </p>
                           </div>
-                          <div className="bg-[#F2A007]/10 p-4 rounded-lg text-center">
-                            <span className="font-bold text-[#F2A007] block mb-2">Aplique</span>
+                          <div className="bg-[#F2A007]/10 p-4 rounded-lg">
+                            <span className="font-bold text-[#F2A007] block mb-2 text-center">Aplique</span>
                             <p className="text-xs text-gray-600">
-                              Ferramentas práticas de análise e implementação
+                              Utilize ferramentas práticas para implementar o conhecimento em seu negócio: 
+                              geradores de personas, modelos de análise SWOT, criador de calendário de conteúdo e muito mais.
                             </p>
                           </div>
                         </div>

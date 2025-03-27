@@ -73,14 +73,14 @@ export default function Header() {
               <Link href="/about" className={`${location === "/about" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
                 Sobre
               </Link>
-              <Link href="/dashboard" className={`${location === "/dashboard" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                Dashboard
+              <Link href="/iam" className={`${location === "/iam" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                IAM
               </Link>
-              <Link href="/projects" className={`${location === "/projects" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                Meus Projetos
+              <Link href="/methodology" className={`${location === "/methodology" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                4Passos
               </Link>
-              <Link href="/resources" className={`${location === "/resources" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                Recursos
+              <Link href="/pricing" className={`${location === "/pricing" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Preços
               </Link>
             </nav>
           </div>
@@ -158,14 +158,14 @@ export default function Header() {
             <Link href="/about" className={`${location === "/about" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
               Sobre
             </Link>
-            <Link href="/dashboard" className={`${location === "/dashboard" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-              Dashboard
+            <Link href="/iam" className={`${location === "/iam" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              IAM
             </Link>
-            <Link href="/projects" className={`${location === "/projects" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-              Meus Projetos
+            <Link href="/methodology" className={`${location === "/methodology" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              4Passos
             </Link>
-            <Link href="/resources" className={`${location === "/resources" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-              Recursos
+            <Link href="/pricing" className={`${location === "/pricing" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Preços
             </Link>
             
             {/* Área de usuário para mobile */}
