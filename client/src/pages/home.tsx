@@ -72,7 +72,7 @@ export default function Home() {
               <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
                 <div>
                   <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                    <span className="text-[#0367A6]">Marketing</span> <span className="text-[#F2A007]">Exponencial</span>
+                    <span className="text-[#0367A6]">Intents</span> <span className="text-[#F2A007]">Marketing</span>
                   </h1>
                   <p className="text-xl mb-8 text-gray-200">
                     Crie estratégias eficientes de marketing digital usando a IAM (<span className="text-[#0367A6]">Inteligência Artificial</span> de <span className="text-[#F2A007]">Marketing</span>) 
@@ -101,7 +101,7 @@ export default function Home() {
                   <div className="bg-[#0367A6]/10 p-6 rounded-lg border border-[#0367A6]/20 shadow-xl">
                     <img 
                       src="/canvas-marketing.svg" 
-                      alt="Canvas de Marketing Exponencial" 
+                      alt="Canvas de Intents Marketing" 
                       className="w-full rounded-md"
                       // Fallback se a imagem não existir
                       onError={(e) => {
@@ -179,7 +179,7 @@ export default function Home() {
                     </div>
                     <h3 className="text-xl font-bold mb-2 text-[#010D26]">1. Planejamento</h3>
                     <p className="text-gray-600">
-                      Utilize o Canvas de Marketing Exponencial para estruturar sua estratégia completa, 
+                      Utilize o Canvas de Intents Marketing para estruturar sua estratégia completa, 
                       definindo mercado, objetivos e táticas.
                     </p>
                   </CardContent>
@@ -271,7 +271,7 @@ export default function Home() {
                     <div className="p-8 flex flex-col justify-center">
                       <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
                         <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">1</span>
-                        Canvas de Marketing Exponencial
+                        Canvas de Intents Marketing
                       </h3>
                       <p className="text-gray-600 mb-4">
                         Nosso canvas revolucionário é estruturado em três blocos principais horizontais que facilitam 
@@ -305,7 +305,7 @@ export default function Home() {
                     <div className="bg-[#f5f7fa] p-8 flex items-center justify-center">
                       <img 
                         src="/canvas-marketing.svg" 
-                        alt="Canvas de Marketing Exponencial" 
+                        alt="Canvas de Intents Marketing" 
                         className="max-w-full rounded shadow-md"
                       />
                     </div>
@@ -467,11 +467,11 @@ export default function Home() {
                         <div className="space-y-4">
                           <div>
                             <div className="flex justify-between text-sm mb-1">
-                              <span className="font-medium">Novas Leads</span>
+                              <span className="font-medium">Novos Leads</span>
                               <span className="text-green-600 font-medium">128/100 (↑28%)</span>
                             </div>
                             <div className="w-full bg-gray-200 rounded-full h-2.5">
-                              <div className="bg-green-600 h-2.5 rounded-full" style={{width: '128%'}}></div>
+                              <div className="bg-green-600 h-2.5 rounded-full" style={{width: '100%'}}></div>
                             </div>
                           </div>
                           <div>
@@ -584,7 +584,7 @@ export default function Home() {
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
-                        <span>Canvas de Marketing Exponencial</span>
+                        <span>Canvas de Intents Marketing</span>
                       </li>
                       <li className="flex items-start opacity-50">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-300 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">

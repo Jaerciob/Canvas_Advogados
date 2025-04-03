@@ -63,7 +63,7 @@ export default function Header() {
             <div className="flex-shrink-0 flex items-center">
               <Link href="/">
                 <div className="flex items-center">
-                  <img src="/logo.svg" alt="Marketing Exponencial" className="h-12 mr-2" />
+                  <img src="https://intents.com.br/wp-content/uploads/2025/04/intents_marketing_white.png" alt="Intents Marketing" className="h-12 mr-2" />
                 </div>
               </Link>
             </div>
