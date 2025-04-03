@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="mb-6 md:mb-0">
             <Link href="/">
               <div className="flex items-center">
-                <img src="/logo.svg" alt="Marketing Exponencial" className="h-16 mb-2" />
+                <img src="https://intents.com.br/wp-content/uploads/2025/04/intents_marketing_white.png" alt="Intents Marketing" className="h-16 mb-2" />
               </div>
             </Link>
             <p className="text-sm text-gray-300 mt-2">Sua plataforma completa de estratégia de marketing digital potencializada por IA</p>
