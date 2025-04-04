@@ -385,6 +385,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <span className="icon-objective">🏆</span>
                 <h4>Objetivos Principais</h4>
               </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Objetivos Principais</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
+              </div>
               <Textarea
                 value={localCanvas.objectives || ""}
                 onChange={(e) => handleTextChange("objectives", e.target.value)}
@@ -402,6 +429,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               <div className="card-header">
                 <span className="icon-funnel">⏳</span>
                 <h4>Funil de Vendas</h4>
+              </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Funil de Vendas</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
               </div>
               <Label>Orçamento:</Label>
               <Textarea
@@ -450,6 +504,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 </span>
                 <h4>Indicadores</h4>
               </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Indicadores</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
+              </div>
               <Label>KPIs de Aquisição:</Label>
               <Textarea
                 value={localCanvas.acquisitionKPIs || ""}
@@ -489,6 +570,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <span className="icon-positioning">🎯</span>
                 <h4>Frase de Posicionamento</h4>
               </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Frase de Posicionamento</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/competitor-analysis', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
+              </div>
               <Textarea
                 value={localCanvas.positioning || ""}
                 onChange={(e) => handleTextChange("positioning", e.target.value)}
@@ -504,6 +612,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <FontAwesomeIcon icon={faComment} />
                 </span>
                 <h4>Mensagem</h4>
+              </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Mensagem da Marca</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartBar} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
               </div>
               <Label>Mensagem Principal:</Label>
               <Textarea
@@ -533,6 +668,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               <div className="card-header">
                 <span className="icon-voice">🔊</span>
                 <h4>Voz da Marca</h4>
+              </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Voz da Marca</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faComment} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
               </div>
               <div className="voice-grid">
                 <div className="mb-4">
@@ -620,6 +782,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             <div className="card">
               <div className="card-header">
                 <h4>Canais</h4>
+              </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Estratégias de Canais</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                    Aprenda
+                  </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faInstagram} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
               </div>
               <div className="mb-4">
                 <Label className="mb-2">Selecione os canais de marketing:</Label>
