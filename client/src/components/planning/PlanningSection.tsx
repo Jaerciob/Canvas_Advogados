@@ -67,13 +67,13 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
     <div className="mb-8">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-xl font-bold text-neutral-800">
-          1. Planejamento com Canvas de Marketing Digital
+          1. Planejamento com Canvas de Marketing Exponencial
         </h2>
       </div>
       
       <div className="bg-white shadow-sm rounded-lg p-6 mb-6">
         <p className="text-neutral-600 mb-4">
-          O Canvas de Marketing Digital é uma ferramenta visual que ajuda você a planejar 
+          O Canvas de Marketing Exponencial é uma ferramenta visual que ajuda você a planejar 
           sua estratégia de marketing de forma estruturada e eficiente.
         </p>
         
@@ -91,12 +91,13 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
           <div className="flex-1">
             <h3 className="font-medium text-neutral-700 mb-4">Vídeo Tutorial: Como usar o Canvas</h3>
             <div className="aspect-w-16 aspect-h-9 bg-neutral-100 rounded-md overflow-hidden">
-              <div className="flex items-center justify-center h-full w-full bg-neutral-200 relative">
-                <Play className="h-16 w-16 text-primary opacity-80" />
-                <div className="absolute bottom-4 left-4 text-sm font-medium text-neutral-700 bg-white bg-opacity-70 px-2 py-1 rounded">
-                  3:42
-                </div>
-              </div>
+              <iframe 
+                className="w-full h-full"
+                src="https://www.youtube.com/embed/tvyKWgAT-xs" 
+                title="Vídeo Tutorial - Como usar o Canvas"
+                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                allowFullScreen
+              ></iframe>
             </div>
           </div>
         </div>
