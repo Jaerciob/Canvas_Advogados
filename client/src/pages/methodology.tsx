@@ -318,42 +318,42 @@ export default function Methodology() {
                 <div className="grid grid-cols-1 md:grid-cols-2">
                   <div className="bg-[#f5f7fa] p-8 flex items-center justify-center order-2 md:order-1">
                     <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
-                      <h4 className="text-xl font-bold text-[#0367A6] mb-4">Desempenho da Campanha</h4>
+                      <h4 className="text-xl font-bold text-[#0367A6] mb-4">Painel de Resultados</h4>
                       <div className="space-y-4">
                         <div>
                           <div className="flex justify-between mb-1">
+                            <span className="text-sm font-medium text-gray-700">Novos Leads</span>
+                            <span className="text-sm font-medium text-gray-700">128/100 (+28%)</span>
+                          </div>
+                          <div className="w-full bg-gray-200 rounded-full h-2.5">
+                            <div className="bg-green-600 h-2.5 rounded-full" style={{ width: '128%' }}></div>
+                          </div>
+                        </div>
+                        <div>
+                          <div className="flex justify-between mb-1">
                             <span className="text-sm font-medium text-gray-700">Taxa de Conversão</span>
-                            <span className="text-sm font-medium text-gray-700">4.2% (Meta: 3.5%)</span>
+                            <span className="text-sm font-medium text-gray-700">2.4%/3.0% (-20%)</span>
                           </div>
                           <div className="w-full bg-gray-200 rounded-full h-2.5">
-                            <div className="bg-green-600 h-2.5 rounded-full" style={{ width: '120%' }}></div>
+                            <div className="bg-yellow-500 h-2.5 rounded-full" style={{ width: '80%' }}></div>
                           </div>
                         </div>
                         <div>
                           <div className="flex justify-between mb-1">
-                            <span className="text-sm font-medium text-gray-700">CTR LinkedIn</span>
-                            <span className="text-sm font-medium text-gray-700">2.1% (Meta: 2.5%)</span>
+                            <span className="text-sm font-medium text-gray-700">Custo por Aquisição</span>
+                            <span className="text-sm font-medium text-gray-700">R$42/R$50 (-16%)</span>
                           </div>
                           <div className="w-full bg-gray-200 rounded-full h-2.5">
-                            <div className="bg-yellow-500 h-2.5 rounded-full" style={{ width: '84%' }}></div>
+                            <div className="bg-green-600 h-2.5 rounded-full" style={{ width: '84%' }}></div>
                           </div>
                         </div>
                         <div>
                           <div className="flex justify-between mb-1">
-                            <span className="text-sm font-medium text-gray-700">Leads Qualificados</span>
-                            <span className="text-sm font-medium text-gray-700">87 (Meta: 100)</span>
+                            <span className="text-sm font-medium text-gray-700">Engajamento</span>
+                            <span className="text-sm font-medium text-gray-700">3.2%/5.0% (-36%)</span>
                           </div>
                           <div className="w-full bg-gray-200 rounded-full h-2.5">
-                            <div className="bg-yellow-500 h-2.5 rounded-full" style={{ width: '87%' }}></div>
-                          </div>
-                        </div>
-                        <div>
-                          <div className="flex justify-between mb-1">
-                            <span className="text-sm font-medium text-gray-700">ROI</span>
-                            <span className="text-sm font-medium text-gray-700">310% (Meta: 200%)</span>
-                          </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2.5">
-                            <div className="bg-green-600 h-2.5 rounded-full" style={{ width: '155%' }}></div>
+                            <div className="bg-red-600 h-2.5 rounded-full" style={{ width: '64%' }}></div>
                           </div>
                         </div>
                       </div>
@@ -362,28 +362,28 @@ export default function Methodology() {
                   <div className="p-8 flex flex-col justify-center order-1 md:order-2">
                     <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
                       <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">4</span>
-                      Avaliação e Otimização
+                      Avaliação de Resultados
                     </h3>
                     <p className="text-gray-600 mb-4">
-                      Analise o desempenho de suas campanhas e identifique oportunidades de melhoria:
+                      Feche o ciclo de sua estratégia analisando os resultados e extraindo insights valiosos:
                     </p>
                     <ul className="space-y-3">
                       <li className="flex items-start">
                         <span className="text-[#F2A007] font-bold mr-2">•</span>
                         <div>
-                          <span className="font-semibold text-[#010D26]">Métricas personalizadas:</span> Defina e monitore indicadores relevantes para seus objetivos específicos.
+                          <span className="font-semibold text-[#010D26]">Painéis personalizados:</span> Visualize seus KPIs mais importantes em tempo real, comparando resultados com metas.
                         </div>
                       </li>
                       <li className="flex items-start">
                         <span className="text-[#F2A007] font-bold mr-2">•</span>
                         <div>
-                          <span className="font-semibold text-[#010D26]">Relatórios automatizados:</span> Receba insights periódicos sobre o desempenho de suas campanhas.
+                          <span className="font-semibold text-[#010D26]">Análise de atribuição:</span> Entenda quais canais e ações geraram mais resultados para seu negócio.
                         </div>
                       </li>
                       <li className="flex items-start">
                         <span className="text-[#F2A007] font-bold mr-2">•</span>
                         <div>
-                          <span className="font-semibold text-[#010D26]">Recomendações de otimização:</span> Receba sugestões da IAM para melhorar seus resultados.
+                          <span className="font-semibold text-[#010D26]">Registro de aprendizados:</span> Documente insights e oportunidades de melhoria para futuras campanhas.
                         </div>
                       </li>
                     </ul>
