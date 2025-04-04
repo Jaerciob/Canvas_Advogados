@@ -123,7 +123,7 @@ export default function Methodology() {
                   <div className="p-8 flex flex-col justify-center">
                     <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
                       <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">1</span>
-                      Planejamento com Canvas
+                      Planejamento: Canvas de Marketing Exponencial
                     </h3>
                     <p className="text-gray-600 mb-4">
                       O Canvas de Marketing Exponencial é uma ferramenta visual que organiza todos os elementos

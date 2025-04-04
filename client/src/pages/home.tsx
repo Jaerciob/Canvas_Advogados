@@ -271,7 +271,7 @@ export default function Home() {
                     <div className="p-8 flex flex-col justify-center">
                       <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
                         <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">1</span>
-                        Canvas de Intents Marketing
+                        Planejamento: Canvas de Marketing Exponencial
                       </h3>
                       <p className="text-gray-600 mb-4">
                         Nosso canvas revolucionário é estruturado em três blocos principais horizontais que facilitam 
@@ -305,7 +305,7 @@ export default function Home() {
                     <div className="bg-[#f5f7fa] p-8 flex items-center justify-center">
                       <img 
                         src="/canvas-marketing.svg" 
-                        alt="Canvas de Intents Marketing" 
+                        alt="Canvas de Marketing Exponencial" 
                         className="max-w-full rounded shadow-md"
                       />
                     </div>
@@ -542,6 +542,46 @@ export default function Home() {
             </div>
           </section>
           
+          {/* Seção de Vídeo Tutorial */}
+          <section className="py-16 bg-gray-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-10">
+                <h2 className="text-3xl font-bold text-[#010D26] mb-4">Vídeo Tutorial</h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  Aprenda na prática como utilizar nossa metodologia com este vídeo tutorial
+                </p>
+              </div>
+              
+              <div className="flex justify-center">
+                <div className="bg-white p-4 rounded-lg shadow-lg w-full max-w-3xl">
+                  <div className="relative pb-[56.25%] h-0">
+                    <iframe 
+                      className="absolute top-0 left-0 w-full h-full rounded"
+                      src="https://www.youtube.com/embed/tvyKWgAT-xs" 
+                      title="Vídeo Tutorial Intents Marketing"
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                      allowFullScreen
+                    ></iframe>
+                  </div>
+                  <div className="mt-4 text-center">
+                    <a 
+                      href="https://www.youtube.com/shorts/tvyKWgAT-xs" 
+                      target="_blank" 
+                      rel="noopener noreferrer"
+                      className="text-[#0367A6] hover:text-[#022859] font-medium flex items-center justify-center"
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                        <path d="M10 12a2 2 0 100-4 2 2 0 000 4z" />
+                        <path fillRule="evenodd" d="M.458 10C1.732 5.943 5.522 3 10 3s8.268 2.943 9.542 7c-1.274 4.057-5.064 7-9.542 7S1.732 14.057.458 10zM14 10a4 4 0 11-8 0 4 4 0 018 0z" clipRule="evenodd" />
+                      </svg>
+                      Assistir no YouTube
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          
           {/* Seção de Preços */}
           <section className="py-20 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -584,7 +624,7 @@ export default function Home() {
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                         </svg>
-                        <span>Canvas de Intents Marketing</span>
+                        <span>Canvas de Marketing Exponencial</span>
                       </li>
                       <li className="flex items-start opacity-50">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-300 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
