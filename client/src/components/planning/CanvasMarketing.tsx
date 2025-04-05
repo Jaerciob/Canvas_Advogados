@@ -263,7 +263,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('/competitor-learning', '_blank')}
+                    onClick={() => window.open('/competitor-analysis', '_blank')}
                   >
                     <FontAwesomeIcon icon={faChartBar} className="h-3 w-3" />
                     Aplique
