@@ -8,7 +8,8 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Progress } from "@/components/ui/progress";
-import { Info, X, Plus, Loader2 } from "lucide-react";
+import { Info, X, Plus, Loader2, FileText, RefreshCcw } from "lucide-react";
+import { exportToPdf } from "@/utils/pdf-export";
 
 export default function SwotAnalysis() {
   const [activeTab, setActiveTab] = useState("company");
@@ -25,7 +26,8 @@ export default function SwotAnalysis() {
   const [newItem, setNewItem] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("strengths");
   const [needsApiKey, setNeedsApiKey] = useState(false);
-  const [apiKey, setApiKey] = useState("");
+  // Usando a chave API fornecida pelo cliente como padrão
+  const [apiKey, setApiKey] = useState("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");
 
   // Exemplos para preencher o campo de descrição da empresa
   const examples = {
@@ -116,9 +118,9 @@ export default function SwotAnalysis() {
         competitors: competitors.filter(c => c.name || c.description)
       };
       
-      // Constrói o prompt para a API OpenAI
+      // Constrói o prompt para a API OpenAI com foco em dados de mercado e concorrentes
       const prompt = `
-        Realize uma análise SWOT detalhada para a seguinte empresa:
+        Realize uma análise SWOT detalhada e estratégica para a seguinte empresa:
         
         ${promptData.company}
         
@@ -128,11 +130,18 @@ export default function SwotAnalysis() {
           ${c.description}
         `).join('\\n')}
         
-        Forneça uma análise SWOT completa com pelo menos 5 itens para cada categoria:
-        1. Forças (Strengths)
-        2. Fraquezas (Weaknesses)
-        3. Oportunidades (Opportunities)
-        4. Ameaças (Threats)
+        IMPORTANTE: Inclua análises profundas sobre:
+        1. Dados de Mercado: Crescimento do setor, tendências atuais e futuras, oportunidades emergentes, mudanças no comportamento do consumidor, e projeções econômicas relevantes para o negócio.
+        
+        2. Análise Competitiva: Avalie o posicionamento de mercado dos concorrentes, participação de mercado estimada, estratégias de diferenciação, vantagens competitivas, e como a empresa pode se posicionar melhor em relação a eles.
+        
+        Forneça uma análise SWOT completa com pelo menos 7 itens para cada categoria:
+        1. Forças (Strengths) - Vantagens internas da empresa
+        2. Fraquezas (Weaknesses) - Desvantagens internas da empresa
+        3. Oportunidades (Opportunities) - Fatores externos favoráveis, incluindo tendências de mercado
+        4. Ameaças (Threats) - Fatores externos desfavoráveis, incluindo ações dos concorrentes
+        
+        Para cada item, forneça um título conciso seguido de uma breve explicação ou contexto.
         
         Formato desejado: retorne apenas um objeto JSON com os resultados organizados nas chaves "strengths", "weaknesses", "opportunities" e "threats" como arrays de strings.
       `;
@@ -528,7 +537,37 @@ export default function SwotAnalysis() {
           </TabsContent>
           
           <TabsContent value="swot">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="mb-6 flex flex-wrap justify-end gap-4">
+              <Button 
+                variant="outline" 
+                className="flex items-center gap-2"
+                onClick={() => exportToPdf('swot-analysis-content', 'Análise SWOT')}
+              >
+                <FileText className="h-4 w-4" />
+                Salvar em PDF
+              </Button>
+              
+              <Button
+                variant="outline"
+                className="flex items-center gap-2"
+                onClick={() => {
+                  setSwotAnalysis({
+                    strengths: [],
+                    weaknesses: [],
+                    opportunities: [],
+                    threats: []
+                  });
+                  setCompanyDescription("");
+                  setCompetitors([{ name: "", site: "", description: "" }]);
+                  setActiveTab("company");
+                }}
+              >
+                <RefreshCcw className="h-4 w-4" />
+                Reiniciar Análise
+              </Button>
+            </div>
+            
+            <div id="swot-analysis-content" className="grid grid-cols-1 md:grid-cols-2 gap-6">
               <Card className="border-t-4 border-t-green-500 bg-green-50/50">
                 <CardHeader>
                   <CardTitle>Forças (Strengths)</CardTitle>
