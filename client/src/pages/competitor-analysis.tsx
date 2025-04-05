@@ -1,6 +1,7 @@
-import { useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { Loader2 } from "lucide-react";
 
 // Estilo para a página de análise competitiva
 const styles = `
@@ -328,6 +329,16 @@ const styles = `
     background-color: #ebebeb;
 }
 
+.cf24-button-iam {
+    background-color: #0367A6;
+    color: white;
+    border: none;
+}
+
+.cf24-button-iam:hover {
+    background-color: #025283;
+}
+
 .button-row {
     display: flex;
     justify-content: center;
@@ -366,6 +377,219 @@ const styles = `
 `;
 
 export default function CompetitorAnalysis() {
+  // Estados para armazenar os dados do formulário
+  const [businessName, setBusinessName] = useState("");
+  const [businessIndustry, setBusinessIndustry] = useState("");
+  const [valueProposition, setValueProposition] = useState("");
+  const [targetAudience, setTargetAudience] = useState("");
+  const [competitors, setCompetitors] = useState([
+    { name: "", description: "" },
+    { name: "", description: "" },
+    { name: "", description: "" },
+  ]);
+  const [selectedFactors, setSelectedFactors] = useState<string[]>([]);
+  const [analysisResult, setAnalysisResult] = useState("");
+  const [isGenerating, setIsGenerating] = useState(false);
+  const [isIAMGenerating, setIsIAMGenerating] = useState(false);
+  const [needsApiKey, setNeedsApiKey] = useState(false);
+  // Usando a chave API fornecida pelo cliente como padrão
+  const [apiKey, setApiKey] = useState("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");
+
+  // Função para gerar a análise competitiva padrão
+  const generateCompetitorAnalysis = async () => {
+    if (!businessName || !businessIndustry) {
+      alert("Por favor, preencha o nome do negócio e setor de atuação.");
+      return;
+    }
+    
+    setIsGenerating(true);
+    
+    // Simulação temporária para fins de demonstração
+    setTimeout(() => {
+      setAnalysisResult(
+        `## Análise Competitiva para ${businessName}\n\n` +
+        `### Setor: ${businessIndustry}\n\n` +
+        `#### Resumo da Proposta de Valor\n${valueProposition || "Não especificada"}\n\n` +
+        `#### Público-Alvo\n${targetAudience || "Não especificado"}\n\n` +
+        `#### Concorrentes Analisados\n` +
+        `- ${competitors[0].name || "Concorrente 1"}: ${competitors[0].description || "Sem descrição"}\n` +
+        `- ${competitors[1].name || "Concorrente 2"}: ${competitors[1].description || "Sem descrição"}\n` +
+        `- ${competitors[2].name || "Concorrente 3"}: ${competitors[2].description || "Sem descrição"}\n\n` +
+        `#### Recomendações Estratégicas\n` +
+        `1. Concentre seus esforços em destacar os diferenciais em relação à concorrência\n` +
+        `2. Desenvolva uma estratégia de comunicação focada nos pontos fortes identificados\n` +
+        `3. Monitore regularmente as mudanças nas estratégias dos concorrentes`
+      );
+      setIsGenerating(false);
+    }, 1500);
+    
+    // Quando integrar com a API, usar esse código
+    // generateAnalysis('standard');
+  };
+  
+  // Função para gerar a análise competitiva da IAM
+  const generateIAMAnalysis = async () => {
+    if (!businessName || !businessIndustry) {
+      alert("Por favor, preencha o nome do negócio e setor de atuação.");
+      return;
+    }
+    
+    setIsIAMGenerating(true);
+    
+    // Simulação temporária para fins de demonstração
+    setTimeout(() => {
+      setAnalysisResult(
+        `# Análise Competitiva da IAM para ${businessName}\n\n` +
+        `## Visão Geral do Mercado\n` +
+        `O setor de ${businessIndustry} apresenta um cenário competitivo complexo com oportunidades significativas para ${businessName} se posicionar estrategicamente. Com base nos dados fornecidos, identificamos os seguintes insights:\n\n` +
+        
+        `## Forças Competitivas\n` +
+        `- **Proposta de Valor Diferenciada**: ${valueProposition ? `"${valueProposition}"` : "Não especificada"}\n` +
+        `- **Público-Alvo Bem Definido**: ${targetAudience ? `"${targetAudience}"` : "Não especificado"}\n\n` +
+        
+        `## Análise da Concorrência\n` +
+        `${competitors[0].name ? `**${competitors[0].name}**: ${competitors[0].description || "Sem detalhes suficientes para análise completa"}` : "Concorrente 1 não especificado"}\n\n` +
+        `${competitors[1].name ? `**${competitors[1].name}**: ${competitors[1].description || "Sem detalhes suficientes para análise completa"}` : "Concorrente 2 não especificado"}\n\n` +
+        `${competitors[2].name ? `**${competitors[2].name}**: ${competitors[2].description || "Sem detalhes suficientes para análise completa"}` : "Concorrente 3 não especificado"}\n\n` +
+        
+        `## Estratégias Recomendadas\n` +
+        `1. **Diferenciação por Valor**: Enfatize os aspectos únicos da sua proposta de valor em todas as comunicações de marketing\n` +
+        `2. **Segmentação Precisa**: Refine sua segmentação de público para maximizar o ROI das campanhas de marketing\n` +
+        `3. **Monitoramento Contínuo**: Implemente um sistema de inteligência competitiva para acompanhar movimentações dos concorrentes\n` +
+        `4. **Inovação Incremental**: Desenvolva melhorias graduais em seus produtos/serviços baseadas nas deficiências identificadas na concorrência\n\n` +
+        
+        `## Próximos Passos\n` +
+        `- Realize pesquisas com clientes para validar as hipóteses desta análise\n` +
+        `- Desenvolva um plano de ação com metas específicas para cada estratégia recomendada\n` +
+        `- Estabeleça KPIs claros para medir o sucesso da implementação\n\n` +
+        
+        `*Esta análise foi gerada pela IAM (Inteligência Artificial de Marketing) e deve ser utilizada como ponto de partida para decisões estratégicas.*`
+      );
+      setIsIAMGenerating(false);
+    }, 2000);
+    
+    // Quando integrar com a API, usar esse código
+    // generateAnalysis('iam');
+  };
+  
+  // Função de análise competitiva da IAM
+  const generateAnalysis = async (type: 'standard' | 'iam') => {
+    if (!apiKey && needsApiKey) {
+      alert("Por favor, forneça uma chave API OpenAI válida para continuar.");
+      return;
+    }
+    
+    try {
+      const promptData = {
+        business: {
+          name: businessName,
+          industry: businessIndustry,
+          valueProposition: valueProposition,
+          targetAudience: targetAudience
+        },
+        competitors: competitors.filter(c => c.name || c.description),
+        selectedFactors: selectedFactors
+      };
+      
+      // Constrói o prompt para a API OpenAI
+      const prompt = `
+        Realize uma análise competitiva detalhada para a seguinte empresa:
+        
+        Empresa: ${promptData.business.name}
+        Setor: ${promptData.business.industry}
+        Proposta de Valor: ${promptData.business.valueProposition}
+        Público-alvo: ${promptData.business.targetAudience}
+        
+        ${promptData.competitors.length > 0 ? 'Informações sobre concorrentes:' : ''}
+        ${promptData.competitors.map((c, index) => `
+          - Concorrente #${index + 1}: ${c.name}
+          ${c.description}
+        `).join('\n')}
+        
+        Fatores de compra selecionados: ${promptData.selectedFactors.join(', ')}
+        
+        IMPORTANTE: Forneça uma análise competitiva detalhada abordando os seguintes pontos:
+        
+        1. Posicionamento de mercado da empresa em relação aos concorrentes
+        2. Vantagens competitivas identificadas
+        3. Oportunidades de diferenciação
+        4. Fatores críticos que influenciam a decisão de compra dos clientes
+        5. Recomendações estratégicas específicas para fortalecer a posição competitiva
+        
+        Formate a resposta em parágrafos bem estruturados, com títulos em negrito para cada seção.
+      `;
+      
+      const apiUrl = "https://api.openai.com/v1/chat/completions";
+      
+      const response = await fetch(apiUrl, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "Authorization": `Bearer ${apiKey}`
+        },
+        body: JSON.stringify({
+          model: "gpt-4o",
+          messages: [
+            {
+              role: "system",
+              content: "Você é um consultor especializado em análise competitiva de mercado. Forneça insights estratégicos e recomendações práticas com base nas informações fornecidas."
+            },
+            {
+              role: "user",
+              content: prompt
+            }
+          ],
+          temperature: 0.7
+        })
+      });
+      
+      if (!response.ok) {
+        if (response.status === 401) {
+          setNeedsApiKey(true);
+          throw new Error("Chave de API inválida. Por favor, verifique sua chave OpenAI API.");
+        }
+        throw new Error(`Erro na API: ${response.statusText}`);
+      }
+      
+      const data = await response.json();
+      setAnalysisResult(data.choices[0].message.content);
+      
+    } catch (error) {
+      console.error("Erro ao gerar análise competitiva:", error);
+      alert(`Erro ao gerar análise competitiva: ${(error as Error).message}`);
+    } finally {
+      if (type === 'standard') {
+        setIsGenerating(false);
+      } else {
+        setIsIAMGenerating(false);
+      }
+    }
+  };
+
+  // Manipulador para atualizar concorrentes
+  const updateCompetitor = (index: number, field: string, value: string) => {
+    const newCompetitors = [...competitors];
+    newCompetitors[index] = { 
+      ...newCompetitors[index], 
+      [field]: value 
+    };
+    setCompetitors(newCompetitors);
+  };
+
+  // Adicionar mais um concorrente
+  const addCompetitor = () => {
+    setCompetitors([...competitors, { name: "", description: "" }]);
+  };
+
+  // Manipulador para atualizar fatores selecionados
+  const toggleFactor = (factor: string) => {
+    setSelectedFactors(prev => 
+      prev.includes(factor) 
+        ? prev.filter(f => f !== factor) 
+        : [...prev, factor]
+    );
+  };
+
   // Injetar o estilo quando o componente montar
   useEffect(() => {
     const styleElement = document.createElement('style');
@@ -413,6 +637,8 @@ export default function CompetitorAnalysis() {
                       id="cf24-business-name" 
                       className="cf24-input" 
                       placeholder="Ex: Minha Empresa Ltda."
+                      value={businessName}
+                      onChange={(e) => setBusinessName(e.target.value)}
                     />
                   </div>
                   
@@ -424,7 +650,12 @@ export default function CompetitorAnalysis() {
                         <span className="cf24-tooltip-text">Escolha o setor mais específico possível para sua área de atuação</span>
                       </div>
                     </label>
-                    <select id="cf24-business-industry" className="cf24-select">
+                    <select 
+                      id="cf24-business-industry" 
+                      className="cf24-select"
+                      value={businessIndustry}
+                      onChange={(e) => setBusinessIndustry(e.target.value)}
+                    >
                       <option value="">Selecione o setor</option>
                       <option value="ecommerce">E-commerce</option>
                       <option value="saas">Software como Serviço (SaaS)</option>
@@ -450,6 +681,8 @@ export default function CompetitorAnalysis() {
                       id="cf24-value-proposition" 
                       className="cf24-textarea" 
                       placeholder="Descreva o que diferencia seu negócio e o valor que você entrega aos clientes..."
+                      value={valueProposition}
+                      onChange={(e) => setValueProposition(e.target.value)}
                     ></textarea>
                   </div>
 
@@ -461,6 +694,8 @@ export default function CompetitorAnalysis() {
                       id="cf24-target-audience" 
                       className="cf24-textarea" 
                       placeholder="Descreva o perfil demográfico, comportamental e psicográfico do seu público ideal..."
+                      value={targetAudience}
+                      onChange={(e) => setTargetAudience(e.target.value)}
                     ></textarea>
                   </div>
                 </div>
@@ -535,16 +770,16 @@ export default function CompetitorAnalysis() {
             <div className="cf24-container" style={{ marginTop: '30px' }}>
               <div className="cf24-title">
                 <span className="cf24-circle-number">3</span>
-                <span>Análise Comparativa</span>
+                <span>Análise Competitiva</span>
               </div>
               <div className="cf24-content">
                 <div className="cf24-form">
                   <div className="cf24-form-group">
                     <label className="cf24-label">
-                      Parâmetros de comparação
+                      Quais você acredita que são os dois principais fatores que levam os clientes a comprarem em sua empresa ao invés da empresa do concorrente
                       <div className="cf24-tooltip">
                         <span className="cf24-tooltip-icon">?</span>
-                        <span className="cf24-tooltip-text">Selecione os parâmetros mais relevantes para o seu setor</span>
+                        <span className="cf24-tooltip-text">Selecione os fatores mais importantes para a decisão de compra dos seus clientes</span>
                       </div>
                     </label>
 
@@ -685,8 +920,25 @@ export default function CompetitorAnalysis() {
             </div>
 
             <div className="button-row">
-              <button className="cf24-button cf24-button-full">
-                Gerar Análise Competitiva Completa
+              <button 
+                className="cf24-button cf24-button-full"
+                onClick={generateCompetitorAnalysis}
+                disabled={isGenerating || !businessName || !businessIndustry}
+              >
+                {isGenerating ? 'Gerando análise...' : 'Gerar Análise Competitiva Completa'}
+                <svg className="cf24-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <polyline points="9 18 15 12 9 6"></polyline>
+                </svg>
+              </button>
+            </div>
+            
+            <div className="button-row mt-4">
+              <button 
+                className="cf24-button cf24-button-iam"
+                onClick={generateIAMAnalysis}
+                disabled={isIAMGenerating || !businessName || !businessIndustry}
+              >
+                {isIAMGenerating ? 'A IAM está analisando...' : 'Gerar Análise Competitiva da IAM'}
                 <svg className="cf24-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
