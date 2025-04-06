@@ -789,60 +789,7 @@ export default function CompetitorAnalysis() {
               </div>
               <div className="cf24-content">
                 <div className="cf24-form">
-                  <div className="cf24-form-group">
-                    <label className="cf24-label">
-                      Quais você acredita que são os dois principais fatores que levam os clientes a comprarem em sua empresa ao invés da empresa do concorrente
-                      <div className="cf24-tooltip">
-                        <span className="cf24-tooltip-icon">?</span>
-                        <span className="cf24-tooltip-text">Selecione apenas dois fatores mais importantes para a decisão de compra dos seus clientes</span>
-                      </div>
-                    </label>
 
-                    <div className="cf24-checkbox-group">
-                      <div className="cf24-checkbox-item">
-                        <input 
-                          type="checkbox" 
-                          id="param-price" 
-                          checked 
-                          onChange={(e) => {
-                            // Lógica para limitar a 2 seleções
-                          }}
-                        />
-                        <label htmlFor="param-price">Preço</label>
-                      </div>
-                      <div className="cf24-checkbox-item">
-                        <input 
-                          type="checkbox" 
-                          id="param-quality" 
-                          checked 
-                          onChange={(e) => {
-                            // Lógica para limitar a 2 seleções
-                          }}
-                        />
-                        <label htmlFor="param-quality">Qualidade</label>
-                      </div>
-                      <div className="cf24-checkbox-item">
-                        <input 
-                          type="checkbox" 
-                          id="param-cs" 
-                          onChange={(e) => {
-                            // Lógica para limitar a 2 seleções
-                          }}
-                        />
-                        <label htmlFor="param-cs">Atendimento ao Cliente</label>
-                      </div>
-                      <div className="cf24-checkbox-item">
-                        <input 
-                          type="checkbox" 
-                          id="param-reputation" 
-                          onChange={(e) => {
-                            // Lógica para limitar a 2 seleções
-                          }}
-                        />
-                        <label htmlFor="param-reputation">Reconhecimento da Marca</label>
-                      </div>
-                    </div>
-                  </div>
 
                   <div className="cf24-form-group">
                     <label className="cf24-label">Comparativo por parâmetro</label>
@@ -1050,19 +997,6 @@ export default function CompetitorAnalysis() {
             </div>
 
             <div className="button-row">
-              <button 
-                className="cf24-button cf24-button-full"
-                onClick={generateCompetitorAnalysis}
-                disabled={isGenerating || !businessName || !businessIndustry}
-              >
-                {isGenerating ? 'Gerando análise...' : 'Gerar Análise Competitiva Completa'}
-                <svg className="cf24-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <polyline points="9 18 15 12 9 6"></polyline>
-                </svg>
-              </button>
-            </div>
-            
-            <div className="button-row mt-4">
               <button 
                 className="cf24-button cf24-button-iam"
                 onClick={generateIAMAnalysis}
