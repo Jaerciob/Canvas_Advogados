@@ -266,6 +266,52 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Rotas para gerenciamento de secrets da API
+  app.post("/api/check-secrets", (req, res) => {
+    try {
+      const { secretKeys } = req.body;
+      
+      if (!Array.isArray(secretKeys)) {
+        return res.status(400).json({ error: "secretKeys must be an array" });
+      }
+      
+      const result: Record<string, boolean> = {};
+      
+      // Verificar cada chave no array
+      secretKeys.forEach(key => {
+        result[key] = process.env[key] !== undefined;
+      });
+      
+      res.json(result);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Failed to check secrets" });
+    }
+  });
+
+  app.post("/api/ask-secrets", (req, res) => {
+    try {
+      const { secretKeys, message } = req.body;
+      
+      if (!Array.isArray(secretKeys)) {
+        return res.status(400).json({ error: "secretKeys must be an array" });
+      }
+
+      if (typeof message !== 'string') {
+        return res.status(400).json({ error: "message must be a string" });
+      }
+      
+      // Em um ambiente real, esta rota apresentaria uma interface para o usuário
+      // inserir os secrets ou redirecionaria para configuração de secrets
+      
+      // Para esta simulação, apenas retornamos sucesso
+      res.status(200).json({ success: true, message: "Secrets requested successfully" });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Failed to request secrets" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

@@ -1,0 +1,164 @@
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { Textarea } from "@/components/ui/textarea";
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
+import { useToast } from "@/hooks/use-toast";
+
+export default function PersonaGenerator() {
+  const { toast } = useToast();
+  const [loading, setLoading] = useState(false);
+  const [showResult, setShowResult] = useState(false);
+  const [error, setError] = useState("");
+  const [resultContent, setResultContent] = useState("");
+  const [formData, setFormData] = useState({
+    currentMarket: "",
+    personaInfo: "",
+    site1: "",
+    site2: ""
+  });
+  const [generateImage, setGenerateImage] = useState(true);
+  
+  const handleInputChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
+    const { id, value } = e.target;
+    setFormData(prev => ({ ...prev, [id]: value }));
+  };
+
+  const handleGeneratePersona = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError("");
+    setLoading(true);
+    setShowResult(false);
+    
+    // Validações básicas
+    if (!formData.currentMarket || !formData.personaInfo || !formData.site1 || !formData.site2) {
+      setError("Por favor, preencha todos os campos obrigatórios.");
+      setLoading(false);
+      return;
+    }
+    
+    if (!formData.site1.startsWith("http") || !formData.site2.startsWith("http")) {
+      setError("Os sites devem começar com http:// ou https://");
+      setLoading(false);
+      return;
+    }
+    
+    // Simular a resposta de uma API (em um ambiente real, isso seria uma chamada à API do OpenAI)
+    setTimeout(() => {
+      setResultContent(`# Persona: Sofia Mendes
+
+## Informações Básicas
+**Nome:** Sofia Mendes
+**Idade:** 32 anos
+**Gênero:** Feminino
+**Localização:** São Paulo, SP
+**Ocupação:** Gerente de Marketing Digital
+**Empresa:** Agência de marketing boutique
+
+## Perfil Profissional
+Sofia trabalha há 8 anos com marketing digital e se especializou em estratégias para empresas de médio porte. Formada em Publicidade com MBA em Marketing Digital, ela busca constantemente atualização através de cursos online e eventos do setor.
+
+## Características Pessoais
+- Organizada e metódica
+- Focada em resultados
+- Boa comunicadora
+- Entusiasta de novidades tecnológicas
+- Valoriza o equilíbrio entre vida pessoal e profissional
+
+## Objetivos
+- Implementar estratégias data-driven para seus clientes
+- Aumentar a visibilidade das marcas que gerencia
+- Manter-se atualizada sobre tendências de marketing
+- Crescer profissionalmente na sua agência atual
+
+## Desafios
+- Provar o ROI das estratégias de marketing para clientes céticos
+- Gerenciar múltiplos projetos simultaneamente
+- Acompanhar as constantes mudanças nos algoritmos das redes sociais
+- Conciliar demandas de trabalho com vida pessoal`);
+      setLoading(false);
+      setShowResult(true);
+    }, 1500);
+  };
+
+  return (
+    <div className="container mx-auto px-4 py-8 max-w-4xl">
+      <h1 className="text-3xl font-bold text-center mb-6">Gerador de Personas</h1>
+      
+      <form onSubmit={handleGeneratePersona}>
+        <Card>
+          <CardHeader>
+            <CardTitle>Informações da Persona</CardTitle>
+            <CardDescription>Preencha os dados para gerar uma persona personalizada</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-4">
+            <div>
+              <Label htmlFor="currentMarket">Mercado atual</Label>
+              <Input 
+                id="currentMarket" 
+                placeholder="Ex: Marketing digital, E-commerce, SaaS..." 
+                value={formData.currentMarket}
+                onChange={handleInputChange}
+              />
+            </div>
+            
+            <div>
+              <Label htmlFor="personaInfo">Informações sobre a possível persona</Label>
+              <Textarea 
+                id="personaInfo" 
+                placeholder="Descreva o que você já sabe sobre sua persona ideal..." 
+                rows={3}
+                value={formData.personaInfo}
+                onChange={handleInputChange}
+              />
+            </div>
+            
+            <div>
+              <Label htmlFor="site1">Site que a persona utiliza</Label>
+              <Input 
+                id="site1" 
+                placeholder="https://exemplo.com" 
+                value={formData.site1}
+                onChange={handleInputChange}
+              />
+            </div>
+            
+            <div>
+              <Label htmlFor="site2">Site do principal concorrente</Label>
+              <Input 
+                id="site2" 
+                placeholder="https://concorrente.com" 
+                value={formData.site2}
+                onChange={handleInputChange}
+              />
+            </div>
+            
+            {error && <p className="text-red-500 text-sm">{error}</p>}
+            
+            <div className="flex justify-center pt-4">
+              <Button type="submit" disabled={loading}>
+                {loading ? "Gerando..." : "Gerar Persona"}
+              </Button>
+            </div>
+          </CardContent>
+        </Card>
+      </form>
+      
+      {showResult && (
+        <Card className="mt-8">
+          <CardHeader>
+            <CardTitle>Persona Gerada</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <div className="prose max-w-none">
+              <div dangerouslySetInnerHTML={{ 
+                __html: resultContent.replace(/\n/g, '<br />') 
+              }} />
+            </div>
+          </CardContent>
+        </Card>
+      )}
+    </div>
+  );
+}
