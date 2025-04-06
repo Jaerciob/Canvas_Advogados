@@ -675,7 +675,7 @@ export default function CompetitorAnalysis() {
                   
                   <div className="cf24-form-group">
                     <label className="cf24-label" htmlFor="cf24-value-proposition">
-                      Sua proposta de valor atual
+                      Sua proposta de valor atual (opcional)
                     </label>
                     <textarea 
                       id="cf24-value-proposition" 
@@ -688,7 +688,7 @@ export default function CompetitorAnalysis() {
 
                   <div className="cf24-form-group">
                     <label className="cf24-label" htmlFor="cf24-target-audience">
-                      Público-alvo principal
+                      Público-alvo principal (opcional)
                     </label>
                     <textarea 
                       id="cf24-target-audience" 
@@ -718,6 +718,11 @@ export default function CompetitorAnalysis() {
                       className="cf24-input" 
                       placeholder="Nome do concorrente principal"
                     />
+                    <input 
+                      type="text" 
+                      className="cf24-input mt-2" 
+                      placeholder="Site do concorrente (ex: www.concorrente.com.br)"
+                    />
                     <textarea 
                       className="cf24-textarea mt-3" 
                       placeholder="Descreva brevemente este concorrente (tamanho, localização, tempo de mercado)..."
@@ -726,12 +731,17 @@ export default function CompetitorAnalysis() {
                   
                   <div className="cf24-form-group">
                     <label className="cf24-label">
-                      Concorrente #2
+                      Concorrente #2 (opcional)
                     </label>
                     <input 
                       type="text" 
                       className="cf24-input" 
                       placeholder="Nome do segundo concorrente"
+                    />
+                    <input 
+                      type="text" 
+                      className="cf24-input mt-2" 
+                      placeholder="Site do concorrente (ex: www.concorrente.com.br)"
                     />
                     <textarea 
                       className="cf24-textarea mt-3" 
@@ -741,12 +751,17 @@ export default function CompetitorAnalysis() {
                   
                   <div className="cf24-form-group">
                     <label className="cf24-label">
-                      Concorrente #3
+                      Concorrente #3 (opcional)
                     </label>
                     <input 
                       type="text" 
                       className="cf24-input" 
                       placeholder="Nome do terceiro concorrente"
+                    />
+                    <input 
+                      type="text" 
+                      className="cf24-input mt-2" 
+                      placeholder="Site do concorrente (ex: www.concorrente.com.br)"
                     />
                     <textarea 
                       className="cf24-textarea mt-3" 
@@ -779,42 +794,52 @@ export default function CompetitorAnalysis() {
                       Quais você acredita que são os dois principais fatores que levam os clientes a comprarem em sua empresa ao invés da empresa do concorrente
                       <div className="cf24-tooltip">
                         <span className="cf24-tooltip-icon">?</span>
-                        <span className="cf24-tooltip-text">Selecione os fatores mais importantes para a decisão de compra dos seus clientes</span>
+                        <span className="cf24-tooltip-text">Selecione apenas dois fatores mais importantes para a decisão de compra dos seus clientes</span>
                       </div>
                     </label>
 
                     <div className="cf24-checkbox-group">
                       <div className="cf24-checkbox-item">
-                        <input type="checkbox" id="param-price" checked />
+                        <input 
+                          type="checkbox" 
+                          id="param-price" 
+                          checked 
+                          onChange={(e) => {
+                            // Lógica para limitar a 2 seleções
+                          }}
+                        />
                         <label htmlFor="param-price">Preço</label>
                       </div>
                       <div className="cf24-checkbox-item">
-                        <input type="checkbox" id="param-quality" checked />
+                        <input 
+                          type="checkbox" 
+                          id="param-quality" 
+                          checked 
+                          onChange={(e) => {
+                            // Lógica para limitar a 2 seleções
+                          }}
+                        />
                         <label htmlFor="param-quality">Qualidade</label>
                       </div>
                       <div className="cf24-checkbox-item">
-                        <input type="checkbox" id="param-features" checked />
-                        <label htmlFor="param-features">Recursos/Características</label>
-                      </div>
-                      <div className="cf24-checkbox-item">
-                        <input type="checkbox" id="param-mkt" checked />
-                        <label htmlFor="param-mkt">Marketing e Presença Digital</label>
-                      </div>
-                      <div className="cf24-checkbox-item">
-                        <input type="checkbox" id="param-reputation" checked />
-                        <label htmlFor="param-reputation">Reputação/Avaliações</label>
-                      </div>
-                      <div className="cf24-checkbox-item">
-                        <input type="checkbox" id="param-cs" checked />
+                        <input 
+                          type="checkbox" 
+                          id="param-cs" 
+                          onChange={(e) => {
+                            // Lógica para limitar a 2 seleções
+                          }}
+                        />
                         <label htmlFor="param-cs">Atendimento ao Cliente</label>
                       </div>
                       <div className="cf24-checkbox-item">
-                        <input type="checkbox" id="param-ux" />
-                        <label htmlFor="param-ux">Experiência do Usuário</label>
-                      </div>
-                      <div className="cf24-checkbox-item">
-                        <input type="checkbox" id="param-innovation" />
-                        <label htmlFor="param-innovation">Inovação</label>
+                        <input 
+                          type="checkbox" 
+                          id="param-reputation" 
+                          onChange={(e) => {
+                            // Lógica para limitar a 2 seleções
+                          }}
+                        />
+                        <label htmlFor="param-reputation">Reconhecimento da Marca</label>
                       </div>
                     </div>
                   </div>
@@ -837,6 +862,7 @@ export default function CompetitorAnalysis() {
                             <td>Preço</td>
                             <td>
                               <select className="cf24-select">
+                                <option value="0">Sem informação</option>
                                 <option value="1">1 - Muito inferior</option>
                                 <option value="2">2 - Inferior</option>
                                 <option value="3" selected>3 - Na média</option>
@@ -846,15 +872,7 @@ export default function CompetitorAnalysis() {
                             </td>
                             <td>
                               <select className="cf24-select">
-                                <option value="1">1 - Muito inferior</option>
-                                <option value="2">2 - Inferior</option>
-                                <option value="3">3 - Na média</option>
-                                <option value="4" selected>4 - Superior</option>
-                                <option value="5">5 - Muito superior</option>
-                              </select>
-                            </td>
-                            <td>
-                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
                                 <option value="1">1 - Muito inferior</option>
                                 <option value="2">2 - Inferior</option>
                                 <option value="3">3 - Na média</option>
@@ -864,6 +882,17 @@ export default function CompetitorAnalysis() {
                             </td>
                             <td>
                               <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3">3 - Na média</option>
+                                <option value="4">4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
                                 <option value="1">1 - Muito inferior</option>
                                 <option value="2">2 - Inferior</option>
                                 <option value="3">3 - Na média</option>
@@ -876,6 +905,7 @@ export default function CompetitorAnalysis() {
                             <td>Qualidade</td>
                             <td>
                               <select className="cf24-select">
+                                <option value="0">Sem informação</option>
                                 <option value="1">1 - Muito inferior</option>
                                 <option value="2">2 - Inferior</option>
                                 <option value="3">3 - Na média</option>
@@ -885,15 +915,7 @@ export default function CompetitorAnalysis() {
                             </td>
                             <td>
                               <select className="cf24-select">
-                                <option value="1">1 - Muito inferior</option>
-                                <option value="2">2 - Inferior</option>
-                                <option value="3" selected>3 - Na média</option>
-                                <option value="4">4 - Superior</option>
-                                <option value="5">5 - Muito superior</option>
-                              </select>
-                            </td>
-                            <td>
-                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
                                 <option value="1">1 - Muito inferior</option>
                                 <option value="2">2 - Inferior</option>
                                 <option value="3">3 - Na média</option>
@@ -903,6 +925,103 @@ export default function CompetitorAnalysis() {
                             </td>
                             <td>
                               <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3">3 - Na média</option>
+                                <option value="4">4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3">3 - Na média</option>
+                                <option value="4">4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Atendimento ao Cliente</td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0">Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3">3 - Na média</option>
+                                <option value="4" selected>4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3">3 - Na média</option>
+                                <option value="4">4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3">3 - Na média</option>
+                                <option value="4">4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3">3 - Na média</option>
+                                <option value="4">4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td>Reconhecimento da Marca</td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0">Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3" selected>3 - Na média</option>
+                                <option value="4">4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3">3 - Na média</option>
+                                <option value="4">4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
+                                <option value="1">1 - Muito inferior</option>
+                                <option value="2">2 - Inferior</option>
+                                <option value="3">3 - Na média</option>
+                                <option value="4">4 - Superior</option>
+                                <option value="5">5 - Muito superior</option>
+                              </select>
+                            </td>
+                            <td>
+                              <select className="cf24-select">
+                                <option value="0" selected>Sem informação</option>
                                 <option value="1">1 - Muito inferior</option>
                                 <option value="2">2 - Inferior</option>
                                 <option value="3">3 - Na média</option>
@@ -914,6 +1033,17 @@ export default function CompetitorAnalysis() {
                         </tbody>
                       </table>
                     </div>
+                  </div>
+
+                  <div className="cf24-form-group mt-4">
+                    <label className="cf24-label" htmlFor="cf24-additional-notes">
+                      Observações Adicionais (Opcional)
+                    </label>
+                    <textarea 
+                      id="cf24-additional-notes" 
+                      className="cf24-textarea" 
+                      placeholder="Inclua aqui informações relevantes adicionais sobre seu negócio ou sobre os concorrentes..."
+                    ></textarea>
                   </div>
                 </div>
               </div>
@@ -938,7 +1068,7 @@ export default function CompetitorAnalysis() {
                 onClick={generateIAMAnalysis}
                 disabled={isIAMGenerating || !businessName || !businessIndustry}
               >
-                {isIAMGenerating ? 'A IAM está analisando...' : 'Gerar Análise Competitiva da IAM'}
+                {isIAMGenerating ? 'A IAM está analisando...' : 'Gerar Análise Competitiva com a IAM'}
                 <svg className="cf24-button-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <polyline points="9 18 15 12 9 6"></polyline>
                 </svg>
