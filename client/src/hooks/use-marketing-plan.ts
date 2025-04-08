@@ -126,15 +126,35 @@ export function useMarketingPlan() {
   // Add a single campaign to an existing plan
   const addCampaignMutation = useMutation({
     mutationFn: async ({ planId, campaign }: { planId: number, campaign: Campaign }) => {
-      const plans = marketingPlans as Array<any> || [];
-      const plan = plans.find((p) => p.id === planId);
-      if (!plan) throw new Error("Plano não encontrado");
+      // Primeiro, buscamos o plano atual diretamente da API para garantir os dados mais recentes
+      const response = await apiRequest("GET", `/api/marketing-plans/${planId}`);
+      if (!response.ok) throw new Error("Plano não encontrado");
       
+      const plan = await response.json();
+      
+      // Inicializando campaigns como array vazio se for null
       const currentCampaigns = plan.campaigns || [];
       const updatedCampaigns = [...currentCampaigns, campaign];
       
-      const planData = { ...plan, campaigns: updatedCampaigns };
+      // Garantindo que a estrutura do plano esteja correta
+      const planData = { 
+        ...plan,
+        // Garantindo que todos os campos obrigatórios estejam presentes
+        name: plan.name,
+        currentStep: plan.currentStep,
+        canvas: plan.canvas,
+        // Substituir campaigns com a versão atualizada
+        campaigns: updatedCampaigns,
+        // Garantir que implementation e evaluation não sejam null
+        implementation: plan.implementation || {},
+        evaluation: plan.evaluation || {}
+      };
+      
       const res = await apiRequest("PUT", `/api/marketing-plans/${planId}`, planData);
+      if (!res.ok) {
+        const errorData = await res.json();
+        throw new Error(errorData.error || "Erro ao adicionar campanha");
+      }
       return await res.json();
     },
     onSuccess: () => {
@@ -145,6 +165,7 @@ export function useMarketingPlan() {
       });
     },
     onError: (error) => {
+      console.error("Erro ao adicionar campanha:", error);
       toast({
         title: "Erro ao adicionar campanha",
         description: error instanceof Error ? error.message : "Ocorreu um erro ao adicionar a campanha",

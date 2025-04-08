@@ -89,8 +89,10 @@ export default function NewCampaign() {
       startDate: startDate.toISOString(),
       endDate: endDate.toISOString(),
       budget: budget || "0", // Converte para string conforme esperado pelo esquema
-      status: "draft",
-      metrics: []
+      status: "planejada", // Status inicial
+      metrics: [{ name: "Engajamento", target: "0", actual: "0" }], // Métricas iniciais
+      channels: [channelType], // Canais como array começando com o canal principal
+      kpis: "Aumentar visibilidade da marca" // KPIs iniciais
     };
 
     setIsLoading(true);
