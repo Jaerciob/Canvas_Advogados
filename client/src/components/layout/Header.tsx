@@ -3,9 +3,6 @@ import { useState, useEffect } from "react";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-// Importando as novas imagens
-import IntentsLogo from "@/assets/images/Logo_intents_marketing.png";
-import IAMImage from "@/assets/images/Imagem_IAM.png";
 
 export default function Header() {
   const [location, navigate] = useLocation();
@@ -66,8 +63,24 @@ export default function Header() {
             <div className="flex-shrink-0 flex items-center">
               <Link href="/">
                 <div className="flex items-center">
-                  <img src={IntentsLogo} alt="Intents Marketing" className="h-12 mr-2" />
-                  <img src={IAMImage} alt="IAM - Inteligência Artificial de Marketing" className="h-8 w-8 rounded-full object-cover" />
+                  <img 
+                    src="/images/Logo_intents_marketing.png" 
+                    alt="Intents Marketing" 
+                    className="h-12 mr-2"
+                    onError={(e) => {
+                      console.error("Erro ao carregar logo Intents Marketing");
+                      e.currentTarget.src = "https://placehold.co/120x40/0367A6/FFFFFF?text=Intents+Marketing";
+                    }}
+                  />
+                  <img 
+                    src="/images/Imagem_IAM.png" 
+                    alt="IAM - Inteligência Artificial de Marketing" 
+                    className="h-8 w-8 rounded-full object-cover"
+                    onError={(e) => {
+                      console.error("Erro ao carregar imagem IAM no header");
+                      e.currentTarget.src = "https://placehold.co/40x40/0367A6/FFFFFF?text=IAM";
+                    }}
+                  />
                 </div>
               </Link>
             </div>

@@ -131,7 +131,7 @@ export default function Home() {
                   <div className="flex items-center justify-center order-2 md:order-1">
                     <div className="bg-white p-6 rounded-full shadow-lg h-64 w-64 flex items-center justify-center">
                       <img 
-                        src="/src/assets/images/Imagem_IAM.png" 
+                        src="/images/Imagem_IAM.png" 
                         alt="IAM - Inteligência Artificial de Marketing" 
                         className="rounded-full h-56 w-56 object-cover"
                         onError={(e) => {
@@ -147,7 +147,7 @@ export default function Home() {
                       <div className="flex items-center mb-4">
                         <div className="w-10 h-10 rounded-full overflow-hidden mr-3 border-2 border-[#0367A6] flex-shrink-0 hidden md:block">
                           <img 
-                            src="/src/assets/images/Imagem_IAM.png" 
+                            src="/images/Imagem_IAM.png" 
                             alt="IAM" 
                             className="w-full h-full object-cover"
                             onError={(e) => {
