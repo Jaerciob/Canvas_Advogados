@@ -34,7 +34,8 @@ import {
   MessageSquare,
   Megaphone,
   ChevronDown,
-  ChevronUp
+  ChevronUp,
+  Share2
 } from "lucide-react";
 import { useState } from "react";
 import { formatDistanceToNow } from "date-fns";
@@ -367,6 +368,15 @@ export default function Dashboard() {
                       Excluir Plano
                     </Button>
                     <div className="flex gap-2">
+                      <Button 
+                        variant="outline" 
+                        size="sm"
+                        className="flex items-center"
+                        onClick={() => navigate(`/story/${plan.id}`)}
+                      >
+                        <Share2 className="h-4 w-4 mr-1" />
+                        Visualizar
+                      </Button>
                       <Button 
                         variant="default" 
                         size="sm"

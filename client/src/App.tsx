@@ -18,6 +18,7 @@ import IAM from "@/pages/iam";
 import Methodology from "@/pages/methodology";
 import Pricing from "@/pages/pricing";
 import Tools from "@/pages/tools";
+import StoryMode from "@/pages/story-mode";
 import { useEffect, useState } from "react";
 import { apiRequest } from "./lib/queryClient";
 
@@ -43,6 +44,7 @@ function Router() {
       <Route path="/persona-generator" component={PersonaGenerator} />
       <Route path="/swot-learning" component={SwotLearningPage} />
       <Route path="/tools" component={Tools} />
+      <Route path="/story/:id" component={StoryMode} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       <Route component={NotFound} />
