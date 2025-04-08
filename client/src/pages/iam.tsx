@@ -2,7 +2,7 @@ import { useLocation } from "wouter";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import IamLogo from "@/assets/iam-logo.svg";
+import IamLogo from "@/assets/images/Imagem_IAM.png";
 
 export default function IAM() {
   const [, navigate] = useLocation();

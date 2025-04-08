@@ -3,7 +3,8 @@ import { useState, useEffect } from "react";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
-import IntentsLogo from "@/assets/intents-logo.svg";
+// Importando as novas imagens
+import IntentsLogo from "@/assets/images/Logo_intents_marketing.png";
 
 export default function Header() {
   const [location, navigate] = useLocation();
