@@ -69,7 +69,7 @@ export default function Dashboard() {
   
   const handleContinuePlan = (planId: number) => {
     setActivePlan(planId);
-    // Navegar para o Canvas de Marketing Exponencial (etapa de planejamento)
+    // Navegar para a página de planejamento com o Canvas de Marketing
     navigate("/planning");
   };
   

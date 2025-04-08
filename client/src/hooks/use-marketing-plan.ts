@@ -214,8 +214,8 @@ export function useMarketingPlan() {
   // Delete plan
   const deletePlanMutation = useMutation({
     mutationFn: async (planId: number) => {
-      const res = await apiRequest("DELETE", `/api/marketing-plans/${planId}`);
-      return await res.json();
+      await apiRequest("DELETE", `/api/marketing-plans/${planId}`);
+      return { success: true };
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans"] });

@@ -22,6 +22,12 @@ import StoryMode from "@/pages/story-mode";
 import { useEffect, useState } from "react";
 import { apiRequest } from "./lib/queryClient";
 
+// Páginas das etapas do processo
+import Planning from "@/pages/planning";
+import Campaigns from "@/pages/campaigns";
+import Implementation from "@/pages/implementation";
+import Evaluation from "@/pages/evaluation";
+
 function Router() {
   const [location] = useLocation();
   
@@ -47,6 +53,11 @@ function Router() {
       <Route path="/story/:id" component={StoryMode} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
+      {/* Rotas das etapas do processo */}
+      <Route path="/planning" component={Planning} />
+      <Route path="/campaigns" component={Campaigns} />
+      <Route path="/implementation" component={Implementation} />
+      <Route path="/evaluation" component={Evaluation} />
       <Route component={NotFound} />
     </Switch>
   );
