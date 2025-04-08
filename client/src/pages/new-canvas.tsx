@@ -30,11 +30,12 @@ export default function NewCanvas() {
 
     setIsLoading(true);
     try {
+      // Criar o plano e redirecionar para o Canvas Exponencial (Planejamento)
       await createNewPlan(canvasName, {
         business,
         industry
       });
-      navigate("/dashboard");
+      navigate("/planning");
     } catch (error) {
       console.error("Erro ao criar plano:", error);
     } finally {

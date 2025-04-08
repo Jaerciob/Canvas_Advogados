@@ -53,7 +53,8 @@ export default function Dashboard() {
     marketingPlans, 
     createNewPlan, 
     setActivePlan, 
-    isPlansLoading 
+    isPlansLoading,
+    deletePlan
   } = useMarketingPlan();
   
   const [isNewPlanDialogOpen, setIsNewPlanDialogOpen] = useState(false);
@@ -67,7 +68,7 @@ export default function Dashboard() {
   
   const handleContinuePlan = (planId: number) => {
     setActivePlan(planId);
-    navigate("/");
+    navigate("/new-canvas");
   };
   
   const getStepName = (step: number) => {
@@ -386,23 +387,12 @@ export default function Dashboard() {
                       variant="ghost" 
                       size="sm" 
                       className="text-red-600 hover:text-red-700 hover:bg-red-50"
+                      onClick={() => deletePlan(plan.id)}
                     >
                       <Trash2 className="h-4 w-4 mr-1" />
                       Excluir Plano
                     </Button>
                     <div className="flex gap-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        className="flex items-center"
-                        onClick={() => {
-                          setActivePlan(plan.id);
-                          navigate("/new-campaign");
-                        }}
-                      >
-                        <PlusCircle className="h-4 w-4 mr-1" />
-                        Nova Campanha
-                      </Button>
                       <Button 
                         variant="default" 
                         size="sm"

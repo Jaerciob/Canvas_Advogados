@@ -101,7 +101,13 @@ export default function NewCampaign() {
         title: "Campanha criada",
         description: "Sua campanha foi criada com sucesso."
       });
-      navigate("/dashboard");
+      // Redirecionar para a segunda etapa (Construção de Campanhas) 
+      const plan = getSelectedPlan();
+      if (plan) {
+        navigate("/new-canvas");
+      } else {
+        navigate("/dashboard");
+      }
     } catch (error) {
       console.error("Erro ao criar campanha:", error);
       toast({

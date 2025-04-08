@@ -210,6 +210,33 @@ export function useMarketingPlan() {
       });
     }
   });
+  
+  // Delete plan
+  const deletePlanMutation = useMutation({
+    mutationFn: async (planId: number) => {
+      const res = await apiRequest("DELETE", `/api/marketing-plans/${planId}`);
+      return await res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans"] });
+      // Clear active plan if it was deleted
+      if (activePlanId) {
+        localStorage.removeItem("activePlanId");
+        setActivePlanId(null);
+      }
+      toast({
+        title: "Plano excluído",
+        description: "O plano de marketing foi excluído com sucesso",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Erro ao excluir plano",
+        description: error instanceof Error ? error.message : "Ocorreu um erro ao excluir o plano",
+        variant: "destructive",
+      });
+    }
+  });
 
   return {
     marketingPlans,
@@ -228,6 +255,7 @@ export function useMarketingPlan() {
     updateEvaluation: evaluationMutation.mutateAsync,
     updateStep: stepMutation.mutateAsync,
     addCampaign: addCampaignMutation.mutateAsync,
+    deletePlan: deletePlanMutation.mutateAsync,
     
     isSavingCanvas: canvasMutation.isPending,
     isSavingCampaigns: campaignsMutation.isPending,
@@ -235,5 +263,6 @@ export function useMarketingPlan() {
     isSavingEvaluation: evaluationMutation.isPending,
     isSavingStep: stepMutation.isPending,
     isAddingCampaign: addCampaignMutation.isPending,
+    isDeletingPlan: deletePlanMutation.isPending,
   };
 }
