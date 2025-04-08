@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo do logo -->
+  <rect x="0" y="0" width="200" height="60" rx="8" fill="#022859" />
+  
+  <!-- Texto "I" -->
+  <text x="20" y="38" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#ffffff">
+    I
+  </text>
+  
+  <!-- Texto "A" -->
+  <text x="40" y="38" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#0367A6">
+    A
+  </text>
+  
+  <!-- Texto "M" -->
+  <text x="70" y="38" font-family="Arial, sans-serif" font-size="30" font-weight="bold" fill="#F2A007">
+    M
+  </text>
+  
+  <!-- Subtítulo -->
+  <text x="110" y="25" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#ffffff">
+    Inteligência
+  </text>
+  <text x="110" y="40" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#ffffff">
+    Artificial de
+  </text>
+  <text x="110" y="55" font-family="Arial, sans-serif" font-size="12" font-weight="normal" fill="#ffffff">
+    Marketing
+  </text>
+  
+  <!-- Elementos gráficos -->
+  <circle cx="180" cy="15" r="5" fill="#0367A6" />
+  <circle cx="180" cy="30" r="5" fill="#F2A007" />
+  <circle cx="180" cy="45" r="5" fill="#BF5B04" />
+</svg>

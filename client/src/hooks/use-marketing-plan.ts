@@ -56,7 +56,10 @@ export function useMarketingPlan() {
   });
 
   // Create a new plan with default values
-  const createNewPlan = useCallback(async (name: string = "Meu Plano de Marketing") => {
+  const createNewPlan = useCallback(async (
+    name: string = "Meu Plano de Marketing",
+    additionalInfo?: { business?: string; industry?: string }
+  ) => {
     await createPlanMutation.mutateAsync({
       name,
       currentStep: 1,
@@ -66,7 +69,9 @@ export function useMarketingPlan() {
         channels: [],
         content: "",
         differentiator: "",
-        metrics: ""
+        metrics: "",
+        business: additionalInfo?.business || "",
+        industry: additionalInfo?.industry || ""
       }
     });
   }, [createPlanMutation]);
@@ -100,12 +105,13 @@ export function useMarketingPlan() {
   const campaignsMutation = useMutation({
     mutationFn: async (campaigns: Campaign[]) => {
       if (!activePlanId) throw new Error("No active plan");
-      const planData = { ...marketingPlan, campaigns };
+      const planData = { ...marketingPlan as any, campaigns };
       const res = await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
       return await res.json();
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/marketing-plans/${activePlanId}`] });
+      queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans"] });
     },
     onError: (error) => {
       toast({
@@ -115,12 +121,42 @@ export function useMarketingPlan() {
       });
     }
   });
+  
+  // Add a single campaign to an existing plan
+  const addCampaignMutation = useMutation({
+    mutationFn: async ({ planId, campaign }: { planId: number, campaign: Campaign }) => {
+      const plans = marketingPlans as Array<any> || [];
+      const plan = plans.find((p) => p.id === planId);
+      if (!plan) throw new Error("Plano não encontrado");
+      
+      const currentCampaigns = plan.campaigns || [];
+      const updatedCampaigns = [...currentCampaigns, campaign];
+      
+      const planData = { ...plan, campaigns: updatedCampaigns };
+      const res = await apiRequest("PUT", `/api/marketing-plans/${planId}`, planData);
+      return await res.json();
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans"] });
+      toast({
+        title: "Campanha adicionada",
+        description: "A campanha foi adicionada com sucesso ao plano",
+      });
+    },
+    onError: (error) => {
+      toast({
+        title: "Erro ao adicionar campanha",
+        description: error instanceof Error ? error.message : "Ocorreu um erro ao adicionar a campanha",
+        variant: "destructive",
+      });
+    }
+  });
 
   // Update implementation
   const implementationMutation = useMutation({
     mutationFn: async (implementation: Implementation) => {
       if (!activePlanId) throw new Error("No active plan");
-      const planData = { ...marketingPlan, implementation };
+      const planData = { ...marketingPlan as any, implementation };
       const res = await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
       return await res.json();
     },
@@ -140,7 +176,7 @@ export function useMarketingPlan() {
   const evaluationMutation = useMutation({
     mutationFn: async (evaluation: Evaluation) => {
       if (!activePlanId) throw new Error("No active plan");
-      const planData = { ...marketingPlan, evaluation };
+      const planData = { ...marketingPlan as any, evaluation };
       const res = await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
       return await res.json();
     },
@@ -191,11 +227,13 @@ export function useMarketingPlan() {
     updateImplementation: implementationMutation.mutateAsync,
     updateEvaluation: evaluationMutation.mutateAsync,
     updateStep: stepMutation.mutateAsync,
+    addCampaign: addCampaignMutation.mutateAsync,
     
     isSavingCanvas: canvasMutation.isPending,
     isSavingCampaigns: campaignsMutation.isPending,
     isSavingImplementation: implementationMutation.isPending,
     isSavingEvaluation: evaluationMutation.isPending,
     isSavingStep: stepMutation.isPending,
+    isAddingCampaign: addCampaignMutation.isPending,
   };
 }

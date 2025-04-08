@@ -2,6 +2,7 @@ import { useLocation } from "wouter";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
+import IamLogo from "@/assets/iam-logo.svg";
 
 export default function IAM() {
   const [, navigate] = useLocation();
@@ -33,9 +34,9 @@ export default function IAM() {
               <div className="flex justify-center">
                 <div className="bg-white p-6 rounded-full shadow-lg h-72 w-72 flex items-center justify-center">
                   <img 
-                    src="https://intents.com.br/wp-content/uploads/2025/03/IAM_Oficial.png" 
+                    src={IamLogo} 
                     alt="IAM - Inteligência Artificial de Marketing" 
-                    className="rounded-full h-64 w-64 object-cover bg-white"
+                    className="h-64 w-64 object-contain bg-white"
                   />
                 </div>
               </div>

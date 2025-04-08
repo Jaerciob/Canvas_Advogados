@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import IntentsLogo from "@/assets/intents-logo.svg";
 
 export default function Header() {
   const [location, navigate] = useLocation();
@@ -63,25 +64,43 @@ export default function Header() {
             <div className="flex-shrink-0 flex items-center">
               <Link href="/">
                 <div className="flex items-center">
-                  <img src="https://intents.com.br/wp-content/uploads/2025/04/intents_marketing_white.png" alt="Intents Marketing" className="h-12 mr-2" />
+                  <img src={IntentsLogo} alt="Intents Marketing" className="h-12 mr-2" />
                 </div>
               </Link>
             </div>
 
-            {/* Menu desktop */}
+            {/* Menu desktop - Exibe menu diferente baseado no status de login */}
             <nav className="hidden md:ml-8 md:flex md:space-x-6">
-              <Link href="/about" className={`${location === "/about" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                Sobre
-              </Link>
-              <Link href="/iam" className={`${location === "/iam" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                IAM
-              </Link>
-              <Link href="/methodology" className={`${location === "/methodology" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                4Passos
-              </Link>
-              <Link href="/pricing" className={`${location === "/pricing" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                Preços
-              </Link>
+              {user ? (
+                // Menu para usuários logados
+                <>
+                  <Link href="/dashboard" className={`${location === "/dashboard" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                    Dashboard
+                  </Link>
+                  <Link href="/new-canvas" className={`${location === "/new-canvas" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                    Novo Canvas
+                  </Link>
+                  <Link href="/new-campaign" className={`${location === "/new-campaign" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                    Nova Campanha
+                  </Link>
+                </>
+              ) : (
+                // Menu para visitantes não logados
+                <>
+                  <Link href="/about" className={`${location === "/about" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                    Sobre
+                  </Link>
+                  <Link href="/iam" className={`${location === "/iam" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                    IAM
+                  </Link>
+                  <Link href="/methodology" className={`${location === "/methodology" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                    4Passos
+                  </Link>
+                  <Link href="/pricing" className={`${location === "/pricing" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                    Preços
+                  </Link>
+                </>
+              )}
             </nav>
           </div>
 
@@ -155,18 +174,36 @@ export default function Header() {
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#022859] text-white">
           <div className="px-4 pt-2 pb-3 space-y-1 border-t border-[#0367A6]/20">
-            <Link href="/about" className={`${location === "/about" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-              Sobre
-            </Link>
-            <Link href="/iam" className={`${location === "/iam" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-              IAM
-            </Link>
-            <Link href="/methodology" className={`${location === "/methodology" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-              4Passos
-            </Link>
-            <Link href="/pricing" className={`${location === "/pricing" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-              Preços
-            </Link>
+            {user ? (
+              // Menu mobile para usuários logados
+              <>
+                <Link href="/dashboard" className={`${location === "/dashboard" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                  Dashboard
+                </Link>
+                <Link href="/new-canvas" className={`${location === "/new-canvas" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                  Novo Canvas
+                </Link>
+                <Link href="/new-campaign" className={`${location === "/new-campaign" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                  Nova Campanha
+                </Link>
+              </>
+            ) : (
+              // Menu mobile para visitantes
+              <>
+                <Link href="/about" className={`${location === "/about" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                  Sobre
+                </Link>
+                <Link href="/iam" className={`${location === "/iam" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                  IAM
+                </Link>
+                <Link href="/methodology" className={`${location === "/methodology" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                  4Passos
+                </Link>
+                <Link href="/pricing" className={`${location === "/pricing" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                  Preços
+                </Link>
+              </>
+            )}
             
             {/* Área de usuário para mobile */}
             {!isLoading && (

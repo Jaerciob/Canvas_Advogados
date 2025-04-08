@@ -5,6 +5,8 @@ import { Toaster } from "@/components/ui/toaster";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
 import Dashboard from "@/pages/dashboard";
+import NewCanvas from "@/pages/new-canvas";
+import NewCampaign from "@/pages/new-campaign";
 import SwotAnalysis from "@/pages/swot-analysis";
 import CompetitorAnalysis from "@/pages/competitor-analysis";
 import PersonaGenerator from "@/pages/persona-generator";
@@ -33,6 +35,8 @@ function Router() {
       <Route path="/methodology" component={Methodology} />
       <Route path="/pricing" component={Pricing} />
       <Route path="/dashboard" component={Dashboard} />
+      <Route path="/new-canvas" component={NewCanvas} />
+      <Route path="/new-campaign" component={NewCampaign} />
       <Route path="/swot-analysis" component={SwotAnalysis} />
       <Route path="/competitor-analysis" component={CompetitorAnalysis} />
       <Route path="/persona-generator" component={PersonaGenerator} />

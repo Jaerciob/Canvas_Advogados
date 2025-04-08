@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg width="200" height="60" viewBox="0 0 200 60" xmlns="http://www.w3.org/2000/svg">
+  <!-- Fundo do logo -->
+  <rect x="0" y="0" width="200" height="60" rx="8" fill="#010D26" />
+  
+  <!-- Texto "Intents" -->
+  <text x="20" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#ffffff">
+    Intents
+  </text>
+  
+  <!-- Texto "Marketing" com destaque colorido -->
+  <text x="100" y="38" font-family="Arial, sans-serif" font-size="24" font-weight="bold" fill="#F2A007">
+    Marketing
+  </text>
+  
+  <!-- Detalhes decorativos -->
+  <path d="M10,48 L190,48" stroke="#0367A6" stroke-width="2" />
+  <circle cx="160" cy="15" r="4" fill="#F2A007" />
+  <circle cx="170" cy="15" r="4" fill="#0367A6" />
+</svg>
