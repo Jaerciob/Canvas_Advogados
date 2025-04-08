@@ -128,8 +128,36 @@ export default function Home() {
               
               <div className="bg-gradient-to-r from-[#f5f7fa] to-white rounded-xl shadow-lg overflow-hidden">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
-                  <div className="flex flex-col justify-center">
+                  <div className="flex items-center justify-center order-2 md:order-1">
+                    <div className="bg-white p-6 rounded-full shadow-lg h-64 w-64 flex items-center justify-center">
+                      <img 
+                        src="/src/assets/images/Imagem_IAM.png" 
+                        alt="IAM - Inteligência Artificial de Marketing" 
+                        className="rounded-full h-56 w-56 object-cover"
+                        onError={(e) => {
+                          console.error("Erro ao carregar imagem IAM");
+                          e.currentTarget.src = "https://placehold.co/400x400/0367A6/FFFFFF?text=IAM";
+                        }}
+                      />
+                    </div>
+                  </div>
+                  
+                  <div className="flex flex-col justify-center order-1 md:order-2">
                     <div className="bg-white p-6 rounded-lg shadow-md">
+                      <div className="flex items-center mb-4">
+                        <div className="w-10 h-10 rounded-full overflow-hidden mr-3 border-2 border-[#0367A6] flex-shrink-0 hidden md:block">
+                          <img 
+                            src="/src/assets/images/Imagem_IAM.png" 
+                            alt="IAM" 
+                            className="w-full h-full object-cover"
+                            onError={(e) => {
+                              e.currentTarget.src = "https://placehold.co/40x40/0367A6/FFFFFF?text=IAM";
+                            }}
+                          />
+                        </div>
+                        <h3 className="font-bold text-lg text-[#010D26]">IAM - <span className="text-[#0367A6]">Inteligência Artificial</span> de <span className="text-[#F2A007]">Marketing</span></h3>
+                      </div>
+                      
                       <p className="text-gray-700 italic border-l-4 border-[#0367A6] pl-4">
                         "Olá, meu nome é IAM (<span className="text-[#0367A6]">Inteligência Artificial</span> de <span className="text-[#F2A007]">Marketing</span>), eu sou uma Meta IA criada pela 
                         integração das principais Inteligências Artificiais, ferramentas, metodologias e bases de dados 
@@ -143,16 +171,6 @@ export default function Home() {
                           otimizando suas estratégias.
                         </p>
                       </div>
-                    </div>
-                  </div>
-                  
-                  <div className="flex items-center justify-center">
-                    <div className="bg-white p-6 rounded-full shadow-lg h-64 w-64 flex items-center justify-center">
-                      <img 
-                        src="/client/src/assets/images/Imagem_IAM.png" 
-                        alt="IAM - Inteligência Artificial de Marketing" 
-                        className="rounded-full h-56 w-56 object-cover bg-white"
-                      />
                     </div>
                   </div>
                 </div>
