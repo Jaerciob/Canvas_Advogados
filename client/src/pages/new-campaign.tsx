@@ -104,7 +104,7 @@ export default function NewCampaign() {
       // Redirecionar para a segunda etapa (Construção de Campanhas) 
       const plan = getSelectedPlan();
       if (plan) {
-        navigate("/new-canvas");
+        navigate("/campaigns");
       } else {
         navigate("/dashboard");
       }
