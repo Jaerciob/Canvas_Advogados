@@ -149,7 +149,7 @@ export default function Home() {
                   <div className="flex items-center justify-center">
                     <div className="bg-white p-6 rounded-full shadow-lg h-64 w-64 flex items-center justify-center">
                       <img 
-                        src="https://intents.com.br/wp-content/uploads/2025/03/IAM_Oficial.png" 
+                        src="/client/src/assets/images/Imagem_IAM.png" 
                         alt="IAM - Inteligência Artificial de Marketing" 
                         className="rounded-full h-56 w-56 object-cover bg-white"
                       />
