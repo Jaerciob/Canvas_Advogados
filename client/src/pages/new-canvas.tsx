@@ -22,6 +22,7 @@ export default function NewCanvas() {
   const [canvasName, setCanvasName] = useState("Meu Plano de Marketing");
   const [business, setBusinessName] = useState("");
   const [industry, setIndustry] = useState("");
+  const [planObjective, setPlanObjective] = useState("");
   const [isLoading, setIsLoading] = useState(false);
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -33,7 +34,8 @@ export default function NewCanvas() {
       // Criar o plano e redirecionar para o Canvas Exponencial (Planejamento)
       await createNewPlan(canvasName, {
         business,
-        industry
+        industry,
+        planObjective
       });
       navigate("/planning");
     } catch (error) {
@@ -94,6 +96,16 @@ export default function NewCanvas() {
                     value={industry}
                     onChange={(e) => setIndustry(e.target.value)}
                     placeholder="Ex: Tecnologia, Saúde, Educação"
+                  />
+                </div>
+                
+                <div className="space-y-2">
+                  <Label htmlFor="plan-objective">Objetivo do Plano <span className="text-xs text-gray-500">(opcional)</span></Label>
+                  <Input
+                    id="plan-objective"
+                    value={planObjective}
+                    onChange={(e) => setPlanObjective(e.target.value)}
+                    placeholder="Ex: Aumentar as vendas em 20% no próximo trimestre"
                   />
                 </div>
               </CardContent>

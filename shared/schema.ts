@@ -30,6 +30,7 @@ export const canvasSchema = z.object({
   content: z.string().optional(),
   differentiator: z.string().optional(),
   metrics: z.string().optional(),
+  planObjective: z.string().optional(),
   
   // Novos campos para o Canvas de Marketing Digital
   // Bloco Mercado

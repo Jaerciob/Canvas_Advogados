@@ -200,9 +200,9 @@ export default function Dashboard() {
                           </div>
                           
                           <div className="bg-neutral-50 p-3 rounded-md border border-neutral-200">
-                            <span className="text-xs text-neutral-500 block mb-1">Diferencial</span>
+                            <span className="text-xs text-neutral-500 block mb-1">Objetivo do Plano</span>
                             <span className="text-sm font-medium truncate block">
-                              {plan.canvas?.differentiator || "Não definido"}
+                              {plan.canvas?.planObjective || "Não definido"}
                             </span>
                           </div>
                         </div>

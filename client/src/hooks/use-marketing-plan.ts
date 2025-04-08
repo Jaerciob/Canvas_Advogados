@@ -58,7 +58,7 @@ export function useMarketingPlan() {
   // Create a new plan with default values
   const createNewPlan = useCallback(async (
     name: string = "Meu Plano de Marketing",
-    additionalInfo?: { business?: string; industry?: string }
+    additionalInfo?: { business?: string; industry?: string; planObjective?: string }
   ) => {
     await createPlanMutation.mutateAsync({
       name,
@@ -71,7 +71,8 @@ export function useMarketingPlan() {
         differentiator: "",
         metrics: "",
         business: additionalInfo?.business || "",
-        industry: additionalInfo?.industry || ""
+        industry: additionalInfo?.industry || "",
+        planObjective: additionalInfo?.planObjective || ""
       }
     });
   }, [createPlanMutation]);
