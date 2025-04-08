@@ -68,7 +68,8 @@ export default function Dashboard() {
   
   const handleContinuePlan = (planId: number) => {
     setActivePlan(planId);
-    navigate("/new-canvas");
+    // Navegar para o Canvas de Marketing Exponencial (etapa de planejamento)
+    navigate("/planning");
   };
   
   const getStepName = (step: number) => {
@@ -116,40 +117,13 @@ export default function Dashboard() {
               <h1 className="text-2xl font-bold text-neutral-800">Dashboard</h1>
               <p className="text-neutral-500">Gerencie seus planos de marketing digital</p>
             </div>
-            <Dialog open={isNewPlanDialogOpen} onOpenChange={setIsNewPlanDialogOpen}>
-              <DialogTrigger asChild>
-                <Button className="flex items-center gap-2">
-                  <PlusCircle className="h-4 w-4" />
-                  Novo Plano
-                </Button>
-              </DialogTrigger>
-              <DialogContent>
-                <DialogHeader>
-                  <DialogTitle>Criar novo plano de marketing</DialogTitle>
-                  <DialogDescription>
-                    Vamos criar um novo plano de marketing digital. Você poderá personalizá-lo nas próximas etapas.
-                  </DialogDescription>
-                </DialogHeader>
-                
-                <div className="py-4">
-                  <Input
-                    value={newPlanName}
-                    onChange={(e) => setNewPlanName(e.target.value)}
-                    placeholder="Nome do plano"
-                    className="w-full"
-                  />
-                </div>
-                
-                <DialogFooter>
-                  <Button variant="outline" onClick={() => setIsNewPlanDialogOpen(false)}>
-                    Cancelar
-                  </Button>
-                  <Button onClick={handleCreatePlan}>
-                    Criar Plano
-                  </Button>
-                </DialogFooter>
-              </DialogContent>
-            </Dialog>
+            <Button 
+              className="flex items-center gap-2"
+              onClick={() => navigate("/new-canvas")}
+            >
+              <PlusCircle className="h-4 w-4" />
+              Novo Plano
+            </Button>
           </div>
           
           {isPlansLoading ? (
