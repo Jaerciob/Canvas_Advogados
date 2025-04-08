@@ -72,16 +72,22 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
       </div>
       
       <div className="bg-white shadow-sm rounded-lg p-6 mb-6">
+        <blockquote className="border-l-4 border-[#F2A007] pl-4 italic text-gray-700 mb-4">
+          "Se você não planeja, está planejando falhar" - Benjamin Franklin
+        </blockquote>
+        
         <p className="text-neutral-600 mb-4">
-          O Canvas de Marketing Exponencial é uma ferramenta visual que ajuda você a planejar 
-          sua estratégia de marketing de forma estruturada e eficiente.
+          O Canvas de Marketing Digital é uma ferramenta visual que organiza de forma clara as análises, 
+          estratégias e ações de marketing. Ele ajuda a definir público, canais, conteúdos e métricas, 
+          proporcionando mais foco e alinhamento. Ao planejar com o Canvas, surgem insights, oportunidades 
+          e melhorias que aumentam a eficácia e os resultados das ações.
         </p>
         
         <div className="flex flex-col lg:flex-row gap-4 mb-6">
           <div className="flex-1">
-            <div className="bg-primary bg-opacity-10 rounded-md p-4 mb-4">
-              <h3 className="font-medium text-primary mb-2">Dica do especialista</h3>
-              <p className="text-sm text-neutral-600">
+            <div className="bg-[#F2A007] bg-opacity-10 border border-[#F2A007] rounded-md p-4 mb-4">
+              <h3 className="font-medium text-[#022859] mb-2">Dica do especialista</h3>
+              <p className="text-sm text-neutral-800">
                 Antes de começar a preencher o canvas, defina claramente seus objetivos de marketing. 
                 Isso ajudará a guiar todas as suas decisões estratégicas.
               </p>

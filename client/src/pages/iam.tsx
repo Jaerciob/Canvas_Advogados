@@ -36,7 +36,7 @@ export default function IAM() {
                   <img 
                     src={IamLogo} 
                     alt="IAM - Inteligência Artificial de Marketing" 
-                    className="h-64 w-64 object-contain bg-white"
+                    className="h-64 w-64 object-cover rounded-full"
                   />
                 </div>
               </div>

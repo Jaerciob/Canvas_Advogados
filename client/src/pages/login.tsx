@@ -10,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { Link } from 'wouter';
+import { FaGoogle, FaFacebook, FaTwitter } from 'react-icons/fa';
 
 const loginSchema = z.object({
   username: z.string().min(3, {
@@ -115,6 +116,30 @@ export default function Login() {
               </Button>
             </form>
           </Form>
+          
+          <div className="relative my-4">
+            <div className="absolute inset-0 flex items-center">
+              <span className="w-full border-t border-gray-300"></span>
+            </div>
+            <div className="relative flex justify-center text-xs uppercase">
+              <span className="bg-white px-2 text-gray-500">ou continue com</span>
+            </div>
+          </div>
+          
+          <div className="grid grid-cols-3 gap-2">
+            <Button variant="outline" type="button" className="flex items-center justify-center bg-white hover:bg-gray-50">
+              <FaGoogle className="h-4 w-4 text-red-500 mr-2" />
+              <span className="sr-only md:not-sr-only md:text-xs">Google</span>
+            </Button>
+            <Button variant="outline" type="button" className="flex items-center justify-center bg-white hover:bg-gray-50">
+              <FaFacebook className="h-4 w-4 text-blue-600 mr-2" />
+              <span className="sr-only md:not-sr-only md:text-xs">Facebook</span>
+            </Button>
+            <Button variant="outline" type="button" className="flex items-center justify-center bg-white hover:bg-gray-50">
+              <FaTwitter className="h-4 w-4 text-sky-500 mr-2" />
+              <span className="sr-only md:not-sr-only md:text-xs">Twitter</span>
+            </Button>
+          </div>
         </CardContent>
         <CardFooter className="flex flex-col space-y-2">
           <div className="text-center text-sm text-gray-500">
