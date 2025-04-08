@@ -82,11 +82,13 @@ export default function NewCampaign() {
       id: `campaign-${Date.now()}`,
       name,
       objective,
-      channelType,
+      channel: channelType, // Usando channel em vez de channelType para corresponder ao schema
+      type: "standard", // Tipo padrão
+      audience: "Todos", // Público padrão
       description,
       startDate: startDate.toISOString(),
       endDate: endDate.toISOString(),
-      budget: parseFloat(budget) || 0,
+      budget: budget || "0", // Converte para string conforme esperado pelo esquema
       status: "draft",
       metrics: []
     };

@@ -67,7 +67,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
     <div className="mb-8">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-xl font-bold text-neutral-800">
-          1. Planejamento com Canvas de Marketing Exponencial
+          1. Planejamento com Canvas de Marketing Exponencial - {marketingPlan?.name || "Novo Canvas"}
         </h2>
       </div>
       
