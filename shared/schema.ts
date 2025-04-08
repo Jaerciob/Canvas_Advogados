@@ -81,6 +81,11 @@ export const campaignSchema = z.object({
   endDate: z.string().optional(),
   keyMessages: z.array(z.string()).optional(),
   assets: z.array(z.string()).optional(),
+  status: z.string().optional(),
+  description: z.string().optional(),
+  metrics: z.array(z.any()).optional(),
+  channels: z.array(z.string()).optional(),
+  kpis: z.string().optional()
 });
 
 // Implementation Schema Structure

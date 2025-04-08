@@ -62,9 +62,8 @@ export default function Dashboard() {
   const [newPlanName, setNewPlanName] = useState("Meu Plano de Marketing");
   
   const handleCreatePlan = async () => {
-    await createNewPlan(newPlanName);
     setIsNewPlanDialogOpen(false);
-    navigate("/");
+    navigate("/new-canvas");
   };
   
   const handleContinuePlan = (planId: number) => {

@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 // Importando as novas imagens
 import IntentsLogo from "@/assets/images/Logo_intents_marketing.png";
+import IAMImage from "@/assets/images/Imagem_IAM.png";
 
 export default function Header() {
   const [location, navigate] = useLocation();
@@ -66,6 +67,7 @@ export default function Header() {
               <Link href="/">
                 <div className="flex items-center">
                   <img src={IntentsLogo} alt="Intents Marketing" className="h-12 mr-2" />
+                  <img src={IAMImage} alt="IAM - Inteligência Artificial de Marketing" className="h-8 w-8 rounded-full object-cover" />
                 </div>
               </Link>
             </div>
