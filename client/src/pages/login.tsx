@@ -10,7 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { Link } from 'wouter';
-import { FaGoogle, FaFacebook, FaTwitter } from 'react-icons/fa';
+import { FaGoogle } from 'react-icons/fa';
 
 const loginSchema = z.object({
   username: z.string().min(3, {
@@ -131,18 +131,10 @@ export default function Login() {
             </div>
           </div>
           
-          <div className="grid grid-cols-3 gap-2">
-            <Button variant="outline" type="button" className="flex items-center justify-center bg-white hover:bg-gray-50">
+          <div className="flex justify-center">
+            <Button variant="outline" type="button" className="flex items-center justify-center bg-white hover:bg-gray-50 w-full">
               <FaGoogle className="h-4 w-4 text-red-500 mr-2" />
-              <span className="sr-only md:not-sr-only md:text-xs">Google</span>
-            </Button>
-            <Button variant="outline" type="button" className="flex items-center justify-center bg-white hover:bg-gray-50">
-              <FaFacebook className="h-4 w-4 text-blue-600 mr-2" />
-              <span className="sr-only md:not-sr-only md:text-xs">Facebook</span>
-            </Button>
-            <Button variant="outline" type="button" className="flex items-center justify-center bg-white hover:bg-gray-50">
-              <FaTwitter className="h-4 w-4 text-sky-500 mr-2" />
-              <span className="sr-only md:not-sr-only md:text-xs">Twitter</span>
+              <span>Entrar com Google</span>
             </Button>
           </div>
         </CardContent>

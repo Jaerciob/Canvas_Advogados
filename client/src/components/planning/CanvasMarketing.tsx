@@ -65,7 +65,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   
   // Lista de canais disponíveis
   const [availableChannels, setAvailableChannels] = useState<string[]>([
-    "Instagram", 
     "Facebook", 
     "LinkedIn", 
     "YouTube", 
@@ -578,22 +577,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <div className="block-subtitle">Defina Onde Quer Chegar</div>
               </div>
               <div className="flex flex-col items-end">
-                <div className="flex items-center mb-2">
-                  <Checkbox 
-                    id="objectivesCompleted"
-                    checked={localCanvas.objectivesBlockCompleted || false}
-                    onCheckedChange={(checked) => {
-                      setLocalCanvas(prev => ({
-                        ...prev,
-                        objectivesBlockCompleted: checked === true
-                      }));
-                    }}
-                    className="mr-2 h-5 w-5 border-gray-400"
-                  />
-                  <Label htmlFor="objectivesCompleted" className="text-sm font-medium">
-                    Bloco concluído
-                  </Label>
-                </div>
                 {/* Barra de progresso do bloco de Objetivos */}
                 <div className="w-40 mt-1">
                   <div className="flex items-center justify-between text-xs mb-1">
@@ -837,22 +820,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <div className="block-subtitle">Defina Como Chegar</div>
               </div>
               <div className="flex flex-col items-end">
-                <div className="flex items-center mb-2">
-                  <Checkbox 
-                    id="strategyCompleted"
-                    checked={localCanvas.strategyBlockCompleted || false}
-                    onCheckedChange={(checked) => {
-                      setLocalCanvas(prev => ({
-                        ...prev,
-                        strategyBlockCompleted: checked === true
-                      }));
-                    }}
-                    className="mr-2 h-5 w-5 border-gray-400"
-                  />
-                  <Label htmlFor="strategyCompleted" className="text-sm font-medium">
-                    Bloco concluído
-                  </Label>
-                </div>
                 {/* Barra de progresso do bloco de Estratégia */}
                 <div className="w-40 mt-1">
                   <div className="flex items-center justify-between text-xs mb-1">
@@ -1295,36 +1262,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           
           {/* Container para os canais */}
           <div className="channel-strategy-container">
-            {/* Instagram */}
-            <div className="channel-strategy-card">
-              <div className="channel-header">
-                <div className="channel-icon instagram-icon">
-                  <FontAwesomeIcon icon={faInstagram} />
-                </div>
-                <h4>Instagram</h4>
-              </div>
-              
-              <div className="mb-4">
-                <Label className="mb-2">Objetivo no Instagram:</Label>
-                <Textarea
-                  value={localCanvas.instagramObjective || ""}
-                  onChange={(e) => handleTextChange("instagramObjective", e.target.value)}
-                  placeholder="Ex: Aumentar o engajamento da audiência e criar comunidade ao redor da marca"
-                  className="mt-1"
-                />
-              </div>
-              
-              <div>
-                <Label className="mb-2">Estratégia no Instagram:</Label>
-                <Textarea
-                  value={localCanvas.instagramStrategy || ""}
-                  onChange={(e) => handleTextChange("instagramStrategy", e.target.value)}
-                  placeholder="Ex: Publicar conteúdo educativo 2x por semana, histórias diárias dos bastidores, 1 live mensal com especialistas"
-                  className="mt-1"
-                  rows={4}
-                />
-              </div>
-            </div>
+
           </div>
         </div>
       </div>
