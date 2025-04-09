@@ -8,7 +8,7 @@ export default function Footer() {
           <div className="mb-6 md:mb-0">
             <Link href="/">
               <div className="flex items-center">
-                <img src="/client/src/assets/images/Logo_intents_marketing.png" alt="Intents Marketing" className="h-16 mb-2" />
+                <img src="/images/Logo_intents_marketing.png" alt="Intents Marketing" className="h-16 mb-2" />
               </div>
             </Link>
             <p className="text-sm text-gray-300 mt-2">Sua plataforma completa de estratégia de marketing digital potencializada por IA</p>
