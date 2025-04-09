@@ -68,6 +68,11 @@ export const canvasSchema = z.object({
   brandTone: z.string().optional(),
   brandPurpose: z.string().optional(),
   
+  // Arquétipos da Marca
+  primaryArchetype: z.string().optional(),
+  secondaryArchetype: z.string().optional(),
+  archetypeDescription: z.string().optional(),
+  
   // Bloco Estratégia de Canais
   instagramObjective: z.string().optional(),
   instagramStrategy: z.string().optional(),

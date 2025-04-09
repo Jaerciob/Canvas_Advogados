@@ -11,7 +11,8 @@ import {
   TrendingUp,
   Trophy,
   LayoutGrid,
-  LayoutList
+  LayoutList,
+  ChevronRight
 } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
@@ -59,6 +60,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [positioningCompleted, setPositioningCompleted] = useState<boolean>(false);
   const [messagesCompleted, setMessagesCompleted] = useState<boolean>(false);
   const [brandVoiceCompleted, setBrandVoiceCompleted] = useState<boolean>(false);
+  const [archetypesCompleted, setArchetypesCompleted] = useState<boolean>(false);
   const [channelsCompleted, setChannelsCompleted] = useState<boolean>(false);
   
   // Lista de canais disponíveis
@@ -162,7 +164,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   
   const getStrategyBlockProgress = () => {
     let completedItems = 0;
-    let totalItems = 5; // Posicionamento, Mensagens, Canais, Conteúdo, Diferencial
+    let totalItems = 6; // Posicionamento, Mensagens, Canais, Conteúdo, Diferencial, Arquétipos
     
     if (localCanvas.positioning && localCanvas.positioning.trim() !== '') completedItems++;
     if ((localCanvas.mainMessage && localCanvas.mainMessage.trim() !== '') || 
@@ -170,6 +172,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
     if (localCanvas.channels && localCanvas.channels.length > 0) completedItems++;
     if (localCanvas.content && localCanvas.content.trim() !== '') completedItems++;
     if (localCanvas.differentiator && localCanvas.differentiator.trim() !== '') completedItems++;
+    if (localCanvas.primaryArchetype) completedItems++;
     
     return Math.round((completedItems / totalItems) * 100);
   };
@@ -185,7 +188,34 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   return (
     <div className="canvas-marketing-wrapper" ref={canvasRef}>
       <div className="canvas-actions mb-6 flex flex-col space-y-4 sm:space-y-0 sm:flex-row sm:justify-between sm:items-center">
-        <h2 className="text-2xl font-bold text-primary">Canvas de Marketing Exponencial</h2>
+        <div>
+          <h2 className="text-2xl font-bold text-primary">Canvas de Marketing Exponencial</h2>
+          
+          {/* Passos da Metodologia */}
+          <div className="mt-2 flex items-center text-sm">
+            <div className="step-indicator flex">
+              <div className="step active flex items-center">
+                <span className="step-number bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-1">1</span>
+                <span className="step-name font-medium">Planeje</span>
+              </div>
+              <div className="separator mx-2 border-t-2 w-8 border-gray-300"></div>
+              <div className="step flex items-center">
+                <span className="step-number bg-gray-300 text-gray-700 rounded-full w-6 h-6 flex items-center justify-center text-xs mr-1">2</span>
+                <span className="step-name text-gray-600">Campanhas</span>
+              </div>
+              <div className="separator mx-2 border-t-2 w-8 border-gray-300"></div>
+              <div className="step flex items-center">
+                <span className="step-number bg-gray-300 text-gray-700 rounded-full w-6 h-6 flex items-center justify-center text-xs mr-1">3</span>
+                <span className="step-name text-gray-600">Implemente</span>
+              </div>
+              <div className="separator mx-2 border-t-2 w-8 border-gray-300"></div>
+              <div className="step flex items-center">
+                <span className="step-number bg-gray-300 text-gray-700 rounded-full w-6 h-6 flex items-center justify-center text-xs mr-1">4</span>
+                <span className="step-name text-gray-600">Avalie</span>
+              </div>
+            </div>
+          </div>
+        </div>
         
         <div className="flex flex-wrap gap-2">
           {/* Alternância de visualização */}
@@ -255,22 +285,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <div className="block-subtitle">Entenda o Mercado</div>
               </div>
               <div className="flex flex-col items-end">
-                <div className="flex items-center mb-2">
-                  <Checkbox 
-                    id="marketCompleted"
-                    checked={localCanvas.marketBlockCompleted || false}
-                    onCheckedChange={(checked) => {
-                      setLocalCanvas(prev => ({
-                        ...prev,
-                        marketBlockCompleted: checked === true
-                      }));
-                    }}
-                    className="mr-2 h-5 w-5 border-gray-400"
-                  />
-                  <Label htmlFor="marketCompleted" className="text-sm font-medium">
-                    Bloco concluído
-                  </Label>
-                </div>
+
                 {/* Barra de progresso do bloco de Mercado */}
                 <div className="w-40 mt-1">
                   <div className="flex items-center justify-between text-xs mb-1">
@@ -301,7 +316,28 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <div className="flex-1">
                   <Label>Análise SWOT (Forças, Fraquezas, Oportunidades e Ameaças)</Label>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center">
+                    <Checkbox 
+                      id="swotCompleted"
+                      checked={swotCompleted}
+                      onCheckedChange={(checked) => {
+                        setSwotCompleted(checked === true);
+                        // Atualiza o progresso geral
+                        if (checked) {
+                          toast({
+                            title: "SWOT concluído",
+                            description: "Este bloco foi marcado como concluído."
+                          });
+                        }
+                      }}
+                      className="mr-2 h-4 w-4 border-gray-400"
+                    />
+                    <Label htmlFor="swotCompleted" className="text-xs font-medium">
+                      Concluído
+                    </Label>
+                  </div>
+                  
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -367,7 +403,28 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <div className="flex-1">
                   <Label>Competidores e Diferenciais</Label>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center">
+                    <Checkbox 
+                      id="competitorsCompleted"
+                      checked={competitorsCompleted}
+                      onCheckedChange={(checked) => {
+                        setCompetitorsCompleted(checked === true);
+                        // Atualiza o progresso geral
+                        if (checked) {
+                          toast({
+                            title: "Análise de competidores concluída",
+                            description: "Este bloco foi marcado como concluído."
+                          });
+                        }
+                      }}
+                      className="mr-2 h-4 w-4 border-gray-400"
+                    />
+                    <Label htmlFor="competitorsCompleted" className="text-xs font-medium">
+                      Concluído
+                    </Label>
+                  </div>
+                  
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -417,7 +474,28 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <div className="flex-1">
                   <Label>Persona</Label>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center">
+                    <Checkbox 
+                      id="personaCompleted"
+                      checked={personaCompleted}
+                      onCheckedChange={(checked) => {
+                        setPersonaCompleted(checked === true);
+                        // Atualiza o progresso geral
+                        if (checked) {
+                          toast({
+                            title: "Persona concluída",
+                            description: "Este bloco foi marcado como concluído."
+                          });
+                        }
+                      }}
+                      className="mr-2 h-4 w-4 border-gray-400"
+                    />
+                    <Label htmlFor="personaCompleted" className="text-xs font-medium">
+                      Concluído
+                    </Label>
+                  </div>
+                  
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -543,6 +621,26 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
                   <Label>Objetivo Principal do Plano</Label>
+                </div>
+                <div className="flex items-center">
+                  <Checkbox 
+                    id="planObjectiveCompleted"
+                    checked={planObjectiveCompleted}
+                    onCheckedChange={(checked) => {
+                      setPlanObjectiveCompleted(checked === true);
+                      // Atualiza o progresso geral
+                      if (checked) {
+                        toast({
+                          title: "Objetivo do plano concluído",
+                          description: "Este bloco foi marcado como concluído."
+                        });
+                      }
+                    }}
+                    className="mr-2 h-4 w-4 border-gray-400"
+                  />
+                  <Label htmlFor="planObjectiveCompleted" className="text-xs font-medium">
+                    Concluído
+                  </Label>
                 </div>
               </div>
               <Textarea
@@ -987,16 +1085,37 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               </div>
             </div>
 
-            {/* Canais */}
+            {/* Arquétipos da Marca */}
             <div className="card">
               <div className="card-header">
-                <h4>Canais</h4>
+                <span className="icon-archetype">🎭</span>
+                <h4>Arquétipos da Marca</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Estratégias de Canais</Label>
+                  <Label>Personalidade simbólica da marca</Label>
                 </div>
-                <div className="flex gap-2">
+                <div className="flex items-center gap-2">
+                  <div className="flex items-center">
+                    <Checkbox 
+                      id="archetypesCompleted"
+                      checked={archetypesCompleted}
+                      onCheckedChange={(checked) => {
+                        setArchetypesCompleted(checked === true);
+                        // Atualiza o progresso geral
+                        if (checked) {
+                          toast({
+                            title: "Arquétipos da marca concluídos",
+                            description: "Este bloco foi marcado como concluído."
+                          });
+                        }
+                      }}
+                      className="mr-2 h-4 w-4 border-gray-400"
+                    />
+                    <Label htmlFor="archetypesCompleted" className="text-xs font-medium">
+                      Concluído
+                    </Label>
+                  </div>
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -1020,71 +1139,68 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 </div>
               </div>
               <div className="mb-4">
-                <Label className="mb-2">Selecione os canais de marketing:</Label>
-                <div className="grid grid-cols-2 gap-2">
-                  {availableChannels.map((channel) => (
-                    <div key={channel} className="flex items-center space-x-2">
-                      <Checkbox
-                        id={`channel-${channel.toLowerCase()}`}
-                        checked={selectedChannels.includes(channel)}
-                        onCheckedChange={() => handleToggleChannel(channel)}
-                      />
-                      <Label
-                        htmlFor={`channel-${channel.toLowerCase()}`}
-                        className="text-sm cursor-pointer"
-                      >
-                        {channel}
-                      </Label>
-                    </div>
-                  ))}
+                <Label className="mb-2">Ao incorporar um arquétipo, a marca se posiciona de maneira mais clara e conecta-se emocionalmente com as pessoas:</Label>
+                
+                <div className="mt-4">
+                  <Label>Arquétipo Principal:</Label>
+                  <Select
+                    value={localCanvas.primaryArchetype || ""}
+                    onValueChange={(value) => handleTextChange("primaryArchetype", value)}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Selecione o arquétipo principal" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="inocente">1. O Inocente – Quer ser feliz e fazer o bem (Ex: Dove, Coca-Cola)</SelectItem>
+                      <SelectItem value="explorador">2. O Explorador – Busca liberdade e descoberta (Ex: Jeep, The North Face)</SelectItem>
+                      <SelectItem value="sabio">3. O Sábio – Valoriza o conhecimento e a verdade (Ex: Google, BBC)</SelectItem>
+                      <SelectItem value="heroi">4. O Herói – Supera desafios e inspira (Ex: Nike, Adidas)</SelectItem>
+                      <SelectItem value="rebelde">5. O Fora da Lei (Rebelde) – Rompe com o sistema (Ex: Harley-Davidson)</SelectItem>
+                      <SelectItem value="mago">6. O Mago – Transforma a realidade, encanta (Ex: Disney, Apple)</SelectItem>
+                      <SelectItem value="comum">7. O Cara Comum – Acolhedor, acessível (Ex: IKEA, Havaianas)</SelectItem>
+                      <SelectItem value="amante">8. O Amante – Valoriza a paixão e beleza (Ex: Chanel)</SelectItem>
+                      <SelectItem value="bobo">9. O Bobo (Divertido) – Alegre, irreverente (Ex: Skol, M&Ms)</SelectItem>
+                      <SelectItem value="prestativo">10. O Prestativo (Cuidador) – Cuida, protege (Ex: Natura, Johnson & Johnson)</SelectItem>
+                      <SelectItem value="criador">11. O Criador – Valoriza originalidade (Ex: Lego, Adobe)</SelectItem>
+                      <SelectItem value="governante">12. O Governante – Controla, lidera (Ex: Mercedes-Benz, Rolex)</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
                 
                 <div className="mt-4">
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setShowChannelDropdown(!showChannelDropdown)}
-                    className="flex items-center gap-2"
+                  <Label>Arquétipo Secundário (opcional):</Label>
+                  <Select
+                    value={localCanvas.secondaryArchetype || ""}
+                    onValueChange={(value) => handleTextChange("secondaryArchetype", value)}
                   >
-                    <PlusCircle className="h-4 w-4" />
-                    Adicionar Canal Personalizado
-                  </Button>
-                  
-                  {showChannelDropdown && (
-                    <div className="mt-2 p-4 border rounded-md">
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          className="flex h-9 w-full rounded-md border border-input bg-transparent px-3 py-1 text-sm shadow-sm transition-colors file:border-0 file:bg-transparent file:text-sm file:font-medium placeholder:text-muted-foreground focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
-                          placeholder="Nome do canal"
-                          id="customChannelName"
-                        />
-                        <Button
-                          type="button"
-                          size="sm"
-                          onClick={() => {
-                            const input = document.getElementById('customChannelName') as HTMLInputElement;
-                            if (input && input.value.trim()) {
-                              handleCustomChannelAdd(input.value.trim());
-                              input.value = '';
-                            }
-                          }}
-                        >
-                          Adicionar
-                        </Button>
-                      </div>
-                    </div>
-                  )}
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Selecione o arquétipo secundário" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="">Nenhum</SelectItem>
+                      <SelectItem value="inocente">1. O Inocente – Quer ser feliz e fazer o bem (Ex: Dove, Coca-Cola)</SelectItem>
+                      <SelectItem value="explorador">2. O Explorador – Busca liberdade e descoberta (Ex: Jeep, The North Face)</SelectItem>
+                      <SelectItem value="sabio">3. O Sábio – Valoriza o conhecimento e a verdade (Ex: Google, BBC)</SelectItem>
+                      <SelectItem value="heroi">4. O Herói – Supera desafios e inspira (Ex: Nike, Adidas)</SelectItem>
+                      <SelectItem value="rebelde">5. O Fora da Lei (Rebelde) – Rompe com o sistema (Ex: Harley-Davidson)</SelectItem>
+                      <SelectItem value="mago">6. O Mago – Transforma a realidade, encanta (Ex: Disney, Apple)</SelectItem>
+                      <SelectItem value="comum">7. O Cara Comum – Acolhedor, acessível (Ex: IKEA, Havaianas)</SelectItem>
+                      <SelectItem value="amante">8. O Amante – Valoriza a paixão e beleza (Ex: Chanel)</SelectItem>
+                      <SelectItem value="bobo">9. O Bobo (Divertido) – Alegre, irreverente (Ex: Skol, M&Ms)</SelectItem>
+                      <SelectItem value="prestativo">10. O Prestativo (Cuidador) – Cuida, protege (Ex: Natura, Johnson & Johnson)</SelectItem>
+                      <SelectItem value="criador">11. O Criador – Valoriza originalidade (Ex: Lego, Adobe)</SelectItem>
+                      <SelectItem value="governante">12. O Governante – Controla, lidera (Ex: Mercedes-Benz, Rolex)</SelectItem>
+                    </SelectContent>
+                  </Select>
                 </div>
               </div>
               
               <div className="mt-4">
-                <Label>Estratégia de Conteúdo:</Label>
+                <Label>Descrição do Arquétipo e como ele se aplica à sua marca:</Label>
                 <Textarea
-                  value={localCanvas.content || ""}
-                  onChange={(e) => handleTextChange("content", e.target.value)}
-                  placeholder="Descreva sua estratégia de conteúdo para cada canal..."
+                  value={localCanvas.archetypeDescription || ""}
+                  onChange={(e) => handleTextChange("archetypeDescription", e.target.value)}
+                  placeholder="Descreva como o arquétipo escolhido se alinha aos valores e à personalidade da sua marca..."
                   className="mt-1 min-h-[100px]"
                 />
               </div>
