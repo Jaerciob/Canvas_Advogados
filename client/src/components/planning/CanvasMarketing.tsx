@@ -316,26 +316,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Análise SWOT (Forças, Fraquezas, Oportunidades e Ameaças)</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center">
-                    <Checkbox 
-                      id="swotCompleted"
-                      checked={swotCompleted}
-                      onCheckedChange={(checked) => {
-                        setSwotCompleted(checked === true);
-                        // Atualiza o progresso geral
-                        if (checked) {
-                          toast({
-                            title: "SWOT concluído",
-                            description: "Este bloco foi marcado como concluído."
-                          });
-                        }
-                      }}
-                      className="mr-2 h-4 w-4 border-gray-400"
-                    />
-                    <Label htmlFor="swotCompleted" className="text-xs font-medium">
-                      Concluído
-                    </Label>
-                  </div>
                   
                   <Button 
                     type="button" 
@@ -403,26 +383,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Competidores e Diferenciais</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center">
-                    <Checkbox 
-                      id="competitorsCompleted"
-                      checked={competitorsCompleted}
-                      onCheckedChange={(checked) => {
-                        setCompetitorsCompleted(checked === true);
-                        // Atualiza o progresso geral
-                        if (checked) {
-                          toast({
-                            title: "Análise de competidores concluída",
-                            description: "Este bloco foi marcado como concluído."
-                          });
-                        }
-                      }}
-                      className="mr-2 h-4 w-4 border-gray-400"
-                    />
-                    <Label htmlFor="competitorsCompleted" className="text-xs font-medium">
-                      Concluído
-                    </Label>
-                  </div>
                   
                   <Button 
                     type="button" 
@@ -474,26 +434,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Persona</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center">
-                    <Checkbox 
-                      id="personaCompleted"
-                      checked={personaCompleted}
-                      onCheckedChange={(checked) => {
-                        setPersonaCompleted(checked === true);
-                        // Atualiza o progresso geral
-                        if (checked) {
-                          toast({
-                            title: "Persona concluída",
-                            description: "Este bloco foi marcado como concluído."
-                          });
-                        }
-                      }}
-                      className="mr-2 h-4 w-4 border-gray-400"
-                    />
-                    <Label htmlFor="personaCompleted" className="text-xs font-medium">
-                      Concluído
-                    </Label>
-                  </div>
                   
                   <Button 
                     type="button" 
@@ -604,26 +544,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
                   <Label>Objetivo Principal do Plano</Label>
-                </div>
-                <div className="flex items-center">
-                  <Checkbox 
-                    id="planObjectiveCompleted"
-                    checked={planObjectiveCompleted}
-                    onCheckedChange={(checked) => {
-                      setPlanObjectiveCompleted(checked === true);
-                      // Atualiza o progresso geral
-                      if (checked) {
-                        toast({
-                          title: "Objetivo do plano concluído",
-                          description: "Este bloco foi marcado como concluído."
-                        });
-                      }
-                    }}
-                    className="mr-2 h-4 w-4 border-gray-400"
-                  />
-                  <Label htmlFor="planObjectiveCompleted" className="text-xs font-medium">
-                    Concluído
-                  </Label>
                 </div>
               </div>
               <Textarea
@@ -1063,26 +983,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Personalidade simbólica da marca</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center">
-                    <Checkbox 
-                      id="archetypesCompleted"
-                      checked={archetypesCompleted}
-                      onCheckedChange={(checked) => {
-                        setArchetypesCompleted(checked === true);
-                        // Atualiza o progresso geral
-                        if (checked) {
-                          toast({
-                            title: "Arquétipos da marca concluídos",
-                            description: "Este bloco foi marcado como concluído."
-                          });
-                        }
-                      }}
-                      className="mr-2 h-4 w-4 border-gray-400"
-                    />
-                    <Label htmlFor="archetypesCompleted" className="text-xs font-medium">
-                      Concluído
-                    </Label>
-                  </div>
                   <Button 
                     type="button" 
                     variant="outline" 
