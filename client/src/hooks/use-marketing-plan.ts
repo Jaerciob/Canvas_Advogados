@@ -72,7 +72,11 @@ export function useMarketingPlan() {
         metrics: "",
         business: additionalInfo?.business || "",
         industry: additionalInfo?.industry || "",
-        planObjective: additionalInfo?.planObjective || ""
+        planObjective: additionalInfo?.planObjective || "",
+        // Novos campos de arquétipos
+        primaryArchetype: "inocente",
+        secondaryArchetype: "nenhum",
+        archetypeDescription: ""
       }
     });
   }, [createPlanMutation]);
