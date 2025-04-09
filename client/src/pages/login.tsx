@@ -51,8 +51,8 @@ export default function Login() {
         description: 'Redirecionando para o dashboard...',
       });
       
-      // Redirecionar para a página inicial após o login bem-sucedido
-      navigate('/');
+      // Redirecionar para o dashboard após o login bem-sucedido
+      navigate('/dashboard');
     } catch (error) {
       toast({
         title: 'Erro ao fazer login',
@@ -65,7 +65,12 @@ export default function Login() {
   }
 
   return (
-    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100">
+    <div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100">
+      <div className="mb-6">
+        <Link to="/">
+          <img src="/images/Logo_intents_marketing.png" alt="Intents Marketing" className="h-16 cursor-pointer" />
+        </Link>
+      </div>
       <Card className="w-[350px] mx-4">
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl text-center">Login</CardTitle>

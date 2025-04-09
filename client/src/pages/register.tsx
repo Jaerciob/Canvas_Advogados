@@ -55,13 +55,27 @@ export default function Register() {
         throw new Error(errorData.message || 'Falha ao registrar');
       }
       
-      toast({
-        title: 'Conta criada com sucesso!',
-        description: 'Você pode fazer login agora.',
+      // Tentativa de login automático após o registro
+      const loginResponse = await apiRequest('POST', '/api/auth/login', {
+        username: data.username,
+        password: data.password
       });
       
-      // Redirecionar para a página de login após o registro bem-sucedido
-      navigate('/login');
+      if (loginResponse.ok) {
+        toast({
+          title: 'Conta criada com sucesso!',
+          description: 'Redirecionando para o dashboard...',
+        });
+        // Redirecionar diretamente para o dashboard se o login automático funcionar
+        navigate('/dashboard');
+      } else {
+        toast({
+          title: 'Conta criada com sucesso!',
+          description: 'Você pode fazer login agora.',
+        });
+        // Redirecionar para a página de login se o login automático falhar
+        navigate('/login');
+      }
     } catch (error) {
       toast({
         title: 'Erro ao registrar',
@@ -74,7 +88,12 @@ export default function Register() {
   }
 
   return (
-    <div className="h-screen flex items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100">
+    <div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100">
+      <div className="mb-6">
+        <Link to="/">
+          <img src="/images/Logo_intents_marketing.png" alt="Intents Marketing" className="h-16 cursor-pointer" />
+        </Link>
+      </div>
       <Card className="w-[350px] mx-4">
         <CardHeader className="space-y-1">
           <CardTitle className="text-2xl text-center">Criar Conta</CardTitle>

@@ -113,6 +113,51 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
     }
   };
 
+  // Funções para calcular o progresso de cada bloco
+  const getMarketBlockProgress = () => {
+    let completedItems = 0;
+    let totalItems = 6; // SWOT (4), Competidores, Personas
+    
+    if (localCanvas.strengths && localCanvas.strengths.trim() !== '') completedItems++;
+    if (localCanvas.weaknesses && localCanvas.weaknesses.trim() !== '') completedItems++;
+    if (localCanvas.opportunities && localCanvas.opportunities.trim() !== '') completedItems++;
+    if (localCanvas.threats && localCanvas.threats.trim() !== '') completedItems++;
+    if (localCanvas.mainCompetitors && localCanvas.mainCompetitors.trim() !== '') completedItems++;
+    if (localCanvas.personaName && localCanvas.personaName.trim() !== '') completedItems++;
+    
+    return Math.round((completedItems / totalItems) * 100);
+  };
+  
+  const getObjectivesBlockProgress = () => {
+    let completedItems = 0;
+    let totalItems = 4; // Objetivos do Plano, Objetivos Principais, Metas de Funil, KPIs
+    
+    if (localCanvas.planObjective && localCanvas.planObjective.trim() !== '') completedItems++;
+    if (localCanvas.objectives && localCanvas.objectives.trim() !== '') completedItems++;
+    if ((localCanvas.awarenessGoals && localCanvas.awarenessGoals.trim() !== '') || 
+        (localCanvas.considerationGoals && localCanvas.considerationGoals.trim() !== '') || 
+        (localCanvas.purchaseGoals && localCanvas.purchaseGoals.trim() !== '')) completedItems++;
+    if ((localCanvas.acquisitionKPIs && localCanvas.acquisitionKPIs.trim() !== '') || 
+        (localCanvas.engagementKPIs && localCanvas.engagementKPIs.trim() !== '') || 
+        (localCanvas.metrics && localCanvas.metrics.trim() !== '')) completedItems++;
+    
+    return Math.round((completedItems / totalItems) * 100);
+  };
+  
+  const getStrategyBlockProgress = () => {
+    let completedItems = 0;
+    let totalItems = 5; // Posicionamento, Mensagens, Canais, Conteúdo, Diferencial
+    
+    if (localCanvas.positioning && localCanvas.positioning.trim() !== '') completedItems++;
+    if ((localCanvas.mainMessage && localCanvas.mainMessage.trim() !== '') || 
+        (localCanvas.secondaryMessages && localCanvas.secondaryMessages.trim() !== '')) completedItems++;
+    if (localCanvas.channels && localCanvas.channels.length > 0) completedItems++;
+    if (localCanvas.content && localCanvas.content.trim() !== '') completedItems++;
+    if (localCanvas.differentiator && localCanvas.differentiator.trim() !== '') completedItems++;
+    
+    return Math.round((completedItems / totalItems) * 100);
+  };
+
   const handleSaveCanvas = () => {
     onSave(localCanvas);
     toast({
@@ -169,21 +214,36 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <h3>Mercado</h3>
                 <div className="block-subtitle">Entenda o Mercado</div>
               </div>
-              <div className="flex items-center">
-                <Checkbox 
-                  id="marketCompleted"
-                  checked={localCanvas.marketBlockCompleted || false}
-                  onCheckedChange={(checked) => {
-                    setLocalCanvas(prev => ({
-                      ...prev,
-                      marketBlockCompleted: checked === true
-                    }));
-                  }}
-                  className="mr-2 h-5 w-5 border-gray-400"
-                />
-                <Label htmlFor="marketCompleted" className="text-sm font-medium">
-                  Bloco concluído
-                </Label>
+              <div className="flex flex-col items-end">
+                <div className="flex items-center mb-2">
+                  <Checkbox 
+                    id="marketCompleted"
+                    checked={localCanvas.marketBlockCompleted || false}
+                    onCheckedChange={(checked) => {
+                      setLocalCanvas(prev => ({
+                        ...prev,
+                        marketBlockCompleted: checked === true
+                      }));
+                    }}
+                    className="mr-2 h-5 w-5 border-gray-400"
+                  />
+                  <Label htmlFor="marketCompleted" className="text-sm font-medium">
+                    Bloco concluído
+                  </Label>
+                </div>
+                {/* Barra de progresso do bloco de Mercado */}
+                <div className="w-40 mt-1">
+                  <div className="flex items-center justify-between text-xs mb-1">
+                    <span>Progresso</span>
+                    <span>{getMarketBlockProgress()}%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div 
+                      className="bg-blue-500 h-2 rounded-full" 
+                      style={{ width: `${getMarketBlockProgress()}%` }}
+                    ></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -399,21 +459,36 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <h3>Objetivos</h3>
                 <div className="block-subtitle">Defina Onde Quer Chegar</div>
               </div>
-              <div className="flex items-center">
-                <Checkbox 
-                  id="objectivesCompleted"
-                  checked={localCanvas.objectivesBlockCompleted || false}
-                  onCheckedChange={(checked) => {
-                    setLocalCanvas(prev => ({
-                      ...prev,
-                      objectivesBlockCompleted: checked === true
-                    }));
-                  }}
-                  className="mr-2 h-5 w-5 border-gray-400"
-                />
-                <Label htmlFor="objectivesCompleted" className="text-sm font-medium">
-                  Bloco concluído
-                </Label>
+              <div className="flex flex-col items-end">
+                <div className="flex items-center mb-2">
+                  <Checkbox 
+                    id="objectivesCompleted"
+                    checked={localCanvas.objectivesBlockCompleted || false}
+                    onCheckedChange={(checked) => {
+                      setLocalCanvas(prev => ({
+                        ...prev,
+                        objectivesBlockCompleted: checked === true
+                      }));
+                    }}
+                    className="mr-2 h-5 w-5 border-gray-400"
+                  />
+                  <Label htmlFor="objectivesCompleted" className="text-sm font-medium">
+                    Bloco concluído
+                  </Label>
+                </div>
+                {/* Barra de progresso do bloco de Objetivos */}
+                <div className="w-40 mt-1">
+                  <div className="flex items-center justify-between text-xs mb-1">
+                    <span>Progresso</span>
+                    <span>{getObjectivesBlockProgress()}%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div 
+                      className="bg-purple-500 h-2 rounded-full" 
+                      style={{ width: `${getObjectivesBlockProgress()}%` }}
+                    ></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -623,21 +698,36 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <h3>Estratégia</h3>
                 <div className="block-subtitle">Defina Como Chegar</div>
               </div>
-              <div className="flex items-center">
-                <Checkbox 
-                  id="strategyCompleted"
-                  checked={localCanvas.strategyBlockCompleted || false}
-                  onCheckedChange={(checked) => {
-                    setLocalCanvas(prev => ({
-                      ...prev,
-                      strategyBlockCompleted: checked === true
-                    }));
-                  }}
-                  className="mr-2 h-5 w-5 border-gray-400"
-                />
-                <Label htmlFor="strategyCompleted" className="text-sm font-medium">
-                  Bloco concluído
-                </Label>
+              <div className="flex flex-col items-end">
+                <div className="flex items-center mb-2">
+                  <Checkbox 
+                    id="strategyCompleted"
+                    checked={localCanvas.strategyBlockCompleted || false}
+                    onCheckedChange={(checked) => {
+                      setLocalCanvas(prev => ({
+                        ...prev,
+                        strategyBlockCompleted: checked === true
+                      }));
+                    }}
+                    className="mr-2 h-5 w-5 border-gray-400"
+                  />
+                  <Label htmlFor="strategyCompleted" className="text-sm font-medium">
+                    Bloco concluído
+                  </Label>
+                </div>
+                {/* Barra de progresso do bloco de Estratégia */}
+                <div className="w-40 mt-1">
+                  <div className="flex items-center justify-between text-xs mb-1">
+                    <span>Progresso</span>
+                    <span>{getStrategyBlockProgress()}%</span>
+                  </div>
+                  <div className="w-full bg-gray-200 rounded-full h-2">
+                    <div 
+                      className="bg-amber-500 h-2 rounded-full" 
+                      style={{ width: `${getStrategyBlockProgress()}%` }}
+                    ></div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>

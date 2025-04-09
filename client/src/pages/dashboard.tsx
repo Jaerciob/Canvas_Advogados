@@ -116,10 +116,10 @@ export default function Dashboard() {
               <h1 className="text-2xl font-bold text-neutral-800">Dashboard</h1>
               <p className="text-neutral-500">Gerencie seus planos de marketing digital</p>
             </div>
-            <Link href="/new-canvas">
+            <Link to="/new-canvas">
               <Button className="flex items-center gap-2">
                 <PlusCircle className="h-4 w-4" />
-                Novo Plano
+                Criar Plano de Marketing
               </Button>
             </Link>
           </div>
