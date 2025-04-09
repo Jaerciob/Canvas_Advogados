@@ -20,12 +20,16 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { 
   PieChart, 
   Lightbulb, 
   BarChart2, 
-  Rocket 
+  Rocket,
+  Users,
+  Target,
+  Megaphone,
+  Workflow
 } from "lucide-react";
 
 export default function Home() {
@@ -79,13 +83,14 @@ export default function Home() {
                     em 4 passos, transformando dados em ações concretas e resultados mensuráveis para seu negócio.
                   </p>
                   <div className="flex flex-wrap gap-4">
-                    <Button 
-                      onClick={handleStartCreatePlan}
-                      size="lg" 
-                      className="bg-[#F2A007] hover:bg-[#BF5B04] text-white border-none"
-                    >
-                      Criar Meu Plano Agora
-                    </Button>
+                    <Link href="/register">
+                      <Button 
+                        size="lg" 
+                        className="bg-[#F2A007] hover:bg-[#BF5B04] text-white border-none"
+                      >
+                        Criar Meu Plano Agora
+                      </Button>
+                    </Link>
                     <Link href="/about">
                       <Button 
                         variant="outline" 
@@ -741,6 +746,142 @@ export default function Home() {
               </div>
             </div>
           </section>
+
+          {/* Ferramentas de Marketing Section */}
+          <section className="py-20 bg-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-12">
+                <h2 className="text-3xl font-bold text-neutral-800 mb-2">
+                  Ferramentas de Marketing
+                </h2>
+                <p className="text-neutral-600 max-w-2xl mx-auto">
+                  Use estas ferramentas para impulsionar sua estratégia de marketing digital com a ajuda da inteligência artificial.
+                </p>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {/* Gerador de Personas */}
+                <div className="bg-white rounded-lg shadow hover:shadow-md transition-all p-6 border border-gray-100">
+                  <div className="flex justify-center mb-4">
+                    <div className="rounded-full bg-[#0367A6]/10 w-16 h-16 flex items-center justify-center">
+                      <Users className="h-8 w-8 text-[#0367A6]" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-semibold text-center mb-2">Gerador de Personas</h3>
+                  <p className="text-gray-600 text-center mb-6">
+                    Crie personas detalhadas para seu negócio com a ajuda da inteligência artificial.
+                  </p>
+                  <div className="flex justify-center">
+                    <Link href="/register">
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Análise de Concorrentes */}
+                <div className="bg-white rounded-lg shadow hover:shadow-md transition-all p-6 border border-gray-100">
+                  <div className="flex justify-center mb-4">
+                    <div className="rounded-full bg-[#0367A6]/10 w-16 h-16 flex items-center justify-center">
+                      <PieChart className="h-8 w-8 text-[#0367A6]" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-semibold text-center mb-2">Análise de Concorrentes</h3>
+                  <p className="text-gray-600 text-center mb-6">
+                    Compare seu negócio com a concorrência e encontre oportunidades de diferenciação.
+                  </p>
+                  <div className="flex justify-center">
+                    <Link href="/register">
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Análise SWOT */}
+                <div className="bg-white rounded-lg shadow hover:shadow-md transition-all p-6 border border-gray-100">
+                  <div className="flex justify-center mb-4">
+                    <div className="rounded-full bg-[#0367A6]/10 w-16 h-16 flex items-center justify-center">
+                      <Target className="h-8 w-8 text-[#0367A6]" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-semibold text-center mb-2">Análise SWOT</h3>
+                  <p className="text-gray-600 text-center mb-6">
+                    Identifique forças, fraquezas, oportunidades e ameaças do seu negócio.
+                  </p>
+                  <div className="flex justify-center">
+                    <Link href="/register">
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Ideias de Campanhas */}
+                <div className="bg-white rounded-lg shadow hover:shadow-md transition-all p-6 border border-gray-100">
+                  <div className="flex justify-center mb-4">
+                    <div className="rounded-full bg-[#0367A6]/10 w-16 h-16 flex items-center justify-center">
+                      <Lightbulb className="h-8 w-8 text-[#0367A6]" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-semibold text-center mb-2">Ideias de Campanhas</h3>
+                  <p className="text-gray-600 text-center mb-6">
+                    Receba sugestões de campanhas e estratégias para seus objetivos específicos.
+                  </p>
+                  <div className="flex justify-center">
+                    <Link href="/register">
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Gerador de Conteúdo */}
+                <div className="bg-white rounded-lg shadow hover:shadow-md transition-all p-6 border border-gray-100">
+                  <div className="flex justify-center mb-4">
+                    <div className="rounded-full bg-[#0367A6]/10 w-16 h-16 flex items-center justify-center">
+                      <Megaphone className="h-8 w-8 text-[#0367A6]" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-semibold text-center mb-2">Gerador de Conteúdo</h3>
+                  <p className="text-gray-600 text-center mb-6">
+                    Crie textos para redes sociais, e-mails e blog com base em sua estratégia.
+                  </p>
+                  <div className="flex justify-center">
+                    <Link href="/register">
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+
+                {/* Fluxo de Trabalho */}
+                <div className="bg-white rounded-lg shadow hover:shadow-md transition-all p-6 border border-gray-100">
+                  <div className="flex justify-center mb-4">
+                    <div className="rounded-full bg-[#0367A6]/10 w-16 h-16 flex items-center justify-center">
+                      <Workflow className="h-8 w-8 text-[#0367A6]" />
+                    </div>
+                  </div>
+                  <h3 className="text-xl font-semibold text-center mb-2">Fluxo de Trabalho</h3>
+                  <p className="text-gray-600 text-center mb-6">
+                    Organize e acompanhe as tarefas da sua estratégia de marketing.
+                  </p>
+                  <div className="flex justify-center">
+                    <Link href="/register">
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
           
           {/* CTA Section */}
           <section className="bg-[#022859] text-white py-16">
@@ -750,13 +891,14 @@ export default function Home() {
                 Junte-se a milhares de profissionais que estão simplificando suas estratégias 
                 de marketing digital e alcançando resultados melhores.
               </p>
-              <Button 
-                onClick={handleStartCreatePlan}
-                size="lg" 
-                className="bg-[#F2A007] hover:bg-[#BF5B04] text-white px-8 py-6 text-lg"
-              >
-                Comece Gratuitamente
-              </Button>
+              <Link href="/register">
+                <Button 
+                  size="lg" 
+                  className="bg-[#F2A007] hover:bg-[#BF5B04] text-white px-8 py-6 text-lg"
+                >
+                  Comece Gratuitamente
+                </Button>
+              </Link>
             </div>
           </section>
         </main>
