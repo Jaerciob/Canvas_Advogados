@@ -9,7 +9,9 @@ import {
   Download,
   Info,
   TrendingUp,
-  Trophy
+  Trophy,
+  LayoutGrid,
+  LayoutList
 } from "lucide-react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { 
@@ -44,6 +46,20 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandPersonality, setBrandPersonality] = useState<string>("");
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
+  const [viewMode, setViewMode] = useState<"parallel" | "vertical">("parallel");
+  
+  // Estados para os checkboxes dos subitens
+  const [swotCompleted, setSwotCompleted] = useState<boolean>(false);
+  const [competitorsCompleted, setCompetitorsCompleted] = useState<boolean>(false);
+  const [personaCompleted, setPersonaCompleted] = useState<boolean>(false);
+  const [planObjectiveCompleted, setPlanObjectiveCompleted] = useState<boolean>(false);
+  const [mainObjectivesCompleted, setMainObjectivesCompleted] = useState<boolean>(false);
+  const [funnelCompleted, setFunnelCompleted] = useState<boolean>(false);
+  const [kpisCompleted, setKpisCompleted] = useState<boolean>(false);
+  const [positioningCompleted, setPositioningCompleted] = useState<boolean>(false);
+  const [messagesCompleted, setMessagesCompleted] = useState<boolean>(false);
+  const [brandVoiceCompleted, setBrandVoiceCompleted] = useState<boolean>(false);
+  const [channelsCompleted, setChannelsCompleted] = useState<boolean>(false);
   
   // Lista de canais disponíveis
   const [availableChannels, setAvailableChannels] = useState<string[]>([
@@ -168,10 +184,32 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
 
   return (
     <div className="canvas-marketing-wrapper" ref={canvasRef}>
-      <div className="canvas-actions mb-6 flex justify-between items-center">
+      <div className="canvas-actions mb-6 flex flex-col space-y-4 sm:space-y-0 sm:flex-row sm:justify-between sm:items-center">
         <h2 className="text-2xl font-bold text-primary">Canvas de Marketing Exponencial</h2>
         
-        <div className="flex space-x-2">
+        <div className="flex flex-wrap gap-2">
+          {/* Alternância de visualização */}
+          <div className="bg-neutral-100 rounded-md p-1 flex">
+            <Button 
+              variant={viewMode === "parallel" ? "default" : "ghost"} 
+              size="sm"
+              className="flex items-center gap-1"
+              onClick={() => setViewMode("parallel")}
+            >
+              <LayoutGrid className="h-4 w-4" />
+              Paralelo
+            </Button>
+            <Button 
+              variant={viewMode === "vertical" ? "default" : "ghost"} 
+              size="sm"
+              className="flex items-center gap-1"
+              onClick={() => setViewMode("vertical")}
+            >
+              <LayoutList className="h-4 w-4" />
+              Vertical
+            </Button>
+          </div>
+          
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -203,8 +241,10 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
         </div>
       </div>
 
-      {/* Blocos principais lado a lado */}
-      <div id="canvas-marketing-digital" className="blocks-container">
+      {/* Blocos principais - layout adaptável baseado no modo de visualização */}
+      <div 
+        id="canvas-marketing-digital" 
+        className={`blocks-container ${viewMode === "vertical" ? "flex-col" : ""}`}>
 
         {/* BLOCO 1: MERCADO */}
         <div className="block market-block">

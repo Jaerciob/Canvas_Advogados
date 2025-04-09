@@ -20,6 +20,10 @@
     margin-bottom: 40px;
 }
 
+.blocks-container.flex-col {
+    flex-direction: column;
+}
+
 @media (max-width: 1200px) {
     .blocks-container {
         flex-direction: column;

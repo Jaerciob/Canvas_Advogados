@@ -398,7 +398,7 @@ export default function Dashboard() {
                 Crie seu primeiro plano de marketing digital para começar a desenvolver sua estratégia.
               </p>
               <div className="mt-6">
-                <Button onClick={() => setIsNewPlanDialogOpen(true)}>
+                <Button onClick={() => navigate("/new-canvas")}>
                   Criar Plano de Marketing
                 </Button>
               </div>
