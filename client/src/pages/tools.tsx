@@ -1,9 +1,10 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Link } from "wouter";
+import { apiRequest } from "@/lib/queryClient";
 import { 
   PieChart, 
   Users, 
@@ -14,6 +15,24 @@ import {
 } from "lucide-react";
 
 export default function Tools() {
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+
+  useEffect(() => {
+    // Verificar se o usuário está autenticado
+    const checkAuth = async () => {
+      try {
+        const response = await apiRequest("GET", "/api/auth/status");
+        if (response.ok) {
+          setIsAuthenticated(true);
+        }
+      } catch (error) {
+        console.error("Erro ao verificar status de autenticação:", error);
+      }
+    };
+    
+    checkAuth();
+  }, []);
+  
   const tools = [
     {
       title: "Gerador de Personas",
@@ -81,7 +100,7 @@ export default function Tools() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex justify-center pb-6">
-                  <Link href="/register">
+                  <Link href={isAuthenticated ? tool.link : "/register"}>
                     <Button>
                       Acessar Ferramenta
                     </Button>

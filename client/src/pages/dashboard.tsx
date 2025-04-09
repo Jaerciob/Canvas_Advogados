@@ -117,13 +117,12 @@ export default function Dashboard() {
               <h1 className="text-2xl font-bold text-neutral-800">Dashboard</h1>
               <p className="text-neutral-500">Gerencie seus planos de marketing digital</p>
             </div>
-            <Button 
-              className="flex items-center gap-2"
-              onClick={() => setIsNewPlanDialogOpen(true)}
-            >
-              <PlusCircle className="h-4 w-4" />
-              Novo Plano
-            </Button>
+            <Link href="/new-canvas">
+              <Button className="flex items-center gap-2">
+                <PlusCircle className="h-4 w-4" />
+                Novo Plano
+              </Button>
+            </Link>
           </div>
           
           {isPlansLoading ? (
@@ -410,42 +409,6 @@ export default function Dashboard() {
       </main>
       
       <Footer />
-      
-      {/* Diálogo para criar novo plano */}
-      <Dialog open={isNewPlanDialogOpen} onOpenChange={setIsNewPlanDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Criar novo plano de marketing</DialogTitle>
-            <DialogDescription>
-              Dê o primeiro passo para desenvolver sua estratégia de marketing digital.
-            </DialogDescription>
-          </DialogHeader>
-          
-          <div className="py-4">
-            <div className="space-y-4">
-              <div className="space-y-2">
-                <Button 
-                  className="w-full justify-start font-normal"
-                  variant="outline"
-                  onClick={() => {
-                    setIsNewPlanDialogOpen(false);
-                    navigate("/new-canvas");
-                  }}
-                >
-                  <PlusCircle className="mr-2 h-4 w-4" />
-                  Criar Canvas de Marketing
-                </Button>
-              </div>
-            </div>
-          </div>
-          
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setIsNewPlanDialogOpen(false)}>
-              Cancelar
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }

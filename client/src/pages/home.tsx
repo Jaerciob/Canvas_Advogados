@@ -37,24 +37,14 @@ export default function Home() {
   const { marketingPlan, activePlanId, createNewPlan, isLoading } = useMarketingPlan();
   const { currentStep, goToStep, nextStep, prevStep } = useSteps();
 
-  const [isNewPlanDialogOpen, setIsNewPlanDialogOpen] = useState(!activePlanId && !isLoading);
-  const [newPlanName, setNewPlanName] = useState("Meu Plano de Marketing");
   // Estado para a página inicial comum vs. página de edição de plano
   const [showLandingPage, setShowLandingPage] = useState(!activePlanId);
-
-  const handleCreatePlan = async () => {
-    await createNewPlan(newPlanName);
-    setIsNewPlanDialogOpen(false);
-    setShowLandingPage(false);
-  };
 
   const handleComplete = () => {
     navigate("/dashboard");
   };
 
-  const handleStartCreatePlan = () => {
-    setIsNewPlanDialogOpen(true);
-  };
+  // Função removida: não precisamos mais abrir o diálogo de criação de plano
 
   if (isLoading) {
     return (
@@ -624,12 +614,13 @@ export default function Home() {
                         <span>Módulos avançados</span>
                       </li>
                     </ul>
-                    <Button 
-                      className="w-full mt-8 bg-[#0367A6] hover:bg-[#022859]"
-                      onClick={handleStartCreatePlan}
-                    >
-                      Comece Grátis
-                    </Button>
+                    <Link href="/register">
+                      <Button 
+                        className="w-full mt-8 bg-[#0367A6] hover:bg-[#022859]"
+                      >
+                        Comece Grátis
+                      </Button>
+                    </Link>
                   </div>
                 </div>
 
@@ -904,35 +895,6 @@ export default function Home() {
         </main>
 
         <Footer />
-
-        {/* New Plan Dialog */}
-        <Dialog open={isNewPlanDialogOpen} onOpenChange={setIsNewPlanDialogOpen}>
-          <DialogContent>
-            <DialogHeader>
-              <DialogTitle>Criar novo plano de marketing</DialogTitle>
-              <DialogDescription>
-                Vamos criar um novo plano de marketing digital. Você poderá personalizá-lo nas próximas etapas.
-              </DialogDescription>
-            </DialogHeader>
-
-            <div className="py-4">
-              <Label htmlFor="plan-name">Nome do plano</Label>
-              <Input
-                id="plan-name"
-                value={newPlanName}
-                onChange={(e) => setNewPlanName(e.target.value)}
-                placeholder="Ex: Plano de Marketing 2023"
-                className="mt-1"
-              />
-            </div>
-
-            <DialogFooter>
-              <Button onClick={handleCreatePlan} className="bg-[#0367A6] hover:bg-[#022859]">
-                Criar Plano
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
       </div>
     );
   }
@@ -975,35 +937,6 @@ export default function Home() {
       </main>
 
       <Footer />
-
-      {/* New Plan Dialog */}
-      <Dialog open={isNewPlanDialogOpen} onOpenChange={setIsNewPlanDialogOpen}>
-        <DialogContent>
-          <DialogHeader>
-            <DialogTitle>Criar novo plano de marketing</DialogTitle>
-            <DialogDescription>
-              Vamos criar um novo plano de marketing digital. Você poderá personalizá-lo nas próximas etapas.
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="py-4">
-            <Label htmlFor="plan-name">Nome do plano</Label>
-            <Input
-              id="plan-name"
-              value={newPlanName}
-              onChange={(e) => setNewPlanName(e.target.value)}
-              placeholder="Ex: Plano de Marketing 2023"
-              className="mt-1"
-            />
-          </div>
-
-          <DialogFooter>
-            <Button onClick={handleCreatePlan} className="bg-[#0367A6] hover:bg-[#022859]">
-              Criar Plano
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
     </div>
   );
 }
