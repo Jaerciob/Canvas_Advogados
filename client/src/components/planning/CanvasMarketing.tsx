@@ -164,8 +164,28 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
         {/* BLOCO 1: MERCADO */}
         <div className="block market-block">
           <div className="block-header">
-            <h3>Mercado</h3>
-            <div className="block-subtitle">Entenda o Mercado</div>
+            <div className="flex items-center justify-between w-full pr-4">
+              <div>
+                <h3>Mercado</h3>
+                <div className="block-subtitle">Entenda o Mercado</div>
+              </div>
+              <div className="flex items-center">
+                <Checkbox 
+                  id="marketCompleted"
+                  checked={localCanvas.marketBlockCompleted || false}
+                  onCheckedChange={(checked) => {
+                    setLocalCanvas(prev => ({
+                      ...prev,
+                      marketBlockCompleted: checked === true
+                    }));
+                  }}
+                  className="mr-2 h-5 w-5 border-gray-400"
+                />
+                <Label htmlFor="marketCompleted" className="text-sm font-medium">
+                  Bloco concluído
+                </Label>
+              </div>
+            </div>
           </div>
           
           <div className="block-content">
@@ -374,8 +394,28 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
         {/* BLOCO 2: OBJETIVOS */}
         <div className="block goals-block">
           <div className="block-header">
-            <h3>Objetivos</h3>
-            <div className="block-subtitle">Defina Onde Quer Chegar</div>
+            <div className="flex items-center justify-between w-full pr-4">
+              <div>
+                <h3>Objetivos</h3>
+                <div className="block-subtitle">Defina Onde Quer Chegar</div>
+              </div>
+              <div className="flex items-center">
+                <Checkbox 
+                  id="objectivesCompleted"
+                  checked={localCanvas.objectivesBlockCompleted || false}
+                  onCheckedChange={(checked) => {
+                    setLocalCanvas(prev => ({
+                      ...prev,
+                      objectivesBlockCompleted: checked === true
+                    }));
+                  }}
+                  className="mr-2 h-5 w-5 border-gray-400"
+                />
+                <Label htmlFor="objectivesCompleted" className="text-sm font-medium">
+                  Bloco concluído
+                </Label>
+              </div>
+            </div>
           </div>
           
           <div className="block-content">
@@ -578,8 +618,28 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
         {/* BLOCO 3: ESTRATÉGIA */}
         <div className="block strategy-block">
           <div className="block-header">
-            <h3>Estratégia</h3>
-            <div className="block-subtitle">Defina Como Chegar</div>
+            <div className="flex items-center justify-between w-full pr-4">
+              <div>
+                <h3>Estratégia</h3>
+                <div className="block-subtitle">Defina Como Chegar</div>
+              </div>
+              <div className="flex items-center">
+                <Checkbox 
+                  id="strategyCompleted"
+                  checked={localCanvas.strategyBlockCompleted || false}
+                  onCheckedChange={(checked) => {
+                    setLocalCanvas(prev => ({
+                      ...prev,
+                      strategyBlockCompleted: checked === true
+                    }));
+                  }}
+                  className="mr-2 h-5 w-5 border-gray-400"
+                />
+                <Label htmlFor="strategyCompleted" className="text-sm font-medium">
+                  Bloco concluído
+                </Label>
+              </div>
+            </div>
           </div>
           
           <div className="block-content">

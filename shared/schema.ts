@@ -32,6 +32,11 @@ export const canvasSchema = z.object({
   metrics: z.string().optional(),
   planObjective: z.string().optional(),
   
+  // Status de conclusão dos blocos
+  marketBlockCompleted: z.boolean().default(false),
+  objectivesBlockCompleted: z.boolean().default(false),
+  strategyBlockCompleted: z.boolean().default(false),
+  
   // Novos campos para o Canvas de Marketing Digital
   // Bloco Mercado
   strengths: z.string().optional(),
