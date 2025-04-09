@@ -1210,13 +1210,89 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
       </div>
       
       {/* BLOCO 4: ESTRATÉGIA DE CANAIS - Horizontal abaixo dos outros blocos */}
-      <div className="block channels-block mt-6">
+      <div className="block channels-block mt-6 strategy-block">
         <div className="block-header">
-          <h3>Estratégia de Canais</h3>
-          <div className="block-subtitle">Personalize sua Abordagem em Cada Canal</div>
+          <div className="flex items-center justify-between w-full pr-4">
+            <div>
+              <h3>Estratégia de Canais</h3>
+              <div className="block-subtitle">Personalize sua Abordagem em Cada Canal</div>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button 
+                type="button" 
+                variant="outline" 
+                size="sm"
+                className="flex items-center gap-1"
+                onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+              >
+                <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                Aprenda
+              </Button>
+              <Button 
+                type="button" 
+                variant="outline" 
+                size="sm"
+                className="flex items-center gap-1"
+                onClick={() => window.open('/dashboard', '_blank')}
+              >
+                <FontAwesomeIcon icon={faChartBar} className="h-3 w-3" />
+                Aplique
+              </Button>
+            </div>
+          </div>
         </div>
         
         <div className="block-content">
+          <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
+            <h4 className="text-blue-800 font-medium mb-2">Cada Canal deve ter um objetivo específico em seu Plano de Marketing</h4>
+            <p className="text-blue-700 mb-3">Ao clicar no botão <strong>Aplique</strong>, você vai escolher os canais foco de sua estratégia e estabelecer:</p>
+            <ol className="list-decimal pl-6 mb-4 text-blue-700">
+              <li className="mb-1">Papel e Objetivos de cada canal</li>
+              <li className="mb-1">Linha editorial de conteúdo (adequando as características de sua marca e estratégia de conteúdo aos diferentes formatos de postagem)</li>
+              <li className="mb-1">Geração de um Calendário de Conteúdos para cada Canal</li>
+            </ol>
+            <p className="text-blue-700 mb-2">Ajudamos a criar estratégias para os seguintes canais:</p>
+            <div className="flex flex-wrap gap-4 mt-3">
+              <div className="flex items-center space-x-2">
+                <FontAwesomeIcon icon={faInstagram} className="h-6 w-6 text-pink-600" />
+                <span>Instagram</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 24 24" fill="#4285F4">
+                  <path d="M22.18 10.382c0-.727-.06-1.427-.174-2.106H11.8v3.983h5.85a5.004 5.004 0 01-2.171 3.285v2.736h3.517c2.064-1.899 3.222-4.692 3.184-7.898z" fill="#4285F4"/>
+                  <path d="M11.8 22.38c2.97 0 5.46-1.044 7.214-2.818l-3.517-2.736c-.976.658-2.234 1.05-3.697 1.05-2.84 0-5.244-1.92-6.105-4.492H2.104v2.836c1.79 3.556 5.449 6.16 9.696 6.16z" fill="#34A853"/>
+                  <path d="M5.695 13.384a6.46 6.46 0 010-4.16V6.388H2.104a10.82 10.82 0 000 9.696l3.591-2.7z" fill="#FBBC05"/>
+                  <path d="M11.8 5.976c1.602 0 3.04.55 4.175 1.663l3.12-3.12C17.107 2.649 14.618 1.62 11.8 1.62c-4.247 0-7.906 2.636-9.696 6.16l3.591 2.836c.86-2.572 3.265-4.64 6.105-4.64z" fill="#EA4335"/>
+                </svg>
+                <span>Google</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 512 512" fill="#1877F2">
+                  <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/>
+                </svg>
+                <span>Facebook</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 448 512" fill="#0A66C2">
+                  <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/>
+                </svg>
+                <span>LinkedIn</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 576 512" fill="#FF0000">
+                  <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/>
+                </svg>
+                <span>YouTube</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 448 512" fill="#000000">
+                  <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
+                </svg>
+                <span>TikTok</span>
+              </div>
+            </div>
+          </div>
+          
           {/* Container para os canais */}
           <div className="channel-strategy-container">
             {/* Instagram */}

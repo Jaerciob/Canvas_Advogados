@@ -4,7 +4,7 @@
     --market-color: #3498db; /* Azul para o bloco Mercado */
     --goals-color: #e74c3c; /* Vermelho para o bloco Objetivos */
     --strategy-color: #2ecc71; /* Verde para o bloco Estratégia */
-    --channels-color: #9b59b6; /* Roxo para o bloco Estratégia de Canais */
+    --channels-color: #2ecc71; /* Verde para o bloco Estratégia de Canais (mesmo verde da estratégia) */
     --iam-color: #0367A6; /* Azul para o bloco IAM */
 }
 
@@ -105,7 +105,7 @@
 }
 
 .channels-block {
-    background-color: rgba(155, 89, 182, 0.05);
+    background-color: rgba(46, 204, 113, 0.05);
     border: 2px solid var(--channels-color);
 }
 .channels-block .block-header {
