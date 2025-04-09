@@ -81,7 +81,7 @@ export default function Tools() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex justify-center pb-6">
-                  <Link href={tool.link}>
+                  <Link href="/register">
                     <Button>
                       Acessar Ferramenta
                     </Button>

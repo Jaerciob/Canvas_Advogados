@@ -36,7 +36,7 @@ export default function Home() {
   const [, navigate] = useLocation();
   const { marketingPlan, activePlanId, createNewPlan, isLoading } = useMarketingPlan();
   const { currentStep, goToStep, nextStep, prevStep } = useSteps();
-  
+
   const [isNewPlanDialogOpen, setIsNewPlanDialogOpen] = useState(!activePlanId && !isLoading);
   const [newPlanName, setNewPlanName] = useState("Meu Plano de Marketing");
   // Estado para a página inicial comum vs. página de edição de plano
@@ -68,7 +68,7 @@ export default function Home() {
     return (
       <div className="min-h-screen flex flex-col">
         <Header />
-        
+
         <main className="flex-grow">
           {/* Hero Section */}
           <section className="bg-gradient-to-br from-[#010D26] to-[#022859] text-white">
@@ -130,7 +130,7 @@ export default function Home() {
                   Revolucione seus resultados com a mais avançada <span className="text-[#0367A6]">Inteligência Artificial</span> de <span className="text-[#F2A007]">Marketing</span>
                 </p>
               </div>
-              
+
               <div className="bg-gradient-to-r from-[#f5f7fa] to-white rounded-xl shadow-lg overflow-hidden">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-8 p-8">
                   <div className="flex items-center justify-center order-2 md:order-1">
@@ -146,7 +146,7 @@ export default function Home() {
                       />
                     </div>
                   </div>
-                  
+
                   <div className="flex flex-col justify-center order-1 md:order-2">
                     <div className="bg-white p-6 rounded-lg shadow-md">
                       <div className="flex items-center mb-4">
@@ -162,7 +162,7 @@ export default function Home() {
                         </div>
                         <h3 className="font-bold text-lg text-[#010D26]">IAM - <span className="text-[#0367A6]">Inteligência Artificial</span> de <span className="text-[#F2A007]">Marketing</span></h3>
                       </div>
-                      
+
                       <p className="text-gray-700 italic border-l-4 border-[#0367A6] pl-4">
                         "Olá, meu nome é IAM (<span className="text-[#0367A6]">Inteligência Artificial</span> de <span className="text-[#F2A007]">Marketing</span>), eu sou uma Meta IA criada pela 
                         integração das principais Inteligências Artificiais, ferramentas, metodologias e bases de dados 
@@ -193,7 +193,7 @@ export default function Home() {
                   desde o planejamento inicial até a avaliação de resultados.
                 </p>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
                 <Card className="border-t-4 border-t-[#F2A007] hover:shadow-lg transition-shadow">
                   <CardContent className="pt-6">
@@ -207,7 +207,7 @@ export default function Home() {
                     </p>
                   </CardContent>
                 </Card>
-                
+
                 <Card className="border-t-4 border-t-[#0367A6] hover:shadow-lg transition-shadow">
                   <CardContent className="pt-6">
                     <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
@@ -220,7 +220,7 @@ export default function Home() {
                     </p>
                   </CardContent>
                 </Card>
-                
+
                 <Card className="border-t-4 border-t-[#0367A6] hover:shadow-lg transition-shadow">
                   <CardContent className="pt-6">
                     <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
@@ -233,7 +233,7 @@ export default function Home() {
                     </p>
                   </CardContent>
                 </Card>
-                
+
                 <Card className="border-t-4 border-t-[#F2A007] hover:shadow-lg transition-shadow">
                   <CardContent className="pt-6">
                     <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
@@ -247,7 +247,7 @@ export default function Home() {
                   </CardContent>
                 </Card>
               </div>
-              
+
               <div className="mt-12 bg-white p-6 rounded-lg shadow-lg">
                 <h3 className="text-xl font-bold text-[#010D26] mb-4 text-center">
                   Ferramentas de Aprendizado e Aplicação
@@ -286,7 +286,7 @@ export default function Home() {
                   transformar sua estratégia de marketing digital.
                 </p>
               </div>
-              
+
               <div className="grid grid-cols-1 gap-12 mt-12">
                 {/* Etapa 1 - Planejamento */}
                 <div className="bg-white rounded-lg shadow-lg overflow-hidden">
@@ -334,7 +334,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Etapa 2 - Campanhas */}
                 <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                   <div className="grid grid-cols-1 md:grid-cols-2">
@@ -392,7 +392,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Etapa 3 - Implementação */}
                 <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                   <div className="grid grid-cols-1 md:grid-cols-2">
@@ -480,7 +480,7 @@ export default function Home() {
                     </div>
                   </div>
                 </div>
-                
+
                 {/* Etapa 4 - Avaliação */}
                 <div className="bg-white rounded-lg shadow-lg overflow-hidden">
                   <div className="grid grid-cols-1 md:grid-cols-2">
@@ -564,9 +564,9 @@ export default function Home() {
               </div>
             </div>
           </section>
-          
 
-          
+
+
           {/* Seção de Preços */}
           <section className="py-20 bg-white">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -576,7 +576,7 @@ export default function Home() {
                   Escolha o plano ideal para suas necessidades de marketing digital
                 </p>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
                 {/* Plano Grátis */}
                 <div className="border rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
@@ -632,7 +632,7 @@ export default function Home() {
                     </Button>
                   </div>
                 </div>
-                
+
                 {/* Plano Plus */}
                 <div className="border border-[#F2A007] rounded-lg overflow-hidden shadow-lg relative transition-all duration-300 hover:shadow-xl">
                   <div className="absolute top-0 right-0 bg-[#F2A007] text-white px-3 py-1 text-sm font-semibold">
@@ -689,7 +689,7 @@ export default function Home() {
                     </Button>
                   </div>
                 </div>
-                
+
                 {/* Plano Pro */}
                 <div className="border rounded-lg overflow-hidden transition-all duration-300 hover:shadow-xl">
                   <div className="bg-[#022859]/10 p-6 text-center">
@@ -758,7 +758,7 @@ export default function Home() {
                   Use estas ferramentas para impulsionar sua estratégia de marketing digital com a ajuda da inteligência artificial.
                 </p>
               </div>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {/* Gerador de Personas */}
                 <div className="bg-white rounded-lg shadow hover:shadow-md transition-all p-6 border border-gray-100">
@@ -882,7 +882,7 @@ export default function Home() {
               </div>
             </div>
           </section>
-          
+
           {/* CTA Section */}
           <section className="bg-[#022859] text-white py-16">
             <div className="max-w-7xl mx-auto px-4 text-center sm:px-6 lg:px-8">
@@ -902,9 +902,9 @@ export default function Home() {
             </div>
           </section>
         </main>
-        
+
         <Footer />
-        
+
         {/* New Plan Dialog */}
         <Dialog open={isNewPlanDialogOpen} onOpenChange={setIsNewPlanDialogOpen}>
           <DialogContent>
@@ -914,7 +914,7 @@ export default function Home() {
                 Vamos criar um novo plano de marketing digital. Você poderá personalizá-lo nas próximas etapas.
               </DialogDescription>
             </DialogHeader>
-            
+
             <div className="py-4">
               <Label htmlFor="plan-name">Nome do plano</Label>
               <Input
@@ -925,7 +925,7 @@ export default function Home() {
                 className="mt-1"
               />
             </div>
-            
+
             <DialogFooter>
               <Button onClick={handleCreatePlan} className="bg-[#0367A6] hover:bg-[#022859]">
                 Criar Plano
@@ -944,38 +944,38 @@ export default function Home() {
         currentStep={currentStep} 
         onStepClick={(step) => goToStep(step)}
       />
-      
+
       <main className="flex-grow">
         <div className="max-w-7xl mx-auto px-4 py-6 sm:px-6 lg:px-8">
           {currentStep === 1 && (
             <PlanningSection onNextStep={nextStep} />
           )}
-          
+
           {currentStep === 2 && (
             <CampaignSection 
               onNextStep={nextStep} 
               onPrevStep={prevStep} 
             />
           )}
-          
+
           {currentStep === 3 && (
             <ImplementationSection 
               onNextStep={nextStep} 
               onPrevStep={prevStep} 
             />
           )}
-          
+
           {currentStep === 4 && (
-            <EvaluationSection 
+<EvaluationSection 
               onPrevStep={prevStep}
               onComplete={handleComplete} 
             />
           )}
         </div>
       </main>
-      
+
       <Footer />
-      
+
       {/* New Plan Dialog */}
       <Dialog open={isNewPlanDialogOpen} onOpenChange={setIsNewPlanDialogOpen}>
         <DialogContent>
@@ -985,7 +985,7 @@ export default function Home() {
               Vamos criar um novo plano de marketing digital. Você poderá personalizá-lo nas próximas etapas.
             </DialogDescription>
           </DialogHeader>
-          
+
           <div className="py-4">
             <Label htmlFor="plan-name">Nome do plano</Label>
             <Input
@@ -996,7 +996,7 @@ export default function Home() {
               className="mt-1"
             />
           </div>
-          
+
           <DialogFooter>
             <Button onClick={handleCreatePlan} className="bg-[#0367A6] hover:bg-[#022859]">
               Criar Plano
