@@ -129,16 +129,21 @@ export class CrossReplService {
    */
   async openProfileView(profile: string) {
     try {
-      // Se necessário, poderíamos primeiro verificar se o usuário possui permissão
-      // para acessar o perfil
-      const permissionCheck = await this.getData('/api/cross-repl/check-permission');
+      // Usar o endpoint de conteúdo principal do xGram
+      // Esse endpoint deve retornar dados estruturados no formato que o modal espera
       
-      if (permissionCheck && permissionCheck.allowed) {
-        // Retornar dados para exibir no modal/iframe da aplicação atual
-        return await this.getData(`/api/profile/${profile}`);
-      } else {
-        throw new Error('Acesso não autorizado ao perfil');
+      // Para depuração - imprime a URL completa
+      console.log('Tentando acessar URL:', `${this.targetUrl}/api/content/${profile}`);
+      
+      // No xGram, o endpoint deve ser algo como /api/content/[tipo_de_conteudo]
+      const profileData = await this.getData(`/api/content/${profile}`);
+      
+      if (!profileData) {
+        throw new Error('Não foi possível carregar os dados do perfil');
       }
+      
+      // Se chegarmos aqui, os dados foram carregados com sucesso
+      return profileData;
     } catch (error) {
       console.error('Erro ao abrir visualização do perfil:', error);
       throw error;

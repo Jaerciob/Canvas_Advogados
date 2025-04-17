@@ -34,7 +34,17 @@ export function ProfileModal({ isOpen, onClose, profileType, crossReplService }:
         setProfileData(data);
       } catch (err) {
         console.error('Erro ao carregar perfil:', err);
-        setError('Não foi possível carregar o perfil. Por favor, tente novamente.');
+        let errorMessage = 'Não foi possível carregar o perfil.';
+        
+        // Adiciona informações mais específicas sobre o erro
+        if (err instanceof Error) {
+          errorMessage += ' ' + err.message;
+        }
+        
+        // Adiciona instruções para o usuário
+        errorMessage += '\n\nVocê pode tentar abrir o conteúdo diretamente no xGram usando o botão abaixo.';
+        
+        setError(errorMessage);
       } finally {
         setLoading(false);
       }
@@ -58,7 +68,8 @@ export function ProfileModal({ isOpen, onClose, profileType, crossReplService }:
 
   // Função para abrir o perfil em uma nova aba como fallback
   const openInNewTab = () => {
-    window.open(`https://x-gram-jaerciob.replit.app/profile/${profileType}`, '_blank');
+    // Usar o caminho correto do xGram aqui - ajustando para corresponder às rotas reais disponíveis
+    window.open(`https://x-gram-jaerciob.replit.app/content/${profileType}`, '_blank');
     onClose();
   };
 
@@ -79,11 +90,19 @@ export function ProfileModal({ isOpen, onClose, profileType, crossReplService }:
               <span className="ml-2">Carregando perfil...</span>
             </div>
           ) : error ? (
-            <div className="flex flex-col items-center justify-center h-full gap-4">
-              <p className="text-red-500">{error}</p>
-              <Button onClick={openInNewTab}>
-                Abrir em Nova Aba
-              </Button>
+            <div className="flex flex-col items-center justify-center h-full gap-4 p-4">
+              <div className="text-center mb-4">
+                <h3 className="text-lg font-semibold text-red-600 mb-2">Não foi possível carregar o conteúdo</h3>
+                <p className="text-sm whitespace-pre-line">{error}</p>
+              </div>
+              <div className="flex flex-col gap-2">
+                <Button variant="default" onClick={openInNewTab}>
+                  Abrir no xGram
+                </Button>
+                <Button variant="outline" onClick={onClose}>
+                  Fechar
+                </Button>
+              </div>
             </div>
           ) : (
             <div className="profile-content">
