@@ -51,6 +51,14 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandTone, setBrandTone] = useState<string>("");
   const [viewMode, setViewMode] = useState<"parallel" | "vertical">("parallel");
   
+  // Integração com o xGram
+  const { 
+    crossReplService, 
+    profileModalState, 
+    openProfileModal, 
+    closeProfileModal 
+  } = useCrossRepl();
+  
   // Estados para os checkboxes dos subitens
   const [swotCompleted, setSwotCompleted] = useState<boolean>(false);
   const [competitorsCompleted, setCompetitorsCompleted] = useState<boolean>(false);
@@ -1168,6 +1176,14 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           </div>
         </div>
       </div>
+      
+      {/* Modal de perfil do xGram */}
+      <ProfileModal 
+        isOpen={profileModalState.isOpen}
+        onClose={closeProfileModal}
+        profileType={profileModalState.profileType}
+        crossReplService={crossReplService}
+      />
     </div>
   );
 }
