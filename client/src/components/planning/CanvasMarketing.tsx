@@ -974,14 +974,14 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 <div>
                   <Label>Arquétipo Secundário (opcional):</Label>
                   <Select 
-                    value={localCanvas.secondaryArchetype || ""} 
-                    onValueChange={(value) => handleTextChange("secondaryArchetype", value)}
+                    value={localCanvas.secondaryArchetype || "nenhum"} 
+                    onValueChange={(value) => handleTextChange("secondaryArchetype", value === "nenhum" ? "" : value)}
                   >
                     <SelectTrigger>
                       <SelectValue placeholder="Escolha um arquétipo secundário" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="">Nenhum</SelectItem>
+                      <SelectItem value="nenhum">Nenhum</SelectItem>
                       <SelectItem value="heroi">Herói</SelectItem>
                       <SelectItem value="fora-da-lei">Fora-da-Lei</SelectItem>
                       <SelectItem value="magico">Mágico</SelectItem>
