@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
+import { useCrossRepl } from "@/hooks/use-cross-repl";
 import { Canvas } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { exportToPdf } from "@/utils/pdf-export";
@@ -28,6 +29,7 @@ import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Checkbox } from "@/components/ui/checkbox";
+import { ProfileModal } from "@/components/ui/profile-modal";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -48,6 +50,14 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
   const [viewMode, setViewMode] = useState<"parallel" | "vertical">("parallel");
+  
+  // Integração com o xGram
+  const { 
+    crossReplService, 
+    profileModalState, 
+    openProfileModal, 
+    closeProfileModal 
+  } = useCrossRepl();
   
   // Estados para os checkboxes dos subitens
   const [swotCompleted, setSwotCompleted] = useState<boolean>(false);
@@ -440,7 +450,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/mercado', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -570,7 +580,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/objetivo', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -615,7 +625,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/mercado', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -689,7 +699,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/objetivo', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -774,7 +784,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/estrategia', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -817,7 +827,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/estrategia', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -873,7 +883,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/estrategia', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -988,7 +998,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/mercado', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1166,6 +1176,14 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           </div>
         </div>
       </div>
+      
+      {/* Modal de perfil do xGram */}
+      <ProfileModal 
+        isOpen={profileModalState.isOpen}
+        onClose={closeProfileModal}
+        profileType={profileModalState.profileType}
+        crossReplService={crossReplService}
+      />
     </div>
   );
 }
