@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
+import { useCrossRepl } from "@/hooks/use-cross-repl";
 import { Canvas } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { exportToPdf } from "@/utils/pdf-export";
@@ -28,6 +29,7 @@ import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Checkbox } from "@/components/ui/checkbox";
+import { ProfileModal } from "@/components/ui/profile-modal";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";

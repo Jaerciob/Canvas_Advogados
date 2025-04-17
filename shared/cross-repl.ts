@@ -1,73 +1,146 @@
+/**
+ * Serviço para comunicação entre Repls
+ * Permite que dois aplicativos Replit possam se comunicar
+ * sem necessidade de nova autenticação do usuário
+ */
 
-import fetch from 'node-fetch';
-
-export interface CrossReplConfig {
+interface CrossReplOptions {
   targetReplUrl: string;
-  apiKey?: string; // Para autenticação opcional
+  apiKey?: string;
+}
+
+interface CrossReplRequest {
+  url: string;
+  method: 'GET' | 'POST';
+  headers: Record<string, string>;
+  body?: any;
 }
 
 export class CrossReplService {
-  private config: CrossReplConfig;
+  private targetUrl: string;
+  private apiKey?: string;
+  private authToken?: string;
 
-  constructor(config: CrossReplConfig) {
-    this.config = config;
+  constructor(options: CrossReplOptions) {
+    this.targetUrl = options.targetReplUrl.replace(/\/$/, ''); // Remove trailing slash if present
+    this.apiKey = options.apiKey;
   }
 
   /**
-   * Envia dados para outro Repl
+   * Define o token de autenticação para ser usado nas requisições
+   * Deve ser chamado após o login do usuário
    */
-  async sendData(endpoint: string, data: any): Promise<any> {
+  setAuthToken(token: string) {
+    this.authToken = token;
+  }
+
+  /**
+   * Obtém o token de autenticação atual
+   */
+  getAuthToken(): string | undefined {
+    return this.authToken;
+  }
+
+  /**
+   * Envia dados para o outro Repl via POST
+   */
+  async sendData(endpoint: string, data: any) {
+    const url = `${this.targetUrl}${endpoint}`;
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+
+    // Adiciona ApiKey ou Token de autenticação, se disponível
+    if (this.apiKey) {
+      headers['X-API-Key'] = this.apiKey;
+    }
+    if (this.authToken) {
+      headers['Authorization'] = `Bearer ${this.authToken}`;
+    }
+
+    const request: CrossReplRequest = {
+      url,
+      method: 'POST',
+      headers,
+      body: JSON.stringify(data)
+    };
+
+    return this.executeRequest(request);
+  }
+
+  /**
+   * Obtém dados do outro Repl via GET
+   */
+  async getData(endpoint: string) {
+    const url = `${this.targetUrl}${endpoint}`;
+    const headers: Record<string, string> = {
+      'Content-Type': 'application/json',
+    };
+
+    // Adiciona ApiKey ou Token de autenticação, se disponível
+    if (this.apiKey) {
+      headers['X-API-Key'] = this.apiKey;
+    }
+    if (this.authToken) {
+      headers['Authorization'] = `Bearer ${this.authToken}`;
+    }
+
+    const request: CrossReplRequest = {
+      url,
+      method: 'GET',
+      headers
+    };
+
+    return this.executeRequest(request);
+  }
+
+  /**
+   * Executa uma requisição HTTP para o outro Repl
+   */
+  private async executeRequest(request: CrossReplRequest) {
     try {
-      const url = `${this.config.targetReplUrl}${endpoint}`;
-      const headers: Record<string, string> = {
-        'Content-Type': 'application/json',
+      const fetchOptions: RequestInit = {
+        method: request.method,
+        headers: request.headers,
+        credentials: 'include'
       };
+
+      if (request.body) {
+        fetchOptions.body = request.body;
+      }
+
+      const response = await fetch(request.url, fetchOptions);
       
-      if (this.config.apiKey) {
-        headers['Authorization'] = `Bearer ${this.config.apiKey}`;
-      }
-
-      const response = await fetch(url, {
-        method: 'POST',
-        headers,
-        body: JSON.stringify(data),
-      });
-
       if (!response.ok) {
-        throw new Error(`Erro na comunicação entre Repls: ${response.statusText}`);
+        const errorText = await response.text();
+        throw new Error(`Erro na requisição: ${response.status} - ${errorText}`);
       }
-
+      
       return await response.json();
     } catch (error) {
-      console.error('Erro ao se comunicar com outro Repl:', error);
+      console.error('Erro na comunicação com o outro Repl:', error);
       throw error;
     }
   }
 
   /**
-   * Obtém dados de outro Repl
+   * Abre uma visualização do perfil no xGram em um modal ou iframe
+   * ao invés de abrir em uma nova aba
    */
-  async getData(endpoint: string): Promise<any> {
+  async openProfileView(profile: string) {
     try {
-      const url = `${this.config.targetReplUrl}${endpoint}`;
-      const headers: Record<string, string> = {};
+      // Se necessário, poderíamos primeiro verificar se o usuário possui permissão
+      // para acessar o perfil
+      const permissionCheck = await this.getData('/api/cross-repl/check-permission');
       
-      if (this.config.apiKey) {
-        headers['Authorization'] = `Bearer ${this.config.apiKey}`;
+      if (permissionCheck && permissionCheck.allowed) {
+        // Retornar dados para exibir no modal/iframe da aplicação atual
+        return await this.getData(`/api/profile/${profile}`);
+      } else {
+        throw new Error('Acesso não autorizado ao perfil');
       }
-
-      const response = await fetch(url, {
-        method: 'GET',
-        headers,
-      });
-
-      if (!response.ok) {
-        throw new Error(`Erro na comunicação entre Repls: ${response.statusText}`);
-      }
-
-      return await response.json();
     } catch (error) {
-      console.error('Erro ao se comunicar com outro Repl:', error);
+      console.error('Erro ao abrir visualização do perfil:', error);
       throw error;
     }
   }

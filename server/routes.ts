@@ -312,12 +312,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  const httpServer = createServer(app);
-  return httpServer;
-}
-
-
-
   // Rotas para comunicação entre Repls
   app.post("/api/cross-repl/receive", (req, res) => {
     try {
@@ -349,3 +343,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Falha ao fornecer dados" });
     }
   });
+  
+  const httpServer = createServer(app);
+  return httpServer;
+}
