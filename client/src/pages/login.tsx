@@ -51,18 +51,8 @@ export default function Login() {
         description: 'Redirecionando para o dashboard...',
       });
       
-      // Força uma atualização do estado de autenticação antes de redirecionar
-      const checkAuth = await apiRequest('GET', '/api/auth/status');
-      if (checkAuth.ok) {
-        console.log("Autenticação confirmada, redirecionando");
-      }
-      
       // Redirecionar para o dashboard após o login bem-sucedido
-      setTimeout(() => {
-        navigate('/dashboard');
-        // Recarregar a página para garantir que todos os componentes reflitam o novo estado
-        window.location.reload();
-      }, 500);
+      navigate('/dashboard');
     } catch (error) {
       toast({
         title: 'Erro ao fazer login',

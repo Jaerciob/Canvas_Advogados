@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
-import { useCrossRepl } from "@/hooks/use-cross-repl";
 import { Canvas } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { exportToPdf } from "@/utils/pdf-export";
@@ -29,7 +28,6 @@ import { faInstagram } from "@fortawesome/free-brands-svg-icons";
 import { Button } from "@/components/ui/button";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Checkbox } from "@/components/ui/checkbox";
-import { ProfileModal } from "@/components/ui/profile-modal";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -50,14 +48,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
   const [viewMode, setViewMode] = useState<"parallel" | "vertical">("parallel");
-  
-  // Integração com o xGram
-  const { 
-    crossReplService, 
-    profileModalState, 
-    openProfileModal, 
-    closeProfileModal 
-  } = useCrossRepl();
   
   // Estados para os checkboxes dos subitens
   const [swotCompleted, setSwotCompleted] = useState<boolean>(false);
@@ -326,13 +316,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Análise SWOT (Forças, Fraquezas, Oportunidades e Ameaças)</Label>
                 </div>
                 <div className="flex items-center gap-2">
+                  <div className="flex items-center">
+                    <Checkbox 
+                      id="swotCompleted"
+                      checked={swotCompleted}
+                      onCheckedChange={(checked) => {
+                        setSwotCompleted(checked === true);
+                        // Atualiza o progresso geral
+                        if (checked) {
+                          toast({
+                            title: "SWOT concluído",
+                            description: "Este bloco foi marcado como concluído."
+                          });
+                        }
+                      }}
+                      className="mr-2 h-4 w-4 border-gray-400"
+                    />
+                    <Label htmlFor="swotCompleted" className="text-xs font-medium">
+                      Concluído
+                    </Label>
+                  </div>
                   
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('mercado')}
+                    onClick={() => window.open('/swot-learning', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -393,13 +403,33 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Competidores e Diferenciais</Label>
                 </div>
                 <div className="flex items-center gap-2">
+                  <div className="flex items-center">
+                    <Checkbox 
+                      id="competitorsCompleted"
+                      checked={competitorsCompleted}
+                      onCheckedChange={(checked) => {
+                        setCompetitorsCompleted(checked === true);
+                        // Atualiza o progresso geral
+                        if (checked) {
+                          toast({
+                            title: "Análise de competidores concluída",
+                            description: "Este bloco foi marcado como concluído."
+                          });
+                        }
+                      }}
+                      className="mr-2 h-4 w-4 border-gray-400"
+                    />
+                    <Label htmlFor="competitorsCompleted" className="text-xs font-medium">
+                      Concluído
+                    </Label>
+                  </div>
                   
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('mercado')}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw&t=32s', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -421,15 +451,14 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               <Textarea
                 value={localCanvas.mainCompetitors || ""}
                 onChange={(e) => handleTextChange("mainCompetitors", e.target.value)}
-                placeholder="Ex: Concorrente A, Concorrente B, Concorrente C..."
+                placeholder="Ex: Empresa X, Empresa Y, Empresa Z"
                 className="mt-1 mb-2"
               />
-              
               <Label>Diferenciais Competitivos:</Label>
               <Textarea
-                value={localCanvas.differentiator || ""}
-                onChange={(e) => handleTextChange("differentiator", e.target.value)}
-                placeholder="Ex: Tecnologia exclusiva, atendimento personalizado, entrega mais rápida..."
+                value={localCanvas.competitiveEdge || ""}
+                onChange={(e) => handleTextChange("competitiveEdge", e.target.value)}
+                placeholder="Ex: Atendimento personalizado, tecnologia proprietária, equipe especializada, preço competitivo"
                 className="mt-1"
               />
             </div>
@@ -437,23 +466,41 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             {/* Persona */}
             <div className="card">
               <div className="card-header">
-                <span className="icon">
-                  <FontAwesomeIcon icon={faUser} />
-                </span>
+                <span className="icon-persona">👤</span>
                 <h4>Persona</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Persona (Cliente Ideal)</Label>
+                  <Label>Persona</Label>
                 </div>
                 <div className="flex items-center gap-2">
+                  <div className="flex items-center">
+                    <Checkbox 
+                      id="personaCompleted"
+                      checked={personaCompleted}
+                      onCheckedChange={(checked) => {
+                        setPersonaCompleted(checked === true);
+                        // Atualiza o progresso geral
+                        if (checked) {
+                          toast({
+                            title: "Persona concluída",
+                            description: "Este bloco foi marcado como concluído."
+                          });
+                        }
+                      }}
+                      className="mr-2 h-4 w-4 border-gray-400"
+                    />
+                    <Label htmlFor="personaCompleted" className="text-xs font-medium">
+                      Concluído
+                    </Label>
+                  </div>
                   
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('mercado')}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -470,54 +517,64 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   </Button>
                 </div>
               </div>
-
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div>
-                  <Label>Nome da Persona:</Label>
-                  <Textarea
-                    value={localCanvas.personaName || ""}
-                    onChange={(e) => handleTextChange("personaName", e.target.value)}
-                    placeholder="Ex: João Silva"
-                    className="mt-1 mb-2"
-                  />
-                  
-                  <Label>Perfil Demográfico:</Label>
-                  <Textarea
-                    value={localCanvas.personaDemographics || ""}
-                    onChange={(e) => handleTextChange("personaDemographics", e.target.value)}
-                    placeholder="Ex: Homem, 35 anos, casado, renda média-alta, morador de grandes centros urbanos"
-                    className="mt-1"
-                  />
-                </div>
-                <div>
-                  <Label>Desafios e Dores:</Label>
-                  <Textarea
-                    value={localCanvas.personaChallenges || ""}
-                    onChange={(e) => handleTextChange("personaChallenges", e.target.value)}
-                    placeholder="Ex: Falta de tempo, dificuldade em encontrar soluções confiáveis, preço elevado..."
-                    className="mt-1 mb-2"
-                  />
-                  
-                  <Label>Objetivos e Aspirações:</Label>
-                  <Textarea
-                    value={localCanvas.personaGoals || ""}
-                    onChange={(e) => handleTextChange("personaGoals", e.target.value)}
-                    placeholder="Ex: Otimizar processos, reduzir custos, melhorar qualidade de vida..."
-                    className="mt-1"
-                  />
-                </div>
+              <div className="flex items-center gap-1 mb-1">
+                <Label>Nome da Persona:</Label>
+                <TooltipProvider>
+                  <Tooltip>
+                    <TooltipTrigger asChild>
+                      <Info size={14} className="text-muted-foreground cursor-help" />
+                    </TooltipTrigger>
+                    <TooltipContent>
+                      <p className="max-w-xs">Defina um nome fictício que represente seu cliente ideal</p>
+                    </TooltipContent>
+                  </Tooltip>
+                </TooltipProvider>
               </div>
+              <Textarea
+                value={localCanvas.personaName || ""}
+                onChange={(e) => handleTextChange("personaName", e.target.value)}
+                placeholder="Ex: Maria, 35 anos, gerente de marketing"
+                className="mt-1 mb-2"
+              />
+              <Label>Dados Demográficos:</Label>
+              <Textarea
+                value={localCanvas.demographics || ""}
+                onChange={(e) => handleTextChange("demographics", e.target.value)}
+                placeholder="Ex: Mulher, 30-40 anos, renda média-alta, área urbana"
+                className="mt-1 mb-2"
+              />
+              <Label>Comportamentos:</Label>
+              <Textarea
+                value={localCanvas.behaviors || ""}
+                onChange={(e) => handleTextChange("behaviors", e.target.value)}
+                placeholder="Ex: Busca constantemente conhecimento, prioriza eficiência, valoriza qualidade"
+                className="mt-1 mb-2"
+              />
+              <Label>Dores e Necessidades:</Label>
+              <Textarea
+                value={localCanvas.pains || ""}
+                onChange={(e) => handleTextChange("pains", e.target.value)}
+                placeholder="Ex: Precisa de resultados rápidos, dificuldade em mensurar ROI, falta de tempo"
+                className="mt-1 mb-2"
+              />
+              <Label>Objetivos:</Label>
+              <Textarea
+                value={localCanvas.personas || ""}
+                onChange={(e) => handleTextChange("personas", e.target.value)}
+                placeholder="Ex: Aumentar conversões, otimizar investimentos, demonstrar resultados"
+                className="mt-1"
+              />
             </div>
           </div>
         </div>
 
         {/* BLOCO 2: OBJETIVOS */}
-        <div className="block objectives-block">
+        <div className="block goals-block">
           <div className="block-header">
             <div className="flex items-center justify-between w-full pr-4">
               <div>
                 <h3>Objetivos</h3>
-                <div className="block-subtitle">Defina Seus Objetivos</div>
+                <div className="block-subtitle">Defina Onde Quer Chegar</div>
               </div>
               <div className="flex flex-col items-end">
                 {/* Barra de progresso do bloco de Objetivos */}
@@ -528,7 +585,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div 
-                      className="bg-orange-500 h-2 rounded-full" 
+                      className="bg-purple-500 h-2 rounded-full" 
                       style={{ width: `${getObjectivesBlockProgress()}%` }}
                     ></div>
                   </div>
@@ -538,176 +595,216 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           </div>
           
           <div className="block-content">
-            {/* Objetivos do Plano */}
+            {/* Objetivo do Plano */}
             <div className="card">
               <div className="card-header">
-                <span className="icon">
-                  <FontAwesomeIcon icon={faTrophy} />
-                </span>
-                <h4>Objetivos do Plano</h4>
+                <span className="icon-objective">🎯</span>
+                <h4>Objetivo do Plano</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Objetivo Principal do Plano de Marketing</Label>
+                  <Label>Objetivo Principal do Plano</Label>
                 </div>
-                <div className="flex items-center gap-2">
-                  
-                  <Button 
-                    type="button" 
-                    variant="outline" 
-                    size="sm"
-                    className="flex items-center gap-1"
-                    onClick={() => openProfileModal('objetivo')}
-                  >
-                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
-                    Aprenda
-                  </Button>
+                <div className="flex items-center">
+                  <Checkbox 
+                    id="planObjectiveCompleted"
+                    checked={planObjectiveCompleted}
+                    onCheckedChange={(checked) => {
+                      setPlanObjectiveCompleted(checked === true);
+                      // Atualiza o progresso geral
+                      if (checked) {
+                        toast({
+                          title: "Objetivo do plano concluído",
+                          description: "Este bloco foi marcado como concluído."
+                        });
+                      }
+                    }}
+                    className="mr-2 h-4 w-4 border-gray-400"
+                  />
+                  <Label htmlFor="planObjectiveCompleted" className="text-xs font-medium">
+                    Concluído
+                  </Label>
                 </div>
               </div>
-
               <Textarea
                 value={localCanvas.planObjective || ""}
                 onChange={(e) => handleTextChange("planObjective", e.target.value)}
-                placeholder="Ex: Aumentar o reconhecimento da marca em 30% nos próximos 6 meses"
-                className="mt-1"
+                placeholder="Ex: Aumentar as vendas em 20% no próximo trimestre através de estratégias digitais integradas"
+                className="mt-1 mb-2"
               />
             </div>
-
-            {/* Objetivos Mensuráveis */}
+            
+            {/* Objetivos Principais */}
             <div className="card">
               <div className="card-header">
-                <span className="icon">
-                  <TrendingUp />
-                </span>
-                <h4>Objetivos Mensuráveis</h4>
+                <span className="icon-objective">🏆</span>
+                <h4>Objetivos Principais</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Objetivos Específicos e Mensuráveis</Label>
+                  <Label>Objetivos Principais</Label>
                 </div>
-                <div className="flex items-center gap-2">
-                  
+                <div className="flex gap-2">
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('objetivo')}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
+                    Aplique
+                  </Button>
                 </div>
               </div>
-
               <Textarea
                 value={localCanvas.objectives || ""}
                 onChange={(e) => handleTextChange("objectives", e.target.value)}
-                placeholder="Ex: 1. Aumentar base de seguidores em 5.000 pessoas; 2. Gerar 500 novos leads qualificados; 3. Aumentar taxa de conversão do site em 15%"
-                className="mt-1"
+                placeholder="Ex:
+1. Aumentar vendas online em 30% nos próximos 6 meses
+2. Melhorar reconhecimento da marca em 40%
+3. Expandir base de clientes em novos segmentos
+4. Lançar 2 novos produtos/serviços no mercado"
+                className="mt-1 min-h-[120px]"
               />
             </div>
 
-            {/* Metas de Funil */}
+            {/* Funil de Vendas */}
             <div className="card">
               <div className="card-header">
-                <span className="icon">
-                  <Info />
-                </span>
-                <h4>Metas de Funil</h4>
+                <span className="icon-funnel">⏳</span>
+                <h4>Funil de Vendas</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Metas para cada estágio do funil de vendas</Label>
+                  <Label>Funil de Vendas</Label>
                 </div>
-                <div className="flex items-center gap-2">
-                  
+                <div className="flex gap-2">
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('objetivo')}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
-                </div>
-              </div>
-
-              <Label>Conscientização (Topo do Funil):</Label>
-              <Textarea
-                value={localCanvas.awarenessGoals || ""}
-                onChange={(e) => handleTextChange("awarenessGoals", e.target.value)}
-                placeholder="Ex: Alcançar 50.000 impressões, 15.000 visualizações do vídeo de marca, 3.000 visitas ao site"
-                className="mt-1 mb-2"
-              />
-              
-              <Label>Consideração (Meio do Funil):</Label>
-              <Textarea
-                value={localCanvas.considerationGoals || ""}
-                onChange={(e) => handleTextChange("considerationGoals", e.target.value)}
-                placeholder="Ex: 1.000 downloads do ebook, 500 inscrições no webinar, 200 solicitações de demonstração"
-                className="mt-1 mb-2"
-              />
-              
-              <Label>Conversão (Fundo do Funil):</Label>
-              <Textarea
-                value={localCanvas.purchaseGoals || ""}
-                onChange={(e) => handleTextChange("purchaseGoals", e.target.value)}
-                placeholder="Ex: 100 vendas, 30 assinaturas, taxa de conversão de 3%"
-                className="mt-1"
-              />
-            </div>
-
-            {/* KPIs */}
-            <div className="card">
-              <div className="card-header">
-                <span className="icon">
-                  <ChevronRight />
-                </span>
-                <h4>KPIs</h4>
-              </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Indicadores-chave de Desempenho (KPIs)</Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('objetivo')}
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
+                    Aplique
+                  </Button>
+                </div>
+              </div>
+              <Label>Orçamento:</Label>
+              <Textarea
+                value={localCanvas.budget || ""}
+                onChange={(e) => handleTextChange("budget", e.target.value)}
+                placeholder="Ex: R$ 10.000/mês"
+                className="mt-1 mb-4"
+              />
+              <div className="funnel-section awareness">
+                <strong>Atrair</strong>
+                <Label className="text-sm">Objetivos:</Label>
+                <Textarea
+                  value={localCanvas.awarenessGoals || ""}
+                  onChange={(e) => handleTextChange("awarenessGoals", e.target.value)}
+                  placeholder="Gerar tráfego, Aumentar alcance"
+                  className="mt-1 bg-white text-black"
+                />
+              </div>
+              <div className="funnel-section consideration">
+                <strong>Construir Relacionamento</strong>
+                <Label className="text-sm">Objetivos:</Label>
+                <Textarea
+                  value={localCanvas.considerationGoals || ""}
+                  onChange={(e) => handleTextChange("considerationGoals", e.target.value)}
+                  placeholder="Nutrir leads, Construir autoridade"
+                  className="mt-1 bg-white text-black"
+                />
+              </div>
+              <div className="funnel-section purchase">
+                <strong>Vender</strong>
+                <Label className="text-sm">Objetivos:</Label>
+                <Textarea
+                  value={localCanvas.purchaseGoals || ""}
+                  onChange={(e) => handleTextChange("purchaseGoals", e.target.value)}
+                  placeholder="Converter leads, Aumentar ticket médio"
+                  className="mt-1 bg-white text-black"
+                />
+              </div>
+            </div>
+
+            {/* Indicadores */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon">
+                  <FontAwesomeIcon icon={faChartBar} />
+                </span>
+                <h4>Indicadores</h4>
+              </div>
+              <div className="flex justify-between items-center mb-3">
+                <div className="flex-1">
+                  <Label>Indicadores</Label>
+                </div>
+                <div className="flex gap-2">
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
+                    Aplique
+                  </Button>
                 </div>
               </div>
-
               <Label>KPIs de Aquisição:</Label>
               <Textarea
                 value={localCanvas.acquisitionKPIs || ""}
                 onChange={(e) => handleTextChange("acquisitionKPIs", e.target.value)}
-                placeholder="Ex: CPA (Custo por Aquisição), CAC (Custo de Aquisição de Cliente), Taxa de Conversão"
+                placeholder="Ex: Custo por lead, Taxa de conversão, CTR, Alcance"
                 className="mt-1 mb-2"
               />
-              
               <Label>KPIs de Engajamento:</Label>
               <Textarea
                 value={localCanvas.engagementKPIs || ""}
                 onChange={(e) => handleTextChange("engagementKPIs", e.target.value)}
-                placeholder="Ex: Taxa de Abertura de Email, Taxa de Cliques, Tempo Médio na Página, Taxa de Rejeição"
+                placeholder="Ex: Tempo no site, Taxa de abertura, Taxa de cliques, Comentários"
                 className="mt-1 mb-2"
               />
-              
-              <Label>Métricas de Resultados:</Label>
+              <Label>KPIs de Conversão:</Label>
               <Textarea
                 value={localCanvas.metrics || ""}
                 onChange={(e) => handleTextChange("metrics", e.target.value)}
-                placeholder="Ex: ROI (Retorno sobre Investimento), LTV (Valor do Cliente ao Longo do Tempo), Taxa de Retenção"
+                placeholder="Ex: Taxa de conversão, ROI, Custo por aquisição, LTV"
                 className="mt-1"
               />
             </div>
@@ -720,7 +817,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             <div className="flex items-center justify-between w-full pr-4">
               <div>
                 <h3>Estratégia</h3>
-                <div className="block-subtitle">Defina Sua Estratégia</div>
+                <div className="block-subtitle">Defina Como Chegar</div>
               </div>
               <div className="flex flex-col items-end">
                 {/* Barra de progresso do bloco de Estratégia */}
@@ -731,7 +828,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   </div>
                   <div className="w-full bg-gray-200 rounded-full h-2">
                     <div 
-                      className="bg-green-500 h-2 rounded-full" 
+                      className="bg-amber-500 h-2 rounded-full" 
                       style={{ width: `${getStrategyBlockProgress()}%` }}
                     ></div>
                   </div>
@@ -741,81 +838,101 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           </div>
           
           <div className="block-content">
-            {/* Posicionamento */}
+            {/* Frase de Posicionamento */}
             <div className="card">
               <div className="card-header">
-                <span className="icon">
-                  <FontAwesomeIcon icon={faTrophy} />
-                </span>
-                <h4>Posicionamento</h4>
+                <span className="icon-positioning">🎯</span>
+                <h4>Frase de Posicionamento</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Posicionamento de Marca</Label>
+                  <Label>Frase de Posicionamento</Label>
                 </div>
-                <div className="flex items-center gap-2">
-                  
+                <div className="flex gap-2">
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('estrategia')}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/competitor-analysis', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
+                    Aplique
+                  </Button>
                 </div>
               </div>
-
               <Textarea
                 value={localCanvas.positioning || ""}
                 onChange={(e) => handleTextChange("positioning", e.target.value)}
-                placeholder="Ex: Ser reconhecido como a solução mais inovadora e confiável do mercado, entregando resultados superiores aos concorrentes com atendimento personalizado"
+                placeholder="Ex: Para [sua persona] que busca [necessidade principal], [sua marca/produto] é a [categoria] que oferece [benefício principal] ao contrário de [concorrência] porque [diferencial único]."
                 className="mt-1"
               />
             </div>
 
-            {/* Mensagens-Chave */}
+            {/* Mensagem */}
             <div className="card">
               <div className="card-header">
                 <span className="icon">
                   <FontAwesomeIcon icon={faComment} />
                 </span>
-                <h4>Mensagens-Chave</h4>
+                <h4>Mensagem</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Mensagens Principais da Marca</Label>
+                  <Label>Mensagem da Marca</Label>
                 </div>
-                <div className="flex items-center gap-2">
-                  
+                <div className="flex gap-2">
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('estrategia')}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faChartBar} className="h-3 w-3" />
+                    Aplique
+                  </Button>
                 </div>
               </div>
-
               <Label>Mensagem Principal:</Label>
               <Textarea
                 value={localCanvas.mainMessage || ""}
                 onChange={(e) => handleTextChange("mainMessage", e.target.value)}
-                placeholder="Ex: 'Transformando dados em crescimento real para seu negócio'"
+                placeholder="Ex: 'Transforme resultados com estratégias de marketing baseadas em dados'"
                 className="mt-1 mb-2"
               />
-              
               <Label>Mensagens Secundárias:</Label>
               <Textarea
                 value={localCanvas.secondaryMessages || ""}
                 onChange={(e) => handleTextChange("secondaryMessages", e.target.value)}
-                placeholder="Ex: 1. 'Resultados mensuráveis desde o primeiro dia'; 2. 'Tecnologia exclusiva que garante performance superior'; 3. 'Atendimento personalizado em cada fase do projeto'"
+                placeholder="Ex: 'Aumente suas vendas em 30% com nossas estratégias', 'Reduza custos de aquisição', 'Decisões baseadas em dados reais'"
+                className="mt-1 mb-2"
+              />
+              <Label>Chamadas para Ação (CTAs):</Label>
+              <Textarea
+                value={localCanvas.callsToAction || ""}
+                onChange={(e) => handleTextChange("callsToAction", e.target.value)}
+                placeholder="Ex: 'Comece agora', 'Agende uma demonstração', 'Baixe o guia gratuito'"
                 className="mt-1"
               />
             </div>
@@ -823,307 +940,323 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             {/* Voz da Marca */}
             <div className="card">
               <div className="card-header">
-                <span className="icon">
-                  <FontAwesomeIcon icon={faComment} />
-                </span>
+                <span className="icon-voice">🔊</span>
                 <h4>Voz da Marca</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Tom e Linguagem da Marca</Label>
+                  <Label>Voz da Marca</Label>
                 </div>
-                <div className="flex items-center gap-2">
-                  
+                <div className="flex gap-2">
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('estrategia')}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faComment} className="h-3 w-3" />
+                    Aplique
+                  </Button>
                 </div>
               </div>
-
-              <div className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-                <div>
-                  <Label>Personalidade da Marca:</Label>
+              <div className="voice-grid">
+                <div className="mb-4">
+                  <Label className="mb-2">Personalidade:</Label>
                   <Select 
-                    value={brandPersonality} 
-                    onValueChange={setBrandPersonality}
+                    value={brandPersonality}
+                    onValueChange={value => {
+                      setBrandPersonality(value);
+                      handleTextChange("brandPersonality", value);
+                    }}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Escolha uma personalidade" />
+                      <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="confiante">Confiante</SelectItem>
-                      <SelectItem value="amigavel">Amigável</SelectItem>
-                      <SelectItem value="inspiradora">Inspiradora</SelectItem>
-                      <SelectItem value="inovadora">Inovadora</SelectItem>
-                      <SelectItem value="autoridade">Autoridade</SelectItem>
-                      <SelectItem value="descontraida">Descontraída</SelectItem>
+                      <SelectItem value="Confiável">Confiável</SelectItem>
+                      <SelectItem value="Inovadora">Inovadora</SelectItem>
+                      <SelectItem value="Empática">Empática</SelectItem>
+                      <SelectItem value="Divertida">Divertida</SelectItem>
+                      <SelectItem value="Séria">Séria</SelectItem>
+                      <SelectItem value="Desafiadora">Desafiadora</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
-                  <Label>Linguagem:</Label>
+                
+                <div className="mb-4">
+                  <Label className="mb-2">Linguagem:</Label>
                   <Select 
-                    value={brandLanguage} 
-                    onValueChange={setBrandLanguage}
+                    value={brandLanguage}
+                    onValueChange={value => {
+                      setBrandLanguage(value);
+                      handleTextChange("brandLanguage", value);
+                    }}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Escolha um estilo" />
+                      <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="formal">Formal</SelectItem>
-                      <SelectItem value="casual">Casual</SelectItem>
-                      <SelectItem value="tecnica">Técnica</SelectItem>
-                      <SelectItem value="simples">Simples</SelectItem>
-                      <SelectItem value="elegante">Elegante</SelectItem>
-                      <SelectItem value="direta">Direta</SelectItem>
+                      <SelectItem value="Técnica">Técnica</SelectItem>
+                      <SelectItem value="Simples">Simples</SelectItem>
+                      <SelectItem value="Direta">Direta</SelectItem>
+                      <SelectItem value="Elaborada">Elaborada</SelectItem>
+                      <SelectItem value="Informal">Informal</SelectItem>
+                      <SelectItem value="Formal">Formal</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
-                  <Label>Tom:</Label>
+                
+                <div className="mb-4">
+                  <Label className="mb-2">Tom:</Label>
                   <Select 
-                    value={brandTone} 
-                    onValueChange={setBrandTone}
+                    value={brandTone}
+                    onValueChange={value => {
+                      setBrandTone(value);
+                      handleTextChange("brandTone", value);
+                    }}
                   >
                     <SelectTrigger>
-                      <SelectValue placeholder="Escolha um tom" />
+                      <SelectValue placeholder="Selecione..." />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="otimista">Otimista</SelectItem>
-                      <SelectItem value="serio">Sério</SelectItem>
-                      <SelectItem value="educativo">Educativo</SelectItem>
-                      <SelectItem value="entusiasmado">Entusiasmado</SelectItem>
-                      <SelectItem value="empatico">Empático</SelectItem>
-                      <SelectItem value="provocativo">Provocativo</SelectItem>
+                      <SelectItem value="Profissional">Profissional</SelectItem>
+                      <SelectItem value="Amigável">Amigável</SelectItem>
+                      <SelectItem value="Inspirador">Inspirador</SelectItem>
+                      <SelectItem value="Provocativo">Provocativo</SelectItem>
+                      <SelectItem value="Educacional">Educacional</SelectItem>
+                      <SelectItem value="Motivacional">Motivacional</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
-              </div>
-
-              <div className="mt-4">
-                <Label>Descrição da Voz da Marca:</Label>
-                <Textarea
-                  value={localCanvas.brandVoice || ""}
-                  onChange={(e) => handleTextChange("brandVoice", e.target.value)}
-                  placeholder="Ex: Nossa marca se comunica de forma confiante e direta, usando linguagem simples e acessível mesmo ao explicar conceitos complexos. Mantemos um tom otimista e inspirador, evitando jargões desnecessários."
-                  className="mt-1"
-                />
+                
+                <div>
+                  <Label>Propósito:</Label>
+                  <Textarea
+                    value={localCanvas.brandPurpose || ""}
+                    onChange={(e) => handleTextChange("brandPurpose", e.target.value)}
+                    placeholder="Ex: Capacitar clientes a alcançarem resultados transformadores"
+                    className="mt-1"
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Arquétipos de Marca */}
+            {/* Arquétipos da Marca */}
             <div className="card">
               <div className="card-header">
-                <span className="icon">
-                  <FontAwesomeIcon icon={faUser} />
-                </span>
-                <h4>Arquétipos de Marca</h4>
+                <span className="icon-archetype">🎭</span>
+                <h4>Arquétipos da Marca</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
-                  <Label>Arquétipos de Jung que Definem a Personalidade da Marca</Label>
+                  <Label>Personalidade simbólica da marca</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  
+                  <div className="flex items-center">
+                    <Checkbox 
+                      id="archetypesCompleted"
+                      checked={archetypesCompleted}
+                      onCheckedChange={(checked) => {
+                        setArchetypesCompleted(checked === true);
+                        // Atualiza o progresso geral
+                        if (checked) {
+                          toast({
+                            title: "Arquétipos da marca concluídos",
+                            description: "Este bloco foi marcado como concluído."
+                          });
+                        }
+                      }}
+                      className="mr-2 h-4 w-4 border-gray-400"
+                    />
+                    <Label htmlFor="archetypesCompleted" className="text-xs font-medium">
+                      Concluído
+                    </Label>
+                  </div>
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => openProfileModal('estrategia')}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  <Button 
+                    type="button" 
+                    variant="outline" 
+                    size="sm"
+                    className="flex items-center gap-1"
+                    onClick={() => window.open('/dashboard', '_blank')}
+                  >
+                    <FontAwesomeIcon icon={faInstagram} className="h-3 w-3" />
+                    Aplique
+                  </Button>
                 </div>
               </div>
-
-              <div className="grid grid-cols-1 gap-4 md:grid-cols-2">
-                <div>
-                  <Label>Arquétipo Primário:</Label>
-                  <Select 
-                    value={localCanvas.primaryArchetype || ""} 
+              <div className="mb-4">
+                <Label className="mb-2">Ao incorporar um arquétipo, a marca se posiciona de maneira mais clara e conecta-se emocionalmente com as pessoas:</Label>
+                
+                <div className="mt-4">
+                  <Label>Arquétipo Principal:</Label>
+                  <Select
+                    value={localCanvas.primaryArchetype || ""}
                     onValueChange={(value) => handleTextChange("primaryArchetype", value)}
                   >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Escolha um arquétipo" />
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Selecione o arquétipo principal" />
                     </SelectTrigger>
                     <SelectContent>
-                      <SelectItem value="heroi">Herói</SelectItem>
-                      <SelectItem value="fora-da-lei">Fora-da-Lei</SelectItem>
-                      <SelectItem value="magico">Mágico</SelectItem>
-                      <SelectItem value="inocente">Inocente</SelectItem>
-                      <SelectItem value="cara-comum">Cara Comum</SelectItem>
-                      <SelectItem value="cuidador">Cuidador</SelectItem>
-                      <SelectItem value="governante">Governante</SelectItem>
-                      <SelectItem value="criador">Criador</SelectItem>
-                      <SelectItem value="bobo-da-corte">Bobo da Corte</SelectItem>
-                      <SelectItem value="amante">Amante</SelectItem>
-                      <SelectItem value="sabio">Sábio</SelectItem>
-                      <SelectItem value="explorador">Explorador</SelectItem>
+                      <SelectItem value="inocente">1. O Inocente – Quer ser feliz e fazer o bem (Ex: Dove, Coca-Cola)</SelectItem>
+                      <SelectItem value="explorador">2. O Explorador – Busca liberdade e descoberta (Ex: Jeep, The North Face)</SelectItem>
+                      <SelectItem value="sabio">3. O Sábio – Valoriza o conhecimento e a verdade (Ex: Google, BBC)</SelectItem>
+                      <SelectItem value="heroi">4. O Herói – Supera desafios e inspira (Ex: Nike, Adidas)</SelectItem>
+                      <SelectItem value="rebelde">5. O Fora da Lei (Rebelde) – Rompe com o sistema (Ex: Harley-Davidson)</SelectItem>
+                      <SelectItem value="mago">6. O Mago – Transforma a realidade, encanta (Ex: Disney, Apple)</SelectItem>
+                      <SelectItem value="comum">7. O Cara Comum – Acolhedor, acessível (Ex: IKEA, Havaianas)</SelectItem>
+                      <SelectItem value="amante">8. O Amante – Valoriza a paixão e beleza (Ex: Chanel)</SelectItem>
+                      <SelectItem value="bobo">9. O Bobo (Divertido) – Alegre, irreverente (Ex: Skol, M&Ms)</SelectItem>
+                      <SelectItem value="prestativo">10. O Prestativo (Cuidador) – Cuida, protege (Ex: Natura, Johnson & Johnson)</SelectItem>
+                      <SelectItem value="criador">11. O Criador – Valoriza originalidade (Ex: Lego, Adobe)</SelectItem>
+                      <SelectItem value="governante">12. O Governante – Controla, lidera (Ex: Mercedes-Benz, Rolex)</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
-                <div>
+                
+                <div className="mt-4">
                   <Label>Arquétipo Secundário (opcional):</Label>
-                  <Select 
-                    value={localCanvas.secondaryArchetype || "nenhum"} 
-                    onValueChange={(value) => handleTextChange("secondaryArchetype", value === "nenhum" ? "" : value)}
+                  <Select
+                    value={localCanvas.secondaryArchetype || ""}
+                    onValueChange={(value) => handleTextChange("secondaryArchetype", value)}
                   >
-                    <SelectTrigger>
-                      <SelectValue placeholder="Escolha um arquétipo secundário" />
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Selecione o arquétipo secundário" />
                     </SelectTrigger>
                     <SelectContent>
                       <SelectItem value="nenhum">Nenhum</SelectItem>
-                      <SelectItem value="heroi">Herói</SelectItem>
-                      <SelectItem value="fora-da-lei">Fora-da-Lei</SelectItem>
-                      <SelectItem value="magico">Mágico</SelectItem>
-                      <SelectItem value="inocente">Inocente</SelectItem>
-                      <SelectItem value="cara-comum">Cara Comum</SelectItem>
-                      <SelectItem value="cuidador">Cuidador</SelectItem>
-                      <SelectItem value="governante">Governante</SelectItem>
-                      <SelectItem value="criador">Criador</SelectItem>
-                      <SelectItem value="bobo-da-corte">Bobo da Corte</SelectItem>
-                      <SelectItem value="amante">Amante</SelectItem>
-                      <SelectItem value="sabio">Sábio</SelectItem>
-                      <SelectItem value="explorador">Explorador</SelectItem>
+                      <SelectItem value="inocente">1. O Inocente – Quer ser feliz e fazer o bem (Ex: Dove, Coca-Cola)</SelectItem>
+                      <SelectItem value="explorador">2. O Explorador – Busca liberdade e descoberta (Ex: Jeep, The North Face)</SelectItem>
+                      <SelectItem value="sabio">3. O Sábio – Valoriza o conhecimento e a verdade (Ex: Google, BBC)</SelectItem>
+                      <SelectItem value="heroi">4. O Herói – Supera desafios e inspira (Ex: Nike, Adidas)</SelectItem>
+                      <SelectItem value="rebelde">5. O Fora da Lei (Rebelde) – Rompe com o sistema (Ex: Harley-Davidson)</SelectItem>
+                      <SelectItem value="mago">6. O Mago – Transforma a realidade, encanta (Ex: Disney, Apple)</SelectItem>
+                      <SelectItem value="comum">7. O Cara Comum – Acolhedor, acessível (Ex: IKEA, Havaianas)</SelectItem>
+                      <SelectItem value="amante">8. O Amante – Valoriza a paixão e beleza (Ex: Chanel)</SelectItem>
+                      <SelectItem value="bobo">9. O Bobo (Divertido) – Alegre, irreverente (Ex: Skol, M&Ms)</SelectItem>
+                      <SelectItem value="prestativo">10. O Prestativo (Cuidador) – Cuida, protege (Ex: Natura, Johnson & Johnson)</SelectItem>
+                      <SelectItem value="criador">11. O Criador – Valoriza originalidade (Ex: Lego, Adobe)</SelectItem>
+                      <SelectItem value="governante">12. O Governante – Controla, lidera (Ex: Mercedes-Benz, Rolex)</SelectItem>
                     </SelectContent>
                   </Select>
                 </div>
               </div>
-
+              
               <div className="mt-4">
-                <Label>Como os Arquétipos se Manifestam na Marca:</Label>
+                <Label>Descrição do Arquétipo e como ele se aplica à sua marca:</Label>
                 <Textarea
-                  value={localCanvas.archetypeManifest || ""}
-                  onChange={(e) => handleTextChange("archetypeManifest", e.target.value)}
-                  placeholder="Ex: Como Sábio, nossa marca se posiciona como especialista confiável que compartilha conhecimento valioso e ajuda clientes a tomar decisões mais inteligentes. Como Criador secundário, estimulamos a inovação e incentivamos nossos clientes a construir soluções personalizadas."
-                  className="mt-1"
+                  value={localCanvas.archetypeDescription || ""}
+                  onChange={(e) => handleTextChange("archetypeDescription", e.target.value)}
+                  placeholder="Descreva como o arquétipo escolhido se alinha aos valores e à personalidade da sua marca..."
+                  className="mt-1 min-h-[100px]"
                 />
               </div>
             </div>
-
-            {/* Estratégia de Canais */}
-            <div className="card">
-              <div className="card-header strategy-green">
-                <span className="icon">
-                  <FontAwesomeIcon icon={faInstagram} />
-                </span>
-                <h4>Estratégia de Canais</h4>
+          </div>
+        </div>
+      </div>
+      
+      {/* BLOCO 4: ESTRATÉGIA DE CANAIS - Horizontal abaixo dos outros blocos */}
+      <div className="block channels-block mt-6 strategy-block">
+        <div className="block-header">
+          <div className="flex items-center justify-between w-full pr-4">
+            <div>
+              <h3>Estratégia de Canais</h3>
+              <div className="block-subtitle">Personalize sua Abordagem em Cada Canal</div>
+            </div>
+            <div className="flex items-center gap-2">
+              <Button 
+                type="button" 
+                variant="outline" 
+                size="sm"
+                className="flex items-center gap-1"
+                onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+              >
+                <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                Aprenda
+              </Button>
+              <Button 
+                type="button" 
+                variant="outline" 
+                size="sm"
+                className="flex items-center gap-1"
+                onClick={() => window.open('/dashboard', '_blank')}
+              >
+                <FontAwesomeIcon icon={faChartBar} className="h-3 w-3" />
+                Aplique
+              </Button>
+            </div>
+          </div>
+        </div>
+        
+        <div className="block-content">
+          <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
+            <h4 className="text-blue-800 font-medium mb-2">Cada Canal deve ter um objetivo específico em seu Plano de Marketing</h4>
+            <p className="text-blue-700 mb-3">Ao clicar no botão <strong>Aplique</strong>, você vai escolher os canais foco de sua estratégia e estabelecer:</p>
+            <ol className="list-decimal pl-6 mb-4 text-blue-700">
+              <li className="mb-1">Papel e Objetivos de cada canal</li>
+              <li className="mb-1">Linha editorial de conteúdo (adequando as características de sua marca e estratégia de conteúdo aos diferentes formatos de postagem)</li>
+              <li className="mb-1">Geração de um Calendário de Conteúdos para cada Canal</li>
+            </ol>
+            <p className="text-blue-700 mb-2">Ajudamos a criar estratégias para os seguintes canais:</p>
+            <div className="flex flex-wrap gap-4 mt-3">
+              <div className="flex items-center space-x-2">
+                <FontAwesomeIcon icon={faInstagram} className="h-6 w-6 text-pink-600" />
+                <span>Instagram</span>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Canais e Plataformas</Label>
-                </div>
-                <div className="flex items-center gap-2">
-                  
-                  <Button 
-                    type="button" 
-                    variant="outline" 
-                    size="sm"
-                    className="flex items-center gap-1"
-                    onClick={() => openProfileModal('estrategia')}
-                  >
-                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
-                    Aprenda
-                  </Button>
-                </div>
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 24 24" fill="#4285F4">
+                  <path d="M22.18 10.382c0-.727-.06-1.427-.174-2.106H11.8v3.983h5.85a5.004 5.004 0 01-2.171 3.285v2.736h3.517c2.064-1.899 3.222-4.692 3.184-7.898z" fill="#4285F4"/>
+                  <path d="M11.8 22.38c2.97 0 5.46-1.044 7.214-2.818l-3.517-2.736c-.976.658-2.234 1.05-3.697 1.05-2.84 0-5.244-1.92-6.105-4.492H2.104v2.836c1.79 3.556 5.449 6.16 9.696 6.16z" fill="#34A853"/>
+                  <path d="M5.695 13.384a6.46 6.46 0 010-4.16V6.388H2.104a10.82 10.82 0 000 9.696l3.591-2.7z" fill="#FBBC05"/>
+                  <path d="M11.8 5.976c1.602 0 3.04.55 4.175 1.663l3.12-3.12C17.107 2.649 14.618 1.62 11.8 1.62c-4.247 0-7.906 2.636-9.696 6.16l3.591 2.836c.86-2.572 3.265-4.64 6.105-4.64z" fill="#EA4335"/>
+                </svg>
+                <span>Google</span>
               </div>
-
-              <div className="mb-4">
-                <Label>Canais Selecionados:</Label>
-                <div className="channel-tags mt-2 flex flex-wrap gap-2">
-                  {selectedChannels.map(channel => (
-                    <div 
-                      key={channel} 
-                      className="channel-tag bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm flex items-center"
-                    >
-                      {channel}
-                      <button 
-                        type="button"
-                        className="ml-2 text-green-600 hover:text-green-800"
-                        onClick={() => handleToggleChannel(channel)}
-                      >
-                        &times;
-                      </button>
-                    </div>
-                  ))}
-                </div>
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 512 512" fill="#1877F2">
+                  <path d="M504 256C504 119 393 8 256 8S8 119 8 256c0 123.78 90.69 226.38 209.25 245V327.69h-63V256h63v-54.64c0-62.15 37-96.48 93.67-96.48 27.14 0 55.52 4.84 55.52 4.84v61h-31.28c-30.8 0-40.41 19.12-40.41 38.73V256h68.78l-11 71.69h-57.78V501C413.31 482.38 504 379.78 504 256z"/>
+                </svg>
+                <span>Facebook</span>
               </div>
-
-              <div className="mb-4">
-                <Label>Adicionar Canais:</Label>
-                <div className="mt-2 flex flex-wrap gap-2">
-                  {availableChannels
-                    .filter(channel => !selectedChannels.includes(channel))
-                    .map(channel => (
-                      <Button
-                        key={channel}
-                        type="button"
-                        variant="outline"
-                        size="sm"
-                        onClick={() => handleToggleChannel(channel)}
-                        className="text-sm"
-                      >
-                        + {channel}
-                      </Button>
-                    ))
-                  }
-                  <Button
-                    type="button"
-                    variant="outline"
-                    size="sm"
-                    onClick={() => setShowChannelDropdown(!showChannelDropdown)}
-                    className="text-sm"
-                  >
-                    + Canal Personalizado
-                  </Button>
-                </div>
-                
-                {showChannelDropdown && (
-                  <div className="mt-2 flex">
-                    <input 
-                      type="text" 
-                      placeholder="Nome do canal" 
-                      className="px-3 py-1 border rounded-l-md flex-1"
-                      onKeyDown={(e) => {
-                        if (e.key === 'Enter' && e.currentTarget.value) {
-                          handleCustomChannelAdd(e.currentTarget.value);
-                          e.currentTarget.value = '';
-                        }
-                      }}
-                    />
-                    <Button
-                      type="button"
-                      className="rounded-l-none"
-                      onClick={(e) => {
-                        const input = e.currentTarget.previousSibling as HTMLInputElement;
-                        if (input.value) {
-                          handleCustomChannelAdd(input.value);
-                          input.value = '';
-                        }
-                      }}
-                    >
-                      Adicionar
-                    </Button>
-                  </div>
-                )}
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 448 512" fill="#0A66C2">
+                  <path d="M416 32H31.9C14.3 32 0 46.5 0 64.3v383.4C0 465.5 14.3 480 31.9 480H416c17.6 0 32-14.5 32-32.3V64.3c0-17.8-14.4-32.3-32-32.3zM135.4 416H69V202.2h66.5V416zm-33.2-243c-21.3 0-38.5-17.3-38.5-38.5S80.9 96 102.2 96c21.2 0 38.5 17.3 38.5 38.5 0 21.3-17.2 38.5-38.5 38.5zm282.1 243h-66.4V312c0-24.8-.5-56.7-34.5-56.7-34.6 0-39.9 27-39.9 54.9V416h-66.4V202.2h63.7v29.2h.9c8.9-16.8 30.6-34.5 62.9-34.5 67.2 0 79.7 44.3 79.7 101.9V416z"/>
+                </svg>
+                <span>LinkedIn</span>
               </div>
-
-              <Label>Estratégia de Conteúdo:</Label>
-              <Textarea
-                value={localCanvas.content || ""}
-                onChange={(e) => handleTextChange("content", e.target.value)}
-                placeholder="Ex: Produzir conteúdo educativo para blog e LinkedIn 2x/semana; vídeos tutoriais no YouTube 1x/mês; cases de sucesso para email marketing 1x/mês"
-                className="mt-1"
-              />
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 576 512" fill="#FF0000">
+                  <path d="M549.655 124.083c-6.281-23.65-24.787-42.276-48.284-48.597C458.781 64 288 64 288 64S117.22 64 74.629 75.486c-23.497 6.322-42.003 24.947-48.284 48.597-11.412 42.867-11.412 132.305-11.412 132.305s0 89.438 11.412 132.305c6.281 23.65 24.787 41.5 48.284 47.821C117.22 448 288 448 288 448s170.78 0 213.371-11.486c23.497-6.321 42.003-24.171 48.284-47.821 11.412-42.867 11.412-132.305 11.412-132.305s0-89.438-11.412-132.305zm-317.51 213.508V175.185l142.739 81.205-142.739 81.201z"/>
+                </svg>
+                <span>YouTube</span>
+              </div>
+              <div className="flex items-center space-x-2">
+                <svg xmlns="http://www.w3.org/2000/svg" height="24" width="24" viewBox="0 0 448 512" fill="#000000">
+                  <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
+                </svg>
+                <span>TikTok</span>
+              </div>
             </div>
           </div>
           
@@ -1133,14 +1266,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           </div>
         </div>
       </div>
-      
-      {/* Modal de perfil do xGram */}
-      <ProfileModal 
-        isOpen={profileModalState.isOpen}
-        onClose={closeProfileModal}
-        profileType={profileModalState.profileType}
-        crossReplService={crossReplService}
-      />
     </div>
   );
 }

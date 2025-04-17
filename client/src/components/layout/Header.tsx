@@ -18,27 +18,15 @@ export default function Header() {
         if (response.ok) {
           const userData = await response.json();
           setUser(userData);
-          console.log("Usuário autenticado:", userData);
-        } else {
-          setUser(null);
-          console.log("Usuário não autenticado");
         }
       } catch (error) {
         console.error("Erro ao verificar status de autenticação:", error);
-        setUser(null);
       } finally {
         setIsLoading(false);
       }
     };
 
     checkAuthStatus();
-    
-    // Verificar periodicamente o status de autenticação
-    const authCheckInterval = setInterval(checkAuthStatus, 5000);
-    
-    return () => {
-      clearInterval(authCheckInterval);
-    };
   }, [location]);
 
   useEffect(() => {

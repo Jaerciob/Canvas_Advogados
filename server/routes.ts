@@ -312,38 +312,6 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Rotas para comunicação entre Repls
-  app.post("/api/cross-repl/receive", (req, res) => {
-    try {
-      const data = req.body;
-      
-      // Aqui você pode processar os dados recebidos do outro Repl
-      // Exemplo: armazenar em banco de dados, enviar para um serviço, etc.
-      console.log("Dados recebidos de outro Repl:", data);
-      
-      res.status(200).json({ success: true, message: "Dados recebidos com sucesso" });
-    } catch (error) {
-      console.error("Erro ao processar dados de outro Repl:", error);
-      res.status(500).json({ error: "Falha ao processar dados do outro Repl" });
-    }
-  });
-
-  app.get("/api/cross-repl/data", (req, res) => {
-    try {
-      // Aqui você pode retornar dados específicos para o outro Repl
-      // Por exemplo, informações de marketing ou análises
-      const dataToShare = {
-        marketingData: "Dados de marketing",
-        timestamp: new Date().toISOString()
-      };
-      
-      res.json(dataToShare);
-    } catch (error) {
-      console.error("Erro ao fornecer dados para outro Repl:", error);
-      res.status(500).json({ error: "Falha ao fornecer dados" });
-    }
-  });
-  
   const httpServer = createServer(app);
   return httpServer;
 }
