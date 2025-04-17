@@ -10,7 +10,7 @@ export default function SwotLearningPage() {
       <Button 
         variant="outline" 
         className="mb-4"
-        onClick={() => setLocation("/")}
+        onClick={() => window.location.href = "https://x-gram-jaerciob.replit.app/"}
       >
         Voltar
       </Button>
