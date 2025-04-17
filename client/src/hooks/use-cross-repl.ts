@@ -5,7 +5,7 @@ import { CrossReplService } from '@shared/cross-repl';
 export function useCrossRepl() {
   const [service] = useState(() => new CrossReplService({
     targetReplUrl: 'https://x-gram-jaerciob.replit.app',
-    apiKey: process.env.X_GRAM_API_KEY || undefined
+    apiKey: undefined // A API é pública e não precisa de chave para consultas básicas
   }));
   
   const [isConnected, setIsConnected] = useState(false);
