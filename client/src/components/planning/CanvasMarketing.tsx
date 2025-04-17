@@ -48,7 +48,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
   const [viewMode, setViewMode] = useState<"parallel" | "vertical">("parallel");
-
+  
   // Estados para os checkboxes dos subitens
   const [swotCompleted, setSwotCompleted] = useState<boolean>(false);
   const [competitorsCompleted, setCompetitorsCompleted] = useState<boolean>(false);
@@ -62,7 +62,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandVoiceCompleted, setBrandVoiceCompleted] = useState<boolean>(false);
   const [archetypesCompleted, setArchetypesCompleted] = useState<boolean>(false);
   const [channelsCompleted, setChannelsCompleted] = useState<boolean>(false);
-
+  
   // Lista de canais disponíveis
   const [availableChannels, setAvailableChannels] = useState<string[]>([
     "Facebook", 
@@ -74,10 +74,10 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
     "SEO",
     "Blog"
   ]);
-
+  
   // Estado para mostrar/esconder dropdown de canais
   const [showChannelDropdown, setShowChannelDropdown] = useState(false);
-
+  
   // Canais atualmente adicionados
   const [selectedChannels, setSelectedChannels] = useState<string[]>(
     canvasData.channels || []
@@ -122,7 +122,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
         "canvas-marketing-digital",
         "Canvas de Marketing Exponencial"
       );
-
+      
       toast({
         title: "PDF gerado com sucesso!",
         description: "O Canvas de Marketing Exponencial foi exportado como PDF.",
@@ -134,21 +134,21 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const getMarketBlockProgress = () => {
     let completedItems = 0;
     let totalItems = 6; // SWOT (4), Competidores, Personas
-
+    
     if (localCanvas.strengths && localCanvas.strengths.trim() !== '') completedItems++;
     if (localCanvas.weaknesses && localCanvas.weaknesses.trim() !== '') completedItems++;
     if (localCanvas.opportunities && localCanvas.opportunities.trim() !== '') completedItems++;
     if (localCanvas.threats && localCanvas.threats.trim() !== '') completedItems++;
     if (localCanvas.mainCompetitors && localCanvas.mainCompetitors.trim() !== '') completedItems++;
     if (localCanvas.personaName && localCanvas.personaName.trim() !== '') completedItems++;
-
+    
     return Math.round((completedItems / totalItems) * 100);
   };
-
+  
   const getObjectivesBlockProgress = () => {
     let completedItems = 0;
     let totalItems = 4; // Objetivos do Plano, Objetivos Principais, Metas de Funil, KPIs
-
+    
     if (localCanvas.planObjective && localCanvas.planObjective.trim() !== '') completedItems++;
     if (localCanvas.objectives && localCanvas.objectives.trim() !== '') completedItems++;
     if ((localCanvas.awarenessGoals && localCanvas.awarenessGoals.trim() !== '') || 
@@ -157,14 +157,14 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
     if ((localCanvas.acquisitionKPIs && localCanvas.acquisitionKPIs.trim() !== '') || 
         (localCanvas.engagementKPIs && localCanvas.engagementKPIs.trim() !== '') || 
         (localCanvas.metrics && localCanvas.metrics.trim() !== '')) completedItems++;
-
+    
     return Math.round((completedItems / totalItems) * 100);
   };
-
+  
   const getStrategyBlockProgress = () => {
     let completedItems = 0;
     let totalItems = 6; // Posicionamento, Mensagens, Canais, Conteúdo, Diferencial, Arquétipos
-
+    
     if (localCanvas.positioning && localCanvas.positioning.trim() !== '') completedItems++;
     if ((localCanvas.mainMessage && localCanvas.mainMessage.trim() !== '') || 
         (localCanvas.secondaryMessages && localCanvas.secondaryMessages.trim() !== '')) completedItems++;
@@ -172,7 +172,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
     if (localCanvas.content && localCanvas.content.trim() !== '') completedItems++;
     if (localCanvas.differentiator && localCanvas.differentiator.trim() !== '') completedItems++;
     if (localCanvas.primaryArchetype) completedItems++;
-
+    
     return Math.round((completedItems / totalItems) * 100);
   };
 
@@ -189,7 +189,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
       <div className="canvas-actions mb-6 flex flex-col space-y-4 sm:space-y-0 sm:flex-row sm:justify-between sm:items-center">
         <div>
           <h2 className="text-2xl font-bold text-primary">Canvas de Marketing Exponencial</h2>
-
+          
           {/* Passos da Metodologia */}
           <div className="mt-2 flex items-center text-sm">
             <div className="step-indicator flex">
@@ -215,7 +215,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             </div>
           </div>
         </div>
-
+        
         <div className="flex flex-wrap gap-2">
           {/* Alternância de visualização */}
           <div className="bg-neutral-100 rounded-md p-1 flex">
@@ -238,7 +238,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               Vertical
             </Button>
           </div>
-
+          
           <TooltipProvider>
             <Tooltip>
               <TooltipTrigger asChild>
@@ -257,7 +257,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               </TooltipContent>
             </Tooltip>
           </TooltipProvider>
-
+          
           <Button 
             variant="default" 
             size="sm"
@@ -301,7 +301,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               </div>
             </div>
           </div>
-
+          
           <div className="block-content">
             {/* Matriz SWOT */}
             <div className="card">
@@ -316,13 +316,13 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Análise SWOT (Forças, Fraquezas, Oportunidades e Ameaças)</Label>
                 </div>
                 <div className="flex items-center gap-2">
-
+                  
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/mercado', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/mercado', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -383,13 +383,13 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Competidores e Diferenciais</Label>
                 </div>
                 <div className="flex items-center gap-2">
-
+                  
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/mercado', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/mercado', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -434,13 +434,13 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Persona</Label>
                 </div>
                 <div className="flex items-center gap-2">
-
+                  
                   <Button 
                     type="button" 
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/mercado', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/mercado', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -533,7 +533,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               </div>
             </div>
           </div>
-
+          
           <div className="block-content">
             {/* Objetivo do Plano */}
             <div className="card">
@@ -553,7 +553,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 className="mt-1 mb-2"
               />
             </div>
-
+            
             {/* Objetivos Principais */}
             <div className="card">
               <div className="card-header">
@@ -570,7 +570,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/objetivo', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/objetivo', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -580,7 +580,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/dashboard', '_blank')}
+                    onClick={() => window.open('/dashboard', '_blank')}
                   >
                     <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
                     Aplique
@@ -615,7 +615,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/mercado', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/mercado', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -625,7 +625,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/dashboard', '_blank')}
+                    onClick={() => window.open('/dashboard', '_blank')}
                   >
                     <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
                     Aplique
@@ -689,7 +689,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/objetivo', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/objetivo', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -699,7 +699,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/dashboard', '_blank')}
+                    onClick={() => window.open('/dashboard', '_blank')}
                   >
                     <FontAwesomeIcon icon={faChartLine} className="h-3 w-3" />
                     Aplique
@@ -756,7 +756,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               </div>
             </div>
           </div>
-
+          
           <div className="block-content">
             {/* Frase de Posicionamento */}
             <div className="card">
@@ -774,7 +774,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/estrategia', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/estrategia', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -804,7 +804,8 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               <div className="card-header">
                 <span className="icon">
                   <FontAwesomeIcon icon={faComment} />
-                </span                <h4>Mensagem</h4>
+                </span>
+                <h4>Mensagem</h4>
               </div>
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
@@ -816,7 +817,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/estrategia', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/estrategia', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -826,7 +827,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/dashboard', '_blank')}
+                    onClick={() => window.open('/dashboard', '_blank')}
                   >
                     <FontAwesomeIcon icon={faChartBar} className="h-3 w-3" />
                     Aplique
@@ -872,7 +873,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/estrategia', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/estrategia', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -882,7 +883,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/dashboard', '_blank')}
+                    onClick={() => window.open('/dashboard', '_blank')}
                   >
                     <FontAwesomeIcon icon={faComment} className="h-3 w-3" />
                     Aplique
@@ -912,7 +913,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     </SelectContent>
                   </Select>
                 </div>
-
+                
                 <div className="mb-4">
                   <Label className="mb-2">Linguagem:</Label>
                   <Select 
@@ -935,7 +936,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     </SelectContent>
                   </Select>
                 </div>
-
+                
                 <div className="mb-4">
                   <Label className="mb-2">Tom:</Label>
                   <Select 
@@ -958,7 +959,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     </SelectContent>
                   </Select>
                 </div>
-
+                
                 <div>
                   <Label>Propósito:</Label>
                   <Textarea
@@ -987,7 +988,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/profile/mercado', '_blank')}
+                    onClick={() => window.open('https://replit.com/@jaerciob/xGram#/profile/mercado', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -997,7 +998,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://x-gram-jaerciob.replit.app/dashboard', '_blank')}
+                    onClick={() => window.open('/dashboard', '_blank')}
                   >
                     <FontAwesomeIcon icon={faInstagram} className="h-3 w-3" />
                     Aplique
@@ -1006,7 +1007,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               </div>
               <div className="mb-4">
                 <Label className="mb-2">Ao incorporar um arquétipo, a marca se posiciona de maneira mais clara e conecta-se emocionalmente com as pessoas:</Label>
-
+                
                 <div className="mt-4">
                   <Label>Arquétipo Principal:</Label>
                   <Select
@@ -1032,7 +1033,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     </SelectContent>
                   </Select>
                 </div>
-
+                
                 <div className="mt-4">
                   <Label>Arquétipo Secundário (opcional):</Label>
                   <Select
@@ -1060,7 +1061,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   </Select>
                 </div>
               </div>
-
+              
               <div className="mt-4">
                 <Label>Descrição do Arquétipo e como ele se aplica à sua marca:</Label>
                 <Textarea
@@ -1074,7 +1075,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           </div>
         </div>
       </div>
-
+      
       {/* BLOCO 4: ESTRATÉGIA DE CANAIS - Horizontal abaixo dos outros blocos */}
       <div className="block channels-block mt-6 strategy-block">
         <div className="block-header">
@@ -1099,7 +1100,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 variant="outline" 
                 size="sm"
                 className="flex items-center gap-1"
-                onClick={() => window.open('https://x-gram-jaerciob.replit.app/dashboard', '_blank')}
+                onClick={() => window.open('/dashboard', '_blank')}
               >
                 <FontAwesomeIcon icon={faChartBar} className="h-3 w-3" />
                 Aplique
@@ -1107,7 +1108,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             </div>
           </div>
         </div>
-
+        
         <div className="block-content">
           <div className="mb-6 p-4 bg-blue-50 rounded-lg border border-blue-100">
             <h4 className="text-blue-800 font-medium mb-2">Cada Canal deve ter um objetivo específico em seu Plano de Marketing</h4>
@@ -1158,7 +1159,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               </div>
             </div>
           </div>
-
+          
           {/* Container para os canais */}
           <div className="channel-strategy-container">
 
