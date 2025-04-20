@@ -14,7 +14,7 @@ export default function Header() {
   useEffect(() => {
     const checkAuthStatus = async () => {
       try {
-        const response = await apiRequest("GET", "/api/auth/status");
+        const response = await apiRequest("/api/auth/status");
         if (response.ok) {
           const userData = await response.json();
           setUser(userData);
@@ -36,7 +36,7 @@ export default function Header() {
 
   const handleLogout = async () => {
     try {
-      const response = await apiRequest("POST", "/api/auth/logout");
+      const response = await apiRequest("/api/auth/logout", "POST");
       if (response.ok) {
         setUser(null);
         toast({
@@ -161,9 +161,11 @@ export default function Header() {
                     >
                       Sair
                     </Button>
-                    <div className="h-8 w-8 rounded-full bg-[#0367A6] text-white flex items-center justify-center">
-                      <span className="font-medium">{user.username.charAt(0).toUpperCase()}</span>
-                    </div>
+                    <Link href="/user-profile">
+                      <div className="h-8 w-8 rounded-full bg-[#0367A6] text-white flex items-center justify-center cursor-pointer hover:bg-[#0367A6]/80 transition-colors">
+                        <span className="font-medium">{user.username.charAt(0).toUpperCase()}</span>
+                      </div>
+                    </Link>
                   </div>
                 ) : (
                   <div className="flex items-center gap-2">
@@ -239,15 +241,20 @@ export default function Header() {
                 {user ? (
                   <div className="flex items-center px-3">
                     <div className="flex-shrink-0">
-                      <div className="h-10 w-10 rounded-full bg-[#0367A6] text-white flex items-center justify-center">
-                        <span className="font-medium">{user.username.charAt(0).toUpperCase()}</span>
-                      </div>
+                      <Link href="/user-profile">
+                        <div className="h-10 w-10 rounded-full bg-[#0367A6] text-white flex items-center justify-center cursor-pointer hover:bg-[#0367A6]/80 transition-colors">
+                          <span className="font-medium">{user.username.charAt(0).toUpperCase()}</span>
+                        </div>
+                      </Link>
                     </div>
                     <div className="ml-3">
                       <div className="text-base font-medium">{user.username}</div>
+                      <Link href="/user-profile" className="block text-sm text-gray-200 hover:text-white transition-colors mb-1">
+                        Perfil
+                      </Link>
                       <button 
                         onClick={handleLogout}
-                        className="mt-1 text-sm text-gray-200 hover:text-white transition-colors"
+                        className="text-sm text-gray-200 hover:text-white transition-colors"
                       >
                         Sair
                       </button>

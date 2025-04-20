@@ -37,7 +37,7 @@ export default function LearningModulePage() {
   
   // Usar o hook de caminho de aprendizado
   const {
-    learningModules,
+    learningModules = [],
     learningProgress,
     isLoadingModules,
     isLoadingProgress,

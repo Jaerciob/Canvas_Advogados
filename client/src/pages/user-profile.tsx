@@ -25,9 +25,9 @@ export default function UserProfilePage() {
   
   // Usar o hook de caminho de aprendizado
   const {
-    allBadges,
-    userBadges,
-    learningModules,
+    allBadges = [],
+    userBadges = [],
+    learningModules = [],
     learningProgress,
     isLoadingBadges,
     isLoadingUserBadges,
