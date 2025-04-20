@@ -1,7 +1,15 @@
 import express, { type Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
-import { insertMarketingPlanSchema, marketingPlanSchema, canvasSchema, insertUserSchema } from "@shared/schema";
+import { 
+  insertMarketingPlanSchema, 
+  marketingPlanSchema, 
+  canvasSchema, 
+  insertUserSchema,
+  badgeSchema,
+  learningModuleSchema,
+  learningProgressSchema
+} from "@shared/schema";
 import { z } from "zod";
 import session from "express-session";
 import passport from "passport";
@@ -309,6 +317,222 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error(error);
       res.status(500).json({ error: "Failed to request secrets" });
+    }
+  });
+
+  // Rotas para sistema de badges e gamificação
+  
+  // Obter todas as badges
+  app.get("/api/badges", async (req, res) => {
+    try {
+      const badges = await storage.getAllBadges();
+      res.json(badges);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao obter badges" });
+    }
+  });
+  
+  // Obter uma badge específica
+  app.get("/api/badges/:id", async (req, res) => {
+    try {
+      const badgeId = req.params.id;
+      const badge = await storage.getBadge(badgeId);
+      
+      if (!badge) {
+        return res.status(404).json({ error: "Badge não encontrada" });
+      }
+      
+      res.json(badge);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao obter badge" });
+    }
+  });
+  
+  // Obter badges de um usuário
+  app.get("/api/users/:id/badges", isAuthenticated, async (req, res) => {
+    try {
+      const userId = parseInt(req.params.id);
+      
+      // Verificar se o usuário está acessando seus próprios dados
+      if ((req.user as any).id !== userId) {
+        return res.status(403).json({ error: "Não autorizado a acessar badges de outro usuário" });
+      }
+      
+      const badges = await storage.getUserBadges(userId);
+      res.json(badges);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao obter badges do usuário" });
+    }
+  });
+  
+  // Conceder uma badge a um usuário (uso administrativo)
+  app.post("/api/users/:id/badges", isAuthenticated, async (req, res) => {
+    try {
+      const userId = parseInt(req.params.id);
+      const { badgeId } = z.object({ badgeId: z.string() }).parse(req.body);
+      
+      // Verificar se o usuário está acessando seus próprios dados (em uma aplicação real, verificaria permissão admin)
+      if ((req.user as any).id !== userId) {
+        return res.status(403).json({ error: "Não autorizado a modificar badges de outro usuário" });
+      }
+      
+      const badge = await storage.awardBadge(userId, badgeId);
+      
+      if (!badge) {
+        return res.status(404).json({ error: "Badge não encontrada ou usuário inválido" });
+      }
+      
+      res.status(201).json(badge);
+    } catch (error) {
+      console.error(error);
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: error.message });
+      }
+      res.status(500).json({ error: "Falha ao conceder badge" });
+    }
+  });
+  
+  // Rotas para caminho de aprendizado
+  
+  // Obter todos os módulos de aprendizado
+  app.get("/api/learning-modules", async (req, res) => {
+    try {
+      const modules = await storage.getAllLearningModules();
+      res.json(modules);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao obter módulos de aprendizado" });
+    }
+  });
+  
+  // Obter um módulo específico
+  app.get("/api/learning-modules/:id", async (req, res) => {
+    try {
+      const moduleId = req.params.id;
+      const learningModule = await storage.getLearningModule(moduleId);
+      
+      if (!learningModule) {
+        return res.status(404).json({ error: "Módulo não encontrado" });
+      }
+      
+      res.json(learningModule);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao obter módulo de aprendizado" });
+    }
+  });
+  
+  // Obter progresso de aprendizado do usuário
+  app.get("/api/users/:id/learning-progress", isAuthenticated, async (req, res) => {
+    try {
+      const userId = parseInt(req.params.id);
+      
+      // Verificar se o usuário está acessando seus próprios dados
+      if ((req.user as any).id !== userId) {
+        return res.status(403).json({ error: "Não autorizado a acessar progresso de outro usuário" });
+      }
+      
+      const progress = await storage.getUserLearningProgress(userId);
+      
+      if (!progress) {
+        return res.status(404).json({ error: "Progresso não encontrado" });
+      }
+      
+      res.json(progress);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao obter progresso de aprendizado" });
+    }
+  });
+  
+  // Atualizar progresso de aprendizado
+  app.patch("/api/users/:id/learning-progress", isAuthenticated, async (req, res) => {
+    try {
+      const userId = parseInt(req.params.id);
+      const updates = learningProgressSchema.partial().parse(req.body);
+      
+      // Verificar se o usuário está acessando seus próprios dados
+      if ((req.user as any).id !== userId) {
+        return res.status(403).json({ error: "Não autorizado a modificar progresso de outro usuário" });
+      }
+      
+      const progress = await storage.updateUserLearningProgress(userId, updates);
+      
+      if (!progress) {
+        return res.status(404).json({ error: "Usuário não encontrado" });
+      }
+      
+      res.json(progress);
+    } catch (error) {
+      console.error(error);
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: error.message });
+      }
+      res.status(500).json({ error: "Falha ao atualizar progresso de aprendizado" });
+    }
+  });
+  
+  // Marcar módulo como concluído
+  app.post("/api/users/:id/complete-module/:moduleId", isAuthenticated, async (req, res) => {
+    try {
+      const userId = parseInt(req.params.id);
+      const moduleId = req.params.moduleId;
+      
+      // Verificar se o usuário está acessando seus próprios dados
+      if ((req.user as any).id !== userId) {
+        return res.status(403).json({ error: "Não autorizado a modificar progresso de outro usuário" });
+      }
+      
+      const progress = await storage.completeModule(userId, moduleId);
+      
+      if (!progress) {
+        return res.status(404).json({ error: "Usuário ou módulo não encontrado" });
+      }
+      
+      // Obter o usuário atualizado para retornar XP e nível atual
+      const user = await storage.getUser(userId);
+      
+      res.json({
+        progress,
+        xp: user?.xp,
+        level: user?.level
+      });
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao completar módulo" });
+    }
+  });
+  
+  // Adicionar XP ao usuário
+  app.post("/api/users/:id/add-xp", isAuthenticated, async (req, res) => {
+    try {
+      const userId = parseInt(req.params.id);
+      const { xpAmount } = z.object({ xpAmount: z.number().positive() }).parse(req.body);
+      
+      // Verificar se o usuário está acessando seus próprios dados (em uma aplicação real, verificaria permissão admin)
+      if ((req.user as any).id !== userId) {
+        return res.status(403).json({ error: "Não autorizado a modificar XP de outro usuário" });
+      }
+      
+      const updatedUser = await storage.addUserXP(userId, xpAmount);
+      
+      if (!updatedUser) {
+        return res.status(404).json({ error: "Usuário não encontrado" });
+      }
+      
+      // Remover a senha da resposta
+      const { password, ...userWithoutPassword } = updatedUser;
+      
+      res.json(userWithoutPassword);
+    } catch (error) {
+      console.error(error);
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ error: error.message });
+      }
+      res.status(500).json({ error: "Falha ao adicionar XP" });
     }
   });
 
