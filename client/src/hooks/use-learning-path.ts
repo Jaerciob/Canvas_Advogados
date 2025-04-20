@@ -46,9 +46,7 @@ export function useLearningPath() {
   // Mutação para completar um módulo
   const completeModuleMutation = useMutation({
     mutationFn: async ({ userId, moduleId }: { userId: number, moduleId: string }) => {
-      return apiRequest(`/api/users/${userId}/complete-module/${moduleId}`, {
-        method: 'POST'
-      });
+      return apiRequest(`/api/users/${userId}/complete-module/${moduleId}`, 'POST');
     },
     onSuccess: (_, variables) => {
       // Invalidar os queries relevantes após a conclusão bem-sucedida
@@ -60,10 +58,7 @@ export function useLearningPath() {
   // Mutação para adicionar XP a um usuário
   const addXpMutation = useMutation({
     mutationFn: async ({ userId, xpAmount }: { userId: number, xpAmount: number }) => {
-      return apiRequest(`/api/users/${userId}/add-xp`, {
-        method: 'POST',
-        body: JSON.stringify({ xpAmount })
-      });
+      return apiRequest(`/api/users/${userId}/add-xp`, 'POST', { xpAmount });
     },
     onSuccess: (_, variables) => {
       // Invalidar os queries relevantes após a conclusão bem-sucedida
@@ -75,10 +70,7 @@ export function useLearningPath() {
   // Mutação para atualizar o progresso de aprendizado
   const updateProgressMutation = useMutation({
     mutationFn: async ({ userId, progress }: { userId: number, progress: Partial<LearningProgress> }) => {
-      return apiRequest(`/api/users/${userId}/learning-progress`, {
-        method: 'PATCH',
-        body: JSON.stringify(progress)
-      });
+      return apiRequest(`/api/users/${userId}/learning-progress`, 'PATCH', progress);
     },
     onSuccess: (_, variables) => {
       // Invalidar os queries relevantes após a conclusão bem-sucedida

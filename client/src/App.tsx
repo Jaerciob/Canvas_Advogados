@@ -19,6 +19,8 @@ import Methodology from "@/pages/methodology";
 import Pricing from "@/pages/pricing";
 import Tools from "@/pages/tools";
 import StoryMode from "@/pages/story-mode";
+import UserProfile from "@/pages/user-profile";
+import LearningModule from "@/pages/learning-module";
 import { useEffect, useState } from "react";
 import { apiRequest } from "./lib/queryClient";
 
@@ -53,6 +55,9 @@ function Router() {
       <Route path="/story/:id" component={StoryMode} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
+      {/* Rotas do sistema de gamificação e aprendizado */}
+      <Route path="/user-profile" component={UserProfile} />
+      <Route path="/learning/:moduleId" component={LearningModule} />
       {/* Rotas das etapas do processo */}
       <Route path="/planning" component={Planning} />
       <Route path="/campaigns" component={Campaigns} />
