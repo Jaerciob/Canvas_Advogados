@@ -13,6 +13,9 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
   const { marketingPlan, saveCanvas, isPlanLoading } = useMarketingPlan();
   
   const [canvasData, setCanvasData] = useState<Canvas>({
+    marketBlockCompleted: false,
+    objectivesBlockCompleted: false,
+    strategyBlockCompleted: false,
     personas: "",
     objectives: "",
     channels: [],
@@ -65,6 +68,9 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
   
   // Exemplos de canvas pré-definidos
   const ecommerceExample: Canvas = {
+    marketBlockCompleted: true,
+    objectivesBlockCompleted: true,
+    strategyBlockCompleted: true,
     personas: "Mulheres de 25-40 anos, classe A/B, interessadas em moda sustentável",
     objectives: "1. Aumentar vendas online em 30% nos próximos 6 meses\n2. Expandir base de clientes em 20%\n3. Aumentar ticket médio em 15%",
     channels: ["Facebook", "Instagram", "Email", "Google Ads"],
@@ -96,6 +102,9 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
   };
 
   const edtechExample: Canvas = {
+    marketBlockCompleted: true,
+    objectivesBlockCompleted: true,
+    strategyBlockCompleted: true,
     personas: "Professores de 30-50 anos e gestores educacionais",
     objectives: "1. Adquirir 200 novas escolas em 12 meses\n2. Atingir 5.000 usuários ativos mensais\n3. Aumentar retenção para 85%",
     channels: ["LinkedIn", "YouTube", "Email", "Google Ads", "Webinars"],
@@ -127,6 +136,9 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
   };
 
   const saasExample: Canvas = {
+    marketBlockCompleted: true,
+    objectivesBlockCompleted: true,
+    strategyBlockCompleted: true,
     personas: "Gestores de PMEs de 35-55 anos buscando otimizar processos internos",
     objectives: "1. Atingir 500 novos clientes pagantes em 12 meses\n2. Reduzir churn para menos de 5%\n3. Aumentar ARPU em 20%",
     channels: ["LinkedIn", "Content Marketing", "Email", "Parcerias Estratégicas"],
@@ -182,28 +194,35 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
           e melhorias que aumentam a eficácia e os resultados das ações.
         </p>
         
-        <div className="flex flex-col lg:flex-row gap-4 mb-6">
-          <div className="flex-1">
-            <div className="bg-[#F2A007] bg-opacity-10 border border-[#F2A007] rounded-md p-4 mb-4">
-              <h3 className="font-medium text-[#022859] mb-2">Dica do especialista</h3>
-              <p className="text-sm text-neutral-800">
-                Antes de começar a preencher o canvas, defina claramente seus objetivos de marketing. 
-                Isso ajudará a guiar todas as suas decisões estratégicas.
-              </p>
-            </div>
-          </div>
-          
-          <div className="flex-1">
-            <h3 className="font-medium text-neutral-700 mb-4">Vídeo Tutorial: Como usar o Canvas</h3>
-            <div className="aspect-w-16 aspect-h-9 bg-neutral-100 rounded-md overflow-hidden">
-              <iframe 
-                className="w-full h-full"
-                src="https://www.youtube.com/embed/tvyKWgAT-xs" 
-                title="Vídeo Tutorial - Como usar o Canvas"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
-                allowFullScreen
-              ></iframe>
-            </div>
+        <div className="bg-[#0367A6] bg-opacity-10 rounded-lg p-6 mb-6">
+          <h3 className="font-medium text-[#0367A6] mb-4">Precisa de inspiração? Use um dos nossos exemplos:</h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <Button 
+              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50 border border-[#0367A6] text-[#0367A6]"
+              variant="outline"
+              onClick={() => applyExample(ecommerceExample)}
+            >
+              <h4 className="font-medium mb-2">E-commerce de Moda</h4>
+              <p className="text-sm text-gray-600 text-center">Canvas para uma marca de moda sustentável que busca expandir vendas online.</p>
+            </Button>
+            
+            <Button 
+              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50 border border-[#0367A6] text-[#0367A6]"
+              variant="outline"
+              onClick={() => applyExample(edtechExample)}
+            >
+              <h4 className="font-medium mb-2">Startup de EdTech</h4>
+              <p className="text-sm text-gray-600 text-center">Canvas para uma plataforma de ensino que personaliza o aprendizado com IA.</p>
+            </Button>
+            
+            <Button 
+              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50 border border-[#0367A6] text-[#0367A6]"
+              variant="outline"
+              onClick={() => applyExample(saasExample)}
+            >
+              <h4 className="font-medium mb-2">SaaS de Gestão</h4>
+              <p className="text-sm text-gray-600 text-center">Canvas para um software de gestão que otimiza processos para PMEs.</p>
+            </Button>
           </div>
         </div>
         
