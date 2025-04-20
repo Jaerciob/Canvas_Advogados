@@ -6,6 +6,10 @@ export const users = pgTable("users", {
   id: serial("id").primaryKey(),
   username: text("username").notNull().unique(),
   password: text("password").notNull(),
+  xp: integer("xp").notNull().default(0),
+  level: integer("level").notNull().default(1),
+  learningProgress: jsonb("learning_progress"),
+  earnedBadges: jsonb("earned_badges"),
 });
 
 export const marketingPlans = pgTable("marketing_plans", {
@@ -152,7 +156,50 @@ export type User = typeof users.$inferSelect;
 export type InsertMarketingPlan = z.infer<typeof insertMarketingPlanSchema>;
 export type MarketingPlan = typeof marketingPlans.$inferSelect;
 
+// Badge Schema
+export const badgeSchema = z.object({
+  id: z.string(),
+  name: z.string(),
+  description: z.string(),
+  iconPath: z.string(),
+  category: z.enum(["planning", "campaign", "implementation", "evaluation", "special"]),
+  requiredXP: z.number().default(0),
+  unlockCriteria: z.string(),
+  dateEarned: z.string().optional(),
+});
+
+// Learning Path Module Schema
+export const learningModuleSchema = z.object({
+  id: z.string(),
+  title: z.string(),
+  description: z.string(),
+  category: z.enum(["planning", "campaign", "implementation", "evaluation", "special"]),
+  xpReward: z.number().default(10),
+  completed: z.boolean().default(false),
+  completedAt: z.string().optional(),
+  requiredBadges: z.array(z.string()).optional(),
+  content: z.array(
+    z.object({
+      type: z.enum(["text", "video", "quiz", "exercise", "challenge"]),
+      title: z.string(),
+      data: z.any(),
+      completed: z.boolean().default(false),
+    })
+  ),
+});
+
+// Learning Progress Schema
+export const learningProgressSchema = z.object({
+  completedModules: z.array(z.string()).default([]),
+  currentModule: z.string().optional(),
+  quizScores: z.record(z.string(), z.number()).optional(),
+  challengesCompleted: z.array(z.string()).default([]),
+});
+
 export type Canvas = z.infer<typeof canvasSchema>;
 export type Campaign = z.infer<typeof campaignSchema>;
 export type Implementation = z.infer<typeof implementationSchema>;
 export type Evaluation = z.infer<typeof evaluationSchema>;
+export type Badge = z.infer<typeof badgeSchema>;
+export type LearningModule = z.infer<typeof learningModuleSchema>;
+export type LearningProgress = z.infer<typeof learningProgressSchema>;

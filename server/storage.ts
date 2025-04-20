@@ -1,7 +1,8 @@
 import { 
   users, type User, type InsertUser, 
   marketingPlans, type MarketingPlan, type InsertMarketingPlan,
-  type Canvas, type Campaign, type Implementation, type Evaluation 
+  type Canvas, type Campaign, type Implementation, type Evaluation,
+  type Badge, type LearningModule, type LearningProgress 
 } from "@shared/schema";
 
 // modify the interface with any CRUD methods
@@ -11,7 +12,9 @@ export interface IStorage {
   getUser(id: number): Promise<User | undefined>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
+  updateUser(id: number, updates: Partial<User>): Promise<User | undefined>;
   
+  // Marketing Plans
   getAllMarketingPlans(): Promise<MarketingPlan[]>;
   getMarketingPlan(id: number): Promise<MarketingPlan | undefined>;
   createMarketingPlan(plan: InsertMarketingPlan): Promise<MarketingPlan>;
@@ -19,6 +22,19 @@ export interface IStorage {
   updateCanvas(id: number, canvas: Canvas): Promise<MarketingPlan | undefined>;
   updateStep(id: number, step: number): Promise<MarketingPlan | undefined>;
   deleteMarketingPlan(id: number): Promise<void>;
+  
+  // Learning Path and Badges
+  getAllBadges(): Promise<Badge[]>;
+  getBadge(id: string): Promise<Badge | undefined>;
+  getUserBadges(userId: number): Promise<Badge[]>;
+  awardBadge(userId: number, badgeId: string): Promise<Badge | undefined>;
+  
+  getAllLearningModules(): Promise<LearningModule[]>;
+  getLearningModule(id: string): Promise<LearningModule | undefined>;
+  getUserLearningProgress(userId: number): Promise<LearningProgress | undefined>;
+  updateUserLearningProgress(userId: number, progress: Partial<LearningProgress>): Promise<LearningProgress | undefined>;
+  completeModule(userId: number, moduleId: string): Promise<LearningProgress | undefined>;
+  addUserXP(userId: number, xpAmount: number): Promise<User | undefined>;
 }
 
 export class MemStorage implements IStorage {
