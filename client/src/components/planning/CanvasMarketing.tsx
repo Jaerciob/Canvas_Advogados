@@ -271,6 +271,43 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
       </div>
 
       {/* Blocos principais - layout adaptável baseado no modo de visualização */}
+      {/* Box de descrição do negócio */}
+      <div className="bg-blue-50 p-6 rounded-lg mb-6 border border-blue-200">
+        <div className="flex justify-between items-start">
+          <div>
+            <h3 className="text-lg font-medium text-blue-800 mb-3">Descreva o seu negócio</h3>
+            <p className="text-blue-700 text-sm mb-4">
+              Quanto mais detalhada for a sua descrição, mais vamos te ajudar a alavancar o seu negócio.
+            </p>
+          </div>
+          <Button
+            variant="default"
+            size="sm"
+            onClick={() => toast({
+              title: "Funcionalidade em desenvolvimento",
+              description: "O recurso de completar com IA estará disponível em breve.",
+            })}
+            className="bg-blue-700 hover:bg-blue-800"
+          >
+            Completar o Canvas com IA
+          </Button>
+        </div>
+        
+        <div className="mt-2">
+          <Label htmlFor="business-description">Descrição do Negócio</Label>
+          <Textarea
+            id="business-description"
+            value={localCanvas.business || ""}
+            onChange={(e) => handleTextChange("business", e.target.value)}
+            placeholder="Ex: A nossa loja online é dedicada a oferecer uma curadoria exclusiva de produtos para pessoas que buscam praticidade, estilo e exclusividade. Com foco em atendimento personalizado, experiência de compra diferenciada e entrega rápida..."
+            className="mt-1 h-24"
+          />
+          <p className="text-xs text-gray-500 mt-1">
+            Exemplo: "A LookUp é um e-commerce de moda dedicado a oferecer uma curadoria exclusiva de roupas, acessórios e tendências para pessoas que buscam praticidade, estilo e exclusividade em suas compras..."
+          </p>
+        </div>
+      </div>
+
       <div 
         id="canvas-marketing-digital" 
         className={`blocks-container ${viewMode === "vertical" ? "flex-col" : ""}`}>
@@ -316,27 +353,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Análise SWOT (Forças, Fraquezas, Oportunidades e Ameaças)</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center">
-                    <Checkbox 
-                      id="swotCompleted"
-                      checked={swotCompleted}
-                      onCheckedChange={(checked) => {
-                        setSwotCompleted(checked === true);
-                        // Atualiza o progresso geral
-                        if (checked) {
-                          toast({
-                            title: "SWOT concluído",
-                            description: "Este bloco foi marcado como concluído."
-                          });
-                        }
-                      }}
-                      className="mr-2 h-4 w-4 border-gray-400"
-                    />
-                    <Label htmlFor="swotCompleted" className="text-xs font-medium">
-                      Concluído
-                    </Label>
-                  </div>
-                  
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -403,27 +419,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Competidores e Diferenciais</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center">
-                    <Checkbox 
-                      id="competitorsCompleted"
-                      checked={competitorsCompleted}
-                      onCheckedChange={(checked) => {
-                        setCompetitorsCompleted(checked === true);
-                        // Atualiza o progresso geral
-                        if (checked) {
-                          toast({
-                            title: "Análise de competidores concluída",
-                            description: "Este bloco foi marcado como concluído."
-                          });
-                        }
-                      }}
-                      className="mr-2 h-4 w-4 border-gray-400"
-                    />
-                    <Label htmlFor="competitorsCompleted" className="text-xs font-medium">
-                      Concluído
-                    </Label>
-                  </div>
-                  
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -474,27 +469,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Persona</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center">
-                    <Checkbox 
-                      id="personaCompleted"
-                      checked={personaCompleted}
-                      onCheckedChange={(checked) => {
-                        setPersonaCompleted(checked === true);
-                        // Atualiza o progresso geral
-                        if (checked) {
-                          toast({
-                            title: "Persona concluída",
-                            description: "Este bloco foi marcado como concluído."
-                          });
-                        }
-                      }}
-                      className="mr-2 h-4 w-4 border-gray-400"
-                    />
-                    <Label htmlFor="personaCompleted" className="text-xs font-medium">
-                      Concluído
-                    </Label>
-                  </div>
-                  
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -604,26 +578,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               <div className="flex justify-between items-center mb-3">
                 <div className="flex-1">
                   <Label>Objetivo Principal do Plano</Label>
-                </div>
-                <div className="flex items-center">
-                  <Checkbox 
-                    id="planObjectiveCompleted"
-                    checked={planObjectiveCompleted}
-                    onCheckedChange={(checked) => {
-                      setPlanObjectiveCompleted(checked === true);
-                      // Atualiza o progresso geral
-                      if (checked) {
-                        toast({
-                          title: "Objetivo do plano concluído",
-                          description: "Este bloco foi marcado como concluído."
-                        });
-                      }
-                    }}
-                    className="mr-2 h-4 w-4 border-gray-400"
-                  />
-                  <Label htmlFor="planObjectiveCompleted" className="text-xs font-medium">
-                    Concluído
-                  </Label>
                 </div>
               </div>
               <Textarea
@@ -1063,26 +1017,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   <Label>Personalidade simbólica da marca</Label>
                 </div>
                 <div className="flex items-center gap-2">
-                  <div className="flex items-center">
-                    <Checkbox 
-                      id="archetypesCompleted"
-                      checked={archetypesCompleted}
-                      onCheckedChange={(checked) => {
-                        setArchetypesCompleted(checked === true);
-                        // Atualiza o progresso geral
-                        if (checked) {
-                          toast({
-                            title: "Arquétipos da marca concluídos",
-                            description: "Este bloco foi marcado como concluído."
-                          });
-                        }
-                      }}
-                      className="mr-2 h-4 w-4 border-gray-400"
-                    />
-                    <Label htmlFor="archetypesCompleted" className="text-xs font-medium">
-                      Concluído
-                    </Label>
-                  </div>
                   <Button 
                     type="button" 
                     variant="outline" 

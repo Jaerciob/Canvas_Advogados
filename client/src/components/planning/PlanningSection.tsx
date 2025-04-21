@@ -12,6 +12,9 @@ type PlanningProps = {
 export default function PlanningSection({ onNextStep }: PlanningProps) {
   const { marketingPlan, saveCanvas, isPlanLoading } = useMarketingPlan();
   
+  // Define o nome do plano com fallback
+  const planName = "Novo Canvas";
+  
   const [canvasData, setCanvasData] = useState<Canvas>({
     marketBlockCompleted: false,
     objectivesBlockCompleted: false,
@@ -71,34 +74,48 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
     marketBlockCompleted: true,
     objectivesBlockCompleted: true,
     strategyBlockCompleted: true,
-    personas: "Mulheres de 25-40 anos, classe A/B, interessadas em moda sustentável",
-    objectives: "1. Aumentar vendas online em 30% nos próximos 6 meses\n2. Expandir base de clientes em 20%\n3. Aumentar ticket médio em 15%",
-    channels: ["Facebook", "Instagram", "Email", "Google Ads"],
-    content: "Lookbooks semanais, tutoriais de estilo, histórias de sustentabilidade",
-    differentiator: "Moda sustentável com materiais reciclados e produção local",
-    metrics: "Taxa de conversão, ROI, Custo por aquisição",
-    opportunities: "Crescimento do mercado de moda sustentável, aumento da conscientização ambiental",
-    threats: "Grandes varejistas entrando no segmento, pressão de preços do mercado",
-    mainCompetitors: "FashionEco, GreenWear, SustainStyle",
-    competitiveEdge: "Design exclusivo e certificação de sustentabilidade",
-    personaName: "Maria Consciente",
-    demographics: "32 anos, casada, renda alta, mora em grandes centros urbanos",
-    behaviors: "Busca conteúdo sobre sustentabilidade, valoriza qualidade, compra online",
-    pains: "Dificuldade em encontrar roupas sustentáveis com bom design",
-    budget: "R$ 15.000/mês",
-    awarenessGoals: "Aumentar reconhecimento da marca em 40%",
-    considerationGoals: "Aumentar interações em 25%, ampliar tempo no site",
-    purchaseGoals: "Converter 3% dos visitantes em clientes",
-    acquisitionKPIs: "CTR, CPC, CPL",
-    engagementKPIs: "Tempo no site, taxa de abertura, taxa de cliques",
-    positioning: "Para mulheres preocupadas com moda e sustentabilidade, nossa marca é a opção de vestuário que oferece design exclusivo e produção responsável.",
-    mainMessage: "Moda que respeita o planeta sem abrir mão do estilo",
-    secondaryMessages: "Peças únicas e duráveis, Produção local sustentável, Transparência em todo o processo",
-    callsToAction: "Compre consciente, Conheça nossa coleção, Descubra nossa história",
-    brandPersonality: "Autêntica",
-    brandLanguage: "Simples",
-    brandTone: "Inspirador",
-    brandPurpose: "Promover moda sustentável e acessível"
+    // Descrição do negócio
+    business: "A LookUp é e-commerce de moda é uma loja online dedicada a oferecer uma curadoria exclusiva de roupas, acessórios e tendências para pessoas que buscam praticidade, estilo e exclusividade em suas compras. Com foco em atendimento personalizado, experiência de compra diferenciada e entrega rápida, a marca se destaca por valorizar a individualidade dos clientes, promover a autoestima e acompanhar as últimas novidades do universo fashion.",
+    // SWOT
+    strengths: "Marca com presença digital consolidada, variedade de produtos, logística eficiente, atendimento ao cliente diferenciado, parcerias com influenciadores.",
+    weaknesses: "Alta competitividade no setor, margens de lucro reduzidas, dependência de plataformas de terceiros, dificuldade em fidelizar clientes.",
+    opportunities: "Crescimento do mercado de moda online, aumento do uso de redes sociais para compras, possibilidade de expansão para novos nichos (moda sustentável, plus size), uso de tecnologia para personalização.",
+    threats: "Concorrência de grandes marketplaces, mudanças nas tendências de moda, instabilidade econômica, aumento de custos logísticos.",
+    // Competidores
+    mainCompetitors: "Grandes marketplaces (ex: Mercado Livre, Amazon), outros e-commerces de moda (ex: Dafiti, Zattini), lojas físicas com presença online.",
+    competitiveEdge: "Curadoria exclusiva de produtos, atendimento personalizado, experiência de compra diferenciada, programas de fidelidade, foco em moda sustentável.",
+    // Persona
+    personaName: "Mariana",
+    demographics: "Mulher, 28 anos, gerente de marketing, classe média, vive em grandes centros urbanos, conectada digitalmente.",
+    pains: "Busca praticidade na compra, quer se vestir bem gastando pouco, valoriza tendências e exclusividade, procura marcas alinhadas com valores sustentáveis.",
+    // Objetivos
+    planObjective: "Aumentar as vendas em 30% nos próximos 12 meses, ampliando a base de clientes recorrentes e fortalecendo a presença digital.",
+    objectives: "Aumentar o ticket médio, melhorar a taxa de recompra, expandir o alcance nas redes sociais.",
+    // Funil
+    awarenessGoals: "Gerar 10.000 leads/mês, aumentar o tráfego no site, ampliar o alcance nas redes sociais.",
+    considerationGoals: "Nutrir leads com conteúdos de moda, dicas de estilo e promoções exclusivas.",
+    purchaseGoals: "Converter leads em clientes, aumentar o ticket médio por compra.",
+    // KPIs
+    acquisitionKPIs: "Custo por lead, taxa de conversão, CTR de anúncios.",
+    engagementKPIs: "Taxa de abertura de e-mails, tempo de permanência no site, engajamento nas redes sociais.",
+    metrics: "Taxa de conversão no site, custo por aquisição, LTV (valor do tempo de vida do cliente).",
+    // Estratégia
+    positioning: "Para pessoas que buscam praticidade e estilo, nosso e-commerce oferece uma curadoria exclusiva de moda, com atendimento personalizado e entrega rápida.",
+    mainMessage: "Transforme seu guarda-roupa com praticidade, estilo e exclusividade.",
+    secondaryMessages: "Acompanhe as últimas tendências, descubra promoções exclusivas, compre com segurança e receba em casa.",
+    callsToAction: "Compre agora, cadastre-se para receber novidades, aproveite o frete grátis na primeira compra.",
+    // Voz da marca
+    brandPersonality: "Moderna, inspiradora, próxima do cliente.",
+    brandLanguage: "Descontraída, acessível, motivacional.",
+    brandPurpose: "Conectar pessoas à moda de forma prática, acessível e sustentável.",
+    // Arquétipos
+    primaryArchetype: "inovador",
+    secondaryArchetype: "cuidador",
+    archetypeDescription: "Uma marca que inspira mudanças positivas, valoriza a individualidade e promove a autoestima através da moda.",
+    // Canais
+    channels: ["Facebook", "Instagram", "Email", "Google Ads", "SEO"],
+    // Conteúdo
+    content: "Lookbooks semanais, tutoriais de estilo, histórias de tendências, dicas de moda personalizadas"
   };
 
   const edtechExample: Canvas = {
@@ -178,7 +195,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
     <div className="mb-8">
       <div className="flex justify-between items-center mb-6">
         <h2 className="text-xl font-bold text-neutral-800">
-          1. Planejamento com Canvas de Marketing Exponencial - {marketingPlan?.name || "Novo Canvas"}
+          1. Planejamento com Canvas de Marketing Exponencial - {planName}
         </h2>
       </div>
       

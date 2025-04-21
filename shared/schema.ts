@@ -27,6 +27,9 @@ export const marketingPlans = pgTable("marketing_plans", {
 
 // Canvas Schema Structure
 export const canvasSchema = z.object({
+  // Descrição do negócio
+  business: z.string().optional(),
+  
   // Campos originais
   personas: z.string().optional(),
   objectives: z.string().optional(),
