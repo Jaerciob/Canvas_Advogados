@@ -4,6 +4,7 @@ import { useMarketingPlan } from "@/hooks/use-marketing-plan";
 import { Canvas } from "@shared/schema";
 import { Play, ArrowRight } from "lucide-react";
 import CanvasMarketing from "./CanvasMarketing";
+import { useToast } from "@/hooks/use-toast";
 
 type PlanningProps = {
   onNextStep: () => void;
@@ -11,6 +12,7 @@ type PlanningProps = {
 
 export default function PlanningSection({ onNextStep }: PlanningProps) {
   const { marketingPlan, saveCanvas, isPlanLoading } = useMarketingPlan();
+  const { toast } = useToast();
   
   // Define o nome do plano com fallback
   const planName = "Novo Canvas";
@@ -75,7 +77,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
     objectivesBlockCompleted: true,
     strategyBlockCompleted: true,
     // Descrição do negócio
-    business: "A LookUp é e-commerce de moda é uma loja online dedicada a oferecer uma curadoria exclusiva de roupas, acessórios e tendências para pessoas que buscam praticidade, estilo e exclusividade em suas compras. Com foco em atendimento personalizado, experiência de compra diferenciada e entrega rápida, a marca se destaca por valorizar a individualidade dos clientes, promover a autoestima e acompanhar as últimas novidades do universo fashion.",
+    business: "A LookUp é um e-commerce de moda sustentável dedicado a oferecer uma curadoria exclusiva de roupas, acessórios e tendências para pessoas que buscam praticidade, estilo e exclusividade em suas compras. Com materiais eco-friendly e processos de produção responsáveis, a marca prioriza o compromisso ambiental sem abrir mão da qualidade e design. Seu diferencial está no atendimento personalizado, experiência de compra diferenciada e entrega rápida. A LookUp se destaca por valorizar a individualidade dos clientes, promover a autoestima e consciência ecológica, acompanhando as últimas novidades do universo fashion de forma sustentável.",
     // SWOT
     strengths: "Marca com presença digital consolidada, variedade de produtos, logística eficiente, atendimento ao cliente diferenciado, parcerias com influenciadores.",
     weaknesses: "Alta competitividade no setor, margens de lucro reduzidas, dependência de plataformas de terceiros, dificuldade em fidelizar clientes.",
@@ -188,7 +190,16 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
   
   // Função para aplicar exemplo ao canvas atual
   const applyExample = (example: Canvas) => {
-    setCanvasData(example);
+    console.log("Aplicando exemplo:", example);
+    // Garantir que todos os campos necessários estão presentes
+    const completeExample = {
+      ...canvasData, // Manter os dados atuais como base
+      ...example     // Sobrescrever com os dados do exemplo
+    };
+    setCanvasData(completeExample);
+    
+    // Usando alert para feedback imediato sem problemas de tipagem
+    alert("Exemplo aplicado com sucesso! O canvas foi preenchido com o exemplo selecionado.");
   };
 
   return (
@@ -211,33 +222,55 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
           e melhorias que aumentam a eficácia e os resultados das ações.
         </p>
         
-        <div className="bg-[#0367A6] bg-opacity-10 rounded-lg p-6 mb-6">
-          <h3 className="font-medium text-[#0367A6] mb-4">Precisa de inspiração? Use um dos nossos exemplos:</h3>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        <div className="bg-gradient-to-r from-[#0367A6]/10 to-[#F2A007]/10 rounded-lg p-6 mb-6 shadow-sm border border-blue-100">
+          <h3 className="font-medium text-[#0367A6] text-lg mb-4 flex items-center">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#F2A007]" viewBox="0 0 20 20" fill="currentColor">
+              <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+            </svg>
+            Precisa de inspiração? Use um dos nossos exemplos:
+          </h3>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <Button 
-              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50 border border-[#0367A6] text-[#0367A6]"
+              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50/50 border border-[#0367A6]/30 text-[#0367A6] shadow-sm rounded-lg transition-all hover:shadow-md hover:border-[#0367A6]/80"
               variant="outline"
               onClick={() => applyExample(ecommerceExample)}
             >
-              <h4 className="font-medium mb-2">E-commerce de Moda</h4>
+              <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+              <h4 className="font-medium text-[#0367A6] mb-2">E-commerce de Moda</h4>
               <p className="text-sm text-gray-600 text-center">Canvas para uma marca de moda sustentável que busca expandir vendas online.</p>
             </Button>
             
             <Button 
-              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50 border border-[#0367A6] text-[#0367A6]"
+              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50/50 border border-[#0367A6]/30 text-[#0367A6] shadow-sm rounded-lg transition-all hover:shadow-md hover:border-[#0367A6]/80"
               variant="outline"
               onClick={() => applyExample(edtechExample)}
             >
-              <h4 className="font-medium mb-2">Startup de EdTech</h4>
+              <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                </svg>
+              </div>
+              <h4 className="font-medium text-[#0367A6] mb-2">Startup de EdTech</h4>
               <p className="text-sm text-gray-600 text-center">Canvas para uma plataforma de ensino que personaliza o aprendizado com IA.</p>
             </Button>
             
             <Button 
-              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50 border border-[#0367A6] text-[#0367A6]"
+              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50/50 border border-[#0367A6]/30 text-[#0367A6] shadow-sm rounded-lg transition-all hover:shadow-md hover:border-[#0367A6]/80"
               variant="outline"
               onClick={() => applyExample(saasExample)}
             >
-              <h4 className="font-medium mb-2">SaaS de Gestão</h4>
+              <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h4 className="font-medium text-[#0367A6] mb-2">SaaS de Gestão</h4>
               <p className="text-sm text-gray-600 text-center">Canvas para um software de gestão que otimiza processos para PMEs.</p>
             </Button>
           </div>
