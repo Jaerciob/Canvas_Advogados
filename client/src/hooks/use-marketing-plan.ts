@@ -34,7 +34,7 @@ export function useMarketingPlan() {
   // Create a new marketing plan
   const createPlanMutation = useMutation({
     mutationFn: async (planData: Partial<MarketingPlan>) => {
-      const res = await apiRequest("POST", "/api/marketing-plans", planData);
+      const res = await apiRequest("/api/marketing-plans", "POST", planData);
       return await res.json();
     },
     onSuccess: (data) => {
@@ -91,7 +91,7 @@ export function useMarketingPlan() {
   const canvasMutation = useMutation({
     mutationFn: async (canvas: Canvas) => {
       if (!activePlanId) throw new Error("No active plan");
-      const res = await apiRequest("PATCH", `/api/marketing-plans/${activePlanId}/canvas`, canvas);
+      const res = await apiRequest(`/api/marketing-plans/${activePlanId}/canvas`, "PATCH", canvas);
       return await res.json();
     },
     onSuccess: () => {
@@ -111,7 +111,7 @@ export function useMarketingPlan() {
     mutationFn: async (campaigns: Campaign[]) => {
       if (!activePlanId) throw new Error("No active plan");
       const planData = { ...marketingPlan as any, campaigns };
-      const res = await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
+      const res = await apiRequest(`/api/marketing-plans/${activePlanId}`, "PUT", planData);
       return await res.json();
     },
     onSuccess: () => {
@@ -131,7 +131,7 @@ export function useMarketingPlan() {
   const addCampaignMutation = useMutation({
     mutationFn: async ({ planId, campaign }: { planId: number, campaign: Campaign }) => {
       // Primeiro, buscamos o plano atual diretamente da API para garantir os dados mais recentes
-      const response = await apiRequest("GET", `/api/marketing-plans/${planId}`);
+      const response = await apiRequest(`/api/marketing-plans/${planId}`, "GET");
       if (!response.ok) throw new Error("Plano não encontrado");
       
       const plan = await response.json();
@@ -154,7 +154,7 @@ export function useMarketingPlan() {
         evaluation: plan.evaluation || {}
       };
       
-      const res = await apiRequest("PUT", `/api/marketing-plans/${planId}`, planData);
+      const res = await apiRequest(`/api/marketing-plans/${planId}`, "PUT", planData);
       if (!res.ok) {
         const errorData = await res.json();
         throw new Error(errorData.error || "Erro ao adicionar campanha");
@@ -183,7 +183,7 @@ export function useMarketingPlan() {
     mutationFn: async (implementation: Implementation) => {
       if (!activePlanId) throw new Error("No active plan");
       const planData = { ...marketingPlan as any, implementation };
-      const res = await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
+      const res = await apiRequest(`/api/marketing-plans/${activePlanId}`, "PUT", planData);
       return await res.json();
     },
     onSuccess: () => {
@@ -203,7 +203,7 @@ export function useMarketingPlan() {
     mutationFn: async (evaluation: Evaluation) => {
       if (!activePlanId) throw new Error("No active plan");
       const planData = { ...marketingPlan as any, evaluation };
-      const res = await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
+      const res = await apiRequest(`/api/marketing-plans/${activePlanId}`, "PUT", planData);
       return await res.json();
     },
     onSuccess: () => {
@@ -222,7 +222,7 @@ export function useMarketingPlan() {
   const stepMutation = useMutation({
     mutationFn: async (step: number) => {
       if (!activePlanId) throw new Error("No active plan");
-      const res = await apiRequest("PATCH", `/api/marketing-plans/${activePlanId}/step`, { step });
+      const res = await apiRequest(`/api/marketing-plans/${activePlanId}/step`, "PATCH", { step });
       return await res.json();
     },
     onSuccess: () => {
@@ -240,7 +240,7 @@ export function useMarketingPlan() {
   // Delete plan
   const deletePlanMutation = useMutation({
     mutationFn: async (planId: number) => {
-      await apiRequest("DELETE", `/api/marketing-plans/${planId}`);
+      await apiRequest(`/api/marketing-plans/${planId}`, "DELETE");
       return { success: true };
     },
     onSuccess: () => {
