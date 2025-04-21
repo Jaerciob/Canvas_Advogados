@@ -39,7 +39,7 @@ export default function Login() {
   async function onSubmit(data: LoginFormValues) {
     setIsLoading(true);
     try {
-      const response = await apiRequest('POST', '/api/auth/login', data);
+      const response = await apiRequest('/api/auth/login', 'POST', data);
       
       if (!response.ok) {
         const errorData = await response.json();

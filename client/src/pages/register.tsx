@@ -49,7 +49,7 @@ export default function Register() {
       // Remover confirmPassword antes de enviar
       const { confirmPassword, ...registerData } = data;
       
-      const response = await apiRequest('POST', '/api/auth/register', registerData);
+      const response = await apiRequest('/api/auth/register', 'POST', registerData);
       
       if (!response.ok) {
         const errorData = await response.json();
@@ -57,7 +57,7 @@ export default function Register() {
       }
       
       // Tentativa de login automático após o registro
-      const loginResponse = await apiRequest('POST', '/api/auth/login', {
+      const loginResponse = await apiRequest('/api/auth/login', 'POST', {
         username: data.username,
         password: data.password
       });
