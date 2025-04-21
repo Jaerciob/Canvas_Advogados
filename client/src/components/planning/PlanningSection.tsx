@@ -73,133 +73,220 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
   
   // Exemplos de canvas pré-definidos
   const ecommerceExample: Canvas = {
+    // Flags de completude
     marketBlockCompleted: true,
     objectivesBlockCompleted: true,
     strategyBlockCompleted: true,
+    
     // Descrição do negócio
     business: "A LookUp é um e-commerce de moda sustentável dedicado a oferecer uma curadoria exclusiva de roupas, acessórios e tendências para pessoas que buscam praticidade, estilo e exclusividade em suas compras. Com materiais eco-friendly e processos de produção responsáveis, a marca prioriza o compromisso ambiental sem abrir mão da qualidade e design. Seu diferencial está no atendimento personalizado, experiência de compra diferenciada e entrega rápida. A LookUp se destaca por valorizar a individualidade dos clientes, promover a autoestima e consciência ecológica, acompanhando as últimas novidades do universo fashion de forma sustentável.",
+    
     // SWOT
     strengths: "Marca com presença digital consolidada, variedade de produtos, logística eficiente, atendimento ao cliente diferenciado, parcerias com influenciadores.",
     weaknesses: "Alta competitividade no setor, margens de lucro reduzidas, dependência de plataformas de terceiros, dificuldade em fidelizar clientes.",
     opportunities: "Crescimento do mercado de moda online, aumento do uso de redes sociais para compras, possibilidade de expansão para novos nichos (moda sustentável, plus size), uso de tecnologia para personalização.",
     threats: "Concorrência de grandes marketplaces, mudanças nas tendências de moda, instabilidade econômica, aumento de custos logísticos.",
+    
     // Competidores
     mainCompetitors: "Grandes marketplaces (ex: Mercado Livre, Amazon), outros e-commerces de moda (ex: Dafiti, Zattini), lojas físicas com presença online.",
     competitiveEdge: "Curadoria exclusiva de produtos, atendimento personalizado, experiência de compra diferenciada, programas de fidelidade, foco em moda sustentável.",
+    
     // Persona
+    personas: "Mulheres de 25 a 40 anos, classe média/alta, que valorizam moda sustentável",
     personaName: "Mariana",
     demographics: "Mulher, 28 anos, gerente de marketing, classe média, vive em grandes centros urbanos, conectada digitalmente.",
+    behaviors: "Compra online regularmente, segue influenciadores de moda, busca marcas sustentáveis",
     pains: "Busca praticidade na compra, quer se vestir bem gastando pouco, valoriza tendências e exclusividade, procura marcas alinhadas com valores sustentáveis.",
+    budget: "R$ 50.000/mês para marketing digital",
+    
     // Objetivos
     planObjective: "Aumentar as vendas em 30% nos próximos 12 meses, ampliando a base de clientes recorrentes e fortalecendo a presença digital.",
     objectives: "Aumentar o ticket médio, melhorar a taxa de recompra, expandir o alcance nas redes sociais.",
+    
+    // Diferenciador
+    differentiator: "Curadoria personalizada + compromisso com sustentabilidade + atendimento próximo",
+    
     // Funil
     awarenessGoals: "Gerar 10.000 leads/mês, aumentar o tráfego no site, ampliar o alcance nas redes sociais.",
     considerationGoals: "Nutrir leads com conteúdos de moda, dicas de estilo e promoções exclusivas.",
     purchaseGoals: "Converter leads em clientes, aumentar o ticket médio por compra.",
+    
     // KPIs
     acquisitionKPIs: "Custo por lead, taxa de conversão, CTR de anúncios.",
     engagementKPIs: "Taxa de abertura de e-mails, tempo de permanência no site, engajamento nas redes sociais.",
     metrics: "Taxa de conversão no site, custo por aquisição, LTV (valor do tempo de vida do cliente).",
+    
     // Estratégia
     positioning: "Para pessoas que buscam praticidade e estilo, nosso e-commerce oferece uma curadoria exclusiva de moda, com atendimento personalizado e entrega rápida.",
     mainMessage: "Transforme seu guarda-roupa com praticidade, estilo e exclusividade.",
     secondaryMessages: "Acompanhe as últimas tendências, descubra promoções exclusivas, compre com segurança e receba em casa.",
     callsToAction: "Compre agora, cadastre-se para receber novidades, aproveite o frete grátis na primeira compra.",
+    
     // Voz da marca
     brandPersonality: "Moderna, inspiradora, próxima do cliente.",
     brandLanguage: "Descontraída, acessível, motivacional.",
+    brandTone: "Amigável e consciente",
     brandPurpose: "Conectar pessoas à moda de forma prática, acessível e sustentável.",
+    
     // Arquétipos
-    primaryArchetype: "inovador",
-    secondaryArchetype: "cuidador",
-    archetypeDescription: "Uma marca que inspira mudanças positivas, valoriza a individualidade e promove a autoestima através da moda.",
+    primaryArchetype: "inocente",
+    secondaryArchetype: "amante",
+    archetypeDescription: "Uma marca que inspira mudanças positivas, valoriza a individualidade e promove a autoestima através da moda. Como Inocente, valoriza a pureza e autenticidade; como Amante, celebra a beleza e conexão emocional com o cliente.",
+    
     // Canais
     channels: ["Facebook", "Instagram", "Email", "Google Ads", "SEO"],
+    
     // Conteúdo
     content: "Lookbooks semanais, tutoriais de estilo, histórias de tendências, dicas de moda personalizadas"
   };
 
   const edtechExample: Canvas = {
+    // Flags de completude
     marketBlockCompleted: true,
     objectivesBlockCompleted: true,
     strategyBlockCompleted: true,
+    
+    // Descrição do negócio
+    business: "A EduMind é uma plataforma educacional baseada em IA que personaliza a experiência de aprendizado para cada aluno. Nossa tecnologia proprietária analisa o perfil do estudante, seus pontos fortes e fracos, e cria um caminho de aprendizagem adaptativo que maximiza o potencial de cada um. Atendemos escolas e instituições educacionais com um sistema completo que aumenta engajamento, melhora resultados acadêmicos e facilita o trabalho do professor.",
+    
+    // Personas e público-alvo
     personas: "Professores de 30-50 anos e gestores educacionais",
-    objectives: "1. Adquirir 200 novas escolas em 12 meses\n2. Atingir 5.000 usuários ativos mensais\n3. Aumentar retenção para 85%",
-    channels: ["LinkedIn", "YouTube", "Email", "Google Ads", "Webinars"],
-    content: "Casos de sucesso, guias práticos, webinars educativos",
-    differentiator: "Plataforma com IA que personaliza o aprendizado para cada aluno",
-    metrics: "CAC, LTV, Taxa de retenção, NPS",
-    opportunities: "Aumento da adoção de tecnologia nas escolas, educação híbrida",
-    threats: "Concorrentes bem estabelecidos, orçamentos escolares limitados",
-    mainCompetitors: "EduTech, LearnSmart, ClassPlus",
-    competitiveEdge: "IA proprietária e suporte pedagógico especializado",
     personaName: "Professor Carlos",
     demographics: "42 anos, mestrado em educação, escola particular",
     behaviors: "Busca inovação para sala de aula, participa de congressos educacionais",
     pains: "Dificuldade em personalizar o ensino para diferentes alunos",
     budget: "R$ 25.000/mês",
+    
+    // SWOT
+    strengths: "Tecnologia de IA proprietária, equipe de pedagogos especialistas, plataforma intuitiva, dados de desempenho em tempo real",
+    weaknesses: "Marca nova no mercado, custo mais alto que alternativas tradicionais, dependência de conexão internet",
+    opportunities: "Aumento da adoção de tecnologia nas escolas, educação híbrida, novas leis de modernização do ensino",
+    threats: "Concorrentes bem estabelecidos, orçamentos escolares limitados, resistência à mudança",
+    
+    // Competidores
+    mainCompetitors: "EduTech, LearnSmart, ClassPlus",
+    competitiveEdge: "IA proprietária e suporte pedagógico especializado",
+    
+    // Objetivos
+    planObjective: "Estabelecer a EduMind como líder em EdTech com tecnologia de personalização",
+    objectives: "1. Adquirir 200 novas escolas em 12 meses\n2. Atingir 5.000 usuários ativos mensais\n3. Aumentar retenção para 85%",
+    
+    // Diferenciador
+    differentiator: "Plataforma com IA que personaliza o aprendizado para cada aluno",
+    
+    // Funil
     awarenessGoals: "Alcançar 70% dos gestores educacionais do segmento-alvo",
     considerationGoals: "Converter 30% dos leads em demonstrações",
     purchaseGoals: "Converter 20% das demonstrações em vendas",
+    
+    // KPIs
     acquisitionKPIs: "CPL, Taxa de abertura de email, Visualizações de vídeo",
     engagementKPIs: "Taxa de participação em webinars, Downloads de materiais",
+    metrics: "CAC, LTV, Taxa de retenção, NPS",
+    
+    // Estratégia
     positioning: "Para educadores que buscam personalizar o aprendizado, nossa plataforma é a solução educacional que oferece personalização por IA que nenhum outro sistema oferece.",
     mainMessage: "Transforme cada aluno em protagonista do seu aprendizado",
     secondaryMessages: "Resultados comprovados em melhoria de desempenho, Fácil integração com sistemas existentes, Suporte pedagógico especializado",
     callsToAction: "Agende uma demonstração, Participe de um webinar, Baixe o guia gratuito",
+    
+    // Voz da marca
     brandPersonality: "Inovadora",
     brandLanguage: "Educativa",
     brandTone: "Empático",
-    brandPurpose: "Democratizar o acesso à educação personalizada"
+    brandPurpose: "Democratizar o acesso à educação personalizada",
+    
+    // Arquétipos
+    primaryArchetype: "sabio",
+    secondaryArchetype: "criador",
+    archetypeDescription: "Como Sábio, a EduMind valoriza o conhecimento e a verdade, buscando sempre a excelência educacional baseada em evidências. Como Criador, celebra a inovação e soluções originais para os desafios da educação moderna.",
+    
+    // Canais e Conteúdo
+    channels: ["LinkedIn", "YouTube", "Email", "Google Ads", "Webinars"],
+    content: "Casos de sucesso, guias práticos, webinars educativos, e-books sobre pedagogia moderna"
   };
 
   const saasExample: Canvas = {
+    // Flags de completude
     marketBlockCompleted: true,
     objectivesBlockCompleted: true,
     strategyBlockCompleted: true,
-    personas: "Gestores de PMEs de 35-55 anos buscando otimizar processos internos",
-    objectives: "1. Atingir 500 novos clientes pagantes em 12 meses\n2. Reduzir churn para menos de 5%\n3. Aumentar ARPU em 20%",
-    channels: ["LinkedIn", "Content Marketing", "Email", "Parcerias Estratégicas"],
-    content: "White papers, webinars técnicos, calculadoras de ROI",
-    differentiator: "Dashboard unificado com integração a todos os sistemas empresariais",
-    metrics: "CAC, LTV, Churn mensal, Tempo de implementação",
-    opportunities: "Digitalização acelerada de PMEs, busca por eficiência operacional",
-    threats: "Soluções gratuitas, resistência à mudança em organizações tradicionais",
+    
+    // Descrição do negócio
+    business: "A UniFlow é uma plataforma SaaS de gestão empresarial que oferece um dashboard unificado capaz de integrar todos os sistemas internos de PMEs. Nosso software centraliza dados de finanças, vendas, marketing, RH e operações em uma única interface intuitiva, eliminando a necessidade de alternar entre múltiplos programas. Com implementação rápida em apenas 48 horas e suporte 24/7, ajudamos empresas a economizar tempo, reduzir erros e tomar decisões mais estratégicas.",
+    
+    // SWOT
+    strengths: "Implementação ultra-rápida, integrações nativas com mais de 100 sistemas, interface intuitiva, suporte 24/7, baixa curva de aprendizado",
+    weaknesses: "Marca nova no mercado, menos funcionalidades específicas que soluções verticais, preço premium",
+    opportunities: "Digitalização acelerada de PMEs, busca por eficiência operacional, tendência de trabalho remoto",
+    threats: "Soluções gratuitas, resistência à mudança em organizações tradicionais, grandes players entrando no mercado",
+    
+    // Competidores
     mainCompetitors: "ManagePro, BusinessFlow, EasySys",
     competitiveEdge: "Implementação em 48h e suporte 24/7",
+    
+    // Persona
+    personas: "Gestores de PMEs de 35-55 anos buscando otimizar processos internos",
     personaName: "Ricardo Gestor",
     demographics: "45 anos, graduado em administração, empresa de 50-200 funcionários",
     behaviors: "Busca eficiência, valoriza dados para tomada de decisão",
     pains: "Perda de tempo com relatórios manuais e sistemas desconectados",
     budget: "R$ 35.000/mês",
+    
+    // Objetivos
+    planObjective: "Posicionar a UniFlow como solução de gestão mais rápida de implementar do mercado",
+    objectives: "1. Atingir 500 novos clientes pagantes em 12 meses\n2. Reduzir churn para menos de 5%\n3. Aumentar ARPU em 20%",
+    
+    // Diferenciador
+    differentiator: "Dashboard unificado com integração a todos os sistemas empresariais",
+    
+    // Funil
     awarenessGoals: "Alcançar 200.000 impressões mensais no LinkedIn",
     considerationGoals: "Obter 5.000 downloads de materiais ricos",
     purchaseGoals: "Converter 3% dos leads qualificados",
+    
+    // KPIs
     acquisitionKPIs: "CAC por canal, Qualidade de lead (MQL para SQL)",
     engagementKPIs: "Abertura de emails, Tempo no site, Pages por sessão",
+    metrics: "CAC, LTV, Churn mensal, Tempo de implementação",
+    
+    // Estratégia
     positioning: "Para gestores de PMEs que perdem tempo com relatórios manuais, nossa plataforma é o sistema de gestão que oferece integração total e implementação em 48h, ao contrário de outras soluções que exigem meses para configuração.",
     mainMessage: "Gestão integrada que economiza 15h por semana da sua equipe",
     secondaryMessages: "Implementação em apenas 48h, ROI comprovado em 3 meses, Sem necessidade de TI dedicada",
     callsToAction: "Comece seu teste gratuito, Calcule sua economia, Agende uma demonstração",
+    
+    // Voz da marca
     brandPersonality: "Confiável",
     brandLanguage: "Técnica",
     brandTone: "Profissional",
-    brandPurpose: "Facilitar a gestão de negócios para PMEs"
+    brandPurpose: "Facilitar a gestão de negócios para PMEs",
+    
+    // Arquétipos
+    primaryArchetype: "governante",
+    secondaryArchetype: "mago",
+    archetypeDescription: "Como Governante, a UniFlow oferece controle e eficiência para o ambiente empresarial. Como Mago, transforma a complexidade em soluções simples e eficazes, mudando a forma como as PMEs gerenciam seus negócios.",
+    
+    // Canais e Conteúdo
+    channels: ["LinkedIn", "Content Marketing", "Email", "Parcerias Estratégicas"],
+    content: "White papers, webinars técnicos, calculadoras de ROI, guias de implementação"
   };
   
-  // Função para aplicar exemplo ao canvas atual
+  // Função para aplicar exemplo ao canvas atual - implementação simplificada
   const applyExample = (example: Canvas) => {
-    console.log("Aplicando exemplo:", example);
-    // Garantir que todos os campos necessários estão presentes
-    const completeExample = {
-      ...canvasData, // Manter os dados atuais como base
-      ...example     // Sobrescrever com os dados do exemplo
-    };
-    setCanvasData(completeExample);
+    // Aplicar o exemplo diretamente sem mesclar dados existentes
+    console.log("Aplicando exemplo diretamente:", example);
     
-    // Usando alert para feedback imediato sem problemas de tipagem
-    alert("Exemplo aplicado com sucesso! O canvas foi preenchido com o exemplo selecionado.");
+    // Aplicar diretamente ao estado
+    setCanvasData(example);
+    
+    // Tentar salvar as alterações imediatamente
+    setTimeout(() => {
+      handleSaveCanvas(example);
+    }, 100);
+    
+    // Usando alert para feedback imediato
+    alert("Exemplo aplicado com sucesso! O canvas foi preenchido.");
   };
 
   return (
