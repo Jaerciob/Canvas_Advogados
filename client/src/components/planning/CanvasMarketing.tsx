@@ -310,21 +310,29 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             variant="default"
             size="sm"
             onClick={() => {
-              // Limpar os campos e permitir que o usuário preencha seu próprio canvas
-              // Voltar para a primeira seção do canvas
-              const marketSection = document.querySelector('.market-block');
-              if (marketSection) {
-                marketSection.scrollIntoView({ behavior: 'smooth' });
+              // Verificar se está usando um exemplo ou canvas inicial
+              if (localCanvas.isExampleApplied) {
+                // Se for um exemplo, redirecionar para a primeira seção do canvas limpo
+                const marketSection = document.querySelector('.market-block');
+                if (marketSection) {
+                  marketSection.scrollIntoView({ behavior: 'smooth' });
+                }
+                
+                toast({
+                  title: "Preencha seu canvas",
+                  description: "Use os campos abaixo para descrever seu negócio e estratégia.",
+                });
+              } else {
+                // Se for o canvas inicial, mostrar mensagem da IA
+                toast({
+                  title: "Funcionalidade em desenvolvimento",
+                  description: "O recurso de completar com IA estará disponível em breve.",
+                });
               }
-              
-              toast({
-                title: "Preencha seu canvas",
-                description: "Use os campos abaixo para descrever seu negócio e estratégia.",
-              });
             }}
             className="bg-blue-700 hover:bg-blue-800"
           >
-            Preencha o Canvas do seu Negócio
+            {localCanvas.isExampleApplied ? "Preencha o Canvas do seu Negócio" : "Completar o Canvas com IAM"}
           </Button>
         </div>
         

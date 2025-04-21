@@ -287,6 +287,9 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
       // Copiar profundamente o exemplo para garantir que não há referências compartilhadas
       const exampleCopy = JSON.parse(JSON.stringify(example));
       
+      // Marcar como exemplo aplicado para que o botão mude o texto
+      exampleCopy.isExampleApplied = true;
+      
       // Atualizar o estado local
       setCanvasData(exampleCopy);
       

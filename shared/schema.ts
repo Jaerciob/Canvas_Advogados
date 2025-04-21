@@ -83,6 +83,9 @@ export const canvasSchema = z.object({
   // Bloco Estratégia de Canais
   instagramObjective: z.string().optional(),
   instagramStrategy: z.string().optional(),
+  
+  // Rastreamento de aplicação de exemplos
+  isExampleApplied: z.boolean().optional(),
 });
 
 // Campaign Schema Structure
