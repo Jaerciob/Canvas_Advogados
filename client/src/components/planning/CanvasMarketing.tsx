@@ -309,13 +309,22 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           <Button
             variant="default"
             size="sm"
-            onClick={() => toast({
-              title: "Funcionalidade em desenvolvimento",
-              description: "O recurso de completar com IA estará disponível em breve.",
-            })}
+            onClick={() => {
+              // Limpar os campos e permitir que o usuário preencha seu próprio canvas
+              // Voltar para a primeira seção do canvas
+              const marketSection = document.querySelector('.market-block');
+              if (marketSection) {
+                marketSection.scrollIntoView({ behavior: 'smooth' });
+              }
+              
+              toast({
+                title: "Preencha seu canvas",
+                description: "Use os campos abaixo para descrever seu negócio e estratégia.",
+              });
+            }}
             className="bg-blue-700 hover:bg-blue-800"
           >
-            Completar o Canvas com IA
+            Preencha o Canvas do seu Negócio
           </Button>
         </div>
         

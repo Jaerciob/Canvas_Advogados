@@ -303,7 +303,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
       }, 500);
       
       // Feedback imediato para o usuário
-      alert(`Exemplo de "${example.business?.substring(0, 30)}..." aplicado com sucesso! O canvas foi preenchido.`);
+      alert(`Exemplo aplicado com sucesso! O canvas foi preenchido.`);
     } catch (error) {
       console.error("Erro ao aplicar exemplo:", error);
       alert("Ocorreu um erro ao aplicar o exemplo. Por favor, tente novamente.");
@@ -349,7 +349,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
                 </svg>
               </div>
               <h4 className="font-medium text-[#0367A6] mb-2">E-commerce de Moda</h4>
-              <p className="text-sm text-gray-600 text-center">Canvas para uma marca de moda sustentável que busca expandir vendas online.</p>
+              <p className="text-sm text-gray-600 text-center line-clamp-2">Canvas para uma marca de moda sustentável que busca expandir vendas online.</p>
             </Button>
             
             <Button 
@@ -365,7 +365,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
                 </svg>
               </div>
               <h4 className="font-medium text-[#0367A6] mb-2">Startup de EdTech</h4>
-              <p className="text-sm text-gray-600 text-center">Canvas para uma plataforma de ensino que personaliza o aprendizado com IA.</p>
+              <p className="text-sm text-gray-600 text-center line-clamp-2">Canvas para uma plataforma de ensino que personaliza o aprendizado com IA.</p>
             </Button>
             
             <Button 
@@ -379,7 +379,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
                 </svg>
               </div>
               <h4 className="font-medium text-[#0367A6] mb-2">SaaS de Gestão</h4>
-              <p className="text-sm text-gray-600 text-center">Canvas para um software de gestão que otimiza processos para PMEs.</p>
+              <p className="text-sm text-gray-600 text-center line-clamp-2">Canvas para um software de gestão que otimiza processos para PMEs.</p>
             </Button>
           </div>
         </div>
