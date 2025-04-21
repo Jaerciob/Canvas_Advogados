@@ -301,89 +301,100 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
           console.log("Canvas salvo com sucesso após aplicar exemplo");
         } catch (error) {
           console.error("Erro ao salvar canvas após aplicar exemplo:", error);
-          alert("O exemplo foi aplicado ao canvas, mas houve um erro ao salvar as alterações.");
+          alert("O exemplo foi aplicado ao canvas, mas houve um erro ao salvá-lo no servidor.");
         }
-      }, 500);
+      }, 300);
       
-      // Feedback imediato para o usuário
-      alert(`Exemplo aplicado com sucesso! O canvas foi preenchido.`);
+      // Feedback ao usuário
+      toast({
+        title: "Exemplo aplicado",
+        description: "Os dados de exemplo foram aplicados ao seu canvas.",
+      });
     } catch (error) {
       console.error("Erro ao aplicar exemplo:", error);
-      alert("Ocorreu um erro ao aplicar o exemplo. Por favor, tente novamente.");
+      alert("Ocorreu um erro ao aplicar o exemplo. Tente novamente.");
     }
   };
-
+  
+  // Renderiza o componente
   return (
-    <div className="mb-8">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-xl font-bold text-neutral-800">
-          1. Planejamento com Canvas de Marketing Exponencial - {planName}
-        </h2>
+    <div className="max-w-7xl mx-auto py-6 space-y-10">
+      <div className="border-b border-neutral-200 pb-4">
+        <h1 className="text-3xl font-bold text-neutral-900">Planejamento de Marketing</h1>
+        <p className="text-neutral-500 mt-2">
+          Crie sua estratégia de marketing usando o Canvas de Marketing Digital.
+        </p>
       </div>
       
-      <div className="bg-white shadow-sm rounded-lg p-6 mb-6">
-        <blockquote className="border-l-4 border-[#F2A007] pl-4 italic text-gray-700 mb-4">
-          "Se você não planeja, está planejando falhar" - Benjamin Franklin
-        </blockquote>
-        
-        <p className="text-neutral-600 mb-4">
-          O Canvas de Marketing Digital é uma ferramenta visual que organiza de forma clara as análises, 
-          estratégias e ações de marketing. Ele ajuda a definir público, canais, conteúdos e métricas, 
-          proporcionando mais foco e alinhamento. Ao planejar com o Canvas, surgem insights, oportunidades 
-          e melhorias que aumentam a eficácia e os resultados das ações.
-        </p>
-        
-        <div className="bg-gradient-to-r from-[#0367A6]/10 to-[#F2A007]/10 rounded-lg p-6 mb-6 shadow-sm border border-blue-100">
-          <h3 className="font-medium text-[#0367A6] text-lg mb-4 flex items-center">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#F2A007]" viewBox="0 0 20 20" fill="currentColor">
-              <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+      <div className="space-y-6">
+        <div className="bg-white p-6 rounded-lg border border-neutral-200 shadow-sm">
+          <h2 className="text-xl font-semibold text-[#0367A6] mb-4">
+            {canvasData?.isExampleApplied 
+              ? "Preencha o Canvas do seu Negócio" 
+              : "Completar o Canvas com IAM"}
+          </h2>
+          
+          <p className="text-neutral-600 mb-6">
+            Use o Canvas de Marketing Digital para planejar sua estratégia. Preencha todas as seções com informações sobre seu negócio, objetivos, público-alvo e estratégias.
+          </p>
+          
+          <h3 className="flex items-center text-lg font-medium text-neutral-800 mb-4">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-[#F2A007] mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z" />
             </svg>
             Precisa de inspiração? Use um dos nossos exemplos:
           </h3>
+          
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Button 
-              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50/50 border border-[#0367A6]/30 text-[#0367A6] shadow-sm rounded-lg transition-all hover:shadow-md hover:border-[#0367A6]/80"
-              variant="outline"
-              onClick={() => applyExample(ecommerceExample)}
-            >
-              <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
-                </svg>
-              </div>
-              <h4 className="font-medium text-[#0367A6] mb-2">E-commerce de Moda</h4>
-              <p className="text-sm text-gray-600 text-center line-clamp-2">Canvas para uma marca de moda sustentável que busca expandir vendas online.</p>
-            </Button>
+            <div className="flex bg-white rounded-lg border border-[#0367A6]/30 shadow-sm hover:shadow-md hover:border-[#0367A6]/80 transition-all h-full">
+              <Button 
+                className="p-6 h-full w-full flex flex-col items-center justify-center bg-transparent hover:bg-blue-50/50 text-[#0367A6] rounded-lg"
+                variant="ghost"
+                onClick={() => applyExample(ecommerceExample)}
+              >
+                <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                  </svg>
+                </div>
+                <h4 className="font-medium text-[#0367A6] mb-2">E-commerce de Moda</h4>
+                <p className="text-sm text-gray-600 text-center line-clamp-2">Canvas para uma marca de moda sustentável que busca expandir vendas online.</p>
+              </Button>
+            </div>
             
-            <Button 
-              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50/50 border border-[#0367A6]/30 text-[#0367A6] shadow-sm rounded-lg transition-all hover:shadow-md hover:border-[#0367A6]/80"
-              variant="outline"
-              onClick={() => applyExample(edtechExample)}
-            >
-              <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path d="M12 14l9-5-9-5-9 5 9 5z" />
-                  <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
-                </svg>
-              </div>
-              <h4 className="font-medium text-[#0367A6] mb-2">Startup de EdTech</h4>
-              <p className="text-sm text-gray-600 text-center line-clamp-2">Canvas para uma plataforma de ensino que personaliza o aprendizado com IA.</p>
-            </Button>
+            <div className="flex bg-white rounded-lg border border-[#0367A6]/30 shadow-sm hover:shadow-md hover:border-[#0367A6]/80 transition-all h-full">
+              <Button 
+                className="p-6 h-full w-full flex flex-col items-center justify-center bg-transparent hover:bg-blue-50/50 text-[#0367A6] rounded-lg"
+                variant="ghost"
+                onClick={() => applyExample(edtechExample)}
+              >
+                <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                    <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998a12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                  </svg>
+                </div>
+                <h4 className="font-medium text-[#0367A6] mb-2">Startup de EdTech</h4>
+                <p className="text-sm text-gray-600 text-center line-clamp-2">Canvas para uma plataforma de ensino que personaliza o aprendizado com IA.</p>
+              </Button>
+            </div>
             
-            <Button 
-              className="p-6 h-auto flex flex-col items-center justify-center bg-white hover:bg-blue-50/50 border border-[#0367A6]/30 text-[#0367A6] shadow-sm rounded-lg transition-all hover:shadow-md hover:border-[#0367A6]/80"
-              variant="outline"
-              onClick={() => applyExample(saasExample)}
-            >
-              <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
-                </svg>
-              </div>
-              <h4 className="font-medium text-[#0367A6] mb-2">SaaS de Gestão</h4>
-              <p className="text-sm text-gray-600 text-center line-clamp-2">Canvas para um software de gestão que otimiza processos para PMEs.</p>
-            </Button>
+            <div className="flex bg-white rounded-lg border border-[#0367A6]/30 shadow-sm hover:shadow-md hover:border-[#0367A6]/80 transition-all h-full">
+              <Button 
+                className="p-6 h-full w-full flex flex-col items-center justify-center bg-transparent hover:bg-blue-50/50 text-[#0367A6] rounded-lg"
+                variant="ghost"
+                onClick={() => applyExample(saasExample)}
+              >
+                <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                  </svg>
+                </div>
+                <h4 className="font-medium text-[#0367A6] mb-2">SaaS de Gestão</h4>
+                <p className="text-sm text-gray-600 text-center line-clamp-2">Canvas para um software de gestão que otimiza processos para PMEs.</p>
+              </Button>
+            </div>
           </div>
         </div>
         
