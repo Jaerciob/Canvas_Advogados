@@ -272,21 +272,42 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
     content: "White papers, webinars técnicos, calculadoras de ROI, guias de implementação"
   };
   
-  // Função para aplicar exemplo ao canvas atual - implementação simplificada
+  // Função melhorada para aplicar exemplo ao canvas atual
   const applyExample = (example: Canvas) => {
-    // Aplicar o exemplo diretamente sem mesclar dados existentes
-    console.log("Aplicando exemplo diretamente:", example);
-    
-    // Aplicar diretamente ao estado
-    setCanvasData(example);
-    
-    // Tentar salvar as alterações imediatamente
-    setTimeout(() => {
-      handleSaveCanvas(example);
-    }, 100);
-    
-    // Usando alert para feedback imediato
-    alert("Exemplo aplicado com sucesso! O canvas foi preenchido.");
+    try {
+      console.log("Aplicando exemplo:", example);
+      
+      // Certifique-se de que os dados do exemplo estão completos
+      if (!example) {
+        console.error("Dados de exemplo inválidos");
+        alert("Erro ao aplicar exemplo: dados inválidos");
+        return;
+      }
+      
+      // Copiar profundamente o exemplo para garantir que não há referências compartilhadas
+      const exampleCopy = JSON.parse(JSON.stringify(example));
+      
+      // Atualizar o estado local
+      setCanvasData(exampleCopy);
+      
+      // Salvar os dados no servidor após a atualização do estado
+      // Usar um timeout mais longo para garantir que o estado já foi atualizado
+      setTimeout(async () => {
+        try {
+          await handleSaveCanvas(exampleCopy);
+          console.log("Canvas salvo com sucesso após aplicar exemplo");
+        } catch (error) {
+          console.error("Erro ao salvar canvas após aplicar exemplo:", error);
+          alert("O exemplo foi aplicado ao canvas, mas houve um erro ao salvar as alterações.");
+        }
+      }, 500);
+      
+      // Feedback imediato para o usuário
+      alert(`Exemplo de "${example.business?.substring(0, 30)}..." aplicado com sucesso! O canvas foi preenchido.`);
+    } catch (error) {
+      console.error("Erro ao aplicar exemplo:", error);
+      alert("Ocorreu um erro ao aplicar o exemplo. Por favor, tente novamente.");
+    }
   };
 
   return (

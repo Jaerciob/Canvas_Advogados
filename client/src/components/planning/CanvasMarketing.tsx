@@ -83,8 +83,34 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
     canvasData.channels || []
   );
 
+  // Efeito para atualizar o estado local quando o canvasData muda (quando os exemplos são aplicados)
   useEffect(() => {
-    // Atualizar canais no estado local do canvas
+    console.log("Canvas Data atualizado:", canvasData);
+    setLocalCanvas(canvasData);
+    
+    // Atualizar também os estados individuais com base nos dados recebidos
+    setSelectedChannels(canvasData.channels || []);
+    setBrandPersonality(canvasData.brandPersonality || "");
+    setBrandLanguage(canvasData.brandLanguage || "");
+    setBrandTone(canvasData.brandTone || "");
+    
+    // Atualizar estados de conclusão com base nas flags do canvas
+    setSwotCompleted(Boolean(canvasData.marketBlockCompleted));
+    setCompetitorsCompleted(Boolean(canvasData.marketBlockCompleted));
+    setPersonaCompleted(Boolean(canvasData.marketBlockCompleted));
+    setPlanObjectiveCompleted(Boolean(canvasData.objectivesBlockCompleted));
+    setMainObjectivesCompleted(Boolean(canvasData.objectivesBlockCompleted));
+    setFunnelCompleted(Boolean(canvasData.objectivesBlockCompleted));
+    setKpisCompleted(Boolean(canvasData.objectivesBlockCompleted));
+    setPositioningCompleted(Boolean(canvasData.strategyBlockCompleted));
+    setMessagesCompleted(Boolean(canvasData.strategyBlockCompleted));
+    setBrandVoiceCompleted(Boolean(canvasData.strategyBlockCompleted));
+    setArchetypesCompleted(Boolean(canvasData.strategyBlockCompleted));
+    setChannelsCompleted(Boolean(canvasData.strategyBlockCompleted));
+  }, [canvasData]);
+  
+  // Efeito para atualizar canais no estado local quando selectedChannels muda
+  useEffect(() => {
     setLocalCanvas(prev => ({
       ...prev,
       channels: selectedChannels
