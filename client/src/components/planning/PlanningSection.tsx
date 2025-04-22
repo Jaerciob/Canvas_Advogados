@@ -327,8 +327,13 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
         <div className="bg-white p-6 rounded-lg border border-neutral-200 shadow-sm">
           <h2 className="text-xl font-semibold text-[#0367A6] mb-4">
             {canvasData?.isExampleApplied 
-              ? "Preencha o Canvas do seu Negócio" 
-              : "Completar o Canvas com IAM"}
+              ? "Exemplo Aplicado" 
+              : (
+                <div className="flex items-center gap-2">
+                  <span>Inicie o seu Canvas com IAM</span>
+                  <img src="/Logo_intents_marketing.png" alt="IAM" className="w-6 h-6 rounded-full" />
+                </div>
+              )}
           </h2>
 
           <h3 className="flex items-center text-lg font-medium text-neutral-800 mb-4">

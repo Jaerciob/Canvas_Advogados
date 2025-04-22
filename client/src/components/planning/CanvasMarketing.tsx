@@ -312,15 +312,12 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             onClick={() => {
               // Verificar se está usando um exemplo ou canvas inicial
               if (localCanvas.isExampleApplied) {
-                // Se for um exemplo, redirecionar para a primeira seção do canvas limpo
-                const marketSection = document.querySelector('.market-block');
-                if (marketSection) {
-                  marketSection.scrollIntoView({ behavior: 'smooth' });
-                }
+                // Se for um exemplo, redirecionar para a página inicial com canvas limpo
+                window.location.href = "/";
                 
                 toast({
-                  title: "Preencha seu canvas",
-                  description: "Use os campos abaixo para descrever seu negócio e estratégia.",
+                  title: "Voltando para o início",
+                  description: "Você será redirecionado para um novo canvas.",
                 });
               } else {
                 // Se for o canvas inicial, mostrar mensagem da IA
@@ -332,7 +329,12 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             }}
             className="bg-blue-700 hover:bg-blue-800"
           >
-            {localCanvas.isExampleApplied ? "Preencha o Canvas do seu Negócio" : "Preencha o Canvas do seu Negócio"}
+            {localCanvas.isExampleApplied ? "Preencha o Canvas do seu Negócio" : (
+              <div className="flex items-center gap-2">
+                <span>Inicie o seu Canvas com IAM</span>
+                <img src="/Logo_intents_marketing.png" alt="IAM" className="w-5 h-5 rounded-full" />
+              </div>
+            )}
           </Button>
         </div>
         
