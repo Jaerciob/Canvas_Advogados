@@ -47,9 +47,11 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandPersonality, setBrandPersonality] = useState<string>("");
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
+  
+  // Estado de controle de visualização
   const [viewMode, setViewMode] = useState<"parallel" | "vertical">("parallel");
   
-  // Estados para os checkboxes dos subitens
+  // Estados para os checkboxes dos subitens (não estão mais sendo usados, mantidos para compatibilidade)
   const [swotCompleted, setSwotCompleted] = useState<boolean>(false);
   const [competitorsCompleted, setCompetitorsCompleted] = useState<boolean>(false);
   const [personaCompleted, setPersonaCompleted] = useState<boolean>(false);
@@ -306,12 +308,11 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               Quanto mais detalhada for a sua descrição, mais vamos te ajudar a alavancar o seu negócio.
             </p>
           </div>
-          <Button
-            variant="default"
-            size="sm"
-            onClick={() => {
-              // Verificar se está usando um exemplo ou canvas inicial
-              if (localCanvas.isExampleApplied) {
+          {localCanvas.isExampleApplied && (
+            <Button
+              variant="default"
+              size="sm"
+              onClick={() => {
                 // Se for um exemplo, redirecionar para a página inicial com canvas limpo
                 window.location.href = "/";
                 
@@ -319,23 +320,12 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                   title: "Voltando para o início",
                   description: "Você será redirecionado para um novo canvas.",
                 });
-              } else {
-                // Se for o canvas inicial, mostrar mensagem da IA
-                toast({
-                  title: "Funcionalidade em desenvolvimento",
-                  description: "O recurso de completar com IA estará disponível em breve.",
-                });
-              }
-            }}
-            className="bg-blue-700 hover:bg-blue-800"
-          >
-            {localCanvas.isExampleApplied ? "Preencha o Canvas do seu Negócio" : (
-              <div className="flex items-center gap-2">
-                <span>Inicie o seu Canvas com IAM</span>
-                <img src="/Logo_intents_marketing.png" alt="IAM" className="w-5 h-5 rounded-full" />
-              </div>
-            )}
-          </Button>
+              }}
+              className="bg-blue-700 hover:bg-blue-800"
+            >
+              Preencha o Canvas do seu Negócio
+            </Button>
+          )}
         </div>
         
         <div className="mt-2">
@@ -350,6 +340,43 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           <p className="text-xs text-gray-500 mt-1">
             Exemplo: "A LookUp é um e-commerce de moda dedicado a oferecer uma curadoria exclusiva de roupas, acessórios e tendências para pessoas que buscam praticidade, estilo e exclusividade em suas compras..."
           </p>
+          
+          {!localCanvas.isExampleApplied && (
+            <div className="mt-4 flex justify-center">
+              <Button
+                variant="default"
+                onClick={() => {
+                  // Se for o canvas inicial, mostrar mensagem da IA
+                  if (localCanvas.business && localCanvas.business.trim() !== '') {
+                    toast({
+                      title: "Processando descrição do negócio",
+                      description: "A IA está analisando sua descrição e preenchendo o canvas.",
+                    });
+                    
+                    // Aqui futuramente conectaria com a API do ChatGPT
+                    setTimeout(() => {
+                      toast({
+                        title: "Funcionalidade em desenvolvimento",
+                        description: "O recurso de completar com IA estará disponível em breve.",
+                      });
+                    }, 1500);
+                  } else {
+                    toast({
+                      title: "Descrição vazia",
+                      description: "Por favor, preencha a descrição do seu negócio.",
+                      variant: "destructive"
+                    });
+                  }
+                }}
+                className="bg-blue-700 hover:bg-blue-800 w-full sm:w-auto py-3"
+              >
+                <div className="flex items-center gap-2 justify-center">
+                  <span>Inicie o seu Canvas com IAM</span>
+                  <img src="/Logo_intents_marketing.png" alt="IAM" className="w-5 h-5 rounded-full" />
+                </div>
+              </Button>
+            </div>
+          )}
         </div>
       </div>
 
