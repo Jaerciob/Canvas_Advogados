@@ -332,7 +332,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             }}
             className="bg-blue-700 hover:bg-blue-800"
           >
-            {localCanvas.isExampleApplied ? "Preencha o Canvas do seu Negócio" : "Completar o Canvas com IAM"}
+            {localCanvas.isExampleApplied ? "Preencha o Canvas do seu Negócio" : "Preencha o Canvas do seu Negócio"}
           </Button>
         </div>
         
