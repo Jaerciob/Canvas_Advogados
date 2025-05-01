@@ -14,7 +14,6 @@ import { z } from "zod";
 import session from "express-session";
 import passport from "passport";
 import { Strategy as LocalStrategy } from "passport-local";
-import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import MemoryStore from "memorystore";
 import { nanoid } from "nanoid";
 import dotenv from "dotenv";
@@ -66,47 +65,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   }));
   
-  // Estratégia do Google
-  passport.use(new GoogleStrategy({
-    clientID: process.env.GOOGLE_CLIENT_ID || '',
-    clientSecret: process.env.GOOGLE_CLIENT_SECRET || '',
-    callbackURL: 'https://intents-marketing-jaerciob.replit.app/auth/google/callback',
-    scope: ['profile', 'email']
-  }, async (accessToken, refreshToken, profile, done) => {
-    try {
-      // Buscar usuário pelo ID do Google ou email
-      let user = await storage.getUserByGoogleId(profile.id);
-      
-      if (!user && profile.emails && profile.emails.length > 0) {
-        // Tentar encontrar pelo email principal
-        user = await storage.getUserByEmail(profile.emails[0].value);
-      }
-      
-      if (!user) {
-        // Criar novo usuário
-        const userData = {
-          username: profile.displayName.replace(/\s+/g, '').toLowerCase() + nanoid(4),
-          password: nanoid(10), // senha aleatória que o usuário nunca usará
-          email: profile.emails && profile.emails.length > 0 ? profile.emails[0].value : '',
-          name: profile.displayName || '',
-          googleId: profile.id,
-          avatar: profile.photos && profile.photos.length > 0 ? profile.photos[0].value : ''
-        };
-        
-        user = await storage.createUser(userData);
-      } else if (!user.googleId) {
-        // Atualizar usuário existente com ID do Google
-        user = await storage.updateUser(user.id, {
-          googleId: profile.id,
-          avatar: profile.photos && profile.photos.length > 0 ? profile.photos[0].value : user.avatar
-        });
-      }
-      
-      return done(null, user);
-    } catch (error) {
-      return done(error as Error);
-    }
-  }));
+  // Estratégia do Google removida
   
   // Serialização e deserialização do usuário para a sessão
   passport.serializeUser((user: any, done) => {
@@ -201,21 +160,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     res.status(401).json({ message: 'Usuário não autenticado' });
   });
   
-  // Rotas para autenticação com Google
-  app.get('/auth/google', passport.authenticate('google', { 
-    scope: ['profile', 'email'] 
-  }));
-  
-  app.get('/auth/google/callback', 
-    passport.authenticate('google', { 
-      failureRedirect: '/login',
-      failureMessage: true
-    }),
-    (req, res) => {
-      // Autenticação bem-sucedida
-      res.redirect('/dashboard');
-    }
-  );
+  // Rotas para autenticação com Google removidas
   
   // Create a new marketing plan
   app.post("/api/marketing-plans", async (req, res) => {
