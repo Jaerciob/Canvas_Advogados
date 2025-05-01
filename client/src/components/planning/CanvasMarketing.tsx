@@ -369,14 +369,14 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                           throw new Error(errorData.error || 'Erro ao processar descrição com IA');
                         }
                         
-                        const canvasData = await response.json();
+                        const responseData = await response.json();
                         
                         // Atualizar o canvas local com os dados da IA
-                        const updatedCanvas = { ...canvasData, isExampleApplied: true };
+                        const updatedCanvas = { ...responseData, isExampleApplied: true };
                         setLocalCanvas(updatedCanvas);
                         
                         // Atualizar o canvas no servidor
-                        await onUpdate(updatedCanvas);
+                        await onSave(updatedCanvas);
                         
                         toast({
                           title: "Canvas preenchido com sucesso!",

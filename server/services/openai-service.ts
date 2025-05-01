@@ -90,6 +90,9 @@ Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
       objectivesBlockCompleted: true,
       strategyBlockCompleted: true,
       
+      // Indicar que é um canvas gerado pela IAM
+      isExampleApplied: true,
+      
       // Bloco de Mercado
       personaName: parsedResponse.personaName || '',
       demographics: parsedResponse.demographics || '',
