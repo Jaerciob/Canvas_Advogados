@@ -405,8 +405,23 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
 
                         const responseData = await response.json();
 
-                        // Atualizar o canvas local com os dados da IA
-                        const updatedCanvas = { ...responseData, isExampleApplied: true };
+                        // Garantir que estamos limpando o canvas anterior e usando apenas os novos dados
+                        const updatedCanvas = {
+                          // Começar com um canvas base para limpar todos os campos anteriores
+                          marketBlockCompleted: false,
+                          objectivesBlockCompleted: false,
+                          strategyBlockCompleted: false,
+                          personas: "",
+                          objectives: "",
+                          channels: [],
+                          content: "",
+                          differentiator: "",
+                          metrics: "",
+                          // Adicionar os novos dados da IA
+                          ...responseData,
+                          // Marcar como aplicado
+                          isExampleApplied: true
+                        };
                         setLocalCanvas(updatedCanvas);
 
                         // Atualizar o canvas no servidor
