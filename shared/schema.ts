@@ -144,9 +144,9 @@ export const marketingPlanSchema = z.object({
   name: z.string().min(1, "O nome do plano é obrigatório"),
   currentStep: z.number().min(1).max(4).default(1),
   canvas: canvasSchema,
-  campaigns: z.array(campaignSchema).optional().default([]),
-  implementation: implementationSchema.optional().default({}),
-  evaluation: evaluationSchema.optional().default({}),
+  campaigns: z.array(campaignSchema).optional().default([]).nullable(),
+  implementation: implementationSchema.optional().default({}).nullable().or(z.literal(null)),
+  evaluation: evaluationSchema.optional().default({}).nullable().or(z.literal(null)),
 });
 
 export const insertUserSchema = createInsertSchema(users).pick({

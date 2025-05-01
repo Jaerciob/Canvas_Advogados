@@ -149,9 +149,9 @@ export function useMarketingPlan() {
         canvas: plan.canvas,
         // Substituir campaigns com a versão atualizada
         campaigns: updatedCampaigns,
-        // Garantir que implementation e evaluation não sejam null
-        implementation: plan.implementation || {},
-        evaluation: plan.evaluation || {}
+        // Manter implementation e evaluation como estão; o esquema agora aceita null
+        implementation: plan.implementation,
+        evaluation: plan.evaluation
       };
       
       const res = await apiRequest(`/api/marketing-plans/${planId}`, "PUT", planData);

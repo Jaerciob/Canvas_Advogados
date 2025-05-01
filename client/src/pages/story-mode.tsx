@@ -100,7 +100,9 @@ export default function StoryMode() {
               Visão Geral do Canvas
             </h2>
             
-            <div className="bg-gradient-to-r from-[#010D26] to-[#0367A6] p-6 rounded-xl text-white mb-6 shadow-md">
+            <div className="bg-gradient-to-r from-[#010D26] to-[#0367A6] p-6 rounded-xl text-white mb-6 shadow-md relative">
+              {/* Overlay para aumentar o contraste entre texto e fundo */}
+              <div className="absolute inset-0 bg-black opacity-15 rounded-xl"></div>
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <h3 className="text-xl font-semibold mb-3 flex items-center">
@@ -161,14 +163,17 @@ export default function StoryMode() {
               Análise de Personas
             </h2>
             
-            <div className="bg-gradient-to-r from-[#022859] to-[#0367A6] p-6 rounded-xl text-white mb-6">
-              <h3 className="text-xl font-semibold mb-4">Perfil do Cliente Ideal</h3>
-              <div className="bg-white/10 backdrop-blur p-4 rounded-lg">
-                <p className="text-lg">
-                  {currentPlan.canvas?.personas 
-                    ? currentPlan.canvas.personas 
-                    : "As personas deste plano de marketing ainda não foram definidas. Para um marketing eficaz, é essencial entender profundamente quem são seus clientes ideais, quais são suas dores, necessidades e motivações."}
-                </p>
+            <div className="bg-gradient-to-r from-[#022859] to-[#0367A6] p-6 rounded-xl text-white mb-6 shadow-md relative">
+              <div className="absolute inset-0 bg-black opacity-15 rounded-xl"></div>
+              <div className="relative z-10">
+                <h3 className="text-xl font-semibold mb-4 filter drop-shadow-sm">Perfil do Cliente Ideal</h3>
+                <div className="bg-white/10 backdrop-blur p-4 rounded-lg">
+                  <p className="text-lg">
+                    {currentPlan.canvas?.personas 
+                      ? currentPlan.canvas.personas 
+                      : "As personas deste plano de marketing ainda não foram definidas. Para um marketing eficaz, é essencial entender profundamente quem são seus clientes ideais, quais são suas dores, necessidades e motivações."}
+                  </p>
+                </div>
               </div>
             </div>
             
@@ -219,14 +224,17 @@ export default function StoryMode() {
               Objetivos Estratégicos
             </h2>
             
-            <div className="bg-gradient-to-r from-[#022859] to-[#0367A6] p-6 rounded-xl text-white mb-6">
-              <h3 className="text-xl font-semibold mb-4">Metas de Marketing</h3>
-              <div className="bg-white/10 backdrop-blur p-4 rounded-lg">
-                <p className="text-lg">
-                  {currentPlan.canvas?.objectives 
-                    ? currentPlan.canvas.objectives 
-                    : "Os objetivos deste plano de marketing ainda não foram definidos. Objetivos claros e mensuráveis são fundamentais para orientar suas estratégias e medir o sucesso das suas iniciativas de marketing."}
-                </p>
+            <div className="bg-gradient-to-r from-[#022859] to-[#0367A6] p-6 rounded-xl text-white mb-6 shadow-md relative">
+              <div className="absolute inset-0 bg-black opacity-15 rounded-xl"></div>
+              <div className="relative z-10">
+                <h3 className="text-xl font-semibold mb-4 filter drop-shadow-sm">Metas de Marketing</h3>
+                <div className="bg-white/10 backdrop-blur p-4 rounded-lg">
+                  <p className="text-lg">
+                    {currentPlan.canvas?.objectives 
+                      ? currentPlan.canvas.objectives 
+                      : "Os objetivos deste plano de marketing ainda não foram definidos. Objetivos claros e mensuráveis são fundamentais para orientar suas estratégias e medir o sucesso das suas iniciativas de marketing."}
+                  </p>
+                </div>
               </div>
             </div>
             
@@ -304,7 +312,7 @@ export default function StoryMode() {
                           </div>
                           <div>
                             <p className="text-sm text-gray-500 mb-1">Canal:</p>
-                            <p className="font-medium">{campaign.channelType}</p>
+                            <p className="font-medium">{campaign.channel}</p>
                           </div>
                           <div>
                             <p className="text-sm text-gray-500 mb-1">Orçamento:</p>
@@ -347,14 +355,17 @@ export default function StoryMode() {
               Avaliação e Resultados
             </h2>
             
-            <div className="bg-gradient-to-r from-[#0367A6] to-[#F2A007] p-6 rounded-xl text-white mb-6">
-              <h3 className="text-xl font-semibold mb-4">Métricas de Performance</h3>
-              <div className="bg-white/10 backdrop-blur p-4 rounded-lg">
-                <p className="text-lg">
-                  {currentPlan.canvas?.metrics 
-                    ? currentPlan.canvas.metrics 
-                    : "As métricas de avaliação deste plano ainda não foram definidas. Estabelecer KPIs claros é essencial para medir o sucesso e ROI das suas estratégias de marketing."}
-                </p>
+            <div className="bg-gradient-to-r from-[#0367A6] to-[#F2A007] p-6 rounded-xl text-white mb-6 shadow-md relative">
+              <div className="absolute inset-0 bg-black opacity-15 rounded-xl"></div>
+              <div className="relative z-10">
+                <h3 className="text-xl font-semibold mb-4 filter drop-shadow-sm">Métricas de Performance</h3>
+                <div className="bg-white/10 backdrop-blur p-4 rounded-lg">
+                  <p className="text-lg">
+                    {currentPlan.canvas?.metrics 
+                      ? currentPlan.canvas.metrics 
+                      : "As métricas de avaliação deste plano ainda não foram definidas. Estabelecer KPIs claros é essencial para medir o sucesso e ROI das suas estratégias de marketing."}
+                  </p>
+                </div>
               </div>
             </div>
             
@@ -490,10 +501,10 @@ export default function StoryMode() {
             id="story-mode-content" 
             className="bg-white rounded-xl shadow-md overflow-hidden mb-8"
           >
-            <div className="bg-gradient-to-r from-[#010D26] to-[#0367A6] px-6 py-10 text-white text-center">
-              <Layers className="h-12 w-12 mx-auto mb-4 text-white" />
-              <h1 className="text-3xl font-bold mb-2 text-white">{currentPlan.name}</h1>
-              <p className="text-lg text-white font-medium">
+            <div className="bg-gradient-to-r from-[#010D26] to-[#0367A6] px-6 py-10 text-center shadow-lg">
+              <Layers className="h-12 w-12 mx-auto mb-4 text-white filter drop-shadow-md" />
+              <h1 className="text-3xl font-bold mb-2 text-white filter drop-shadow-md">{currentPlan.name}</h1>
+              <p className="text-lg text-white font-medium filter drop-shadow-sm">
                 Plano de Marketing — {currentPlan.canvas?.business || ""}
               </p>
             </div>
