@@ -18,6 +18,7 @@ import { Strategy as GoogleStrategy } from "passport-google-oauth20";
 import MemoryStore from "memorystore";
 import { nanoid } from "nanoid";
 import dotenv from "dotenv";
+import { generateCanvasFromDescription } from "./services/openai-service";
 
 // Carrega as variáveis de ambiente
 dotenv.config();
