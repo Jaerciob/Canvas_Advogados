@@ -11,7 +11,9 @@ export const users = pgTable("users", {
   learningProgress: jsonb("learning_progress"),
   earnedBadges: jsonb("earned_badges"),
   googleId: text("google_id"),
-  avatar: text("avatar")
+  avatar: text("avatar"),
+  email: text("email"),
+  name: text("name")
 });
 
 export const marketingPlans = pgTable("marketing_plans", {
@@ -151,8 +153,10 @@ export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
   googleId: true,
-  avatar: true
-}).partial({googleId: true, avatar: true});
+  avatar: true,
+  email: true,
+  name: true
+}).partial({googleId: true, avatar: true, email: true, name: true});
 
 export const insertMarketingPlanSchema = createInsertSchema(marketingPlans).omit({
   id: true,
