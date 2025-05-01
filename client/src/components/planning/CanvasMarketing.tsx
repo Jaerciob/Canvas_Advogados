@@ -31,6 +31,9 @@ import { Checkbox } from "@/components/ui/checkbox";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
+import CompetidoresLearnContent from "@/components/learning/CompetidoresLearnContent";
+import PersonaLearnContent from "@/components/learning/PersonaLearnContent";
 
 // Estilos CSS específicos para o componente
 import "./CanvasMarketing.css";
@@ -64,6 +67,10 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandVoiceCompleted, setBrandVoiceCompleted] = useState<boolean>(false);
   const [archetypesCompleted, setArchetypesCompleted] = useState<boolean>(false);
   const [channelsCompleted, setChannelsCompleted] = useState<boolean>(false);
+  
+  // Estados para controlar a exibição dos diálogos de conteúdo educativo
+  const [isCompetitorDialogOpen, setIsCompetitorDialogOpen] = useState<boolean>(false);
+  const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState<boolean>(false);
 
   // Lista de canais disponíveis
   const [availableChannels, setAvailableChannels] = useState<string[]>([
@@ -642,7 +649,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('/persona-generator', '_blank')}
+                    onClick={() => setIsPersonaDialogOpen(true)}
                   >
                     <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
