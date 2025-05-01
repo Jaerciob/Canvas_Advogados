@@ -100,7 +100,7 @@ export default function StoryMode() {
               Visão Geral do Canvas
             </h2>
             
-            <div className="bg-gradient-to-r from-[#010D26] to-[#0367A6] p-6 rounded-xl text-white mb-6">
+            <div className="bg-gradient-to-r from-[#010D26] to-[#0367A6] p-6 rounded-xl text-white mb-6 shadow-md">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div>
                   <h3 className="text-xl font-semibold mb-3 flex items-center">
@@ -491,9 +491,9 @@ export default function StoryMode() {
             className="bg-white rounded-xl shadow-md overflow-hidden mb-8"
           >
             <div className="bg-gradient-to-r from-[#010D26] to-[#0367A6] px-6 py-10 text-white text-center">
-              <Layers className="h-12 w-12 mx-auto mb-4" />
-              <h1 className="text-3xl font-bold mb-2">{currentPlan.name}</h1>
-              <p className="text-lg opacity-80">
+              <Layers className="h-12 w-12 mx-auto mb-4 text-white" />
+              <h1 className="text-3xl font-bold mb-2 text-white">{currentPlan.name}</h1>
+              <p className="text-lg text-white font-medium">
                 Plano de Marketing — {currentPlan.canvas?.business || ""}
               </p>
             </div>
