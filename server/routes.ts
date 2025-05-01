@@ -337,6 +337,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Failed to delete marketing plan" });
     }
   });
+  
+  // Rota para gerar Canvas com IA
+  app.post("/api/generate-canvas", async (req, res) => {
+    try {
+      const { description } = req.body;
+      
+      if (!description || typeof description !== 'string') {
+        return res.status(400).json({ error: "A descrição do negócio é obrigatória" });
+      }
+      
+      const result = await generateCanvasFromDescription(description);
+      
+      if (result.error) {
+        return res.status(400).json({ error: result.error });
+      }
+      
+      res.json(result.canvas);
+    } catch (error) {
+      console.error('Erro ao gerar canvas:', error);
+      res.status(500).json({ error: "Falha ao gerar canvas com IA" });
+    }
+  });
 
   // Rotas para gerenciamento de secrets da API
   app.post("/api/check-secrets", (req, res) => {

@@ -27,24 +27,41 @@ ${description}
 
 Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
 {
-  "mercado": {
-    "segmento": "Descreva o segmento de mercado principal",
-    "ameacas": "Liste as principais ameaças e oportunidades no mercado",
-    "competidores": "Analise os principais competidores e elementos diferenciadores",
-    "parceiros": "Sugira potenciais parceiros estratégicos"
-  },
-  "objetivos": {
-    "definicao": "Estabeleça objetivos SMART para o marketing",
-    "principais": "Liste os principais objetivos em ordem de prioridade",
-    "funil": "Descreva as etapas do funil de vendas para este negócio",
-    "indicadores": "Sugira KPIs relevantes para monitorar o progresso"
-  },
-  "estrategia": {
-    "posicionamento": "Elabore o posicionamento ideal para este negócio",
-    "mensagem": "Crie a mensagem principal que deve ser comunicada",
-    "canais": "Indique os canais mais adequados para comunicação",
-    "arquetipo": "Sugira um arquétipo de marca que mais se adequa ao negócio"
-  }
+  "business": "Esta é a descrição do negócio que você me forneceu",
+  "personaName": "Nome da persona principal",
+  "demographics": "Dados demográficos da persona",
+  "behaviors": "Comportamentos da persona",
+  "pains": "Dores e necessidades da persona",
+  
+  "strengths": "Pontos fortes do negócio",
+  "weaknesses": "Pontos fracos do negócio",
+  "opportunities": "Oportunidades de mercado",
+  "threats": "Ameaças do mercado",
+  
+  "mainCompetitors": "Principais concorrentes",
+  "competitiveEdge": "Diferenciais competitivos",
+  
+  "objectives": "Objetivos gerais de marketing",
+  "awarenessGoals": "Metas para a fase de conscientização",
+  "considerationGoals": "Metas para a fase de consideração",
+  "purchaseGoals": "Metas para a fase de conversão/compra",
+  
+  "acquisitionKPIs": "KPIs para aquisição de clientes",
+  "engagementKPIs": "KPIs para engajamento",
+  
+  "positioning": "Posicionamento de mercado",
+  "mainMessage": "Mensagem principal da marca",
+  "secondaryMessages": "Mensagens secundárias",
+  "callsToAction": "Chamadas para ação",
+  
+  "primaryArchetype": "Arquétipo principal da marca",
+  "secondaryArchetype": "Arquétipo secundário da marca",
+  "archetypeDescription": "Descrição dos arquétipos e como se aplicam à marca",
+  
+  "brandPersonality": "Personalidade da marca",
+  "brandLanguage": "Linguagem da marca",
+  "brandTone": "Tom de voz da marca",
+  "brandPurpose": "Propósito da marca"
 }
 `;
 
@@ -66,24 +83,50 @@ Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
     
     // Converter para o formato Canvas
     const canvas: Canvas = {
-      mercado: {
-        segmento: parsedResponse.mercado.segmento || '',
-        ameacas: parsedResponse.mercado.ameacas || '',
-        competidores: parsedResponse.mercado.competidores || '',
-        parceiros: parsedResponse.mercado.parceiros || ''
-      },
-      objetivos: {
-        definicao: parsedResponse.objetivos.definicao || '',
-        principais: parsedResponse.objetivos.principais || '',
-        funil: parsedResponse.objetivos.funil || '',
-        indicadores: parsedResponse.objetivos.indicadores || ''
-      },
-      estrategia: {
-        posicionamento: parsedResponse.estrategia.posicionamento || '',
-        mensagem: parsedResponse.estrategia.mensagem || '',
-        canais: parsedResponse.estrategia.canais || '',
-        arquetipo: parsedResponse.estrategia.arquetipo || ''
-      }
+      business: description, // Guardar a descrição original
+      
+      // Status de blocos
+      marketBlockCompleted: true,
+      objectivesBlockCompleted: true,
+      strategyBlockCompleted: true,
+      
+      // Bloco de Mercado
+      personaName: parsedResponse.personaName || '',
+      demographics: parsedResponse.demographics || '',
+      behaviors: parsedResponse.behaviors || '',
+      pains: parsedResponse.pains || '',
+      
+      strengths: parsedResponse.strengths || '',
+      weaknesses: parsedResponse.weaknesses || '',
+      opportunities: parsedResponse.opportunities || '',
+      threats: parsedResponse.threats || '',
+      
+      mainCompetitors: parsedResponse.mainCompetitors || '',
+      competitiveEdge: parsedResponse.competitiveEdge || '',
+      
+      // Bloco de Objetivos
+      objectives: parsedResponse.objectives || '',
+      awarenessGoals: parsedResponse.awarenessGoals || '',
+      considerationGoals: parsedResponse.considerationGoals || '',
+      purchaseGoals: parsedResponse.purchaseGoals || '',
+      
+      acquisitionKPIs: parsedResponse.acquisitionKPIs || '',
+      engagementKPIs: parsedResponse.engagementKPIs || '',
+      
+      // Bloco de Estratégia
+      positioning: parsedResponse.positioning || '',
+      mainMessage: parsedResponse.mainMessage || '',
+      secondaryMessages: parsedResponse.secondaryMessages || '',
+      callsToAction: parsedResponse.callsToAction || '',
+      
+      primaryArchetype: parsedResponse.primaryArchetype || '',
+      secondaryArchetype: parsedResponse.secondaryArchetype || '',
+      archetypeDescription: parsedResponse.archetypeDescription || '',
+      
+      brandPersonality: parsedResponse.brandPersonality || '',
+      brandLanguage: parsedResponse.brandLanguage || '',
+      brandTone: parsedResponse.brandTone || '',
+      brandPurpose: parsedResponse.brandPurpose || '',
     };
 
     return { canvas };
@@ -99,23 +142,9 @@ Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
 // Função auxiliar para criar um Canvas vazio
 function getEmptyCanvas(): Canvas {
   return {
-    mercado: {
-      segmento: '',
-      ameacas: '',
-      competidores: '',
-      parceiros: ''
-    },
-    objetivos: {
-      definicao: '',
-      principais: '',
-      funil: '',
-      indicadores: ''
-    },
-    estrategia: {
-      posicionamento: '',
-      mensagem: '',
-      canais: '',
-      arquetipo: ''
-    }
+    business: '',
+    marketBlockCompleted: false,
+    objectivesBlockCompleted: false,
+    strategyBlockCompleted: false,
   };
 }
