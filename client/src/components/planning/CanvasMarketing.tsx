@@ -48,6 +48,8 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const canvasRef = useRef<HTMLDivElement>(null);
   const [localCanvas, setLocalCanvas] = useState<Canvas>(canvasData);
   const [brandPersonality, setBrandPersonality] = useState<string>("");
+  const [isCompetitorDialogOpen, setIsCompetitorDialogOpen] = useState<boolean>(false);
+  const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState<boolean>(false);
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
 
@@ -68,9 +70,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [archetypesCompleted, setArchetypesCompleted] = useState<boolean>(false);
   const [channelsCompleted, setChannelsCompleted] = useState<boolean>(false);
   
-  // Estados para controlar a exibição dos diálogos de conteúdo educativo
-  const [isCompetitorDialogOpen, setIsCompetitorDialogOpen] = useState<boolean>(false);
-  const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState<boolean>(false);
+  // Estados para controlar a exibição dos diálogos de conteúdo educativo já definidos acima
 
   // Lista de canais disponíveis
   const [availableChannels, setAvailableChannels] = useState<string[]>([
