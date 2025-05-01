@@ -353,13 +353,44 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                       description: "A IA está analisando sua descrição e preenchendo o canvas.",
                     });
                     
-                    // Aqui futuramente conectaria com a API do ChatGPT
-                    setTimeout(() => {
-                      toast({
-                        title: "Funcionalidade em desenvolvimento",
-                        description: "O recurso de completar com IA estará disponível em breve.",
-                      });
-                    }, 1500);
+                    // Chamar a API para gerar o canvas com base na descrição
+                    (async () => {
+                      try {
+                        const response = await fetch('/api/generate-canvas', {
+                          method: 'POST',
+                          headers: {
+                            'Content-Type': 'application/json',
+                          },
+                          body: JSON.stringify({ description: localCanvas.business }),
+                        });
+                        
+                        if (!response.ok) {
+                          const errorData = await response.json();
+                          throw new Error(errorData.error || 'Erro ao processar descrição com IA');
+                        }
+                        
+                        const canvasData = await response.json();
+                        
+                        // Atualizar o canvas local com os dados da IA
+                        const updatedCanvas = { ...canvasData, isExampleApplied: true };
+                        setLocalCanvas(updatedCanvas);
+                        
+                        // Atualizar o canvas no servidor
+                        await onUpdate(updatedCanvas);
+                        
+                        toast({
+                          title: "Canvas preenchido com sucesso!",
+                          description: "A IA do Marketing (IAM) preencheu o seu canvas com base na descrição fornecida.",
+                        });
+                      } catch (error) {
+                        console.error('Erro ao gerar canvas com IA:', error);
+                        toast({
+                          title: "Erro ao processar descrição",
+                          description: error instanceof Error ? error.message : 'Ocorreu um erro ao processar sua solicitação',
+                          variant: "destructive"
+                        });
+                      }
+                    })();
                   } else {
                     toast({
                       title: "Descrição vazia",
