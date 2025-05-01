@@ -10,6 +10,8 @@ export const users = pgTable("users", {
   level: integer("level").notNull().default(1),
   learningProgress: jsonb("learning_progress"),
   earnedBadges: jsonb("earned_badges"),
+  googleId: text("google_id").optional(),
+  avatar: text("avatar").optional()
 });
 
 export const marketingPlans = pgTable("marketing_plans", {
@@ -29,7 +31,7 @@ export const marketingPlans = pgTable("marketing_plans", {
 export const canvasSchema = z.object({
   // Descrição do negócio
   business: z.string().optional(),
-  
+
   // Campos originais
   personas: z.string().optional(),
   objectives: z.string().optional(),
@@ -38,12 +40,12 @@ export const canvasSchema = z.object({
   differentiator: z.string().optional(),
   metrics: z.string().optional(),
   planObjective: z.string().optional(),
-  
+
   // Status de conclusão dos blocos
   marketBlockCompleted: z.boolean().default(false),
   objectivesBlockCompleted: z.boolean().default(false),
   strategyBlockCompleted: z.boolean().default(false),
-  
+
   // Novos campos para o Canvas de Marketing Digital
   // Bloco Mercado
   strengths: z.string().optional(),
@@ -56,7 +58,7 @@ export const canvasSchema = z.object({
   demographics: z.string().optional(),
   behaviors: z.string().optional(),
   pains: z.string().optional(),
-  
+
   // Bloco Objetivos
   budget: z.string().optional(),
   awarenessGoals: z.string().optional(),
@@ -64,7 +66,7 @@ export const canvasSchema = z.object({
   purchaseGoals: z.string().optional(),
   acquisitionKPIs: z.string().optional(),
   engagementKPIs: z.string().optional(),
-  
+
   // Bloco Estratégia
   positioning: z.string().optional(),
   mainMessage: z.string().optional(),
@@ -74,16 +76,16 @@ export const canvasSchema = z.object({
   brandLanguage: z.string().optional(),
   brandTone: z.string().optional(),
   brandPurpose: z.string().optional(),
-  
+
   // Arquétipos da Marca
   primaryArchetype: z.string().optional(),
   secondaryArchetype: z.string().optional(),
   archetypeDescription: z.string().optional(),
-  
+
   // Bloco Estratégia de Canais
   instagramObjective: z.string().optional(),
   instagramStrategy: z.string().optional(),
-  
+
   // Rastreamento de aplicação de exemplos
   isExampleApplied: z.boolean().optional(),
 });
@@ -148,7 +150,9 @@ export const marketingPlanSchema = z.object({
 export const insertUserSchema = createInsertSchema(users).pick({
   username: true,
   password: true,
-});
+  googleId: true,
+  avatar: true
+}).partial({googleId: true, avatar: true});
 
 export const insertMarketingPlanSchema = createInsertSchema(marketingPlans).omit({
   id: true,

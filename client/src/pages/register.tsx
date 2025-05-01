@@ -174,7 +174,12 @@ export default function Register() {
           </div>
           
           <div className="flex justify-center">
-            <Button variant="outline" type="button" className="flex items-center justify-center bg-white hover:bg-gray-50 w-full">
+            <Button 
+              variant="outline" 
+              type="button" 
+              className="flex items-center justify-center bg-white hover:bg-gray-50 w-full"
+              onClick={() => window.location.href = '/auth/google'}
+            >
               <FaGoogle className="h-4 w-4 text-red-500 mr-2" />
               <span>Cadastrar com Google</span>
             </Button>

@@ -13,7 +13,7 @@ export interface IStorage {
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
   updateUser(id: number, updates: Partial<User>): Promise<User | undefined>;
-  
+
   // Marketing Plans
   getAllMarketingPlans(): Promise<MarketingPlan[]>;
   getMarketingPlan(id: number): Promise<MarketingPlan | undefined>;
@@ -22,19 +22,22 @@ export interface IStorage {
   updateCanvas(id: number, canvas: Canvas): Promise<MarketingPlan | undefined>;
   updateStep(id: number, step: number): Promise<MarketingPlan | undefined>;
   deleteMarketingPlan(id: number): Promise<void>;
-  
+
   // Learning Path and Badges
   getAllBadges(): Promise<Badge[]>;
   getBadge(id: string): Promise<Badge | undefined>;
   getUserBadges(userId: number): Promise<Badge[]>;
   awardBadge(userId: number, badgeId: string): Promise<Badge | undefined>;
-  
+
   getAllLearningModules(): Promise<LearningModule[]>;
   getLearningModule(id: string): Promise<LearningModule | undefined>;
   getUserLearningProgress(userId: number): Promise<LearningProgress | undefined>;
   updateUserLearningProgress(userId: number, progress: Partial<LearningProgress>): Promise<LearningProgress | undefined>;
   completeModule(userId: number, moduleId: string): Promise<LearningProgress | undefined>;
   addUserXP(userId: number, xpAmount: number): Promise<User | undefined>;
+
+  getUserByGoogleId(googleId: string): Promise<User | undefined>;
+  getUserByEmail(email: string): Promise<User | undefined>;
 }
 
 export class MemStorage implements IStorage {
@@ -52,12 +55,12 @@ export class MemStorage implements IStorage {
     this.learningModules = new Map();
     this.userIdCounter = 1;
     this.planIdCounter = 1;
-    
+
     // Inicializar com badges padrão e módulos de aprendizado após definir
     this.initializeDefaultBadges();
     this.initializeLearningModules();
   }
-  
+
   private initializeDefaultBadges() {
     const defaultBadges: Badge[] = [
       {
@@ -106,12 +109,12 @@ export class MemStorage implements IStorage {
         unlockCriteria: "Complete o caminho de aprendizado de estratégia"
       }
     ];
-    
+
     defaultBadges.forEach(badge => {
       this.badges.set(badge.id, badge);
     });
   }
-  
+
   private initializeLearningModules() {
     const defaultModules: LearningModule[] = [
       {
@@ -194,7 +197,7 @@ export class MemStorage implements IStorage {
         ]
       }
     ];
-    
+
     defaultModules.forEach(module => {
       this.learningModules.set(module.id, module);
     });
@@ -228,32 +231,32 @@ export class MemStorage implements IStorage {
     this.users.set(id, user);
     return user;
   }
-  
+
   async updateUser(id: number, updates: Partial<User>): Promise<User | undefined> {
     const user = this.users.get(id);
     if (!user) return undefined;
-    
+
     const updatedUser: User = {
       ...user,
       ...updates
     };
-    
+
     this.users.set(id, updatedUser);
     return updatedUser;
   }
-  
+
   async getAllMarketingPlans(): Promise<MarketingPlan[]> {
     return Array.from(this.plans.values());
   }
-  
+
   async getMarketingPlan(id: number): Promise<MarketingPlan | undefined> {
     return this.plans.get(id);
   }
-  
+
   async createMarketingPlan(planData: InsertMarketingPlan): Promise<MarketingPlan> {
     const id = this.planIdCounter++;
     const now = new Date();
-    
+
     const plan: MarketingPlan = {
       ...planData,
       id,
@@ -265,189 +268,189 @@ export class MemStorage implements IStorage {
       implementation: planData.implementation || null,
       evaluation: planData.evaluation || null
     };
-    
+
     this.plans.set(id, plan);
     return plan;
   }
-  
+
   async updateMarketingPlan(id: number, updates: Partial<MarketingPlan>): Promise<MarketingPlan | undefined> {
     const plan = this.plans.get(id);
     if (!plan) return undefined;
-    
+
     const updatedPlan: MarketingPlan = {
       ...plan,
       ...updates,
       updatedAt: new Date()
     };
-    
+
     this.plans.set(id, updatedPlan);
     return updatedPlan;
   }
-  
+
   async updateCanvas(id: number, canvas: Canvas): Promise<MarketingPlan | undefined> {
     const plan = this.plans.get(id);
     if (!plan) return undefined;
-    
+
     const updatedPlan: MarketingPlan = {
       ...plan,
       canvas,
       updatedAt: new Date()
     };
-    
+
     this.plans.set(id, updatedPlan);
     return updatedPlan;
   }
-  
+
   async updateStep(id: number, step: number): Promise<MarketingPlan | undefined> {
     const plan = this.plans.get(id);
     if (!plan) return undefined;
-    
+
     const updatedPlan: MarketingPlan = {
       ...plan,
       currentStep: step,
       updatedAt: new Date()
     };
-    
+
     this.plans.set(id, updatedPlan);
     return updatedPlan;
   }
-  
+
   async deleteMarketingPlan(id: number): Promise<void> {
     this.plans.delete(id);
   }
-  
+
   // Implementação dos métodos para o sistema de badges
   async getAllBadges(): Promise<Badge[]> {
     return Array.from(this.badges.values());
   }
-  
+
   async getBadge(id: string): Promise<Badge | undefined> {
     return this.badges.get(id);
   }
-  
+
   async getUserBadges(userId: number): Promise<Badge[]> {
     const user = await this.getUser(userId);
     if (!user || !user.earnedBadges) return [];
-    
+
     const userBadgeIds = user.earnedBadges as string[];
     return this.getAllBadges().then(badges => 
       badges.filter(badge => userBadgeIds.includes(badge.id))
     );
   }
-  
+
   async awardBadge(userId: number, badgeId: string): Promise<Badge | undefined> {
     const user = await this.getUser(userId);
     const badge = await this.getBadge(badgeId);
-    
+
     if (!user || !badge) return undefined;
-    
+
     // Verifica se o usuário já possui a badge
     const earnedBadges = user.earnedBadges as string[] || [];
     if (earnedBadges.includes(badgeId)) return badge;
-    
+
     // Adiciona a badge ao usuário com a data atual
     const updatedBadges = [...earnedBadges, badgeId];
     const badgeWithDate = { 
       ...badge, 
       dateEarned: new Date().toISOString() 
     };
-    
+
     // Atualiza o usuário
     await this.updateUser(userId, { 
       earnedBadges: updatedBadges 
     });
-    
+
     // Retorna a badge com a data em que foi conquistada
     return badgeWithDate;
   }
-  
+
   // Implementação dos métodos para o caminho de aprendizado
   async getAllLearningModules(): Promise<LearningModule[]> {
     return Array.from(this.learningModules.values());
   }
-  
+
   async getLearningModule(id: string): Promise<LearningModule | undefined> {
     return this.learningModules.get(id);
   }
-  
+
   async getUserLearningProgress(userId: number): Promise<LearningProgress | undefined> {
     const user = await this.getUser(userId);
     if (!user) return undefined;
-    
+
     return user.learningProgress as LearningProgress;
   }
-  
+
   async updateUserLearningProgress(userId: number, progress: Partial<LearningProgress>): Promise<LearningProgress | undefined> {
     const user = await this.getUser(userId);
     if (!user) return undefined;
-    
+
     const currentProgress = user.learningProgress as LearningProgress || {
       completedModules: [],
       currentModule: undefined,
       quizScores: {},
       challengesCompleted: []
     };
-    
+
     const updatedProgress = {
       ...currentProgress,
       ...progress
     };
-    
+
     await this.updateUser(userId, { learningProgress: updatedProgress });
     return updatedProgress;
   }
-  
+
   async completeModule(userId: number, moduleId: string): Promise<LearningProgress | undefined> {
     const user = await this.getUser(userId);
     const module = await this.getLearningModule(moduleId);
-    
+
     if (!user || !module) return undefined;
-    
+
     const currentProgress = user.learningProgress as LearningProgress || {
       completedModules: [],
       currentModule: undefined,
       quizScores: {},
       challengesCompleted: []
     };
-    
+
     // Verifica se o módulo já foi concluído
     if (currentProgress.completedModules.includes(moduleId)) {
       return currentProgress;
     }
-    
+
     // Completa o módulo e adiciona XP ao usuário
     const updatedCompletedModules = [...currentProgress.completedModules, moduleId];
     const updatedProgress = {
       ...currentProgress,
       completedModules: updatedCompletedModules
     };
-    
+
     // Aumenta o XP do usuário com base na recompensa do módulo
     await this.addUserXP(userId, module.xpReward);
-    
+
     // Atualiza o progresso do usuário
     await this.updateUser(userId, { learningProgress: updatedProgress });
-    
+
     return updatedProgress;
   }
-  
+
   async addUserXP(userId: number, xpAmount: number): Promise<User | undefined> {
     const user = await this.getUser(userId);
     if (!user) return undefined;
-    
+
     // Calcula novo XP e nível
     const newXP = user.xp + xpAmount;
-    
+
     // Fórmula para calcular o nível: cada 100 XP sobe um nível
     const newLevel = Math.floor(newXP / 100) + 1;
     const levelUp = newLevel > user.level;
-    
+
     // Atualiza o usuário
     const updatedUser = await this.updateUser(userId, { 
       xp: newXP,
       level: newLevel
     });
-    
+
     // Se o usuário subiu de nível, verifica se pode receber novas badges
     if (levelUp && updatedUser) {
       const allBadges = await this.getAllBadges();
@@ -455,14 +458,22 @@ export class MemStorage implements IStorage {
         badge.requiredXP <= newXP && 
         !(updatedUser.earnedBadges as string[])?.includes(badge.id)
       );
-      
+
       // Concede novas badges
       for (const badge of eligibleBadges) {
         await this.awardBadge(userId, badge.id);
       }
     }
-    
+
     return updatedUser;
+  }
+
+  async getUserByGoogleId(googleId: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(user => user.googleId === googleId);
+  }
+
+  async getUserByEmail(email: string): Promise<User | undefined> {
+    return Array.from(this.users.values()).find(user => user.email === email);
   }
 }
 
