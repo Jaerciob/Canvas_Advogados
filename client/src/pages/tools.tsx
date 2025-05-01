@@ -29,10 +29,10 @@ export default function Tools() {
         console.error("Erro ao verificar status de autenticação:", error);
       }
     };
-    
+
     checkAuth();
   }, []);
-  
+
   const tools = [
     {
       title: "Gerador de Personas",
@@ -75,7 +75,7 @@ export default function Tools() {
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
-      
+
       <main className="flex-grow bg-neutral-50 py-12">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-12">
@@ -86,7 +86,7 @@ export default function Tools() {
               Use estas ferramentas para impulsionar sua estratégia de marketing digital com a ajuda da inteligência artificial.
             </p>
           </div>
-          
+
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {tools.map((tool, index) => (
               <Card key={index} className="hover:shadow-md transition-all">
@@ -100,7 +100,7 @@ export default function Tools() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="flex justify-center pb-6">
-                  <Link href={isAuthenticated ? tool.link : "/register"}>
+                  <Link href={tool.link}> {/* Corrected redirect */}
                     <Button>
                       Acessar Ferramenta
                     </Button>
@@ -111,7 +111,7 @@ export default function Tools() {
           </div>
         </div>
       </main>
-      
+
       <Footer />
     </div>
   );

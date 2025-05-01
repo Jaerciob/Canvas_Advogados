@@ -234,7 +234,7 @@ export default function Header() {
                 </Link>
               </>
             )}
-            
+
             {/* Área de usuário para mobile */}
             {!isLoading && (
               <div className="pt-4 pb-3 border-t border-[#0367A6]/20">

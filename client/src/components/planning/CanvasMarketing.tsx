@@ -313,12 +313,17 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               variant="default"
               size="sm"
               onClick={() => {
-                // Se for um exemplo, redirecionar para a página inicial com canvas limpo
-                window.location.href = "/";
-
+                // Remover a flag de exemplo sem apagar os dados existentes
+                const updatedCanvas = { 
+                  ...localCanvas,
+                  isExampleApplied: false 
+                };
+                setLocalCanvas(updatedCanvas);
+                onSave(updatedCanvas);
+                
                 toast({
-                  title: "Voltando para o início",
-                  description: "Você será redirecionado para um novo canvas.",
+                  title: "Canvas desbloqueado",
+                  description: "Agora você pode editar o canvas com seus próprios dados.",
                 });
               }}
               className="bg-blue-700 hover:bg-blue-800"

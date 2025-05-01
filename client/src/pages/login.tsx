@@ -3,7 +3,7 @@ import { useLocation } from 'wouter';
 import { z } from 'zod';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '@/components/ui/form';
@@ -11,6 +11,7 @@ import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { Link } from 'wouter';
 import { FaGoogle } from 'react-icons/fa';
+import { useAuth } from "@/hooks/use-auth"; //Import added
 
 const loginSchema = z.object({
   username: z.string().min(3, {
@@ -27,7 +28,12 @@ export default function Login() {
   const [, navigate] = useLocation();
   const { toast } = useToast();
   const [isLoading, setIsLoading] = useState(false);
-  
+  const { login } = useAuth(); // useAuth hook added
+
+  // Obter parâmetros da URL para redirecionamento após login
+  const params = new URLSearchParams(window.location.search);
+  const redirectTo = params.get('redirect') || '/dashboard';
+
   const form = useForm<LoginFormValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: {
@@ -39,20 +45,14 @@ export default function Login() {
   async function onSubmit(data: LoginFormValues) {
     setIsLoading(true);
     try {
-      const response = await apiRequest('/api/auth/login', 'POST', data);
-      
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Falha ao fazer login');
+      const success = await login(data.username, data.password, redirectTo); // Use custom login hook
+      if (!success) {
+        toast({
+          title: 'Erro ao fazer login',
+          description: 'Credenciais inválidas',
+          variant: 'destructive',
+        });
       }
-      
-      toast({
-        title: 'Login realizado com sucesso!',
-        description: 'Redirecionando para o dashboard...',
-      });
-      
-      // Redirecionar para o dashboard após o login bem-sucedido
-      navigate('/dashboard');
     } catch (error) {
       toast({
         title: 'Erro ao fazer login',
@@ -121,7 +121,7 @@ export default function Login() {
               </Button>
             </form>
           </Form>
-          
+
           {/* Seção de login com Google removida */}
         </CardContent>
         <CardFooter className="flex flex-col space-y-2">
