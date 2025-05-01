@@ -1392,6 +1392,35 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
           </div>
         </div>
       </div>
+
+      {/* Diálogos de Conteúdo Educativo */}
+      <Dialog open={isCompetitorDialogOpen} onOpenChange={setIsCompetitorDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Análise de Competidores e Diferenciais</DialogTitle>
+          </DialogHeader>
+          <CompetidoresLearnContent />
+          <div className="flex justify-end mt-4">
+            <DialogClose asChild>
+              <Button type="button" variant="default">Fechar</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      <Dialog open={isPersonaDialogOpen} onOpenChange={setIsPersonaDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Criação de Personas</DialogTitle>
+          </DialogHeader>
+          <PersonaLearnContent />
+          <div className="flex justify-end mt-4">
+            <DialogClose asChild>
+              <Button type="button" variant="default">Fechar</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
