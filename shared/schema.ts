@@ -10,8 +10,8 @@ export const users = pgTable("users", {
   level: integer("level").notNull().default(1),
   learningProgress: jsonb("learning_progress"),
   earnedBadges: jsonb("earned_badges"),
-  googleId: text("google_id").optional(),
-  avatar: text("avatar").optional()
+  googleId: text("google_id"),
+  avatar: text("avatar")
 });
 
 export const marketingPlans = pgTable("marketing_plans", {
