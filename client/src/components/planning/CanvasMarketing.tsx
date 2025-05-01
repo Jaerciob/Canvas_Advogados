@@ -313,13 +313,42 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               variant="default"
               size="sm"
               onClick={() => {
-                // Remover a flag de exemplo sem apagar os dados existentes
-                const updatedCanvas = { 
-                  ...localCanvas,
-                  isExampleApplied: false 
+                // Criar um canvas vazio com apenas o negócio preservado
+                const businessDescription = localCanvas.business || "";
+                const emptyCanvas = {
+                  // Manter apenas a descrição de negócio
+                  business: businessDescription,
+                  // Demais campos vazios
+                  personas: "",
+                  personaName: "",
+                  demographics: "",
+                  behaviors: "",
+                  pains: "",
+                  objectives: "",
+                  planObjective: "",
+                  kpis: "",
+                  channels: [],
+                  content: "",
+                  differentiator: "",
+                  metrics: "",
+                  industry: "",
+                  primaryArchetype: "inocente",
+                  secondaryArchetype: "nenhum",
+                  archetypeDescription: "",
+                  brandLanguage: "",
+                  brandPersonality: "",
+                  brandTone: "",
+                  messages: "",
+                  positioning: "",
+                  isExampleApplied: false,
+                  marketBlockCompleted: false,
+                  objectivesBlockCompleted: false,
+                  strategyBlockCompleted: false
                 };
-                setLocalCanvas(updatedCanvas);
-                onSave(updatedCanvas);
+                
+                // Atualizar o estado local e salvar no servidor
+                setLocalCanvas(emptyCanvas);
+                onSave(emptyCanvas);
                 
                 toast({
                   title: "Canvas desbloqueado",
