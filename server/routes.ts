@@ -18,10 +18,11 @@ import MemoryStore from "memorystore";
 import { nanoid } from "nanoid";
 import dotenv from "dotenv";
 // Importamos os serviços com diferentes níveis de fallback
-import { generateCanvasFromDescription as generateCanvasWithQwen } from "./services/qwen-service";
+import { generateCanvasFromDescription as generateCanvasWithQwen, qwenPlusRequest } from "./services/qwen-service";
 import { generateCanvasFromDescription as generateCanvasWithOpenAI } from "./services/openai-service";
 import { generateCanvasFromDescription as generateCanvasWithMock } from "./services/mock-service";
 import { generateContent, generateHashtags } from "./services/content-service";
+import { contentPredictionSchema, predictContentPerformance } from "./services/content-performance-predictor";
 
 // Função para unificar a geração, tentando primeiro com Qwen, depois com OpenAI, e por último com Mock
 async function generateCanvasFromDescription(description: string) {
@@ -420,6 +421,34 @@ app.get('/api/test-qwen-connection', async (req, res) => {
     } catch (error) {
       console.error('Erro ao gerar canvas:', error);
       res.status(500).json({ error: "Falha ao gerar canvas com IA" });
+    }
+  });
+  
+  // Rota para predizer performance de conteúdo com IA
+  app.post("/api/predict-content-performance", async (req, res) => {
+    try {
+      // Validar dados de entrada
+      const predictionData = contentPredictionSchema.parse(req.body);
+      
+      // Chamar o serviço de predição
+      const prediction = await predictContentPerformance(predictionData);
+      
+      // Retornar os resultados
+      res.json(prediction);
+    } catch (error) {
+      console.error('Erro ao prever performance de conteúdo:', error);
+      
+      if (error instanceof z.ZodError) {
+        return res.status(400).json({ 
+          error: "Dados de entrada inválidos", 
+          details: error.errors 
+        });
+      }
+      
+      res.status(500).json({ 
+        error: "Falha ao prever performance de conteúdo",
+        message: error instanceof Error ? error.message : "Erro desconhecido"
+      });
     }
   });
 
