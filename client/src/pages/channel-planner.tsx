@@ -4,7 +4,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import { Canvas } from "@shared/schema";
+import type { Canvas, ChannelStrategy } from "../types/schema";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faInstagram, faFacebookF, faYoutube, faLinkedinIn, faTiktok } from "@fortawesome/free-brands-svg-icons";
@@ -76,7 +76,14 @@ type ChannelStrategyItem = {
 export default function ChannelPlanner() {
   const { id } = useParams<{ id: string }>();
   const planId = parseInt(id || '0', 10);
-  const { marketingPlan, updateCanvas, isLoading } = useMarketingPlan(planId);
+  const { 
+    marketingPlan, 
+    isLoading,
+    isUpdatingCanvas
+  } = useMarketingPlan(planId);
+  
+  // Usar a função updateCanvas do useMarketingPlan
+  const { updateCanvas } = useMarketingPlan(planId);
   const { toast } = useToast();
   const [selectedChannel, setSelectedChannel] = useState<string>('instagram');
   const [isAnalysisDialogOpen, setIsAnalysisDialogOpen] = useState(false);
@@ -539,44 +546,395 @@ export default function ChannelPlanner() {
                 </TabsContent>
                 <TabsContent value="content" className="space-y-4 mt-4">
                   <div className="space-y-4">
+                    {/* Linha editorial de conteúdo */}
                     <div>
                       <Label htmlFor="contentStrategy">Estratégia de Conteúdo</Label>
                       <Textarea 
                         id="contentStrategy" 
-                        placeholder="Defina sua estratégia de conteúdo para este canal..." 
+                        placeholder="Defina sua linha editorial e temas principais para seus conteúdos no Instagram..." 
                         value={strategy.contentStrategy} 
                         onChange={(e) => updateContentStrategy(e.target.value)}
                         className="mt-2"
                         rows={4}
                       />
                     </div>
+
+                    {/* Gerador de Ideias de Conteúdo */}
+                    <Card className="border-dashed border-2 border-gray-200">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-md">Gerador de Ideias de Conteúdo</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          <p className="text-sm text-gray-600">
+                            Crie ideias para suas postagens e campanhas no Instagram.
+                          </p>
+                          
+                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                            <Card className="bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors"
+                                 onClick={() => setIsContentIdeasDialogOpen(true)}>
+                              <CardContent className="p-4 flex items-center space-x-3">
+                                <div className="bg-primary/10 p-2 rounded-full">
+                                  <FontAwesomeIcon icon={faLightbulb} className="h-5 w-5 text-primary" />
+                                </div>
+                                <div>
+                                  <h3 className="font-medium">Ideias de Conteúdo</h3>
+                                  <p className="text-xs text-gray-600">Gere ideias para posts e campanhas</p>
+                                </div>
+                              </CardContent>
+                            </Card>
+                            
+                            <Card className="bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors"
+                                 onClick={() => setIsHashtagDialogOpen(true)}>
+                              <CardContent className="p-4 flex items-center space-x-3">
+                                <div className="bg-primary/10 p-2 rounded-full">
+                                  <FontAwesomeIcon icon={faHashtag} className="h-5 w-5 text-primary" />
+                                </div>
+                                <div>
+                                  <h3 className="font-medium">Hashtags Inteligentes</h3>
+                                  <p className="text-xs text-gray-600">Encontre hashtags relevantes para seu nicho</p>
+                                </div>
+                              </CardContent>
+                            </Card>
+                          </div>
+
+                          {/* Banco de formatos de conteúdo */}
+                          <div className="mt-6">
+                            <h3 className="text-sm font-medium mb-3">Formatos Recomendados para Instagram</h3>
+                            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                              <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
+                                <div className="text-gray-500 text-sm mb-1">Feed</div>
+                                <div className="text-xs text-gray-600">Posts estáticos</div>
+                              </div>
+                              <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
+                                <div className="text-gray-500 text-sm mb-1">Reels</div>
+                                <div className="text-xs text-gray-600">Vídeos curtos</div>
+                              </div>
+                              <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
+                                <div className="text-gray-500 text-sm mb-1">Stories</div>
+                                <div className="text-xs text-gray-600">Conteúdo efêmero</div>
+                              </div>
+                              <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
+                                <div className="text-gray-500 text-sm mb-1">Carrossel</div>
+                                <div className="text-xs text-gray-600">Sequência de imgs</div>
+                              </div>
+                            </div>
+                          </div>
+                          
+                          {/* Ideias de conteúdo geradas */}
+                          {(strategy.contentIdeas?.length ?? 0) > 0 && (
+                            <div className="mt-4">
+                              <h3 className="text-sm font-medium mb-2">Suas Ideias de Conteúdo</h3>
+                              <div className="space-y-3">
+                                {strategy.contentIdeas?.map((idea, idx) => (
+                                  <div key={idx} className="border rounded-md p-3 bg-gray-50">
+                                    <div className="flex justify-between items-start">
+                                      <span className="inline-block bg-primary/20 text-primary rounded px-2 py-1 text-xs font-medium">
+                                        {idea.type}
+                                      </span>
+                                      <button 
+                                        onClick={() => {
+                                          const newIdeas = [...(strategy.contentIdeas || [])];
+                                          newIdeas.splice(idx, 1);
+                                          setStrategy(prev => ({ ...prev, contentIdeas: newIdeas }));
+                                        }}
+                                        className="text-gray-400 hover:text-red-500 text-xs"
+                                      >
+                                        Remover
+                                      </button>
+                                    </div>
+                                    <h4 className="font-medium text-sm mt-2">{idea.topic}</h4>
+                                    {idea.caption && <p className="text-xs text-gray-600 mt-1">{idea.caption}</p>}
+                                    {idea.hashtags && idea.hashtags.length > 0 && (
+                                      <div className="mt-2 flex flex-wrap gap-1">
+                                        {idea.hashtags.map((tag, tagIdx) => (
+                                          <span key={tagIdx} className="text-xs bg-blue-100 text-blue-800 rounded px-1.5 py-0.5">
+                                            #{tag}
+                                          </span>
+                                        ))}
+                                      </div>
+                                    )}
+                                  </div>
+                                ))}
+                              </div>
+                            </div>
+                          )}
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Tendências e insights */}
+                    <Card>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-md">Tendências e Insights</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-3">
+                          <p className="text-sm text-gray-600">Dados atualizados sobre o que está funcionando no Instagram</p>
+                          
+                          <div className="border-l-4 border-primary pl-3 py-2">
+                            <h4 className="font-medium text-sm">Reels continuam com mais alcance</h4>
+                            <p className="text-xs text-gray-600">Vídeos curtos têm, em média, 2.5x mais engajamento que posts estáticos.</p>
+                          </div>
+                          
+                          <div className="border-l-4 border-primary/70 pl-3 py-2">
+                            <h4 className="font-medium text-sm">Posts com CTAs interativos</h4>
+                            <p className="text-xs text-gray-600">Conteúdos que pedem ação do usuário (enquetes, perguntas) têm 40% mais comentários.</p>
+                          </div>
+                          
+                          <div className="border-l-4 border-primary/50 pl-3 py-2">
+                            <h4 className="font-medium text-sm">Conteúdo autêntico e com valor</h4>
+                            <p className="text-xs text-gray-600">Posts que ensinam ou resolvem um problema real têm 70% mais salvámentos.</p>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
                     
+                    {/* Exemplo de análise de conteúdo */}
                     <div className="bg-blue-50 p-4 rounded-md border border-blue-100">
-                      <p className="text-blue-800">
-                        <strong>Dica:</strong> Para {selectedChannel}, considere os formatos específicos da plataforma. 
-                        Por exemplo, Instagram usa Reels, Stories e posts no feed.
+                      <p className="text-blue-800 text-sm">
+                        <strong>Dica:</strong> Para o Instagram, crie um equilíbrio entre conteúdo educativo, inspirador e promocional. 
+                        Uma proporção recomendada é 70% de conteúdo de valor, 20% de conteúdo compartilhado e 10% de conteúdo promocional.
                       </p>
                     </div>
                   </div>
                 </TabsContent>
                 <TabsContent value="calendar" className="space-y-4 mt-4">
                   <div className="space-y-4">
-                    <div>
-                      <Label htmlFor="frequency">Frequência de Publicação</Label>
-                      <Textarea 
-                        id="frequency" 
-                        placeholder="Defina a frequência ideal de publicações..." 
-                        value={strategy.frequency} 
-                        onChange={(e) => setStrategy({...strategy, frequency: e.target.value})}
-                        className="mt-2"
-                        rows={2}
-                      />
+                    {/* Configuração do Calendário */}
+                    <Card>
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-md">Configuração do Calendário</CardTitle>
+                        <CardDescription>Defina os parâmetros para gerar seu calendário de conteúdo</CardDescription>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="space-y-4">
+                          {/* Frequência de postagem */}
+                          <div>
+                            <Label htmlFor="postFrequency">Frequência de postagem</Label>
+                            <Select 
+                              value={strategy.calendarConfig?.frequency || 'Diariamente'}
+                              onValueChange={(value) => setStrategy(prev => ({
+                                ...prev,
+                                calendarConfig: {
+                                  ...prev.calendarConfig,
+                                  frequency: value
+                                }
+                              }))}
+                            >
+                              <SelectTrigger id="postFrequency" className="mt-1">
+                                <SelectValue placeholder="Selecione a frequência" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="Diariamente">Diariamente</SelectItem>
+                                <SelectItem value="Semanalmente">Semanalmente</SelectItem>
+                                <SelectItem value="3x por semana">3x por semana</SelectItem>
+                                <SelectItem value="2x por semana">2x por semana</SelectItem>
+                              </SelectContent>
+                            </Select>
+                            <p className="text-xs text-gray-500 mt-1">Com que frequência você deseja postar</p>
+                          </div>
+
+                          {/* Duração do calendário */}
+                          <div>
+                            <Label>Duração do calendário: {strategy.calendarConfig?.duration || 30} dias</Label>
+                            <Slider
+                              value={[strategy.calendarConfig?.duration || 30]}
+                              min={7}
+                              max={90}
+                              step={1}
+                              className="mt-2"
+                              onValueChange={(value) => setStrategy(prev => ({
+                                ...prev,
+                                calendarConfig: {
+                                  ...prev.calendarConfig,
+                                  duration: value[0]
+                                }
+                              }))}
+                            />
+                            <p className="text-xs text-gray-500 mt-1">Período para o qual o calendário será gerado</p>
+                          </div>
+
+                          {/* Distribuição de tipos de conteúdo */}
+                          <div className="mt-6">
+                            <Label className="mb-2 block">Distribuição de tipos de conteúdo</Label>
+                            <p className="text-xs text-gray-500 mb-3">Defina a proporção de cada tipo de conteúdo no seu calendário</p>
+                            
+                            <div className="space-y-3">
+                              <div>
+                                <div className="flex justify-between">
+                                  <Label className="text-sm">Feed: {strategy.calendarConfig?.contentDistribution?.feed || 30}%</Label>
+                                </div>
+                                <Slider
+                                  value={[strategy.calendarConfig?.contentDistribution?.feed || 30]}
+                                  min={0}
+                                  max={100}
+                                  step={5}
+                                  className="mt-1"
+                                  onValueChange={(value) => setStrategy(prev => ({
+                                    ...prev,
+                                    calendarConfig: {
+                                      ...prev.calendarConfig,
+                                      contentDistribution: {
+                                        ...prev.calendarConfig?.contentDistribution,
+                                        feed: value[0]
+                                      }
+                                    }
+                                  }))}
+                                />
+                              </div>
+                              
+                              <div>
+                                <div className="flex justify-between">
+                                  <Label className="text-sm">Reels: {strategy.calendarConfig?.contentDistribution?.reels || 30}%</Label>
+                                </div>
+                                <Slider
+                                  value={[strategy.calendarConfig?.contentDistribution?.reels || 30]}
+                                  min={0}
+                                  max={100}
+                                  step={5}
+                                  className="mt-1"
+                                  onValueChange={(value) => setStrategy(prev => ({
+                                    ...prev,
+                                    calendarConfig: {
+                                      ...prev.calendarConfig,
+                                      contentDistribution: {
+                                        ...prev.calendarConfig?.contentDistribution,
+                                        reels: value[0]
+                                      }
+                                    }
+                                  }))}
+                                />
+                              </div>
+                              
+                              <div>
+                                <div className="flex justify-between">
+                                  <Label className="text-sm">Stories: {strategy.calendarConfig?.contentDistribution?.stories || 30}%</Label>
+                                </div>
+                                <Slider
+                                  value={[strategy.calendarConfig?.contentDistribution?.stories || 30]}
+                                  min={0}
+                                  max={100}
+                                  step={5}
+                                  className="mt-1"
+                                  onValueChange={(value) => setStrategy(prev => ({
+                                    ...prev,
+                                    calendarConfig: {
+                                      ...prev.calendarConfig,
+                                      contentDistribution: {
+                                        ...prev.calendarConfig?.contentDistribution,
+                                        stories: value[0]
+                                      }
+                                    }
+                                  }))}
+                                />
+                              </div>
+                              
+                              <div>
+                                <div className="flex justify-between">
+                                  <Label className="text-sm">Carrossel: {strategy.calendarConfig?.contentDistribution?.carousel || 10}%</Label>
+                                </div>
+                                <Slider
+                                  value={[strategy.calendarConfig?.contentDistribution?.carousel || 10]}
+                                  min={0}
+                                  max={100}
+                                  step={5}
+                                  className="mt-1"
+                                  onValueChange={(value) => setStrategy(prev => ({
+                                    ...prev,
+                                    calendarConfig: {
+                                      ...prev.calendarConfig,
+                                      contentDistribution: {
+                                        ...prev.calendarConfig?.contentDistribution,
+                                        carousel: value[0]
+                                      }
+                                    }
+                                  }))}
+                                />
+                              </div>
+                            </div>
+                          </div>
+
+                          {/* Configurações adicionais */}
+                          <div className="mt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div className="flex items-center space-x-2">
+                              <Switch 
+                                id="useOptimalTimes" 
+                                checked={strategy.calendarConfig?.useOptimalTimes ?? true}
+                                onCheckedChange={(checked) => setStrategy(prev => ({
+                                  ...prev,
+                                  calendarConfig: {
+                                    ...prev.calendarConfig,
+                                    useOptimalTimes: checked
+                                  }
+                                }))}
+                              />
+                              <Label htmlFor="useOptimalTimes" className="flex flex-col">
+                                <span>Horários sugeridos</span>
+                                <span className="text-xs text-gray-500">Usar horários otimizados para cada postagem</span>
+                              </Label>
+                            </div>
+                            
+                            <div className="flex items-center space-x-2">
+                              <Switch 
+                                id="includeWeekends" 
+                                checked={strategy.calendarConfig?.includeWeekends ?? true}
+                                onCheckedChange={(checked) => setStrategy(prev => ({
+                                  ...prev,
+                                  calendarConfig: {
+                                    ...prev.calendarConfig,
+                                    includeWeekends: checked
+                                  }
+                                }))}
+                              />
+                              <Label htmlFor="includeWeekends" className="flex flex-col">
+                                <span>Incluir finais de semana</span>
+                                <span className="text-xs text-gray-500">Gerar conteúdos também para sábados e domingos</span>
+                              </Label>
+                            </div>
+                          </div>
+                          
+                          {/* Botão para gerar calendário */}
+                          <div className="mt-6">
+                            <Button 
+                              type="button" 
+                              className="w-full"
+                              onClick={() => {
+                                // Aqui seria integrado o serviço de geração de calendário
+                                // Implementar no futuro a geração via API Qwen
+                                toast({
+                                  title: "Funcionalidade em desenvolvimento",
+                                  description: "A geração automática de calendário será implementada em breve!",
+                                });
+                              }}
+                            >
+                              <FontAwesomeIcon icon={faCalendarAlt} className="mr-2 h-4 w-4" />
+                              Gerar Calendário de Conteúdo
+                            </Button>
+                          </div>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Exemplo de Calendário */}
+                    <div className="border rounded-lg overflow-hidden bg-white shadow-sm">
+                      <div className="p-4 border-b bg-gray-50">
+                        <h3 className="font-medium text-gray-800">Pré-visualização do Calendário</h3>
+                        <p className="text-xs text-gray-600">Exemplo de como ficará seu calendário de conteúdo</p>
+                      </div>
+                      <div className="p-0">
+                        <img 
+                          src="/attached_assets/image_1746198927768.png" 
+                          alt="Exemplo de calendário de conteúdo" 
+                          className="w-full h-auto" 
+                        />
+                      </div>
                     </div>
                     
                     <div className="bg-blue-50 p-4 rounded-md border border-blue-100">
-                      <p className="text-blue-800">
-                        <strong>Dica:</strong> Um calendário consistente é essencial para manter o engajamento. 
-                        Defina a frequência ideal para {selectedChannel}.
+                      <p className="text-blue-800 text-sm">
+                        <strong>Dica:</strong> Um calendário de conteúdo bem estruturado é essencial para manter a consistência. 
+                        Planeje seus posts com antecedência e use ferramentas de agendamento para otimizar seu tempo.
                       </p>
                     </div>
                   </div>
@@ -586,6 +944,486 @@ export default function ChannelPlanner() {
           </Card>
         </div>
       </div>
+
+      {/* Diálogos para as diferentes funcionalidades */}
+      
+      {/* Diálogo para análise manual */}
+      <Dialog open={isManualAnalysisDialogOpen} onOpenChange={setIsManualAnalysisDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Análise Manual do Perfil</DialogTitle>
+            <DialogDescription>
+              Responda algumas perguntas para obter uma análise básica do seu perfil no Instagram.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="followerCount">Quantidade de seguidores</Label>
+              <Input
+                id="followerCount"
+                type="number"
+                value={manualAnalysisData.followerCount}
+                onChange={(e) => setManualAnalysisData({...manualAnalysisData, followerCount: parseInt(e.target.value) || 0})}
+                placeholder="Ex: 1000"
+              />
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="avgLikes">Média de curtidas por post</Label>
+              <Input
+                id="avgLikes"
+                type="number"
+                value={manualAnalysisData.avgLikes}
+                onChange={(e) => setManualAnalysisData({...manualAnalysisData, avgLikes: parseInt(e.target.value) || 0})}
+                placeholder="Ex: 50"
+              />
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="avgComments">Média de comentários por post</Label>
+              <Input
+                id="avgComments"
+                type="number"
+                value={manualAnalysisData.avgComments}
+                onChange={(e) => setManualAnalysisData({...manualAnalysisData, avgComments: parseInt(e.target.value) || 0})}
+                placeholder="Ex: 5"
+              />
+            </div>
+            
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="flex items-center space-x-2">
+                <Checkbox 
+                  id="usesReels" 
+                  checked={manualAnalysisData.usesReels}
+                  onCheckedChange={(checked) => 
+                    setManualAnalysisData({...manualAnalysisData, usesReels: checked as boolean})
+                  }
+                />
+                <Label htmlFor="usesReels">Usa Reels</Label>
+              </div>
+              
+              <div className="flex items-center space-x-2">
+                <Checkbox 
+                  id="usesStories" 
+                  checked={manualAnalysisData.usesStories}
+                  onCheckedChange={(checked) => 
+                    setManualAnalysisData({...manualAnalysisData, usesStories: checked as boolean})
+                  }
+                />
+                <Label htmlFor="usesStories">Usa Stories</Label>
+              </div>
+              
+              <div className="flex items-center space-x-2">
+                <Checkbox 
+                  id="usesCarousel" 
+                  checked={manualAnalysisData.usesCarousel}
+                  onCheckedChange={(checked) => 
+                    setManualAnalysisData({...manualAnalysisData, usesCarousel: checked as boolean})
+                  }
+                />
+                <Label htmlFor="usesCarousel">Usa Carrossel</Label>
+              </div>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="postFrequency">Frequência de postagem</Label>
+              <Select 
+                value={manualAnalysisData.postFrequency}
+                onValueChange={(value) => setManualAnalysisData({...manualAnalysisData, postFrequency: value})}
+              >
+                <SelectTrigger id="postFrequency">
+                  <SelectValue placeholder="Selecione a frequência" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="Diária">Diária</SelectItem>
+                  <SelectItem value="Semanal">Semanal</SelectItem>
+                  <SelectItem value="Quinzenal">Quinzenal</SelectItem>
+                  <SelectItem value="Mensal">Mensal</SelectItem>
+                  <SelectItem value="Irregular">Irregular</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+          </div>
+          
+          <div className="flex justify-end space-x-2">
+            <Button variant="outline" onClick={() => setIsManualAnalysisDialogOpen(false)}>Cancelar</Button>
+            <Button onClick={() => {
+              // Aqui seria integrado com a API Qwen para análise dos dados
+              // Por enquanto vamos fazer uma análise simplificada baseada nos dados
+              
+              // Calcular taxa de engajamento
+              const engagementRate = manualAnalysisData.followerCount > 0 
+                ? parseFloat(((manualAnalysisData.avgLikes / manualAnalysisData.followerCount) * 100).toFixed(2))
+                : 0;
+              
+              // Determinar pontos fortes
+              const strengths: string[] = [];
+              if (engagementRate > 3) strengths.push(`Taxa de engajamento de ${engagementRate}%, acima da média`);
+              if (manualAnalysisData.usesReels) strengths.push("Utiliza Reels, formato com alto alcance orgânico");
+              if (manualAnalysisData.postFrequency === "Diária" || manualAnalysisData.postFrequency === "Semanal") {
+                strengths.push(`Frequência de postagem consistente (${manualAnalysisData.postFrequency.toLowerCase()})`);  
+              }
+              if (manualAnalysisData.usesCarousel) strengths.push("Utiliza carrossel, formato com maior retenção");
+              
+              // Determinar áreas para melhorar
+              const weaknesses: string[] = [];
+              if (engagementRate < 1) weaknesses.push("Taxa de engajamento abaixo da média");
+              if (!manualAnalysisData.usesReels) weaknesses.push("Não utiliza Reels, perdendo alcance orgânico");
+              if (manualAnalysisData.postFrequency === "Irregular" || manualAnalysisData.postFrequency === "Mensal") {
+                weaknesses.push("Frequência de postagem inconsistente ou muito baixa");
+              }
+              if (!manualAnalysisData.usesStories) weaknesses.push("Não utiliza Stories, reduzindo visibilidade diária");
+              
+              // Atualizar dados de análise
+              setStrategy(prev => ({
+                ...prev,
+                profileAnalysis: {
+                  ...prev.profileAnalysis,
+                  followerCount: manualAnalysisData.followerCount,
+                  engagementRate: engagementRate,
+                  postingFrequency: manualAnalysisData.postFrequency === "Diária" ? 7 :
+                                    manualAnalysisData.postFrequency === "Semanal" ? 1 :
+                                    manualAnalysisData.postFrequency === "Quinzenal" ? 0.5 : 0.25,
+                  strengths: strengths,
+                  weaknesses: weaknesses,
+                  topPerformingContent: manualAnalysisData.usesReels ? "Reels" : 
+                                        manualAnalysisData.usesCarousel ? "Carrossel" : "Feed"
+                }
+              }));
+              
+              setIsManualAnalysisDialogOpen(false);
+              
+              toast({
+                title: "Análise concluída",
+                description: "Os insights do seu perfil foram gerados com sucesso!",
+              });
+            }}>
+              Analisar Perfil
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+      
+      {/* Diálogo para análise de concorrentes */}
+      <Dialog open={isCompetitorAnalysisDialogOpen} onOpenChange={setIsCompetitorAnalysisDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Análise de Concorrentes</DialogTitle>
+            <DialogDescription>
+              Insira informações sobre os concorrentes para analisar suas estratégias.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="competitors">Nome dos concorrentes</Label>
+              <Textarea
+                id="competitors"
+                value={competitorData.competitors}
+                onChange={(e) => setCompetitorData({...competitorData, competitors: e.target.value})}
+                placeholder="Ex: @concorrente1, @concorrente2, @concorrente3"
+                rows={3}
+              />
+              <p className="text-xs text-gray-500">Separe os nomes com vírgulas</p>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="hashtags">Hashtags relevantes no seu nicho</Label>
+              <Textarea
+                id="hashtags"
+                value={competitorData.relevantHashtags}
+                onChange={(e) => setCompetitorData({...competitorData, relevantHashtags: e.target.value})}
+                placeholder="Ex: #moda, #beleza, #estilo"
+                rows={3}
+              />
+              <p className="text-xs text-gray-500">Separe as hashtags com vírgulas</p>
+            </div>
+            
+            <div className="bg-amber-50 p-3 rounded border border-amber-100">
+              <h4 className="text-sm font-medium text-amber-800 flex items-center">
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="h-4 w-4 mr-2">
+                  <circle cx="12" cy="12" r="10"></circle>
+                  <line x1="12" y1="8" x2="12" y2="12"></line>
+                  <line x1="12" y1="16" x2="12.01" y2="16"></line>
+                </svg>
+                Análise Manual Recomendada
+              </h4>
+              <p className="text-xs text-amber-700 mt-1">
+                Para uma análise de concorrentes mais eficaz, visite os perfis indicados no Instagram e observe:
+              </p>
+              <ul className="text-xs text-amber-700 mt-1 list-disc list-inside">
+                <li>Quais tipos de conteúdo têm mais engajamento</li>
+                <li>Frequência de postagem deles</li>
+                <li>Temas mais abordados</li>
+                <li>Como interagem com sua audiência</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="flex justify-end space-x-2">
+            <Button variant="outline" onClick={() => setIsCompetitorAnalysisDialogOpen(false)}>Cancelar</Button>
+            <Button onClick={() => {
+              // Aqui seria integrado com a API Qwen para análise mais profunda
+              // Por enquanto vamos fazer uma análise simplificada baseada nos dados
+              
+              if (!competitorData.competitors.trim()) {
+                toast({
+                  title: "Dados insuficientes",
+                  description: "Por favor, insira pelo menos um concorrente para análise.",
+                  variant: "destructive"
+                });
+                return;
+              }
+              
+              // Processar concorrentes
+              const competitors = competitorData.competitors.split(',').map(c => c.trim()).filter(Boolean);
+              const hashtags = competitorData.relevantHashtags.split(',').map(h => h.trim().replace('#', '')).filter(Boolean);
+              
+              // Criar análises de concorrentes
+              const competitorAnalysis = competitors.map(name => ({
+                name: name,
+                insights: "Analise o perfil para identificar estratégias de sucesso e oportunidades.",
+                successfulFormats: ["reels", "carrossel"],
+                hashtags: hashtags.slice(0, 3) // Primeiras 3 hashtags para exemplo
+              }));
+              
+              // Atualizar dados de análise
+              setStrategy(prev => ({
+                ...prev,
+                competitorAnalysis: competitorAnalysis
+              }));
+              
+              setIsCompetitorAnalysisDialogOpen(false);
+              
+              toast({
+                title: "Análise registrada",
+                description: "Os concorrentes foram adicionados para sua análise comparativa!",
+              });
+            }}>
+              Adicionar à Análise
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+      
+      {/* Diálogo para ideias de conteúdo */}
+      <Dialog open={isContentIdeasDialogOpen} onOpenChange={setIsContentIdeasDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Ideias de Conteúdo</DialogTitle>
+            <DialogDescription>
+              Crie ideias para posts e campanhas no Instagram.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label htmlFor="contentType">Tipo de conteúdo</Label>
+              <Select 
+                value={contentIdea.type}
+                onValueChange={(value) => setContentIdea({...contentIdea, type: value})}
+              >
+                <SelectTrigger id="contentType">
+                  <SelectValue placeholder="Selecione o formato" />
+                </SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="post">Post de Feed</SelectItem>
+                  <SelectItem value="reel">Reel</SelectItem>
+                  <SelectItem value="story">Story</SelectItem>
+                  <SelectItem value="carrossel">Carrossel</SelectItem>
+                </SelectContent>
+              </Select>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="topic">Tema/Assunto</Label>
+              <Input
+                id="topic"
+                value={contentIdea.topic}
+                onChange={(e) => setContentIdea({...contentIdea, topic: e.target.value})}
+                placeholder="Ex: Dicas de moda para o verão"
+              />
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="caption">Legenda ou descrição</Label>
+              <Textarea
+                id="caption"
+                value={contentIdea.caption}
+                onChange={(e) => setContentIdea({...contentIdea, caption: e.target.value})}
+                placeholder="Ex: Confira 5 dicas essenciais para montar looks frescos e estilosos neste verão!"
+                rows={3}
+              />
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="hashtags">Hashtags</Label>
+              <Textarea
+                id="hashtags"
+                value={contentIdea.hashtags}
+                onChange={(e) => setContentIdea({...contentIdea, hashtags: e.target.value})}
+                placeholder="Ex: moda, verão, dicas, lookdodia"
+                rows={2}
+              />
+              <p className="text-xs text-gray-500">Separe as hashtags com vírgulas (sem #)</p>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="notes">Notas adicionais</Label>
+              <Textarea
+                id="notes"
+                value={contentIdea.notes}
+                onChange={(e) => setContentIdea({...contentIdea, notes: e.target.value})}
+                placeholder="Ex: Incluir fotos de produtos da coleção nova. Mencionar promoção atual."
+                rows={2}
+              />
+            </div>
+          </div>
+          
+          <div className="flex justify-end space-x-2">
+            <Button variant="outline" onClick={() => setIsContentIdeasDialogOpen(false)}>Cancelar</Button>
+            <Button onClick={() => {
+              // Validação básica
+              if (!contentIdea.topic.trim()) {
+                toast({
+                  title: "Tema obrigatório",
+                  description: "Por favor, defina um tema para sua ideia de conteúdo.",
+                  variant: "destructive"
+                });
+                return;
+              }
+              
+              // Processar hashtags
+              const hashtags = contentIdea.hashtags.split(',').map(h => h.trim()).filter(Boolean);
+              
+              // Criar nova ideia de conteúdo
+              const newIdea = {
+                type: contentIdea.type,
+                topic: contentIdea.topic,
+                caption: contentIdea.caption,
+                hashtags: hashtags,
+                notes: contentIdea.notes
+              };
+              
+              // Adicionar à lista de ideias
+              setStrategy(prev => ({
+                ...prev,
+                contentIdeas: [...(prev.contentIdeas || []), newIdea]
+              }));
+              
+              // Limpar formulário
+              setContentIdea({
+                type: 'post',
+                topic: '',
+                caption: '',
+                hashtags: '',
+                notes: ''
+              });
+              
+              setIsContentIdeasDialogOpen(false);
+              
+              toast({
+                title: "Ideia adicionada",
+                description: `Nova ideia de ${contentIdea.type} adicionada ao seu plano!`,
+              });
+            }}>
+              Adicionar Ideia
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+      
+      {/* Diálogo para hashtags */}
+      <Dialog open={isHashtagDialogOpen} onOpenChange={setIsHashtagDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Hashtags Inteligentes</DialogTitle>
+            <DialogDescription>
+              Encontre hashtags relevantes para seu nicho e aumente seu alcance.
+            </DialogDescription>
+          </DialogHeader>
+          
+          <div className="space-y-4 py-4">
+            <div className="space-y-2">
+              <Label>Categorias populares</Label>
+              <div className="grid grid-cols-2 gap-2">
+                <Button variant="outline" className="justify-start" size="sm" onClick={() => {
+                  toast({
+                    title: "Hashtags de Moda",
+                    description: "#moda #estilo #fashion #lookdodia #tendencia #ootd",
+                  });
+                }}>
+                  <FontAwesomeIcon icon={faHashtag} className="mr-2 h-3 w-3" />
+                  Moda
+                </Button>
+                <Button variant="outline" className="justify-start" size="sm" onClick={() => {
+                  toast({
+                    title: "Hashtags de Beleza",
+                    description: "#beleza #makeup #skincare #beauty #maquiagem #cuidados",
+                  });
+                }}>
+                  <FontAwesomeIcon icon={faHashtag} className="mr-2 h-3 w-3" />
+                  Beleza
+                </Button>
+                <Button variant="outline" className="justify-start" size="sm" onClick={() => {
+                  toast({
+                    title: "Hashtags de Negócios",
+                    description: "#empreendedorismo #negocios #marketing #business #estrategia",
+                  });
+                }}>
+                  <FontAwesomeIcon icon={faHashtag} className="mr-2 h-3 w-3" />
+                  Negócios
+                </Button>
+                <Button variant="outline" className="justify-start" size="sm" onClick={() => {
+                  toast({
+                    title: "Hashtags de Gastronomia",
+                    description: "#gastronomia #food #foodie #comida #restaurante #receita",
+                  });
+                }}>
+                  <FontAwesomeIcon icon={faHashtag} className="mr-2 h-3 w-3" />
+                  Gastronomia
+                </Button>
+              </div>
+            </div>
+            
+            <div className="space-y-2">
+              <Label htmlFor="industryHashtags">Seu nicho</Label>
+              <Textarea
+                id="industryHashtags"
+                placeholder="Descreva seu nicho ou área de atuação para sugestões personalizadas"
+                rows={3}
+              />
+            </div>
+            
+            <div className="bg-blue-50 p-3 rounded border border-blue-100">
+              <h4 className="text-sm font-medium text-blue-800">Dicas para usar hashtags</h4>
+              <ul className="text-xs text-blue-700 mt-1 list-disc list-inside space-y-1">
+                <li>Use entre 5-15 hashtags por post</li>
+                <li>Combine hashtags populares e de nicho</li>
+                <li>Crie uma hashtag exclusiva da sua marca</li>
+                <li>Analise quais hashtags seus concorrentes usam</li>
+                <li>Evite hashtags proibidas ou sinalizadas</li>
+              </ul>
+            </div>
+          </div>
+          
+          <div className="flex justify-end space-x-2">
+            <Button variant="outline" onClick={() => setIsHashtagDialogOpen(false)}>Fechar</Button>
+            <Button onClick={() => {
+              // Aqui seria integrado com a API Qwen para sugestões personalizadas
+              toast({
+                title: "Funcionalidade em desenvolvimento",
+                description: "A geração personalizada de hashtags será implementada em breve!" ,
+              });
+              setIsHashtagDialogOpen(false);
+            }}>
+              <FontAwesomeIcon icon={faHashtag} className="mr-2 h-4 w-4" />
+              Gerar Hashtags
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }
