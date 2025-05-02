@@ -51,7 +51,8 @@ export default function ChannelPlanner() {
   const [isContentIdeasDialogOpen, setIsContentIdeasDialogOpen] = useState(false);
   const [isHashtagDialogOpen, setIsHashtagDialogOpen] = useState(false);
   const [isUploadReportDialogOpen, setIsUploadReportDialogOpen] = useState(false);
-  const [strategy, setStrategy] = useState<ChannelStrategy>({
+  // Usando a interface do shared/schema.ts para garantir tipagem correta
+  const [strategy, setStrategy] = useState({
     channel: 'instagram',
     objective: '',
     targetAudience: '',
@@ -170,7 +171,29 @@ export default function ChannelPlanner() {
             },
             useOptimalTimes: true,
             includeWeekends: true
-          }
+          },
+          
+          // Campos para campanha paga
+          campaignObjective: existingStrategy.campaignObjective || '',
+          kpi: existingStrategy.kpi || '',
+          budget: existingStrategy.budget || '',
+          campaignDuration: existingStrategy.campaignDuration || '',
+          buyerJourney: existingStrategy.buyerJourney || '',
+          competitors: existingStrategy.competitors || '',
+          swotAnalysis: existingStrategy.swotAnalysis || '',
+          product: existingStrategy.product || '',
+          valueProposition: existingStrategy.valueProposition || '',
+          headline: existingStrategy.headline || '',
+          offerType: existingStrategy.offerType || '',
+          mentalTriggers: existingStrategy.mentalTriggers || '',
+          creativeType: existingStrategy.creativeType || '',
+          toneOfVoice: existingStrategy.toneOfVoice || '',
+          callToAction: existingStrategy.callToAction || '',
+          
+          // Campos para upload e análise
+          adExamples: existingStrategy.adExamples || [],
+          adIdeas: existingStrategy.adIdeas || [],
+          uploadedReports: existingStrategy.uploadedReports || []
         });
       } else {
         // Reset para um novo canal
@@ -206,7 +229,29 @@ export default function ChannelPlanner() {
             },
             useOptimalTimes: true,
             includeWeekends: true
-          }
+          },
+          
+          // Campos para campanha paga
+          campaignObjective: '',
+          kpi: '',
+          budget: '',
+          campaignDuration: '',
+          buyerJourney: '',
+          competitors: '',
+          swotAnalysis: '',
+          product: '',
+          valueProposition: '',
+          headline: '',
+          offerType: '',
+          mentalTriggers: '',
+          creativeType: '',
+          toneOfVoice: '',
+          callToAction: '',
+          
+          // Campos para upload e análise
+          adExamples: [],
+          adIdeas: [],
+          uploadedReports: []
         });
       }
     }
@@ -214,12 +259,12 @@ export default function ChannelPlanner() {
   
   // Atualizar o objetivo do canal
   const updateObjective = (objective: string) => {
-    setStrategy((prev: ChannelStrategy) => ({ ...prev, objective }));
+    setStrategy((prev) => ({ ...prev, objective }));
   };
 
   // Atualizar a estratégia de conteúdo
   const updateContentStrategy = (contentStrategy: string) => {
-    setStrategy((prev: ChannelStrategy) => ({ ...prev, contentStrategy }));
+    setStrategy((prev) => ({ ...prev, contentStrategy }));
   };
 
   // Salvar alterações no canvas
@@ -414,7 +459,7 @@ export default function ChannelPlanner() {
                           ? "Ex: Mulheres de 25-35 anos interessadas em moda sustentável, lifestyle saudável e decoração..." 
                           : "Ex: Homens de 30-45 anos com interesse em tecnologia, renda acima de R$8.000, localizados em capitais..."}
                         value={strategy.targetAudience || ''} 
-                        onChange={(e) => setStrategy((prev: ChannelStrategy) => ({ ...prev, targetAudience: e.target.value }))}
+                        onChange={(e) => setStrategy((prev) => ({ ...prev, targetAudience: e.target.value }))}
                         className="mt-2"
                         rows={3}
                       />
