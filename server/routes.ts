@@ -17,56 +17,36 @@ import { Strategy as LocalStrategy } from "passport-local";
 import MemoryStore from "memorystore";
 import { nanoid } from "nanoid";
 import dotenv from "dotenv";
-// Importamos os serviços com diferentes níveis de fallback
+// Importamos o serviço Qwen-Plus
 import { generateCanvasFromDescription as generateCanvasWithQwen, qwenPlusRequest } from "./services/qwen-service";
-import { generateCanvasFromDescription as generateCanvasWithOpenAI } from "./services/openai-service";
+// Serviço mock apenas para desenvolvimento
 import { generateCanvasFromDescription as generateCanvasWithMock } from "./services/mock-service";
 import { generateContent, generateHashtags } from "./services/content-service";
 import { contentPredictionSchema } from "@shared/schemas/content-prediction";
 import { predictContentPerformance } from "./services/content-performance-predictor";
 
-// Função para unificar a geração, tentando primeiro com Qwen, depois com OpenAI, e por último com Mock
+// Função para unificar a geração usando Qwen-Plus, com fallback para mock apenas em desenvolvimento
 async function generateCanvasFromDescription(description: string) {
   // Flag para indicar se estamos em modo de desenvolvimento ou produção
   const isProduction = process.env.NODE_ENV === 'production';
 
   try {
-    // Tenta primeiro com Qwen
-    try {
-      const qwenResult = await generateCanvasWithQwen(description);
-      
-      // Se tiver erro, passa para a próxima opção
-      if (qwenResult.error) {
-        console.log('Erro ao usar Qwen, tentando OpenAI como fallback:', qwenResult.error);
+    // Usar Qwen-Plus como serviço principal
+    const qwenResult = await generateCanvasWithQwen(description);
+    
+    // Se tiver erro e não estiver em produção, usar mock
+    if (qwenResult.error) {
+      if (isProduction) {
         throw new Error(qwenResult.error);
-      }
-      
-      return qwenResult;
-    } catch (qwenError) {
-      // Tenta com OpenAI
-      try {
-        console.log('Tentando OpenAI como segundo serviço...');
-        const openaiResult = await generateCanvasWithOpenAI(description);
-        
-        if (openaiResult.error) {
-          console.log('Erro ao usar OpenAI:', openaiResult.error);
-          throw new Error(openaiResult.error);
-        }
-        
-        return openaiResult;
-      } catch (openaiError) {
-        // Em ambiente de produção, não usamos mock, retornamos o erro
-        if (isProduction) {
-          throw openaiError;
-        }
-        
-        // Em modo de desenvolvimento, usamos o mock como último recurso
-        console.log('Erro ao usar OpenAI, usando mock como último recurso');
+      } else {
+        console.log('Erro ao usar Qwen, usando mock como fallback:', qwenResult.error);
         return await generateCanvasWithMock(description);
       }
     }
+    
+    return qwenResult;
   } catch (error) {
-    console.error('Todos os serviços de IA falharam:', error);
+    console.error('Serviço de IA falhou:', error);
     if (isProduction) {
       throw error; // Em produção, propagamos o erro
     } else {
