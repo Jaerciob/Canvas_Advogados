@@ -219,14 +219,11 @@ export default function CampaignCreator() {
     setIsLoading(true);
 
     try {
-      const response = await apiRequest("/api/generate-image", {
-        method: "POST",
-        body: JSON.stringify({
-          prompt,
-          style,
-          palette,
-          dimensions,
-        }),
+      const response = await apiRequest<{url: string}>("POST", "/api/generate-image", {
+        prompt,
+        style,
+        palette,
+        dimensions
       });
 
       if (response.url) {
@@ -304,12 +301,58 @@ export default function CampaignCreator() {
     navigate("/campaigns");
   }
 
-  function saveToGallery() {
-    if (generatedImage || uploadedImage) {
-      // Implementar lógica para salvar na galeria do usuário
+  async function saveToGallery() {
+    if (!generatedImage && !uploadedImage) return;
+    
+    try {
+      // Verifica se os campos necessários estão preenchidos
+      if (!platform) {
+        toast({
+          title: "Informações incompletas",
+          description: "Selecione uma plataforma antes de salvar.",
+          variant: "destructive"
+        });
+        return;
+      }
+      
+      // Nome default com data para identificação fácil
+      const defaultName = `Campanha ${platform} - ${new Date().toLocaleDateString()}`;
+      // Usar o window.prompt para evitar conflitos de tipagem
+      const campaignName = window.prompt ? window.prompt("Digite um nome para esta campanha:", defaultName) : defaultName;
+      
+      // Se o usuário cancelar o prompt
+      if (campaignName === null) return;
+      
+      // Prepara os dados da campanha
+      const campaignData = {
+        name: campaignName.trim() || `Campanha ${platform} - ${new Date().toLocaleDateString()}`,
+        platform,
+        contentFormat: contentFormat || "",
+        dimensions,
+        style,
+        palette,
+        prompt,
+        imageUrl: generatedImage || uploadedImage
+      };
+      
+      // Envia para a API
+      const response = await apiRequest("POST", "/api/visual-campaigns", campaignData);
+      
       toast({
-        title: "Imagem salva na galeria",
-        description: "A imagem foi salva na sua galeria com sucesso.",
+        title: "Campanha salva",
+        description: "A campanha visual foi salva com sucesso.",
+      });
+      
+      // Oferece redirecionamento para a página de campanhas
+      if (confirm("Deseja ver suas campanhas?")) {
+        navigate("/my-campaigns");
+      }
+    } catch (error) {
+      console.error('Erro ao salvar campanha:', error);
+      toast({
+        title: "Erro ao salvar campanha",
+        description: "Ocorreu um erro ao salvar a campanha. Tente novamente.",
+        variant: "destructive"
       });
     }
   }
