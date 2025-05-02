@@ -252,6 +252,9 @@ export default function Header() {
                       <Link href="/user-profile" className="block text-sm text-gray-200 hover:text-white transition-colors mb-1">
                         Perfil
                       </Link>
+                      <Link href="/learning-path" className="block text-sm text-gray-200 hover:text-white transition-colors mb-1">
+                        Caminho de Aprendizado
+                      </Link>
                       <button 
                         onClick={handleLogout}
                         className="text-sm text-gray-200 hover:text-white transition-colors"

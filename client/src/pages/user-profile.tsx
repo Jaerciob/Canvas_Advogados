@@ -7,7 +7,7 @@ import { LearningPathProgress } from "@/components/profile/LearningPathProgress"
 import { BadgeDisplay } from "@/components/profile/BadgeDisplay";
 import { useLearningPath } from "@/hooks/use-learning-path";
 import { useToast } from "@/hooks/use-toast";
-import type { User } from "@shared/schema";
+import type { User, Badge, LearningModule, LearningProgress } from "@shared/schema";
 
 export default function UserProfilePage() {
   const [, setLocation] = useLocation();
@@ -25,9 +25,9 @@ export default function UserProfilePage() {
   
   // Usar o hook de caminho de aprendizado
   const {
-    allBadges = [],
-    userBadges = [],
-    learningModules = [],
+    allBadges,
+    userBadges,
+    learningModules,
     learningProgress,
     isLoadingBadges,
     isLoadingUserBadges,
@@ -36,6 +36,12 @@ export default function UserProfilePage() {
     completeModule,
     updateProgress
   } = useLearningPath();
+  
+  // Fornecer valores padrão com tipagem correta
+  const badgesList = (allBadges || []) as Badge[];
+  const userBadgesList = (userBadges || []) as Badge[];
+  const modulesList = (learningModules || []) as LearningModule[];
+  const userProgress = learningProgress as LearningProgress | undefined;
   
   // Redirecionar para login se não estiver autenticado
   useEffect(() => {
@@ -92,11 +98,25 @@ export default function UserProfilePage() {
         <div className="md:col-span-1">
           <UserProfile 
             user={user} 
-            badges={userBadges || []} 
+            badges={userBadgesList} 
           />
         </div>
         
         <div className="md:col-span-2">
+          <div className="flex justify-between items-center mb-4">
+            <h2 className="text-xl font-semibold">Progresso de Aprendizado</h2>
+            <button
+              onClick={() => setLocation('/learning-path')}
+              className="flex items-center gap-2 px-4 py-2 bg-[#0367A6] text-white rounded-md hover:bg-[#0367A6]/90 transition-colors"
+            >
+              <span>Ver Caminho Completo</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M5 12h14"></path>
+                <path d="m12 5 7 7-7 7"></path>
+              </svg>
+            </button>
+          </div>
+          
           <Tabs defaultValue="learning">
             <TabsList className="mb-4">
               <TabsTrigger value="learning">Aprendizado</TabsTrigger>
@@ -105,8 +125,8 @@ export default function UserProfilePage() {
             
             <TabsContent value="learning">
               <LearningPathProgress 
-                modules={learningModules || []}
-                userProgress={learningProgress}
+                modules={modulesList}
+                userProgress={userProgress}
                 onStartModule={handleStartModule}
                 onContinueModule={handleContinueModule}
               />
@@ -116,9 +136,9 @@ export default function UserProfilePage() {
               <div className="bg-white p-6 rounded-lg shadow">
                 <h2 className="text-xl font-bold mb-4">Conquistas</h2>
                 
-                {userBadges && userBadges.length > 0 ? (
+                {userBadgesList.length > 0 ? (
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-4">
-                    {userBadges.map(badge => (
+                    {userBadgesList.map(badge => (
                       <BadgeDisplay 
                         key={badge.id} 
                         badge={badge} 
@@ -135,8 +155,8 @@ export default function UserProfilePage() {
                 <div className="mt-8">
                   <h3 className="text-lg font-semibold mb-3">Próximas conquistas</h3>
                   <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 gap-4 opacity-50">
-                    {allBadges && userBadges && allBadges
-                      .filter(badge => !userBadges.some(userBadge => userBadge.id === badge.id))
+                    {badgesList
+                      .filter(badge => !userBadgesList.some(userBadge => userBadge.id === badge.id))
                       .slice(0, 4)
                       .map(badge => (
                         <BadgeDisplay 
