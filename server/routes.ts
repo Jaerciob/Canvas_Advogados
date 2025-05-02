@@ -685,6 +685,65 @@ app.get('/api/test-qwen-connection', async (req, res) => {
     }
   });
 
+  // Rota para gerar ideias de conteúdo para Instagram
+  app.post("/api/generate-content", async (req, res) => {
+    try {
+      const { contentType, topic, strategyType, brandVoice } = req.body;
+      
+      if (!contentType || !topic) {
+        return res.status(400).json({ error: "Tipo de conteúdo e tópico são obrigatórios" });
+      }
+      
+      // Chamar o serviço de geração de conteúdo
+      const result = await generateContent({
+        contentType,
+        topic,
+        strategyType: strategyType || 'organic',
+        brandVoice
+      });
+      
+      if (result.error) {
+        return res.status(400).json({ error: result.error });
+      }
+      
+      res.json(result);
+    } catch (error) {
+      console.error('Erro ao gerar conteúdo:', error);
+      res.status(500).json({ error: "Falha ao gerar ideias de conteúdo" });
+    }
+  });
+  
+  // Rota para gerar hashtags para Instagram
+  app.post("/api/generate-hashtags", async (req, res) => {
+    try {
+      const { nicho, strategyType } = req.body;
+      
+      if (!nicho) {
+        return res.status(400).json({ error: "Descrição do nicho é obrigatória" });
+      }
+      
+      // Chamar o serviço de geração de hashtags
+      const result = await generateHashtags({
+        nicho,
+        strategyType: strategyType || 'organic'
+      });
+      
+      if (result.error) {
+        return res.status(400).json({ error: result.error });
+      }
+      
+      // Converter hashtags para incluir o símbolo #
+      const hashtagsWithSymbol = result.hashtags.map(tag => `#${tag}`);
+      
+      res.json({
+        hashtags: hashtagsWithSymbol
+      });
+    } catch (error) {
+      console.error('Erro ao gerar hashtags:', error);
+      res.status(500).json({ error: "Falha ao gerar hashtags" });
+    }
+  });
+
   const httpServer = createServer(app);
   return httpServer;
 }

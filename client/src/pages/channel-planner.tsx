@@ -1298,7 +1298,7 @@ export default function ChannelPlanner() {
           
           <div className="flex justify-end space-x-2">
             <Button variant="outline" onClick={() => setIsContentIdeasDialogOpen(false)}>Cancelar</Button>
-            <Button onClick={() => {
+            <Button onClick={async () => {
               // Validação básica
               if (!contentIdea.topic.trim()) {
                 toast({
@@ -1306,6 +1306,75 @@ export default function ChannelPlanner() {
                   description: "Por favor, defina um tema para sua ideia de conteúdo.",
                   variant: "destructive"
                 });
+                return;
+              }
+              
+              // Se apenas o tópico e tipo foram fornecidos, gerar com IA
+              if (!contentIdea.caption && !contentIdea.hashtags && !contentIdea.notes) {
+                toast({
+                  title: "Gerando conteúdo",
+                  description: "Estamos criando conteúdo com IA para sua ideia...",
+                });
+                
+                try {
+                  // Fazer requisição para o backend
+                  const response = await fetch('/api/generate-content', {
+                    method: 'POST',
+                    headers: {
+                      'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                      contentType: contentIdea.type,
+                      topic: contentIdea.topic,
+                      strategyType: strategyType,
+                      brandVoice: strategy.contentStrategy
+                    }),
+                  });
+                  
+                  if (response.ok) {
+                    const data = await response.json();
+                    
+                    // Criar nova ideia de conteúdo com os dados da IA
+                    const newIdea = {
+                      type: contentIdea.type,
+                      topic: contentIdea.topic,
+                      caption: data.caption,
+                      hashtags: data.hashtags,
+                      notes: data.notes
+                    };
+                    
+                    // Adicionar à lista de ideias
+                    setStrategy(prev => ({
+                      ...prev,
+                      contentIdeas: [...(prev.contentIdeas || []), newIdea]
+                    }));
+                    
+                    // Limpar formulário
+                    setContentIdea({
+                      type: 'post',
+                      topic: '',
+                      caption: '',
+                      hashtags: '',
+                      notes: ''
+                    });
+                    
+                    setIsContentIdeasDialogOpen(false);
+                    
+                    toast({
+                      title: "Ideia gerada com IA",
+                      description: `Nova ideia de ${contentIdea.type} sobre ${contentIdea.topic} adicionada!`,
+                    });
+                  } else {
+                    throw new Error('Falha ao gerar ideia de conteúdo');
+                  }
+                } catch (error) {
+                  console.error('Erro ao gerar ideias de conteúdo:', error);
+                  toast({
+                    title: "Erro",
+                    description: "Não foi possível gerar a ideia de conteúdo. Tente novamente.",
+                    variant: "destructive"
+                  });
+                }
                 return;
               }
               
