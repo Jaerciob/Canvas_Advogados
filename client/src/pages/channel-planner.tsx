@@ -23,6 +23,28 @@ import {
 } from "@fortawesome/free-solid-svg-icons";
 import { Textarea } from "@/components/ui/textarea";
 import { Label } from "@/components/ui/label";
+
+// Função para gerar hashtags aleatórias com base no canal
+function generateRandomTags(count: number, channel: string): string[] {
+  // Hashtags específicas para cada plataforma
+  const channelTags: Record<string, string[]> = {
+    instagram: ["instadaily", "photooftheday", "instamood", "instagood", "picoftheday", "igdaily", "instapic", "igers", "instalike", "instastyle"],
+    facebook: ["facebooklive", "facebookmarketing", "facebookads", "fbmarketing", "socialmediamarketing", "socialmediastrategy", "fbcommunity"],
+    linkedin: ["linkedintips", "linkedinmarketing", "linkedinlearning", "linkedinstrategy", "b2bmarketing", "professionalnetwork", "careeradvice"],
+    youtube: ["youtubechannel", "youtubevideos", "youtubemarketing", "videocontent", "videomarketing", "youtuber", "contentcreator", "subscribe"],
+    tiktok: ["tiktoktrends", "tiktokviral", "tiktokcreator", "tiktokmarketing", "fyp", "foryoupage", "trending", "tiktoktips", "tiktokalgorithm"]
+  };
+  
+  // Hashtags gerais de marketing
+  const generalTags = ["marketing", "socialmedia", "digitalmarketing", "contentmarketing", "marketingstrategy", "onlinemarketing", "growthhacking", "branding"];
+  
+  // Obter tags para o canal específico ou usar gerais se o canal não for encontrado
+  const availableTags = channelTags[channel.toLowerCase()] || generalTags;
+  
+  // Embaralhar e selecionar o número solicitado de tags
+  const shuffled = [...availableTags].sort(() => 0.5 - Math.random());
+  return shuffled.slice(0, Math.min(count, shuffled.length));
+}
 import { Input } from "@/components/ui/input";
 import { Checkbox } from "@/components/ui/checkbox";
 import { Separator } from "@/components/ui/separator";
@@ -2106,123 +2128,12 @@ Lembre-se: uma linha editorial consistente é essencial para reconhecimento de m
             isGenerating={false}
           />
           
-          
-          <div className="flex justify-end space-x-2">
+          {/* Botões de ação */}
+          <div className="flex justify-end space-x-2 mt-4">
             <Button variant="outline" onClick={() => setIsContentIdeasDialogOpen(false)}>Cancelar</Button>
-            <Button onClick={async () => {
-              // Validação básica
-              if (!contentIdea.topic.trim() || !contentIdea.caption) {
-                toast({
-                  title: "Campos obrigatórios",
-                  description: "Por favor, defina o tema e objetivo da ideia de conteúdo.",
-                  variant: "destructive"
-                });
-                return;
-              }
-              
-              // Simular geração com IA (uma vez que a API OpenAI está com quota excedida)
-              toast({
-                title: "Gerando conteúdo completo",
-                description: "Criando elementos otimizados para seu conteúdo...",
-              });
-              
-              setTimeout(() => {
-                // Configurações baseadas no tipo de conteúdo
-                let formatoTexto = "";
-                let sugestaoVisual = "";
-                let hashtagsRecomendadas = [];
-                let chamadaAcao = "";
-                
-                // Determinar elementos baseados no formato
-                if (contentIdea.type === "post") {
-                  formatoTexto = "Legenda objetiva com até 150 caracteres. Usar emoji relevante no início de cada parágrafo.";
-                  sugestaoVisual = "Imagem única de alta qualidade com elemento central destacado. Usar iluminação adequada e paleta de cores consistente.";
-                  hashtagsRecomendadas = ["instadaily", "picoftheday", "instagood"];
-                  chamadaAcao = "Comente o que achou" + (contentIdea.caption === "vendas" ? " ou clique no link da bio para saber mais!" : "!");
-                } else if (contentIdea.type === "carrossel") {
-                  formatoTexto = "Legenda mais extensa com introdução persuasiva. Numerar os slides para orientar o leitor.";
-                  sugestaoVisual = "5-7 slides com progressão lógica. Primeiro slide como capa impactante, demais slides explorando pontos individuais.";
-                  hashtagsRecomendadas = ["swiperight", "instaseries", "learnmore"];
-                  chamadaAcao = "Salve este conteúdo para consultar depois e compartilhe com quem precisa ver isso!";
-                } else if (contentIdea.type === "reel") {
-                  formatoTexto = "Legenda curta e direta, com hook forte nas primeiras palavras.";
-                  sugestaoVisual = "Vídeo de 15-30 segundos, ritmo rápido, música tendendo, texto sobreposto para assistir sem som.";
-                  hashtagsRecomendadas = ["reelsinstagram", "trending", "viral"];
-                  chamadaAcao = "Marque alguém que precisa ver isso 👇";
-                } else {
-                  formatoTexto = "Texto mínimo, direto e com emoji. Perguntas ou enquetes para interatividade.";
-                  sugestaoVisual = "Elementos visuais que chamem atenção nos primeiros segundos. Usar stickers interativos do Instagram.";
-                  hashtagsRecomendadas = ["instastory", "dailycontent"];
-                  chamadaAcao = "Deslize para cima" + (contentIdea.caption === "vendas" ? " para conhecer a oferta!" : " ou responda à enquete!");
-                }
-                
-                // Determinar elementos baseados no objetivo
-                let conteudoSugerido = "";
-                if (contentIdea.caption === "engajamento") {
-                  conteudoSugerido = "Pergunta controversa ou pesquisa de opinião sobre " + (contentIdea.topic || "tema relevante para o setor");
-                  hashtagsRecomendadas.push("engagement", "community");
-                } else if (contentIdea.caption === "educativo") {
-                  conteudoSugerido = "Tutorial ou explicação passo a passo sobre " + (contentIdea.topic || "conceito importante do nicho");
-                  hashtagsRecomendadas.push("learnsomething", "tips");
-                } else if (contentIdea.caption === "vendas") {
-                  conteudoSugerido = "Apresentação do produto/serviço com foco em benefícios e solução de problemas " + (contentIdea.topic || "específicos do cliente");
-                  hashtagsRecomendadas.push("offer", "limitedtime");
-                } else if (contentIdea.caption === "autoridade") {
-                  conteudoSugerido = "Dados e estatísticas relevantes ou análise de " + (contentIdea.topic || "tendências do mercado");
-                  hashtagsRecomendadas.push("expertise", "industry");
-                } else if (contentIdea.caption === "viralização") {
-                  conteudoSugerido = "Conteúdo divertido, surpreendente ou desafiador relacionado a " + (contentIdea.topic || "tema tendendo");
-                  hashtagsRecomendadas.push("trending", "challenge");
-                } else {
-                  conteudoSugerido = "Reconhecimento de seguidores ou histórias de clientes relacionadas a " + (contentIdea.topic || "experiências com a marca");
-                  hashtagsRecomendadas.push("community", "together");
-                }
-                
-                // Incluir elementos adicionais se solicitados
-                if (contentIdea.notes) {
-                  conteudoSugerido += " incluindo " + contentIdea.notes;
-                }
-                
-                // Criar a ideia completa
-                let newIdea = {
-                  type: contentIdea.type,
-                  topic: `${contentIdea.caption} - ${contentIdea.topic}`,
-                  caption: `📌 IDEIA DE CONTEÚDO (${contentIdea.type.toUpperCase()}):\n\n📝 CONTEÚDO SUGERIDO:\n${conteudoSugerido}\n\n🖼️ ELEMENTOS VISUAIS:\n${sugestaoVisual}\n\n✍️ FORMATO DE TEXTO:\n${formatoTexto}\n\n🔔 CHAMADA PARA AÇÃO:\n${chamadaAcao}`,
-                  hashtags: [...new Set([...hashtagsRecomendadas, contentIdea.type, contentIdea.caption])],
-                  notes: contentIdea.notes || ""
-                };
-                
-                // Adicionar à lista de ideias
-                setStrategy(prev => ({
-                  ...prev,
-                  contentIdeas: [...(prev.contentIdeas || []), newIdea]
-                }));
-                
-                toast({
-                  title: "Ideia completa gerada",
-                  description: "Todos os elementos foram criados para maximizar resultados."
-                });
-                
-                // Limpar formulário
-                setContentIdea({
-                  type: 'post',
-                  topic: '',
-                  caption: '',
-                  hashtags: '',
-                  notes: ''
-                });
-                
-                setIsContentIdeasDialogOpen(false);
-              }, 1500);
-            }}>
-              <FontAwesomeIcon icon={faWandMagicSparkles} className="mr-2 h-4 w-4" />
-              Gerar Ideia Completa
-            </Button>
           </div>
         </DialogContent>
-      </Dialog>
-      
-      {/* Diálogo para hashtags */}
+      </Dialog>      {/* Diálogo para hashtags */}
       <Dialog open={isHashtagDialogOpen} onOpenChange={setIsHashtagDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
