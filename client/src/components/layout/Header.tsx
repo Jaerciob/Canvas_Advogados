@@ -60,16 +60,12 @@ export default function Header() {
             <div className="flex-shrink-0 flex items-center">
               <Link href="/">
                 <div className="flex items-center">
-                  <img 
-                    src="/images/IA_MarketingHub.jpg" 
-                    alt="IA MarketingHub" 
-                    className="h-15 mr-2" 
-                    style={{ height: '3.75rem' }} /* Aumento de 50% do tamanho original (h-10 = 2.5rem) */
-                    onError={(e) => {
-                      console.error("Erro ao carregar logo IA MarketingHub");
-                      e.currentTarget.src = "https://placehold.co/240x80/010D26/FFFFFF?text=IA+MarketingHub";
-                    }}
-                  />
+                  <div
+                    className="h-15 mr-2 flex items-center justify-center" 
+                    style={{ height: '3.75rem' }}
+                  >
+                    <span className="text-xl font-bold text-white">IA MarketingHub</span>
+                  </div>
                 </div>
               </Link>
             </div>
