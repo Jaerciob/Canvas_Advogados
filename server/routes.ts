@@ -17,7 +17,11 @@ import { Strategy as LocalStrategy } from "passport-local";
 import MemoryStore from "memorystore";
 import { nanoid } from "nanoid";
 import dotenv from "dotenv";
-// Importamos o serviço Qwen-Plus
+import { QwenImageService } from "./services/qwen-image-service";
+import { fileTypeFromBuffer } from 'file-type';
+import path from 'path';
+import fs from 'fs';
+import { v4 as uuidv4 } from 'uuid';
 import { generateCanvasFromDescription as generateCanvasWithQwen, qwenPlusRequest } from "./services/qwen-service";
 // Serviço mock apenas para desenvolvimento
 import { generateCanvasFromDescription as generateCanvasWithMock } from "./services/mock-service";
@@ -749,6 +753,89 @@ export async function registerRoutes(app: Express): Promise<Server> {
     } catch (error) {
       console.error('Erro ao gerar hashtags:', error);
       res.status(500).json({ error: "Falha ao gerar hashtags" });
+    }
+  });
+
+  // Rota para gerar imagens com IA
+  app.post("/api/generate-image", async (req, res) => {
+    try {
+      const { prompt, style, palette, dimensions } = req.body;
+      
+      if (!prompt) {
+        return res.status(400).json({ error: "A descrição da imagem é obrigatória" });
+      }
+      
+      // Inicializa o serviço de geração de imagens
+      const imageService = new QwenImageService();
+      
+      // Gera a imagem
+      const generatedImage = await imageService.generateImage({
+        prompt,
+        style,
+        palette,
+        dimensions
+      });
+      
+      // Retorna a URL da imagem gerada
+      res.json({
+        success: true,
+        imageUrl: generatedImage.localPath, // Caminho relativo para servir a imagem
+        filename: generatedImage.filename
+      });
+    } catch (error) {
+      console.error('Erro ao gerar imagem com IA:', error);
+      res.status(500).json({ 
+        success: false,
+        error: error instanceof Error ? error.message : 'Falha ao gerar imagem'
+      });
+    }
+  });
+  
+  // Rota para realizar upload de imagens
+  app.post("/api/upload-image", express.raw({ type: 'image/*', limit: '10mb' }), async (req, res) => {
+    try {
+      const contentType = req.headers['content-type'];
+      
+      if (!contentType || !contentType.startsWith('image/')) {
+        return res.status(400).json({ success: false, error: "Tipo de arquivo inválido" });
+      }
+      
+      const buffer = req.body;
+      if (!buffer || buffer.length === 0) {
+        return res.status(400).json({ success: false, error: "Nenhum dado de imagem recebido" });
+      }
+      
+      // Detecta o tipo de arquivo
+      const fileType = await fileTypeFromBuffer(buffer);
+      if (!fileType || !fileType.mime.startsWith('image/')) {
+        return res.status(400).json({ success: false, error: "Formato de imagem inválido" });
+      }
+      
+      // Gera um nome de arquivo único
+      const filename = `upload-${uuidv4()}.${fileType.ext}`;
+      const uploadDir = path.join(process.cwd(), 'public/templates/uploads');
+      
+      // Garante que o diretório existe
+      if (!fs.existsSync(uploadDir)) {
+        fs.mkdirSync(uploadDir, { recursive: true });
+      }
+      
+      // Salva o arquivo
+      const filePath = path.join(uploadDir, filename);
+      fs.writeFileSync(filePath, buffer);
+      
+      // Retorna o caminho relativo para servir a imagem
+      res.json({
+        success: true,
+        imageUrl: `/templates/uploads/${filename}`,
+        filename
+      });
+    } catch (error) {
+      console.error('Erro ao fazer upload de imagem:', error);
+      res.status(500).json({ 
+        success: false,
+        error: error instanceof Error ? error.message : 'Falha ao processar upload'
+      });
     }
   });
 
