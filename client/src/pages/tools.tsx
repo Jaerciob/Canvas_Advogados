@@ -22,12 +22,11 @@ export default function Tools() {
     // Verificar se o usuário está autenticado
     const checkAuth = async () => {
       try {
-        const response = await apiRequest("GET", "/api/auth/status");
-        if (response.ok) {
-          setIsAuthenticated(true);
-        }
+        const userData = await apiRequest("GET", "/api/auth/status");
+        setIsAuthenticated(true);
       } catch (error) {
         console.error("Erro ao verificar status de autenticação:", error);
+        setIsAuthenticated(false);
       }
     };
 
@@ -52,6 +51,12 @@ export default function Tools() {
       description: "Identifique forças, fraquezas, oportunidades e ameaças do seu negócio.",
       icon: <Target className="h-10 w-10 text-[#0367A6]" />,
       link: "/swot-analysis"
+    },
+    {
+      title: "Predição de Performance",
+      description: "Preveja o desempenho do seu conteúdo nas redes sociais antes de publicar.",
+      icon: <BarChart className="h-10 w-10 text-[#0367A6]" />,
+      link: "/content-performance"
     },
     {
       title: "Ideias de Campanhas",
