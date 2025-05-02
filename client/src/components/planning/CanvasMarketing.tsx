@@ -2,7 +2,6 @@ import { useState, useEffect, useRef } from "react";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
 import { Canvas } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
-import { useCelebrationContext } from "@/context/celebration-context";
 import { exportToPdf } from "@/utils/pdf-export";
 import {
   Save,
@@ -35,12 +34,6 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import CompetidoresLearnContent from "@/components/learning/CompetidoresLearnContent";
 import PersonaLearnContent from "@/components/learning/PersonaLearnContent";
-import ObjectivesLearnContent from "@/components/learning/ObjectivesLearnContent";
-import FunnelLearnContent from "@/components/learning/FunnelLearnContent";
-import StrategyLearnContent from "@/components/learning/StrategyLearnContent";
-import IndicatorsLearnContent from "@/components/learning/IndicatorsLearnContent";
-import PositioningLearnContent from "@/components/learning/PositioningLearnContent";
-import MessagesLearnContent from "@/components/learning/MessagesLearnContent";
 
 // Estilos CSS específicos para o componente
 import "./CanvasMarketing.css";
@@ -52,18 +45,11 @@ type CanvasMarketingProps = {
 
 export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingProps) {
   const { toast } = useToast();
-  const { triggerCelebration } = useCelebrationContext();
   const canvasRef = useRef<HTMLDivElement>(null);
   const [localCanvas, setLocalCanvas] = useState<Canvas>(canvasData);
   const [brandPersonality, setBrandPersonality] = useState<string>("");
   const [isCompetitorDialogOpen, setIsCompetitorDialogOpen] = useState<boolean>(false);
   const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState<boolean>(false);
-  const [isObjectivesDialogOpen, setIsObjectivesDialogOpen] = useState<boolean>(false);
-  const [isFunnelDialogOpen, setIsFunnelDialogOpen] = useState<boolean>(false);
-  const [isIndicatorsDialogOpen, setIsIndicatorsDialogOpen] = useState<boolean>(false);
-  const [isStrategyDialogOpen, setIsStrategyDialogOpen] = useState<boolean>(false);
-  const [isPositioningDialogOpen, setIsPositioningDialogOpen] = useState<boolean>(false);
-  const [isMessagesDialogOpen, setIsMessagesDialogOpen] = useState<boolean>(false);
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
 
@@ -226,17 +212,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   };
 
   const handleSaveCanvas = () => {
-    // Verificar se todos os blocos estão pelo menos parcialmente preenchidos
-    const marketProgress = getMarketBlockProgress();
-    const objectivesProgress = getObjectivesBlockProgress();
-    const strategyProgress = getStrategyBlockProgress();
-    
-    // Verificar se estamos salvando um canvas com progresso significativo
-    if (marketProgress > 50 && objectivesProgress > 50 && strategyProgress > 50) {
-      // Se todos os blocos tiverem mais de 50% de progresso, vamos mostrar a celebração
-      triggerCelebration('canvas_completed');
-    }
-    
     onSave(localCanvas);
     toast({
       title: "Canvas salvo com sucesso!",
@@ -297,104 +272,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               <LayoutList className="h-4 w-4" />
               Vertical
             </Button>
-          </div>
-          
-          {/* Botões para testar as celebrações */}
-          <div className="bg-neutral-100 rounded-md p-1 flex flex-wrap gap-1">
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="flex items-center gap-1"
-                    onClick={() => triggerCelebration('canvas_completed')}
-                  >
-                    <span className="text-[#F2A007]">🎯</span>
-                    Canvas
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Testar celebração de Canvas</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-            
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="flex items-center gap-1"
-                    onClick={() => triggerCelebration('campaign_created')}
-                  >
-                    <span className="text-[#F2A007]">🚀</span>
-                    Campanha
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Testar celebração de Campanha</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-            
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="flex items-center gap-1"
-                    onClick={() => triggerCelebration('implementation_completed')}
-                  >
-                    <span className="text-[#F2A007]">⚙️</span>
-                    Implementação
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Testar celebração de Implementação</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-            
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="flex items-center gap-1"
-                    onClick={() => triggerCelebration('evaluation_submitted')}
-                  >
-                    <span className="text-[#F2A007]">📊</span>
-                    Avaliação
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Testar celebração de Avaliação</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
-
-            <TooltipProvider>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Button 
-                    variant="outline" 
-                    size="sm" 
-                    className="flex items-center gap-1"
-                    onClick={() => triggerCelebration('learning_milestone')}
-                  >
-                    <span className="text-[#F2A007]">🏆</span>
-                    Aprendizado
-                  </Button>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>Testar celebração de Aprendizado</p>
-                </TooltipContent>
-              </Tooltip>
-            </TooltipProvider>
           </div>
 
           <TooltipProvider>
@@ -894,7 +771,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsObjectivesDialogOpen(true)}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -942,7 +819,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsFunnelDialogOpen(true)}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1019,7 +896,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsIndicatorsDialogOpen(true)}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1107,7 +984,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsPositioningDialogOpen(true)}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1153,7 +1030,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsMessagesDialogOpen(true)}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1212,7 +1089,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsMessagesDialogOpen(true)}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1330,7 +1207,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsStrategyDialogOpen(true)}
+                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1435,7 +1312,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 variant="outline" 
                 size="sm"
                 className="flex items-center gap-1"
-                onClick={() => setIsStrategyDialogOpen(true)}
+                onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
               >
                 <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                 Aprenda
@@ -1445,16 +1322,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 variant="outline" 
                 size="sm"
                 className="flex items-center gap-1"
-                onClick={() => window.open(`/channel-planner/${planId}`, '_self')}
-              >
-                <FontAwesomeIcon icon={faInstagram} className="h-3 w-3" />
-                Planejar Canais
-              </Button>
-              <Button 
-                type="button" 
-                variant="outline" 
-                size="sm"
-                className="flex items-center gap-1"
+                onClick={() => window.open('/dashboard', '_blank')}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
@@ -1545,96 +1413,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             <DialogTitle>Criação de Personas</DialogTitle>
           </DialogHeader>
           <PersonaLearnContent />
-          <div className="flex justify-end mt-4">
-            <DialogClose asChild>
-              <Button type="button" variant="default">Fechar</Button>
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Diálogo de conteúdo educativo sobre Objetivos */}
-      <Dialog open={isObjectivesDialogOpen} onOpenChange={setIsObjectivesDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Definindo Objetivos de Marketing Eficazes</DialogTitle>
-          </DialogHeader>
-          <ObjectivesLearnContent />
-          <div className="flex justify-end mt-4">
-            <DialogClose asChild>
-              <Button type="button" variant="default">Fechar</Button>
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Diálogo de conteúdo educativo sobre Funil de Vendas */}
-      <Dialog open={isFunnelDialogOpen} onOpenChange={setIsFunnelDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Funil de Vendas: O Mapa de Jornada do Cliente</DialogTitle>
-          </DialogHeader>
-          <FunnelLearnContent />
-          <div className="flex justify-end mt-4">
-            <DialogClose asChild>
-              <Button type="button" variant="default">Fechar</Button>
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Diálogo de conteúdo educativo sobre Estratégia de Marketing */}
-      <Dialog open={isStrategyDialogOpen} onOpenChange={setIsStrategyDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Estratégia de Marketing: Alinhando seu Posicionamento com seu Público</DialogTitle>
-          </DialogHeader>
-          <StrategyLearnContent />
-          <div className="flex justify-end mt-4">
-            <DialogClose asChild>
-              <Button type="button" variant="default">Fechar</Button>
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Diálogo de conteúdo educativo sobre Indicadores */}
-      <Dialog open={isIndicatorsDialogOpen} onOpenChange={setIsIndicatorsDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Indicadores de Marketing: Medindo o Que Importa</DialogTitle>
-          </DialogHeader>
-          <IndicatorsLearnContent />
-          <div className="flex justify-end mt-4">
-            <DialogClose asChild>
-              <Button type="button" variant="default">Fechar</Button>
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Diálogo de conteúdo educativo sobre Posicionamento */}
-      <Dialog open={isPositioningDialogOpen} onOpenChange={setIsPositioningDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Posicionamento de Marca: Ocupando um Lugar Distinto na Mente do Cliente</DialogTitle>
-          </DialogHeader>
-          <PositioningLearnContent />
-          <div className="flex justify-end mt-4">
-            <DialogClose asChild>
-              <Button type="button" variant="default">Fechar</Button>
-            </DialogClose>
-          </div>
-        </DialogContent>
-      </Dialog>
-
-      {/* Diálogo de conteúdo educativo sobre Mensagens */}
-      <Dialog open={isMessagesDialogOpen} onOpenChange={setIsMessagesDialogOpen}>
-        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
-          <DialogHeader>
-            <DialogTitle>Mensagens de Marketing: Comunicando seu Valor com Impacto</DialogTitle>
-          </DialogHeader>
-          <MessagesLearnContent />
           <div className="flex justify-end mt-4">
             <DialogClose asChild>
               <Button type="button" variant="default">Fechar</Button>
