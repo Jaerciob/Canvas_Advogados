@@ -3,6 +3,7 @@ import { useState, useEffect } from "react";
 import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
+import { Logo } from "@/components/ui/logo";
 
 export default function Header() {
   const [location, navigate] = useLocation();
@@ -60,12 +61,7 @@ export default function Header() {
             <div className="flex-shrink-0 flex items-center">
               <Link href="/">
                 <div className="flex items-center">
-                  <div
-                    className="h-15 mr-2 flex items-center justify-center" 
-                    style={{ height: '3.75rem' }}
-                  >
-                    <span className="text-xl font-bold text-white">IA MarketingHub</span>
-                  </div>
+                  <Logo width={160} height={60} className="py-2" />
                 </div>
               </Link>
             </div>

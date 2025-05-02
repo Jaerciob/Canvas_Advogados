@@ -1,4 +1,5 @@
 import { Link } from "wouter";
+import { Logo } from "@/components/ui/logo";
 
 export default function Footer() {
   return (
@@ -8,7 +9,7 @@ export default function Footer() {
           <div className="mb-6 md:mb-0">
             <Link href="/">
               <div className="flex items-center">
-                <img src="/images/IA_MarketingHub.png" alt="IA MarketingHub" className="h-12 mb-2" />
+                <Logo width={180} height={72} className="mb-2" />
               </div>
             </Link>
             <p className="text-sm text-gray-300 mt-2">Sua plataforma completa de estratégia de marketing digital potencializada por IA</p>
