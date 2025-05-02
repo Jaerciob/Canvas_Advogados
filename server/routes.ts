@@ -17,7 +17,7 @@ import { Strategy as LocalStrategy } from "passport-local";
 import MemoryStore from "memorystore";
 import { nanoid } from "nanoid";
 import dotenv from "dotenv";
-import { generateCanvasFromDescription } from "./services/openai-service";
+import { generateCanvasFromDescription } from "./services/qwen-service";
 
 // Carrega as variáveis de ambiente
 dotenv.config();
