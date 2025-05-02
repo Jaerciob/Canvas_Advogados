@@ -850,22 +850,102 @@ Lembre-se: uma linha editorial consistente é essencial para reconhecimento de m
                         </CardHeader>
                         <CardContent>
                           <div className="space-y-3">
-                            <p className="text-sm text-gray-600">Dados atualizados sobre o que está funcionando no Instagram</p>
+                            <p className="text-sm text-gray-600">Dados atualizados sobre o que está funcionando no {selectedChannel.charAt(0).toUpperCase() + selectedChannel.slice(1)}</p>
                             
-                            <div className="border-l-4 border-primary pl-3 py-2">
-                              <h4 className="font-medium text-sm">Reels continuam com mais alcance</h4>
-                              <p className="text-xs text-gray-600">Vídeos curtos têm, em média, 2.5x mais engajamento que posts estáticos.</p>
-                            </div>
+                            {selectedChannel === 'instagram' && (
+                              <>
+                                <div className="border-l-4 border-primary pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Reels continuam com mais alcance</h4>
+                                  <p className="text-xs text-gray-600">Vídeos curtos têm, em média, 2.5x mais engajamento que posts estáticos.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/70 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Posts com CTAs interativos</h4>
+                                  <p className="text-xs text-gray-600">Conteúdos que pedem ação do usuário (enquetes, perguntas) têm 40% mais comentários.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/50 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Conteúdo autêntico e com valor</h4>
+                                  <p className="text-xs text-gray-600">Posts que ensinam ou resolvem um problema real têm 70% mais salvámentos.</p>
+                                </div>
+                              </>
+                            )}
                             
-                            <div className="border-l-4 border-primary/70 pl-3 py-2">
-                              <h4 className="font-medium text-sm">Posts com CTAs interativos</h4>
-                              <p className="text-xs text-gray-600">Conteúdos que pedem ação do usuário (enquetes, perguntas) têm 40% mais comentários.</p>
-                            </div>
+                            {selectedChannel === 'facebook' && (
+                              <>
+                                <div className="border-l-4 border-primary pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Vídeos nativos geram mais engajamento</h4>
+                                  <p className="text-xs text-gray-600">Vídeos carregados diretamente no Facebook têm 10x mais alcance que links externos.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/70 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Conteúdo em grupos cresce em relevância</h4>
+                                  <p className="text-xs text-gray-600">Publicações em grupos de nicho têm 5x mais interações que na página principal.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/50 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Transmissões ao vivo aumentam presença</h4>
+                                  <p className="text-xs text-gray-600">Lives geram 6x mais interações e aumentam a visibilidade futura do perfil.</p>
+                                </div>
+                              </>
+                            )}
                             
-                            <div className="border-l-4 border-primary/50 pl-3 py-2">
-                              <h4 className="font-medium text-sm">Conteúdo autêntico e com valor</h4>
-                              <p className="text-xs text-gray-600">Posts que ensinam ou resolvem um problema real têm 70% mais salvámentos.</p>
-                            </div>
+                            {selectedChannel === 'linkedin' && (
+                              <>
+                                <div className="border-l-4 border-primary pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Posts com dados exclusivos</h4>
+                                  <p className="text-xs text-gray-600">Conteúdos com insights baseados em dados originais recebem 45% mais compartilhamentos.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/70 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Document slides superam artigos</h4>
+                                  <p className="text-xs text-gray-600">Conteúdos em formato de slides recebem 3x mais visualizações que artigos longos.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/50 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Histórias profissionais autênticas</h4>
+                                  <p className="text-xs text-gray-600">Relatos de experiências profissionais geram 50% mais engajamento que conteúdo puramente informativo.</p>
+                                </div>
+                              </>
+                            )}
+                            
+                            {selectedChannel === 'youtube' && (
+                              <>
+                                <div className="border-l-4 border-primary pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Shorts impulsionam crescimento</h4>
+                                  <p className="text-xs text-gray-600">Canais que publicam Shorts regularmente crescem 30% mais rápido em inscrições.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/70 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Títulos otimizados para SEO</h4>
+                                  <p className="text-xs text-gray-600">Vídeos com palavras-chave específicas no título recebem 60% mais visualizações.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/50 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Conteúdo de nicho supera genérico</h4>
+                                  <p className="text-xs text-gray-600">Vídeos focados em temas específicos têm 4x mais retenção de espectadores.</p>
+                                </div>
+                              </>
+                            )}
+                            
+                            {selectedChannel === 'tiktok' && (
+                              <>
+                                <div className="border-l-4 border-primary pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Conteúdo que segue tendências</h4>
+                                  <p className="text-xs text-gray-600">Vídeos que utilizam sons e efeitos em alta têm 2x mais chance de entrar na página Para Você.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/70 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Humanização de marcas</h4>
+                                  <p className="text-xs text-gray-600">Vídeos com rostos humanos nos primeiros 3 segundos têm 40% mais retenção.</p>
+                                </div>
+                                
+                                <div className="border-l-4 border-primary/50 pl-3 py-2">
+                                  <h4 className="font-medium text-sm">Vídeos verticais nativos</h4>
+                                  <p className="text-xs text-gray-600">Conteúdos com formato 9:16 otimizado para celular têm 90% mais visualizações completas.</p>
+                                </div>
+                              </>
+                            )}
                           </div>
                         </CardContent>
                       </Card>
@@ -873,8 +953,12 @@ Lembre-se: uma linha editorial consistente é essencial para reconhecimento de m
                       {/* Exemplo de análise de conteúdo */}
                       <div className="bg-blue-50 p-4 rounded-md border border-blue-100">
                         <p className="text-blue-800 text-sm">
-                          <strong>Dica:</strong> Para o Instagram, crie um equilíbrio entre conteúdo educativo, inspirador e promocional. 
-                          Uma proporção recomendada é 70% de conteúdo de valor, 20% de conteúdo compartilhado e 10% de conteúdo promocional.
+                          <strong>Dica:</strong>
+                          {selectedChannel === 'instagram' && "Para o Instagram, crie um equilíbrio entre conteúdo educativo, inspirador e promocional. Uma proporção recomendada é 70% de conteúdo de valor, 20% de conteúdo compartilhado e 10% de conteúdo promocional."}
+                          {selectedChannel === 'facebook' && "Para o Facebook, equilibre conteúdos nativos com links externos. Foque em vídeos nativos, histórias e posts em comunidades. Uma boa distribuição é 50% de conteúdos nativos, 30% de engajamento em grupos e 20% de promove para landing pages."}
+                          {selectedChannel === 'linkedin' && "Para o LinkedIn, priorize conteúdo profissional de alta qualidade. Invista em artigos aprofundados, posts com dados e insights exclusivos, e conteúdo em formato de slides. Mantenha uma proporção de 60% educativo, 30% inspiracional e 10% promocional."}
+                          {selectedChannel === 'youtube' && "Para o YouTube, desenvolva diferentes formatos: vídeos longos para SEO e engajamento profundo, Shorts para criação rápida e alcance, e lives para interação em tempo real. Distribua seus esforços com aproximadamente 50% em vídeos longos, 30% em Shorts e 20% em lives ou especiais."}
+                          {selectedChannel === 'tiktok' && "Para o TikTok, acompanhe as tendências de áudio e efeitos em alta, mantenha um estilo autêntico e use storytelling impactante nos primeiros 3 segundos. Equilibre conteúdo de entretenimento (60%), educativo (30%) e promocional sutil (10%)."}
                         </p>
                       </div>
                     </div>
