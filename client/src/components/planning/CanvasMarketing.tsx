@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
 import { Canvas } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
+import { useCelebrationContext } from "@/context/celebration-context";
 import { exportToPdf } from "@/utils/pdf-export";
 import {
   Save,
@@ -51,6 +52,7 @@ type CanvasMarketingProps = {
 
 export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingProps) {
   const { toast } = useToast();
+  const { triggerCelebration } = useCelebrationContext();
   const canvasRef = useRef<HTMLDivElement>(null);
   const [localCanvas, setLocalCanvas] = useState<Canvas>(canvasData);
   const [brandPersonality, setBrandPersonality] = useState<string>("");
@@ -224,6 +226,17 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   };
 
   const handleSaveCanvas = () => {
+    // Verificar se todos os blocos estão pelo menos parcialmente preenchidos
+    const marketProgress = getMarketBlockProgress();
+    const objectivesProgress = getObjectivesBlockProgress();
+    const strategyProgress = getStrategyBlockProgress();
+    
+    // Verificar se estamos salvando um canvas com progresso significativo
+    if (marketProgress > 50 && objectivesProgress > 50 && strategyProgress > 50) {
+      // Se todos os blocos tiverem mais de 50% de progresso, vamos mostrar a celebração
+      triggerCelebration('canvas_completed');
+    }
+    
     onSave(localCanvas);
     toast({
       title: "Canvas salvo com sucesso!",

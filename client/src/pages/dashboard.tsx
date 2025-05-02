@@ -57,6 +57,7 @@ export default function Dashboard() {
     isPlansLoading,
     deletePlan
   } = useMarketingPlan();
+  const { triggerCelebration } = useCelebrationContext();
   
   const [isNewPlanDialogOpen, setIsNewPlanDialogOpen] = useState(false);
   const [newPlanName, setNewPlanName] = useState("Meu Plano de Marketing");
@@ -117,12 +118,22 @@ export default function Dashboard() {
               <h1 className="text-2xl font-bold text-neutral-800">Dashboard</h1>
               <p className="text-neutral-500">Gerencie seus planos de marketing digital</p>
             </div>
-            <Link to="/new-canvas">
-              <Button className="flex items-center gap-2">
-                <PlusCircle className="h-4 w-4" />
-                Criar Plano de Marketing
+            <div className="flex gap-2">
+              <Button 
+                variant="outline" 
+                className="flex items-center gap-2" 
+                onClick={() => triggerCelebration('learning_milestone')}
+              >
+                <span className="text-[#F2A007]">🎉</span>
+                Testar Celebração
               </Button>
-            </Link>
+              <Link to="/new-canvas">
+                <Button className="flex items-center gap-2">
+                  <PlusCircle className="h-4 w-4" />
+                  Criar Plano de Marketing
+                </Button>
+              </Link>
+            </div>
           </div>
           
           {isPlansLoading ? (
