@@ -51,6 +51,7 @@ export default function CampaignCreator() {
   const { toast } = useToast();
 
   const [platform, setPlatform] = useState("instagram");
+  const [contentFormat, setContentFormat] = useState<string>("");
   const [isGenerating, setIsGenerating] = useState(false);
   const [uploadedImage, setUploadedImage] = useState<string | null>(null);
   const [generatedImage, setGeneratedImage] = useState<string | null>(null);
@@ -64,11 +65,63 @@ export default function CampaignCreator() {
   const dropRef = useRef<HTMLDivElement>(null);
 
   const platformOptions = [
-    { id: "instagram", name: "Instagram", dimensions: ["1:1", "4:5", "9:16"] },
-    { id: "facebook", name: "Facebook", dimensions: ["1:1", "16:9", "9:16"] },
-    { id: "linkedin", name: "LinkedIn", dimensions: ["1:1", "16:9"] },
-    { id: "twitter", name: "Twitter", dimensions: ["16:9", "1:1"] },
-    { id: "tiktok", name: "TikTok", dimensions: ["9:16"] },
+    { 
+      id: "instagram", 
+      name: "Instagram", 
+      dimensions: ["1:1", "4:5", "9:16"],
+      formats: [
+        { id: "carrossel", name: "Carrossel", description: "Posts com várias fotos ou vídeos, que podem ser deslizados horizontalmente" },
+        { id: "fotos", name: "Fotos", description: "Imagens estáticas, que podem ser quadradas, verticais ou horizontais" },
+        { id: "videos", name: "Vídeos", description: "Conteúdo em movimento, com duração de até 60 segundos no feed" },
+        { id: "stories", name: "Stories", description: "Posts temporários que desaparecem após 24 horas, ideais para conteúdo mais espontâneo e interativo" },
+        { id: "reels", name: "Reels", description: "Vídeos curtos e criativos, com foco em entretenimento e descoberta" },
+        { id: "anuncios", name: "Anúncios", description: "Posts pagos para alcançar um público maior e promover produtos ou serviços" },
+      ]
+    },
+    { 
+      id: "facebook", 
+      name: "Facebook", 
+      dimensions: ["1:1", "16:9", "9:16"],
+      formats: [
+        { id: "fotos", name: "Fotos", description: "Imagens estáticas para o feed" },
+        { id: "videos", name: "Vídeos", description: "Conteúdo em vídeo para o feed" },
+        { id: "stories", name: "Stories", description: "Conteúdo temporário de 24 horas" },
+        { id: "anuncios", name: "Anúncios", description: "Posts pagos e campanhas publicitárias" },
+      ]
+    },
+    { 
+      id: "linkedin", 
+      name: "LinkedIn", 
+      dimensions: ["1:1", "16:9"],
+      formats: [
+        { id: "fotos", name: "Fotos", description: "Imagens profissionais para o feed" },
+        { id: "documentos", name: "Documentos", description: "PDFs e apresentações compartilháveis" },
+        { id: "artigos", name: "Artigos", description: "Conteúdo longo em formato de blog" },
+        { id: "anuncios", name: "Anúncios", description: "Conteúdo patrocinado para geração de leads" },
+      ]
+    },
+    { 
+      id: "twitter", 
+      name: "Twitter", 
+      dimensions: ["16:9", "1:1"],
+      formats: [
+        { id: "tweets", name: "Tweets", description: "Mensagens curtas de texto" },
+        { id: "fotos", name: "Fotos", description: "Imagens para acompanhar tweets" },
+        { id: "videos", name: "Vídeos", description: "Vídeos curtos para a plataforma" },
+        { id: "threads", name: "Threads", description: "Sequência de tweets conectados" },
+      ]
+    },
+    { 
+      id: "tiktok", 
+      name: "TikTok", 
+      dimensions: ["9:16"],
+      formats: [
+        { id: "videos", name: "Vídeos", description: "Vídeos curtos e verticais" },
+        { id: "duetos", name: "Duetos", description: "Vídeos lado a lado com outros criadores" },
+        { id: "desafios", name: "Desafios", description: "Conteúdo baseado em tendências e hashtags" },
+        { id: "anuncios", name: "Anúncios", description: "Vídeos patrocinados no formato nativo" },
+      ]
+    },
   ];
 
   const styleOptions = [
@@ -289,23 +342,53 @@ export default function CampaignCreator() {
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="mb-4">
-                  <Label htmlFor="platform">Plataforma</Label>
-                  <Select
-                    value={platform}
-                    onValueChange={handlePlatformChange}
-                  >
-                    <SelectTrigger id="platform">
-                      <SelectValue placeholder="Selecione uma plataforma" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {platformOptions.map((option) => (
-                        <SelectItem key={option.id} value={option.id}>
-                          {option.name}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
+                <div className="space-y-4 mb-4">
+                  <div>
+                    <Label htmlFor="platform">Plataforma</Label>
+                    <Select
+                      value={platform}
+                      onValueChange={handlePlatformChange}
+                    >
+                      <SelectTrigger id="platform">
+                        <SelectValue placeholder="Selecione uma plataforma" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {platformOptions.map((option) => (
+                          <SelectItem key={option.id} value={option.id}>
+                            {option.name}
+                          </SelectItem>
+                        ))}
+                      </SelectContent>
+                    </Select>
+                  </div>
+                  
+                  <div>
+                    <Label htmlFor="format">Formato de Conteúdo</Label>
+                    <Select
+                      value={contentFormat}
+                      onValueChange={setContentFormat}
+                    >
+                      <SelectTrigger id="format">
+                        <SelectValue placeholder="Selecione um formato" />
+                      </SelectTrigger>
+                      <SelectContent>
+                        {platformOptions
+                          .find(p => p.id === platform)
+                          ?.formats.map((format) => (
+                            <SelectItem key={format.id} value={format.id}>
+                              {format.name}
+                            </SelectItem>
+                          ))}
+                      </SelectContent>
+                    </Select>
+                    {contentFormat && (
+                      <p className="text-xs text-neutral-500 mt-1">
+                        {platformOptions
+                          .find(p => p.id === platform)
+                          ?.formats.find(f => f.id === contentFormat)?.description}
+                      </p>
+                    )}
+                  </div>
                 </div>
 
                 <Tabs defaultValue="generate" className="mb-6">
