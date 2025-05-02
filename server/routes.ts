@@ -215,6 +215,46 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Rotas para autenticação com Google removidas
   
+  // Rota para gerar análise SWOT
+  app.post("/api/generate-swot", async (req, res) => {
+    try {
+      const { company, competitors } = req.body;
+      
+      if (!company || typeof company !== 'string') {
+        return res.status(400).json({ error: "A descrição da empresa é obrigatória" });
+      }
+      
+      // Importamos o serviço de análise SWOT
+      const { generateSwotAnalysis } = await import('./services/swot-service');
+      
+      // Geramos a análise SWOT
+      const result = await generateSwotAnalysis({ company, competitors: competitors || [] });
+      
+      if (result.error) {
+        return res.status(400).json({ error: result.error });
+      }
+      
+      // Simulamos uma pequena espera para dar impressão de processamento
+      await new Promise(resolve => setTimeout(resolve, 1000));
+      
+      res.json({
+        choices: [{
+          message: {
+            content: JSON.stringify({
+              strengths: result.strengths,
+              weaknesses: result.weaknesses,
+              opportunities: result.opportunities,
+              threats: result.threats
+            })
+          }
+        }]
+      });
+    } catch (error) {
+      console.error('Erro ao gerar análise SWOT:', error);
+      res.status(500).json({ error: "Falha ao gerar análise SWOT" });
+    }
+  });
+  
   // Create a new marketing plan
   app.post("/api/marketing-plans", async (req, res) => {
     try {
