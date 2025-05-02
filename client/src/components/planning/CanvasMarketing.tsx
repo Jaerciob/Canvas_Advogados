@@ -34,6 +34,8 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import CompetidoresLearnContent from "@/components/learning/CompetidoresLearnContent";
 import PersonaLearnContent from "@/components/learning/PersonaLearnContent";
+import ObjectivesLearnContent from "@/components/learning/ObjectivesLearnContent";
+import FunnelLearnContent from "@/components/learning/FunnelLearnContent";
 
 // Estilos CSS específicos para o componente
 import "./CanvasMarketing.css";
@@ -50,6 +52,10 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandPersonality, setBrandPersonality] = useState<string>("");
   const [isCompetitorDialogOpen, setIsCompetitorDialogOpen] = useState<boolean>(false);
   const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState<boolean>(false);
+  const [isObjectivesDialogOpen, setIsObjectivesDialogOpen] = useState<boolean>(false);
+  const [isFunnelDialogOpen, setIsFunnelDialogOpen] = useState<boolean>(false);
+  const [isIndicatorsDialogOpen, setIsIndicatorsDialogOpen] = useState<boolean>(false);
+  const [isStrategyDialogOpen, setIsStrategyDialogOpen] = useState<boolean>(false);
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
 
