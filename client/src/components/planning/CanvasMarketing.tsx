@@ -36,6 +36,7 @@ import CompetidoresLearnContent from "@/components/learning/CompetidoresLearnCon
 import PersonaLearnContent from "@/components/learning/PersonaLearnContent";
 import ObjectivesLearnContent from "@/components/learning/ObjectivesLearnContent";
 import FunnelLearnContent from "@/components/learning/FunnelLearnContent";
+import StrategyLearnContent from "@/components/learning/StrategyLearnContent";
 
 // Estilos CSS específicos para o componente
 import "./CanvasMarketing.css";
@@ -825,7 +826,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                    onClick={() => setIsFunnelDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -902,7 +903,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
+                    onClick={() => setIsIndicatorsDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1213,7 +1214,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                    onClick={() => setIsStrategyDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1318,7 +1319,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 variant="outline" 
                 size="sm"
                 className="flex items-center gap-1"
-                onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                onClick={() => setIsStrategyDialogOpen(true)}
               >
                 <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                 Aprenda
@@ -1449,6 +1450,21 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             <DialogTitle>Funil de Vendas: O Mapa de Jornada do Cliente</DialogTitle>
           </DialogHeader>
           <FunnelLearnContent />
+          <div className="flex justify-end mt-4">
+            <DialogClose asChild>
+              <Button type="button" variant="default">Fechar</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Diálogo de conteúdo educativo sobre Estratégia de Marketing */}
+      <Dialog open={isStrategyDialogOpen} onOpenChange={setIsStrategyDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Estratégia de Marketing: Alinhando seu Posicionamento com seu Público</DialogTitle>
+          </DialogHeader>
+          <StrategyLearnContent />
           <div className="flex justify-end mt-4">
             <DialogClose asChild>
               <Button type="button" variant="default">Fechar</Button>
