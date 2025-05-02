@@ -503,14 +503,41 @@ export default function ChannelPlanner() {
                       <CardContent>
                         <div className="space-y-4">
                           <p className="text-sm text-gray-600">
-                            Analise sua presença atual no Instagram para otimizar sua estratégia.
+                            {selectedChannel === 'instagram' && "Analise sua presença atual no Instagram para otimizar sua estratégia."}
+                            {selectedChannel === 'facebook' && "Analise sua presença atual no Facebook para otimizar sua estratégia."}
+                            {selectedChannel === 'linkedin' && "Analise sua presença atual no LinkedIn para otimizar sua estratégia profissional."}
+                            {selectedChannel === 'youtube' && "Analise sua presença atual no YouTube para otimizar sua estratégia de vídeos."}
+                            {selectedChannel === 'tiktok' && "Analise sua presença atual no TikTok para otimizar sua estratégia."}
                           </p>
                           
                           <div className="bg-blue-50 p-3 rounded border border-blue-100 mb-3">
-                            <h4 className="text-sm font-medium text-blue-800">Análise de Dados do Instagram</h4>
+                            <h4 className="text-sm font-medium text-blue-800">
+                              {selectedChannel === 'instagram' && "Análise de Dados do Instagram"}
+                              {selectedChannel === 'facebook' && "Análise de Dados do Facebook"}
+                              {selectedChannel === 'linkedin' && "Análise de Dados do LinkedIn"}
+                              {selectedChannel === 'youtube' && "Análise de Dados do YouTube"}
+                              {selectedChannel === 'tiktok' && "Análise de Dados do TikTok"}
+                            </h4>
                             <p className="text-xs text-blue-700 mt-1">
-                              Para uma análise mais precisa, baixe seus dados do Instagram em: 
-                              <a href="https://www.instagram.com/download/request/" target="_blank" className="underline font-medium">instagram.com/download/request</a>
+                              {selectedChannel === 'instagram' && (
+                                <>Para uma análise mais precisa, baixe seus dados do Instagram em: 
+                                <a href="https://www.instagram.com/download/request/" target="_blank" className="underline font-medium">instagram.com/download/request</a></>
+                              )}
+                              {selectedChannel === 'facebook' && (
+                                <>Para uma análise mais precisa, acesse o Facebook Business Manager em: 
+                                <a href="https://business.facebook.com/" target="_blank" className="underline font-medium">business.facebook.com</a></>
+                              )}
+                              {selectedChannel === 'linkedin' && (
+                                <>Para uma análise mais precisa, acesse suas estatísticas de página empresarial no LinkedIn em: 
+                                <a href="https://www.linkedin.com/business/marketing-solutions/reporting-analytics" target="_blank" className="underline font-medium">linkedin.com/business</a></>
+                              )}
+                              {selectedChannel === 'youtube' && (
+                                <>Para uma análise mais precisa, acesse o YouTube Studio em: 
+                                <a href="https://studio.youtube.com/" target="_blank" className="underline font-medium">studio.youtube.com</a></>
+                              )}
+                              {selectedChannel === 'tiktok' && (
+                                <>Para uma análise mais precisa, acesse o TikTok Analytics pela sua conta profissional</>
+                              )}
                             </p>
                           </div>
                           
@@ -549,7 +576,13 @@ export default function ChannelPlanner() {
                                 </div>
                                 <div>
                                   <h3 className="font-medium">Importar Relatório</h3>
-                                  <p className="text-xs text-gray-600">Analise dados exportados do Instagram com IA</p>
+                                  <p className="text-xs text-gray-600">
+                                    {selectedChannel === 'instagram' && "Analise dados exportados do Instagram com IA"}
+                                    {selectedChannel === 'facebook' && "Analise dados exportados do Facebook com IA"}
+                                    {selectedChannel === 'linkedin' && "Analise dados exportados do LinkedIn com IA"}
+                                    {selectedChannel === 'youtube' && "Analise dados exportados do YouTube com IA"}
+                                    {selectedChannel === 'tiktok' && "Analise dados exportados do TikTok com IA"}
+                                  </p>
                                 </div>
                               </CardContent>
                             </Card>
@@ -558,7 +591,13 @@ export default function ChannelPlanner() {
                           {/* Exibir análise de relatório se estiver disponível */}
                           {strategy.uploadedReports && strategy.uploadedReports.length > 0 && strategy.uploadedReports[0].analysisStatus === 'completed' && (
                             <div className="space-y-4 mt-4">
-                              <h3 className="text-md font-medium">Análise do Relatório do Instagram</h3>
+                              <h3 className="text-md font-medium">
+                                {selectedChannel === 'instagram' && "Análise do Relatório do Instagram"}
+                                {selectedChannel === 'facebook' && "Análise do Relatório do Facebook"}
+                                {selectedChannel === 'linkedin' && "Análise do Relatório do LinkedIn"}
+                                {selectedChannel === 'youtube' && "Análise do Relatório do YouTube"}
+                                {selectedChannel === 'tiktok' && "Análise do Relatório do TikTok"}
+                              </h3>
                               <Card className="border-l-4 border-primary">
                                 <CardHeader className="pb-2">
                                   <CardTitle className="text-md">Relatório Analisado: {strategy.uploadedReports[0].name}</CardTitle>
@@ -669,7 +708,12 @@ export default function ChannelPlanner() {
                     
                     <div className="bg-blue-50 p-4 rounded-md border border-blue-100">
                       <p className="text-blue-800 text-sm">
-                        <strong>Dica:</strong> Uma estratégia eficaz no Instagram deve ter objetivos claros e mensuráveis. Para postagens orgânicas, foque em consistência e engajamento. Para campanhas pagas, defina um orçamento adequado e segmente o público com precisão.
+                        <strong>Dica:</strong> 
+                        {selectedChannel === 'instagram' && "Uma estratégia eficaz no Instagram deve ter objetivos claros e mensuráveis. Para postagens orgânicas, foque em consistência e engajamento. Para campanhas pagas, defina um orçamento adequado e segmente o público com precisão."}
+                        {selectedChannel === 'facebook' && "Uma estratégia eficaz no Facebook deve equilibrar conteúdo orgânico e anúncios pagos. Aproveite os grupos e comunidades para engajamento. Para campanhas pagas, utilize o detalhado sistema de segmentação demográfica e comportamental."}
+                        {selectedChannel === 'linkedin' && "Uma estratégia eficaz no LinkedIn deve focar em conteúdo profissional e educativo. Para B2B, priorize artigos e estudos de caso. Para campanhas pagas, aproveite a segmentação por cargo, setor e tamanho da empresa."}
+                        {selectedChannel === 'youtube' && "Uma estratégia eficaz no YouTube deve incluir vídeos otimizados para SEO com títulos e descrições relevantes. Crie conteúdo que resolva problemas do seu público. Para campanhas pagas, escolha formatos adequados como TrueView ou bumper ads."}
+                        {selectedChannel === 'tiktok' && "Uma estratégia eficaz no TikTok deve focar em conteúdo autêntico, criativo e alinhado com as tendências atuais. Use efeitos e músicas populares. Para campanhas pagas, explore formatos como TopView e In-Feed ads para maximizar visibilidade."}
                       </p>
                     </div>
                   </div>
