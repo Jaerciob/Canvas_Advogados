@@ -89,18 +89,55 @@ export const canvasSchema = z.object({
   channelStrategies: z.array(z.object({
     channel: z.string(), // instagram, facebook, google, linkedin, youtube, tiktok
     objective: z.string().optional(), // Qual o principal objetivo para este canal
+    targetAudience: z.string().optional(), // Público-alvo específico para este canal
     contentStrategy: z.string().optional(), // Linha editorial de conteúdo
     frequency: z.string().optional(), // Frequência de postagens
     formats: z.array(z.string()).optional(), // Formatos de conteúdo (carrossel, reels, stories, etc)
     topics: z.array(z.string()).optional(), // Tópicos prioritários
     metrics: z.array(z.string()).optional(), // Métricas para acompanhamento
+    profileAnalysis: z.object({
+      followerCount: z.number().optional(),
+      engagementRate: z.number().optional(),
+      topPerformingContent: z.string().optional(),
+      postingFrequency: z.number().optional(),
+      strengths: z.array(z.string()).optional(),
+      weaknesses: z.array(z.string()).optional()
+    }).optional(),
+    competitorAnalysis: z.array(z.object({
+      name: z.string(),
+      insights: z.string().optional(),
+      successfulFormats: z.array(z.string()).optional(),
+      hashtags: z.array(z.string()).optional()
+    })).optional(),
+    contentIdeas: z.array(z.object({
+      type: z.string(), // post, story, reel, carrossel
+      topic: z.string(),
+      caption: z.string().optional(),
+      hashtags: z.array(z.string()).optional(),
+      notes: z.string().optional()
+    })).optional(),
     calendar: z.array(z.object({
       date: z.string(),
       topic: z.string(),
       format: z.string(),
       description: z.string().optional(),
-      status: z.string().optional() // draft, scheduled, published
-    })).optional()
+      status: z.string().optional(), // draft, scheduled, published
+      mediaType: z.string().optional(), // orgânico, pago
+      isAd: z.boolean().optional().default(false)
+    })).optional(),
+    optimalPostingTimes: z.array(z.string()).optional(),
+    calendarConfig: z.object({
+      frequency: z.string().optional(), // Diariamente, Semanalmente, etc.
+      duration: z.number().optional(), // Duração em dias
+      contentDistribution: z.object({
+        feed: z.number().optional(),
+        reels: z.number().optional(),
+        stories: z.number().optional(),
+        carousel: z.number().optional()
+      }).optional(),
+      useOptimalTimes: z.boolean().optional(),
+      includeWeekends: z.boolean().optional()
+    }).optional()
   })).optional(),
 
   // Rastreamento de aplicação de exemplos
