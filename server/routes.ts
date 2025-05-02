@@ -21,6 +21,7 @@ import dotenv from "dotenv";
 import { generateCanvasFromDescription as generateCanvasWithQwen } from "./services/qwen-service";
 import { generateCanvasFromDescription as generateCanvasWithOpenAI } from "./services/openai-service";
 import { generateCanvasFromDescription as generateCanvasWithMock } from "./services/mock-service";
+import { generateContent, generateHashtags } from "./services/content-service";
 
 // Função para unificar a geração, tentando primeiro com Qwen, depois com OpenAI, e por último com Mock
 async function generateCanvasFromDescription(description: string) {
