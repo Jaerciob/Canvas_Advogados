@@ -718,27 +718,13 @@ Lembre-se: uma linha editorial consistente é essencial para reconhecimento de m
                               </Card>
                             </div>
 
-                            {/* Banco de formatos de conteúdo */}
+                            {/* Seletor de formatos de conteúdo específico para cada canal */}
                             <div className="mt-6">
-                              <h3 className="text-sm font-medium mb-3">Formatos Recomendados para Instagram</h3>
-                              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                                <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
-                                  <div className="text-gray-500 text-sm mb-1">Feed</div>
-                                  <div className="text-xs text-gray-600">Posts estáticos</div>
-                                </div>
-                                <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
-                                  <div className="text-gray-500 text-sm mb-1">Reels</div>
-                                  <div className="text-xs text-gray-600">Vídeos curtos</div>
-                                </div>
-                                <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
-                                  <div className="text-gray-500 text-sm mb-1">Stories</div>
-                                  <div className="text-xs text-gray-600">Conteúdo efêmero</div>
-                                </div>
-                                <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
-                                  <div className="text-gray-500 text-sm mb-1">Carrossel</div>
-                                  <div className="text-xs text-gray-600">Sequência de imgs</div>
-                                </div>
-                              </div>
+                              <FormatSelector 
+                                channel={selectedChannel}
+                                selectedFormats={strategy.formats || []}
+                                onChange={(formats) => setStrategy(prev => ({ ...prev, formats }))}
+                              />
                             </div>
                             
                             {/* Ideias de conteúdo geradas */}
