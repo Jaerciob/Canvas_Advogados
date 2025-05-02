@@ -326,38 +326,35 @@ export default function ChannelPlanner() {
               <CardDescription>Defina a estratégia para este canal</CardDescription>
             </CardHeader>
             <CardContent>
+              {/* Seleção de tipo de estratégia: Orgânica vs Paga */}
+              <div>
+                <h3 className="text-md font-medium mb-3">Tipo de Estratégia</h3>
+                <div className="grid grid-cols-2 gap-4 mb-6">
+                  <Button 
+                    variant={strategyType === 'organic' ? 'default' : 'outline'}
+                    onClick={() => setStrategyType('organic')}
+                    className="py-6"
+                  >
+                    Orgânica (Postagens)
+                  </Button>
+                  <Button 
+                    variant={strategyType === 'paid' ? 'default' : 'outline'}
+                    onClick={() => setStrategyType('paid')}
+                    className="py-6"
+                  >
+                    Paga (Campanhas)
+                  </Button>
+                </div>
+              </div>
+              
               <Tabs defaultValue="strategy">
                 <TabsList className="grid w-full grid-cols-3">
                   <TabsTrigger value="strategy">Estratégia</TabsTrigger>
-                  <TabsTrigger value="content">Conteúdo</TabsTrigger>
+                  <TabsTrigger value="content">{strategyType === 'organic' ? 'Conteúdo' : 'Campanhas'}</TabsTrigger>
                   <TabsTrigger value="calendar">Calendário</TabsTrigger>
                 </TabsList>
                 <TabsContent value="strategy" className="space-y-4 mt-4">
                   <div className="space-y-4">
-                    {/* Seleção de tipo de estratégia: Orgânica vs Paga */}
-                    <Card className="border border-primary/20">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg">Tipo de Estratégia</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="flex justify-center space-x-4">
-                          <Button 
-                            variant={strategyType === 'organic' ? 'default' : 'outline'}
-                            onClick={() => setStrategyType('organic')}
-                            className="flex-1"
-                          >
-                            Orgânica (Postagens)
-                          </Button>
-                          <Button 
-                            variant={strategyType === 'paid' ? 'default' : 'outline'}
-                            onClick={() => setStrategyType('paid')}
-                            className="flex-1"
-                          >
-                            Paga (Campanhas)
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
 
                     {/* Objetivos específicos baseados no tipo de estratégia */}
                     <div>
@@ -518,200 +515,502 @@ export default function ChannelPlanner() {
                   </div>
                 </TabsContent>
                 <TabsContent value="content" className="space-y-4 mt-4">
-                  <div className="space-y-4">
-                    {/* Seleção de tipo de estratégia: Orgânica vs Paga */}
-                    <Card className="border border-primary/20">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-lg">Tipo de Estratégia de Conteúdo</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="flex justify-center space-x-4">
-                          <Button 
-                            variant={strategyType === 'organic' ? 'default' : 'outline'}
-                            onClick={() => setStrategyType('organic')}
-                            className="flex-1"
-                          >
-                            Orgânica (Postagens)
-                          </Button>
-                          <Button 
-                            variant={strategyType === 'paid' ? 'default' : 'outline'}
-                            onClick={() => setStrategyType('paid')}
-                            className="flex-1"
-                          >
-                            Paga (Campanhas)
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    {/* Linha editorial de conteúdo */}
-                    <div>
-                      <Label htmlFor="contentStrategy">Estratégia de Conteúdo</Label>
-                      <Textarea 
-                        id="contentStrategy" 
-                        placeholder="Defina sua linha editorial e temas principais para seus conteúdos no instagram. Se já tiver definido coloque aqui o seu posicionamento e características da Voz de sua marca: Personalidade, Linguagem, propósitos e arquétipos (Lembre-se: você definiu estas informações no Canvas do Plano de Marketing, este é o momento de usar para criar estratégias de maior impacto)" 
-                        value={strategy.contentStrategy} 
-                        onChange={(e) => updateContentStrategy(e.target.value)}
-                        className="mt-2"
-                        rows={6}
-                      />
-                    </div>
-                    
-                    {strategyType === 'paid' && (
-                      <div className="bg-amber-50 p-4 rounded-md border border-amber-100">
-                        <h3 className="text-amber-900 font-medium text-sm mb-2">Informações para Campanhas Pagas</h3>
-                        <p className="text-amber-800 text-xs mb-2">
-                          Para maximizar o resultado de suas campanhas pagas no Instagram, certifique-se de incluir:
-                        </p>
-                        <ul className="text-amber-800 text-xs list-disc list-inside space-y-1">
-                          <li>Objetivos claros da campanha (conversão, tráfego, alcance)</li>
-                          <li>Público-alvo específico e segmentado</li>
-                          <li>Orçamento e duração planejados</li>
-                          <li>Elementos visuais atrativos e CTA claros</li>
-                          <li>Mensagem alinhada com seu posicionamento de marca</li>
-                        </ul>
+                  {strategyType === 'organic' ? (
+                    // Conteúdo para estratégia orgânica
+                    <div className="space-y-4">
+                      {/* Linha editorial de conteúdo */}
+                      <div>
+                        <Label htmlFor="contentStrategy">Estratégia de Conteúdo</Label>
+                        <Textarea 
+                          id="contentStrategy" 
+                          placeholder="Defina sua linha editorial e temas principais para seus conteúdos no instagram. Se já tiver definido coloque aqui o seu posicionamento e características da Voz de sua marca: Personalidade, Linguagem, propósitos e arquétipos (Lembre-se: você definiu estas informações no Canvas do Plano de Marketing, este é o momento de usar para criar estratégias de maior impacto)" 
+                          value={strategy.contentStrategy} 
+                          onChange={(e) => updateContentStrategy(e.target.value)}
+                          className="mt-2"
+                          rows={6}
+                        />
                       </div>
-                    )}
-
-                    {/* Gerador de Ideias de Conteúdo */}
-                    <Card className="border-dashed border-2 border-gray-200">
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-md">Gerador de Ideias de Conteúdo</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-4">
-                          <p className="text-sm text-gray-600">
-                            Crie ideias para suas postagens e campanhas no Instagram.
-                          </p>
-                          
-                          <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                            <Card className="bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors"
-                                 onClick={() => setIsContentIdeasDialogOpen(true)}>
-                              <CardContent className="p-4 flex items-center space-x-3">
-                                <div className="bg-primary/10 p-2 rounded-full">
-                                  <FontAwesomeIcon icon={faLightbulb} className="h-5 w-5 text-primary" />
-                                </div>
-                                <div>
-                                  <h3 className="font-medium">Ideias de Conteúdo</h3>
-                                  <p className="text-xs text-gray-600">Gere ideias para posts e campanhas</p>
-                                </div>
-                              </CardContent>
-                            </Card>
+                      
+                      {/* Gerador de Ideias de Conteúdo */}
+                      <Card className="border-dashed border-2 border-gray-200">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-md">Gerador de Ideias de Conteúdo</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-4">
+                            <p className="text-sm text-gray-600">
+                              Crie ideias para suas postagens e campanhas no Instagram.
+                            </p>
                             
-                            <Card className="bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors"
-                                 onClick={() => setIsHashtagDialogOpen(true)}>
-                              <CardContent className="p-4 flex items-center space-x-3">
-                                <div className="bg-primary/10 p-2 rounded-full">
-                                  <FontAwesomeIcon icon={faHashtag} className="h-5 w-5 text-primary" />
-                                </div>
-                                <div>
-                                  <h3 className="font-medium">Hashtags Inteligentes</h3>
-                                  <p className="text-xs text-gray-600">Encontre hashtags relevantes para seu nicho</p>
-                                </div>
-                              </CardContent>
-                            </Card>
-                          </div>
-
-                          {/* Banco de formatos de conteúdo */}
-                          <div className="mt-6">
-                            <h3 className="text-sm font-medium mb-3">Formatos Recomendados para Instagram</h3>
-                            <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
-                              <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
-                                <div className="text-gray-500 text-sm mb-1">Feed</div>
-                                <div className="text-xs text-gray-600">Posts estáticos</div>
-                              </div>
-                              <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
-                                <div className="text-gray-500 text-sm mb-1">Reels</div>
-                                <div className="text-xs text-gray-600">Vídeos curtos</div>
-                              </div>
-                              <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
-                                <div className="text-gray-500 text-sm mb-1">Stories</div>
-                                <div className="text-xs text-gray-600">Conteúdo efêmero</div>
-                              </div>
-                              <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
-                                <div className="text-gray-500 text-sm mb-1">Carrossel</div>
-                                <div className="text-xs text-gray-600">Sequência de imgs</div>
-                              </div>
-                            </div>
-                          </div>
-                          
-                          {/* Ideias de conteúdo geradas */}
-                          {(strategy.contentIdeas?.length ?? 0) > 0 && (
-                            <div className="mt-4">
-                              <h3 className="text-sm font-medium mb-2">Suas Ideias de Conteúdo</h3>
-                              <div className="space-y-3">
-                                {strategy.contentIdeas?.map((idea, idx) => (
-                                  <div key={idx} className="border rounded-md p-3 bg-gray-50">
-                                    <div className="flex justify-between items-start">
-                                      <span className="inline-block bg-primary/20 text-primary rounded px-2 py-1 text-xs font-medium">
-                                        {idea.type}
-                                      </span>
-                                      <button 
-                                        onClick={() => {
-                                          const newIdeas = [...(strategy.contentIdeas || [])];
-                                          newIdeas.splice(idx, 1);
-                                          setStrategy(prev => ({ ...prev, contentIdeas: newIdeas }));
-                                        }}
-                                        className="text-gray-400 hover:text-red-500 text-xs"
-                                      >
-                                        Remover
-                                      </button>
-                                    </div>
-                                    <h4 className="font-medium text-sm mt-2">{idea.topic}</h4>
-                                    {idea.caption && <p className="text-xs text-gray-600 mt-1">{idea.caption}</p>}
-                                    {idea.hashtags && idea.hashtags.length > 0 && (
-                                      <div className="mt-2 flex flex-wrap gap-1">
-                                        {idea.hashtags.map((tag, tagIdx) => (
-                                          <span key={tagIdx} className="text-xs bg-blue-100 text-blue-800 rounded px-1.5 py-0.5">
-                                            #{tag}
-                                          </span>
-                                        ))}
-                                      </div>
-                                    )}
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                              <Card className="bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors"
+                                   onClick={() => setIsContentIdeasDialogOpen(true)}>
+                                <CardContent className="p-4 flex items-center space-x-3">
+                                  <div className="bg-primary/10 p-2 rounded-full">
+                                    <FontAwesomeIcon icon={faLightbulb} className="h-5 w-5 text-primary" />
                                   </div>
-                                ))}
+                                  <div>
+                                    <h3 className="font-medium">Ideias de Conteúdo</h3>
+                                    <p className="text-xs text-gray-600">Gere ideias para posts e campanhas</p>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                              
+                              <Card className="bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors"
+                                   onClick={() => setIsHashtagDialogOpen(true)}>
+                                <CardContent className="p-4 flex items-center space-x-3">
+                                  <div className="bg-primary/10 p-2 rounded-full">
+                                    <FontAwesomeIcon icon={faHashtag} className="h-5 w-5 text-primary" />
+                                  </div>
+                                  <div>
+                                    <h3 className="font-medium">Hashtags Inteligentes</h3>
+                                    <p className="text-xs text-gray-600">Encontre hashtags relevantes para seu nicho</p>
+                                  </div>
+                                </CardContent>
+                              </Card>
+                            </div>
+
+                            {/* Banco de formatos de conteúdo */}
+                            <div className="mt-6">
+                              <h3 className="text-sm font-medium mb-3">Formatos Recomendados para Instagram</h3>
+                              <div className="grid grid-cols-2 md:grid-cols-4 gap-2">
+                                <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
+                                  <div className="text-gray-500 text-sm mb-1">Feed</div>
+                                  <div className="text-xs text-gray-600">Posts estáticos</div>
+                                </div>
+                                <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
+                                  <div className="text-gray-500 text-sm mb-1">Reels</div>
+                                  <div className="text-xs text-gray-600">Vídeos curtos</div>
+                                </div>
+                                <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
+                                  <div className="text-gray-500 text-sm mb-1">Stories</div>
+                                  <div className="text-xs text-gray-600">Conteúdo efêmero</div>
+                                </div>
+                                <div className="border rounded p-3 text-center hover:bg-gray-50 cursor-pointer">
+                                  <div className="text-gray-500 text-sm mb-1">Carrossel</div>
+                                  <div className="text-xs text-gray-600">Sequência de imgs</div>
+                                </div>
                               </div>
                             </div>
-                          )}
-                        </div>
-                      </CardContent>
-                    </Card>
+                            
+                            {/* Ideias de conteúdo geradas */}
+                            {(strategy.contentIdeas?.length ?? 0) > 0 && (
+                              <div className="mt-4">
+                                <h3 className="text-sm font-medium mb-2">Suas Ideias de Conteúdo</h3>
+                                <div className="space-y-3">
+                                  {strategy.contentIdeas?.map((idea, idx) => (
+                                    <div key={idx} className="border rounded-md p-3 bg-gray-50">
+                                      <div className="flex justify-between items-start">
+                                        <span className="inline-block bg-primary/20 text-primary rounded px-2 py-1 text-xs font-medium">
+                                          {idea.type}
+                                        </span>
+                                        <button 
+                                          onClick={() => {
+                                            const newIdeas = [...(strategy.contentIdeas || [])];
+                                            newIdeas.splice(idx, 1);
+                                            setStrategy(prev => ({ ...prev, contentIdeas: newIdeas }));
+                                          }}
+                                          className="text-gray-400 hover:text-red-500 text-xs"
+                                        >
+                                          Remover
+                                        </button>
+                                      </div>
+                                      <h4 className="font-medium text-sm mt-2">{idea.topic}</h4>
+                                      {idea.caption && <p className="text-xs text-gray-600 mt-1">{idea.caption}</p>}
+                                      {idea.hashtags && idea.hashtags.length > 0 && (
+                                        <div className="mt-2 flex flex-wrap gap-1">
+                                          {idea.hashtags.map((tag, tagIdx) => (
+                                            <span key={tagIdx} className="text-xs bg-blue-100 text-blue-800 rounded px-1.5 py-0.5">
+                                              #{tag}
+                                            </span>
+                                          ))}
+                                        </div>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                              </div>
+                            )}
+                          </div>
+                        </CardContent>
+                      </Card>
 
-                    {/* Tendências e insights */}
-                    <Card>
-                      <CardHeader className="pb-2">
-                        <CardTitle className="text-md">Tendências e Insights</CardTitle>
-                      </CardHeader>
-                      <CardContent>
-                        <div className="space-y-3">
-                          <p className="text-sm text-gray-600">Dados atualizados sobre o que está funcionando no Instagram</p>
-                          
-                          <div className="border-l-4 border-primary pl-3 py-2">
-                            <h4 className="font-medium text-sm">Reels continuam com mais alcance</h4>
-                            <p className="text-xs text-gray-600">Vídeos curtos têm, em média, 2.5x mais engajamento que posts estáticos.</p>
+                      {/* Tendências e insights */}
+                      <Card>
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-md">Tendências e Insights</CardTitle>
+                        </CardHeader>
+                        <CardContent>
+                          <div className="space-y-3">
+                            <p className="text-sm text-gray-600">Dados atualizados sobre o que está funcionando no Instagram</p>
+                            
+                            <div className="border-l-4 border-primary pl-3 py-2">
+                              <h4 className="font-medium text-sm">Reels continuam com mais alcance</h4>
+                              <p className="text-xs text-gray-600">Vídeos curtos têm, em média, 2.5x mais engajamento que posts estáticos.</p>
+                            </div>
+                            
+                            <div className="border-l-4 border-primary/70 pl-3 py-2">
+                              <h4 className="font-medium text-sm">Posts com CTAs interativos</h4>
+                              <p className="text-xs text-gray-600">Conteúdos que pedem ação do usuário (enquetes, perguntas) têm 40% mais comentários.</p>
+                            </div>
+                            
+                            <div className="border-l-4 border-primary/50 pl-3 py-2">
+                              <h4 className="font-medium text-sm">Conteúdo autêntico e com valor</h4>
+                              <p className="text-xs text-gray-600">Posts que ensinam ou resolvem um problema real têm 70% mais salvámentos.</p>
+                            </div>
                           </div>
-                          
-                          <div className="border-l-4 border-primary/70 pl-3 py-2">
-                            <h4 className="font-medium text-sm">Posts com CTAs interativos</h4>
-                            <p className="text-xs text-gray-600">Conteúdos que pedem ação do usuário (enquetes, perguntas) têm 40% mais comentários.</p>
-                          </div>
-                          
-                          <div className="border-l-4 border-primary/50 pl-3 py-2">
-                            <h4 className="font-medium text-sm">Conteúdo autêntico e com valor</h4>
-                            <p className="text-xs text-gray-600">Posts que ensinam ou resolvem um problema real têm 70% mais salvámentos.</p>
-                          </div>
-                        </div>
-                      </CardContent>
-                    </Card>
-                    
-                    {/* Exemplo de análise de conteúdo */}
-                    <div className="bg-blue-50 p-4 rounded-md border border-blue-100">
-                      <p className="text-blue-800 text-sm">
-                        <strong>Dica:</strong> Para o Instagram, crie um equilíbrio entre conteúdo educativo, inspirador e promocional. 
-                        Uma proporção recomendada é 70% de conteúdo de valor, 20% de conteúdo compartilhado e 10% de conteúdo promocional.
-                      </p>
+                        </CardContent>
+                      </Card>
+                      
+                      {/* Exemplo de análise de conteúdo */}
+                      <div className="bg-blue-50 p-4 rounded-md border border-blue-100">
+                        <p className="text-blue-800 text-sm">
+                          <strong>Dica:</strong> Para o Instagram, crie um equilíbrio entre conteúdo educativo, inspirador e promocional. 
+                          Uma proporção recomendada é 70% de conteúdo de valor, 20% de conteúdo compartilhado e 10% de conteúdo promocional.
+                        </p>
+                      </div>
                     </div>
-                  </div>
+                  ) : (
+                    // Conteúdo para campanhas pagas
+                    <div className="space-y-4">
+                      {/* 1. Objetivo da Campanha */}
+                      <Card className="border border-primary/20">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-lg">1. Objetivo da Campanha</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div>
+                            <Label htmlFor="campaignObjective">Escolha do objetivo</Label>
+                            <Select
+                              value={strategy.campaignObjective || 'trafego'}
+                              onValueChange={(value) => setStrategy(prev => ({ ...prev, campaignObjective: value }))}
+                            >
+                              <SelectTrigger id="campaignObjective" className="mt-1">
+                                <SelectValue placeholder="Selecione o objetivo" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="trafego">
+                                  <div className="flex items-center">
+                                    <FontAwesomeIcon icon={faChartSimple} className="mr-2 h-4 w-4 text-blue-500" />
+                                    Tráfego
+                                  </div>
+                                </SelectItem>
+                                <SelectItem value="conversao">
+                                  <div className="flex items-center">
+                                    <FontAwesomeIcon icon={faChartSimple} className="mr-2 h-4 w-4 text-green-500" />
+                                    Conversão
+                                  </div>
+                                </SelectItem>
+                                <SelectItem value="reconhecimento">
+                                  <div className="flex items-center">
+                                    <FontAwesomeIcon icon={faChartSimple} className="mr-2 h-4 w-4 text-purple-500" />
+                                    Reconhecimento de marca
+                                  </div>
+                                </SelectItem>
+                                <SelectItem value="engajamento">
+                                  <div className="flex items-center">
+                                    <FontAwesomeIcon icon={faChartSimple} className="mr-2 h-4 w-4 text-orange-500" />
+                                    Engajamento
+                                  </div>
+                                </SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="kpi">KPI principal</Label>
+                            <Select
+                              value={strategy.kpi || 'ctr'}
+                              onValueChange={(value) => setStrategy(prev => ({ ...prev, kpi: value }))}
+                            >
+                              <SelectTrigger id="kpi" className="mt-1">
+                                <SelectValue placeholder="Selecione o KPI" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="cpa">CPA (Custo por Aquisição)</SelectItem>
+                                <SelectItem value="ctr">CTR (Taxa de Clique)</SelectItem>
+                                <SelectItem value="cpl">CPL (Custo por Lead)</SelectItem>
+                                <SelectItem value="roas">ROAS (Retorno sobre Gasto em Anúncios)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                              <Label htmlFor="budget">Orçamento estimado (R$)</Label>
+                              <Input
+                                id="budget"
+                                type="number"
+                                placeholder="Ex: 1000"
+                                value={strategy.budget || ''}
+                                onChange={(e) => setStrategy(prev => ({ ...prev, budget: e.target.value }))}
+                                className="mt-1"
+                              />
+                            </div>
+                            <div>
+                              <Label htmlFor="duration">Prazo da campanha (dias)</Label>
+                              <Input
+                                id="duration"
+                                type="number"
+                                placeholder="Ex: 30"
+                                value={strategy.campaignDuration || ''}
+                                onChange={(e) => setStrategy(prev => ({ ...prev, campaignDuration: e.target.value }))}
+                                className="mt-1"
+                              />
+                            </div>
+                          </div>
+                          
+                          <div className="bg-blue-50 p-3 rounded border border-blue-100">
+                            <h4 className="text-sm font-medium text-blue-800">Dica</h4>
+                            <p className="text-xs text-blue-700 mt-1">
+                              Defina objetivos claros, mensuráveis e alinhados com suas metas de negócio. 
+                              Acompanhe os KPIs regularmente para otimizar sua campanha enquanto está no ar.
+                            </p>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* 2. Persona / Público-alvo */}
+                      <Card className="border border-primary/20">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-lg">2. Persona / Público-alvo</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div>
+                            <Label htmlFor="targetPersona">Dados demográficos e comportamentais</Label>
+                            <Textarea 
+                              id="targetPersona" 
+                              placeholder="Descreva seu público-alvo (idade, gênero, localização, interesses, comportamentos, etc)" 
+                              value={strategy.targetAudience || ''} 
+                              onChange={(e) => setStrategy(prev => ({ ...prev, targetAudience: e.target.value }))}
+                              className="mt-1"
+                              rows={4}
+                            />
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="buyerJourney">Etapa da jornada de compra</Label>
+                            <Select
+                              value={strategy.buyerJourney || 'descoberta'}
+                              onValueChange={(value) => setStrategy(prev => ({ ...prev, buyerJourney: value }))}
+                            >
+                              <SelectTrigger id="buyerJourney" className="mt-1">
+                                <SelectValue placeholder="Selecione a etapa" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="descoberta">Descoberta (conscientização do problema)</SelectItem>
+                                <SelectItem value="consideracao">Consideração (avaliação de soluções)</SelectItem>
+                                <SelectItem value="decisao">Decisão (escolha da solução)</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          
+                          <div className="bg-blue-50 p-3 rounded border border-blue-100">
+                            <h4 className="text-sm font-medium text-blue-800">Dica</h4>
+                            <p className="text-xs text-blue-700 mt-1">
+                              Quanto mais detalhada for sua persona, mais precisa será a segmentação do público 
+                              e melhores resultados você obterá em suas campanhas.
+                            </p>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* 3. Análise de Concorrência */}
+                      <Card className="border border-primary/20">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-lg">3. Análise de Concorrência</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div>
+                            <Label htmlFor="competitors">Concorrentes diretos</Label>
+                            <Textarea 
+                              id="competitors" 
+                              placeholder="Liste seus principais concorrentes separados por vírgula" 
+                              value={strategy.competitors || ''} 
+                              onChange={(e) => setStrategy(prev => ({ ...prev, competitors: e.target.value }))}
+                              className="mt-1"
+                              rows={2}
+                            />
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="competitorAnalysis">Análise SWOT resumida</Label>
+                            <Textarea 
+                              id="competitorAnalysis" 
+                              placeholder="Faça uma análise rápida de seus forças, fraquezas, oportunidades e ameaças em relação aos concorrentes" 
+                              value={strategy.swotAnalysis || ''} 
+                              onChange={(e) => setStrategy(prev => ({ ...prev, swotAnalysis: e.target.value }))}
+                              className="mt-1"
+                              rows={4}
+                            />
+                          </div>
+                          
+                          <div className="border-dashed border-2 border-gray-200 p-4 rounded-md">
+                            <h4 className="text-sm font-medium">Benchmarking de anúncios</h4>
+                            <p className="text-xs text-gray-600 mt-1 mb-3">
+                              Registre os anúncios de sucesso dos concorrentes para inspiração
+                            </p>
+                            <Button variant="outline" size="sm" className="w-full">
+                              <FontAwesomeIcon icon={faUpload} className="mr-2 h-3 w-3" />
+                              Upload de prints de anúncios
+                            </Button>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* 4. Proposta de Valor e Oferta */}
+                      <Card className="border border-primary/20">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-lg">4. Proposta de Valor e Oferta</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div>
+                            <Label htmlFor="product">Produto/serviço promovido</Label>
+                            <Input
+                              id="product"
+                              placeholder="Nome do produto ou serviço"
+                              value={strategy.product || ''}
+                              onChange={(e) => setStrategy(prev => ({ ...prev, product: e.target.value }))}
+                              className="mt-1"
+                            />
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="valueProposition">Proposta única de valor (PUV)</Label>
+                            <Textarea 
+                              id="valueProposition" 
+                              placeholder="O que diferencia seu produto/serviço da concorrência" 
+                              value={strategy.valueProposition || ''} 
+                              onChange={(e) => setStrategy(prev => ({ ...prev, valueProposition: e.target.value }))}
+                              className="mt-1"
+                              rows={2}
+                            />
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="headline">Gancho de atenção (headline)</Label>
+                            <Input
+                              id="headline"
+                              placeholder="Frase principal que chamará atenção do público"
+                              value={strategy.headline || ''}
+                              onChange={(e) => setStrategy(prev => ({ ...prev, headline: e.target.value }))}
+                              className="mt-1"
+                            />
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="offerType">Tipo de oferta</Label>
+                            <Select
+                              value={strategy.offerType || 'desconto'}
+                              onValueChange={(value) => setStrategy(prev => ({ ...prev, offerType: value }))}
+                            >
+                              <SelectTrigger id="offerType" className="mt-1">
+                                <SelectValue placeholder="Selecione o tipo de oferta" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="desconto">Desconto</SelectItem>
+                                <SelectItem value="freemium">Freemium (versão gratuita)</SelectItem>
+                                <SelectItem value="bonus">Bônus/Brinde</SelectItem>
+                                <SelectItem value="escassez">Escassez (oferta limitada)</SelectItem>
+                                <SelectItem value="teste">Teste grátis</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                        </CardContent>
+                      </Card>
+
+                      {/* 5. Mensagem e Criativo */}
+                      <Card className="border border-primary/20">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-lg">5. Mensagem e Criativo</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div>
+                            <Label htmlFor="mentalTriggers">Gatilhos mentais a utilizar</Label>
+                            <Select
+                              value={strategy.mentalTriggers || 'escassez'}
+                              onValueChange={(value) => setStrategy(prev => ({ ...prev, mentalTriggers: value }))}
+                            >
+                              <SelectTrigger id="mentalTriggers" className="mt-1">
+                                <SelectValue placeholder="Selecione o gatilho mental" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="escassez">Escassez</SelectItem>
+                                <SelectItem value="urgencia">Urgência</SelectItem>
+                                <SelectItem value="social">Prova social</SelectItem>
+                                <SelectItem value="reciprocidade">Reciprocidade</SelectItem>
+                                <SelectItem value="autoridade">Autoridade</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="creativeType">Tipo de criativo</Label>
+                            <Select
+                              value={strategy.creativeType || 'imagem'}
+                              onValueChange={(value) => setStrategy(prev => ({ ...prev, creativeType: value }))}
+                            >
+                              <SelectTrigger id="creativeType" className="mt-1">
+                                <SelectValue placeholder="Selecione o tipo de criativo" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="imagem">Imagem</SelectItem>
+                                <SelectItem value="video">Vídeo</SelectItem>
+                                <SelectItem value="carrossel">Carrossel</SelectItem>
+                                <SelectItem value="reels">Reels</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="toneOfVoice">Tom de voz</Label>
+                            <Select
+                              value={strategy.toneOfVoice || 'persuasivo'}
+                              onValueChange={(value) => setStrategy(prev => ({ ...prev, toneOfVoice: value }))}
+                            >
+                              <SelectTrigger id="toneOfVoice" className="mt-1">
+                                <SelectValue placeholder="Selecione o tom de voz" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="persuasivo">Persuasivo</SelectItem>
+                                <SelectItem value="tecnico">Técnico</SelectItem>
+                                <SelectItem value="emocional">Emocional</SelectItem>
+                                <SelectItem value="educativo">Educativo</SelectItem>
+                                <SelectItem value="humoristico">Humorístico</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          
+                          <div>
+                            <Label htmlFor="callToAction">Call to Action (CTA)</Label>
+                            <Select
+                              value={strategy.callToAction || 'compre'}
+                              onValueChange={(value) => setStrategy(prev => ({ ...prev, callToAction: value }))}
+                            >
+                              <SelectTrigger id="callToAction" className="mt-1">
+                                <SelectValue placeholder="Selecione o CTA" />
+                              </SelectTrigger>
+                              <SelectContent>
+                                <SelectItem value="compre">Compre agora</SelectItem>
+                                <SelectItem value="saiba">Saiba mais</SelectItem>
+                                <SelectItem value="contato">Fale com um especialista</SelectItem>
+                                <SelectItem value="cadastro">Cadastre-se</SelectItem>
+                                <SelectItem value="agendar">Agendar agora</SelectItem>
+                              </SelectContent>
+                            </Select>
+                          </div>
+                          
+                          <div className="bg-blue-50 p-3 rounded border border-blue-100">
+                            <h4 className="text-sm font-medium text-blue-800">Dica</h4>
+                            <p className="text-xs text-blue-700 mt-1">
+                              Teste diferentes combinações de criativos, mensagens e CTAs para descobrir 
+                              o que gera melhor resposta do seu público-alvo.
+                            </p>
+                          </div>
+                        </CardContent>
+                      </Card>
+                    </div>
+                  )}
                 </TabsContent>
                 <TabsContent value="calendar" className="space-y-4 mt-4">
                   <div className="space-y-4">
