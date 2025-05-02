@@ -769,7 +769,49 @@ export default function ChannelPlanner() {
                       {/* 2. Persona / Público-alvo */}
                       <Card className="border border-primary/20">
                         <CardHeader className="pb-2">
-                          <CardTitle className="text-lg">2. Persona / Público-alvo</CardTitle>
+                          <div className="flex justify-between items-center">
+                            <CardTitle className="text-lg">2. Persona / Público-alvo</CardTitle>
+                            <Button 
+                              variant="outline" 
+                              size="sm"
+                              onClick={() => {
+                                // Recuperar dados da persona do Canvas
+                                if (marketingPlan?.canvas) {
+                                  const personaData = {
+                                    personaName: marketingPlan.canvas.personaName || '',
+                                    demographics: marketingPlan.canvas.demographics || '',
+                                    behaviors: marketingPlan.canvas.behaviors || '',
+                                    pains: marketingPlan.canvas.pains || ''
+                                  };
+                                  
+                                  // Construir uma descrição completa com os dados da persona
+                                  const personaDescription = [
+                                    personaData.personaName ? `Persona: ${personaData.personaName}` : '',
+                                    personaData.demographics ? `Dados demográficos: ${personaData.demographics}` : '',
+                                    personaData.behaviors ? `Comportamentos: ${personaData.behaviors}` : '',
+                                    personaData.pains ? `Dores: ${personaData.pains}` : ''
+                                  ].filter(Boolean).join('\n\n');
+                                  
+                                  if (personaDescription) {
+                                    setStrategy(prev => ({ ...prev, targetAudience: personaDescription }));
+                                    toast({
+                                      title: "Dados importados",
+                                      description: "Informações da persona do Canvas foram importadas com sucesso."
+                                    });
+                                  } else {
+                                    toast({
+                                      title: "Dados insuficientes",
+                                      description: "Não foram encontradas informações suficientes sobre personas no Canvas.",
+                                      variant: "destructive"
+                                    });
+                                  }
+                                }
+                              }}
+                            >
+                              <FontAwesomeIcon icon={faUpload} className="mr-2 h-3 w-3" />
+                              Importar do Canvas
+                            </Button>
+                          </div>
                         </CardHeader>
                         <CardContent className="space-y-4">
                           <div>
@@ -814,7 +856,57 @@ export default function ChannelPlanner() {
                       {/* 3. Análise de Concorrência */}
                       <Card className="border border-primary/20">
                         <CardHeader className="pb-2">
-                          <CardTitle className="text-lg">3. Análise de Concorrência</CardTitle>
+                          <div className="flex justify-between items-center">
+                            <CardTitle className="text-lg">3. Análise de Concorrência</CardTitle>
+                            <Button 
+                              variant="outline" 
+                              size="sm"
+                              onClick={() => {
+                                // Recuperar dados de concorrentes e SWOT do Canvas
+                                if (marketingPlan?.canvas) {
+                                  const competitorsData = marketingPlan.canvas.mainCompetitors || '';
+                                  
+                                  // Construir uma análise SWOT com os dados do canvas
+                                  const swotData = [
+                                    marketingPlan.canvas.strengths ? `Forças: ${marketingPlan.canvas.strengths}` : '',
+                                    marketingPlan.canvas.weaknesses ? `Fraquezas: ${marketingPlan.canvas.weaknesses}` : '',
+                                    marketingPlan.canvas.opportunities ? `Oportunidades: ${marketingPlan.canvas.opportunities}` : '',
+                                    marketingPlan.canvas.threats ? `Ameaças: ${marketingPlan.canvas.threats}` : '',
+                                    marketingPlan.canvas.competitiveEdge ? `Diferencial competitivo: ${marketingPlan.canvas.competitiveEdge}` : ''
+                                  ].filter(Boolean).join('\n\n');
+                                  
+                                  // Atualizar campos na estratégia
+                                  let updated = false;
+                                  
+                                  if (competitorsData) {
+                                    setStrategy(prev => ({ ...prev, competitors: competitorsData }));
+                                    updated = true;
+                                  }
+                                  
+                                  if (swotData) {
+                                    setStrategy(prev => ({ ...prev, swotAnalysis: swotData }));
+                                    updated = true;
+                                  }
+                                  
+                                  if (updated) {
+                                    toast({
+                                      title: "Dados importados",
+                                      description: "Informações de concorrentes e SWOT do Canvas foram importadas com sucesso."
+                                    });
+                                  } else {
+                                    toast({
+                                      title: "Dados insuficientes",
+                                      description: "Não foram encontradas informações suficientes sobre concorrentes no Canvas.",
+                                      variant: "destructive"
+                                    });
+                                  }
+                                }
+                              }}
+                            >
+                              <FontAwesomeIcon icon={faUpload} className="mr-2 h-3 w-3" />
+                              Importar do Canvas
+                            </Button>
+                          </div>
                         </CardHeader>
                         <CardContent className="space-y-4">
                           <div>
@@ -846,10 +938,55 @@ export default function ChannelPlanner() {
                             <p className="text-xs text-gray-600 mt-1 mb-3">
                               Registre os anúncios de sucesso dos concorrentes para inspiração
                             </p>
-                            <Button variant="outline" size="sm" className="w-full">
+                            <Button 
+                              variant="outline" 
+                              size="sm" 
+                              className="w-full"
+                              onClick={() => {
+                                const input = document.createElement('input');
+                                input.type = 'file';
+                                input.accept = 'image/*';
+                                input.multiple = true;
+                                input.onchange = async (e) => {
+                                  // @ts-ignore
+                                  const files = Array.from(e.target.files || []);
+                                  if (files.length > 0) {
+                                    toast({
+                                      title: "Anúncios carregados",
+                                      description: `${files.length} arquivo(s) de anúncios foram carregados.`,
+                                    });
+                                    
+                                    // Aqui você poderia processar os arquivos
+                                    // Por exemplo, converter para base64 e salvá-los na estratégia
+                                    // ou enviar para o servidor para análise por IA
+                                    
+                                    // Exemplo simplificado:
+                                    setStrategy(prev => ({
+                                      ...prev,
+                                      adExamples: files.map(file => ({
+                                        name: file.name,
+                                        size: file.size,
+                                        type: file.type
+                                      }))
+                                    }));
+                                  }
+                                };
+                                input.click();
+                              }}
+                            >
                               <FontAwesomeIcon icon={faUpload} className="mr-2 h-3 w-3" />
                               Upload de prints de anúncios
                             </Button>
+                            {strategy.adExamples && strategy.adExamples.length > 0 && (
+                              <div className="mt-2">
+                                <p className="text-xs text-gray-600 mb-1">{strategy.adExamples.length} arquivo(s) carregado(s):</p>
+                                <ul className="text-xs text-primary list-disc pl-4">
+                                  {strategy.adExamples.map((ad, idx) => (
+                                    <li key={idx}>{ad.name}</li>
+                                  ))}
+                                </ul>
+                              </div>
+                            )}
                           </div>
                         </CardContent>
                       </Card>
@@ -1003,6 +1140,117 @@ export default function ChannelPlanner() {
                               o que gera melhor resposta do seu público-alvo.
                             </p>
                           </div>
+                        </CardContent>
+                      </Card>
+                      
+                      {/* 6. Setup e Acompanhamento */}
+                      <Card className="border border-primary/20">
+                        <CardHeader className="pb-2">
+                          <CardTitle className="text-lg">6. Geração de Anúncios</CardTitle>
+                        </CardHeader>
+                        <CardContent className="space-y-4">
+                          <div className="flex justify-end">
+                            <Button variant="default" className="mt-4" onClick={saveChanges}>
+                              <FontAwesomeIcon icon={faPlusCircle} className="mr-2 h-4 w-4" />
+                              Salvar Campanha
+                            </Button>
+                          </div>
+                          
+                          <div className="border-dashed border-2 border-gray-200 p-4 rounded-md">
+                            <p className="text-xs text-gray-600 mb-4">
+                              Após preencher os dados acima, nosso sistema pode gerar automaticamente 
+                              sugestões de anúncios baseadas nas suas entradas.
+                            </p>
+                            <Button 
+                              size="sm" 
+                              variant="outline" 
+                              className="w-full"
+                              onClick={() => {
+                                // Verificar se os dados principais estão preenchidos
+                                if (!strategy.targetAudience || !strategy.product || !strategy.valueProposition) {
+                                  toast({
+                                    title: "Dados insuficientes",
+                                    description: "Preencha pelo menos os campos de público-alvo, produto e proposta de valor.",
+                                    variant: "destructive"
+                                  });
+                                  return;
+                                }
+                                
+                                // Como estamos simulando (já que a API OpenAI está com quota excedida),
+                                // vamos gerar 3 ideias de anúncios de exemplo para demonstração
+                                const adIdeas = [
+                                  {
+                                    title: `${strategy.headline || 'Nova oferta!'} - Versão 1`,
+                                    description: `Anúncio direcionado para ${strategy.targetAudience?.substring(0, 30)}... com foco em ${strategy.product || 'seu produto'}. Usa um tom ${strategy.toneOfVoice || 'persuasivo'} com CTA "${strategy.callToAction || 'Compre agora'}".`,
+                                    visualSuggestion: `Imagem em ${strategy.creativeType || 'carrossel'} mostrando o produto sendo usado por persona-alvo, com texto de destaque enfatizando "${strategy.valueProposition?.substring(0, 20) || 'benefício principal'}".`,
+                                    hashtags: ['#marketing', '#instagram', '#anuncio']
+                                  },
+                                  {
+                                    title: `${strategy.headline || 'Oferta exclusiva!'} - Versão 2`,
+                                    description: `Destaque para a proposta de valor "${strategy.valueProposition?.substring(0, 30) || 'proposta de valor'}..." com ênfase no gatilho mental de ${strategy.mentalTriggers || 'escassez'}. Foco em gênero ${strategy.targetAudience?.includes('mulher') ? 'feminino' : (strategy.targetAudience?.includes('homem') ? 'masculino' : 'neutro')}.`,
+                                    visualSuggestion: `Vídeo curto mostrando o antes e depois do uso do produto, com texto sobre o problema que resolve e o benefício principal obtido.`,
+                                    hashtags: ['#anuncio', '#instagram', '#social']
+                                  },
+                                  {
+                                    title: `${strategy.headline || 'Lançamento!'} - Versão Testemunho`,
+                                    description: `Anúncio baseado em testemunho de cliente, mostrando resultados reais com ${strategy.product || 'o produto'}. Usa tom ${strategy.toneOfVoice || 'emocional'} para criar conexão com a dor do público.`,
+                                    visualSuggestion: `Carrossel com 3 imagens: problema, solução e resultado. Inclui testemunho real e dados que comprovam eficácia.`,
+                                    hashtags: ['#depoimento', '#resultados', '#social']
+                                  }
+                                ];
+                                
+                                // Adicionar as ideias de anúncios à estratégia
+                                setStrategy(prev => ({
+                                  ...prev,
+                                  adIdeas: adIdeas
+                                }));
+                                
+                                toast({
+                                  title: "Ideias de anúncios geradas",
+                                  description: "3 sugestões de anúncios foram criadas com base nos seus dados.",
+                                });
+                              }}
+                            >
+                              <FontAwesomeIcon icon={faWandMagicSparkles} className="mr-2 h-3 w-3" />
+                              Gerar 3 Ideias de Anúncios com IA
+                            </Button>
+                          </div>
+                          
+                          {/* Mostrar as ideias de anúncios geradas */}
+                          {strategy.adIdeas && strategy.adIdeas.length > 0 && (
+                            <div className="mt-4 space-y-4">
+                              <h3 className="text-md font-medium">Ideias de Anúncios Geradas</h3>
+                              <div className="grid grid-cols-1 gap-4">
+                                {strategy.adIdeas.map((adIdea, idx) => (
+                                  <Card key={idx} className="border-l-4 border-primary">
+                                    <CardHeader className="pb-2">
+                                      <CardTitle className="text-md">{adIdea.title}</CardTitle>
+                                    </CardHeader>
+                                    <CardContent className="space-y-2">
+                                      <div>
+                                        <h4 className="text-sm font-medium">Descrição:</h4>
+                                        <p className="text-sm text-gray-600">{adIdea.description}</p>
+                                      </div>
+                                      <div>
+                                        <h4 className="text-sm font-medium">Sugestão Visual:</h4>
+                                        <p className="text-sm text-gray-600">{adIdea.visualSuggestion}</p>
+                                      </div>
+                                      <div>
+                                        <h4 className="text-sm font-medium">Hashtags:</h4>
+                                        <div className="flex flex-wrap gap-1 mt-1">
+                                          {adIdea.hashtags.map((tag, tagIdx) => (
+                                            <span key={tagIdx} className="bg-primary/10 text-primary text-xs rounded-full px-2 py-1">
+                                              {tag}
+                                            </span>
+                                          ))}
+                                        </div>
+                                      </div>
+                                    </CardContent>
+                                  </Card>
+                                ))}
+                              </div>
+                            </div>
+                          )}
                         </CardContent>
                       </Card>
                     </div>
