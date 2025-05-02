@@ -17,6 +17,40 @@ interface DashScopeResponse {
   request_id: string;
 }
 
+// Modelos de interface para API do ChatCompletion API (similar ao OpenAI)
+interface ChatMessage {
+  role: 'system' | 'user' | 'assistant';
+  content: string;
+}
+
+interface ChatCompletionOptions {
+  messages: ChatMessage[];
+  temperature?: number;
+  top_p?: number;
+  max_tokens?: number;
+  response_format?: { type: 'text' | 'json_object' };
+}
+
+interface ChatCompletionResponse {
+  id: string;
+  object: string;
+  created: number;
+  model: string;
+  choices: {
+    index: number;
+    message: {
+      role: string;
+      content: string;
+    };
+    finish_reason: string;
+  }[];
+  usage: {
+    prompt_tokens: number;
+    completion_tokens: number;
+    total_tokens: number;
+  };
+}
+
 interface CanvasGenerationResponse {
   canvas: Canvas;
   error?: string;
@@ -199,6 +233,95 @@ function getEmptyCanvas(): Canvas {
     objectivesBlockCompleted: false,
     strategyBlockCompleted: false,
   };
+}
+
+// Implementação de interface similar à OpenAI para uso com Qwen
+export async function qwenPlusRequest(options: ChatCompletionOptions): Promise<ChatCompletionResponse> {
+  try {
+    // Verificar se a chave da API está disponível
+    if (!dashscopeApiKey) {
+      throw new Error('Chave API da DashScope não encontrada nas variáveis de ambiente');
+    }
+
+    // Preparar mensagens no formato que a API espera
+    const messages = options.messages;
+    const systemMessage = messages.find(msg => msg.role === 'system');
+    const userMessages = messages.filter(msg => msg.role === 'user');
+    
+    // O último user message será o prompt principal
+    const lastUserMessage = userMessages[userMessages.length - 1].content;
+    
+    // Se houver system message, vamos incluí-lo como contexto
+    const systemPrefix = systemMessage ? `${systemMessage.content}\n\n` : '';
+    
+    // Construir o prompt completo
+    const prompt = `${systemPrefix}${lastUserMessage}`;
+    
+    // Verificar se queremos resposta em formato JSON
+    const isJsonResponse = options.response_format?.type === 'json_object';
+    
+    // Fazer a chamada para a API da DashScope
+    const response = await fetch('https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${dashscopeApiKey}`,
+        'X-DashScope-SSE': 'disable'
+      },
+      body: JSON.stringify({
+        model: 'qwen-plus', // Modelo mais avançado da Alibaba
+        input: {
+          prompt: prompt
+        },
+        parameters: {
+          temperature: options.temperature || 0.7,
+          top_p: options.top_p || 0.8,
+          max_tokens: options.max_tokens || 2000,
+          result_format: isJsonResponse ? 'json' : 'text'
+        }
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.text();
+      throw new Error(`Erro na API da DashScope: ${response.status} - ${errorData}`);
+    }
+
+    const responseData = await response.json() as DashScopeResponse;
+    
+    // Extrair o conteúdo da resposta conforme a estrutura da API da DashScope
+    const content = responseData.output?.text;
+    
+    if (!content) {
+      throw new Error('A API da DashScope retornou uma resposta vazia');
+    }
+    
+    // Vamos formatar a resposta para seguir o padrão da OpenAI
+    return {
+      id: responseData.request_id,
+      object: 'chat.completion',
+      created: Date.now(),
+      model: 'qwen-plus',
+      choices: [
+        {
+          index: 0,
+          message: {
+            role: 'assistant',
+            content: content
+          },
+          finish_reason: 'stop'
+        }
+      ],
+      usage: {
+        prompt_tokens: responseData.usage.input_tokens,
+        completion_tokens: responseData.usage.output_tokens,
+        total_tokens: responseData.usage.total_tokens
+      }
+    };
+  } catch (error) {
+    console.error('Erro ao fazer requisição para Qwen-Plus:', error);
+    throw error;
+  }
 }
 
 // Função para testar a conexão com a API Qwen
