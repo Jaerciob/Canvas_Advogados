@@ -61,21 +61,12 @@ export default function Header() {
               <Link href="/">
                 <div className="flex items-center">
                   <img 
-                    src="/images/Logo_intents_marketing.png" 
-                    alt="Intents Marketing" 
-                    className="h-12 mr-2"
+                    src="/images/IA_MarketingHub.png" 
+                    alt="IA MarketingHub" 
+                    className="h-10 mr-2"
                     onError={(e) => {
-                      console.error("Erro ao carregar logo Intents Marketing");
-                      e.currentTarget.src = "https://placehold.co/120x40/0367A6/FFFFFF?text=Intents+Marketing";
-                    }}
-                  />
-                  <img 
-                    src="/images/Imagem_IAM.png" 
-                    alt="IAM - Inteligência Artificial de Marketing" 
-                    className="h-8 w-8 rounded-full object-cover"
-                    onError={(e) => {
-                      console.error("Erro ao carregar imagem IAM no header");
-                      e.currentTarget.src = "https://placehold.co/40x40/0367A6/FFFFFF?text=IAM";
+                      console.error("Erro ao carregar logo IA MarketingHub");
+                      e.currentTarget.src = "https://placehold.co/240x80/010D26/FFFFFF?text=IA+MarketingHub";
                     }}
                   />
                 </div>

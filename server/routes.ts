@@ -159,31 +159,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Em uma aplicação real, você deve fazer hash da senha com bcrypt
       const user = await storage.createUser(userData);
       
-      // Remover a senha da resposta
-
-
-// Rota para testar a conexão com a API Qwen
-app.get('/api/test-qwen-connection', async (req, res) => {
-  try {
-    // Importar a função de teste que adicionamos
-    const { testQwenConnection } = await import('./services/qwen-service');
-    
-    // Executar o teste
-    const result = await testQwenConnection();
-    
-    if (result.success) {
-      res.json({ success: true, message: result.message });
-    } else {
-      res.status(500).json({ success: false, message: result.message });
-    }
-  } catch (error) {
-    res.status(500).json({ 
-      success: false, 
-      message: `Erro ao testar conexão: ${error instanceof Error ? error.message : String(error)}` 
-    });
-  }
-});
-
+      // Remover a senha da resposta      
       const { password, ...userWithoutPassword } = user;
       
       res.status(201).json(userWithoutPassword);
@@ -193,6 +169,28 @@ app.get('/api/test-qwen-connection', async (req, res) => {
         return res.status(400).json({ message: error.message });
       }
       res.status(500).json({ message: 'Erro ao registrar usuário' });
+    }
+  });
+  
+  // Rota para testar a conexão com a API Qwen
+  app.get('/api/test-qwen-connection', async (req, res) => {
+    try {
+      // Importar a função de teste que adicionamos
+      const { testQwenConnection } = await import('./services/qwen-service');
+      
+      // Executar o teste
+      const result = await testQwenConnection();
+      
+      if (result.success) {
+        res.json({ success: true, message: result.message });
+      } else {
+        res.status(500).json({ success: false, message: result.message });
+      }
+    } catch (error) {
+      res.status(500).json({ 
+        success: false, 
+        message: `Erro ao testar conexão: ${error instanceof Error ? error.message : String(error)}` 
+      });
     }
   });
   
