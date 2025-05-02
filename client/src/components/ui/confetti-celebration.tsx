@@ -7,7 +7,7 @@ type Props = {
   duration?: number;
 };
 
-const canvasStyles = {
+const canvasStyles: React.CSSProperties = {
   position: 'fixed',
   pointerEvents: 'none',
   width: '100%',
@@ -21,51 +21,36 @@ export default function ConfettiCelebration({ active, onComplete, duration = 300
   const refAnimationInstance = useRef<any>(null);
   const [isActive, setIsActive] = useState(false);
 
-  const getInstance = useCallback((instance: any) => {
-    refAnimationInstance.current = instance;
+  const getAnimationInstance = useCallback((animationInstance: any) => {
+    refAnimationInstance.current = animationInstance;
   }, []);
 
-  const makeShot = useCallback((particleRatio: number, opts: any) => {
-    if (refAnimationInstance.current) {
-      refAnimationInstance.current({
-        ...opts,
-        origin: { y: 0.7 },
-        particleCount: Math.floor(200 * particleRatio),
-      });
-    }
-  }, []);
-
-  const fire = useCallback(() => {
-    if (!isActive) return;
+  const fireConfetti = useCallback(() => {
+    if (!refAnimationInstance.current || !isActive) return;
     
-    // Burst pattern configuration
-    makeShot(0.25, {
-      spread: 26,
-      startVelocity: 55,
+    // Center burst
+    refAnimationInstance.current({
+      particleCount: 100,
+      spread: 70,
+      origin: { y: 0.6 }
     });
-
-    makeShot(0.2, {
-      spread: 60,
+    
+    // Left side burst
+    refAnimationInstance.current({
+      particleCount: 50,
+      angle: 60,
+      spread: 55,
+      origin: { x: 0, y: 0.6 }
     });
-
-    makeShot(0.35, {
-      spread: 100,
-      decay: 0.91,
-      scalar: 0.8,
+    
+    // Right side burst
+    refAnimationInstance.current({
+      particleCount: 50,
+      angle: 120,
+      spread: 55,
+      origin: { x: 1, y: 0.6 }
     });
-
-    makeShot(0.1, {
-      spread: 120,
-      startVelocity: 25,
-      decay: 0.92,
-      scalar: 1.2,
-    });
-
-    makeShot(0.1, {
-      spread: 120,
-      startVelocity: 45,
-    });
-  }, [isActive, makeShot]);
+  }, [isActive]);
 
   useEffect(() => {
     if (active && !isActive) {
@@ -84,19 +69,20 @@ export default function ConfettiCelebration({ active, onComplete, duration = 300
   useEffect(() => {
     if (isActive) {
       // Initial burst
-      fire();
+      fireConfetti();
       
       // Add more bursts with timeouts
-      const interval = setInterval(fire, 600);
+      const interval = setInterval(fireConfetti, 650);
       return () => clearInterval(interval);
     }
-  }, [isActive, fire]);
+  }, [isActive, fireConfetti]);
 
   return (
-    <ReactCanvasConfetti
-      refConfetti={getInstance}
-      style={canvasStyles as React.CSSProperties}
-      className={isActive ? 'visible' : 'invisible'}
-    />
+    <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 999 }}>
+      <ReactCanvasConfetti
+        refConfetti={getAnimationInstance}
+        style={canvasStyles}
+      />
+    </div>
   );
 }
