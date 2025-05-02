@@ -17,10 +17,15 @@ export async function testQwenConnection() {
       };
     }
     
+    console.log('Testando conexão com Qwen API...');
+    console.log('API URL:', QWEN_API_URL);
+    console.log('API Key length:', process.env.DASHSCOPE_API_KEY.length);
+    
     const response = await fetch(QWEN_API_URL, {
       method: 'POST',
       headers: {
-        'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY}`,
+        // Tentando o formato com sk- prefixo
+        'Authorization': `sk-${process.env.DASHSCOPE_API_KEY}`,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
@@ -34,7 +39,10 @@ export async function testQwenConnection() {
       })
     });
     
+    console.log('Status da resposta:', response.status);
+    
     const data = await response.json();
+    console.log('Resposta da API:', JSON.stringify(data));
     
     if (data.output?.text) {
       return {
@@ -48,6 +56,7 @@ export async function testQwenConnection() {
       };
     }
   } catch (error: any) {
+    console.error('Erro detalhado:', error);
     return {
       success: false,
       message: `Falha na conexão com a API Qwen: ${error.message || 'Erro desconhecido'}`
@@ -71,7 +80,7 @@ class QwenService {
       const response = await fetch(QWEN_API_URL, {
         method: 'POST',
         headers: {
-          'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY}`,
+          'Authorization': `sk-${process.env.DASHSCOPE_API_KEY}`,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
