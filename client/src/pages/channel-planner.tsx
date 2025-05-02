@@ -400,7 +400,15 @@ export default function ChannelPlanner() {
                             Analise sua presença atual no Instagram para otimizar sua estratégia.
                           </p>
                           
-                          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+                          <div className="bg-blue-50 p-3 rounded border border-blue-100 mb-3">
+                            <h4 className="text-sm font-medium text-blue-800">Análise de Dados do Instagram</h4>
+                            <p className="text-xs text-blue-700 mt-1">
+                              Para uma análise mais precisa, baixe seus dados do Instagram em: 
+                              <a href="https://www.instagram.com/download/request/" target="_blank" className="underline font-medium">instagram.com/download/request</a>
+                            </p>
+                          </div>
+                          
+                          <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                             <Card className="bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors"
                                  onClick={() => setIsManualAnalysisDialogOpen(true)}>
                               <CardContent className="p-4 flex items-center space-x-3">
@@ -423,6 +431,24 @@ export default function ChannelPlanner() {
                                 <div>
                                   <h3 className="font-medium">Análise de Concorrentes</h3>
                                   <p className="text-xs text-gray-600">Identifique práticas de sucesso</p>
+                                </div>
+                              </CardContent>
+                            </Card>
+                            
+                            <Card className="bg-gray-50 hover:bg-gray-100 cursor-pointer transition-colors"
+                                 onClick={() => {
+                                   toast({
+                                     title: "Funcionalidade em desenvolvimento",
+                                     description: "A análise de dados exportados está sendo implementada",
+                                   });
+                                 }}>
+                              <CardContent className="p-4 flex items-center space-x-3">
+                                <div className="bg-primary/10 p-2 rounded-full">
+                                  <FontAwesomeIcon icon={faUpload} className="h-5 w-5 text-primary" />
+                                </div>
+                                <div>
+                                  <h3 className="font-medium">Importar Dados</h3>
+                                  <p className="text-xs text-gray-600">Analise dados exportados do Instagram</p>
                                 </div>
                               </CardContent>
                             </Card>
@@ -493,6 +519,31 @@ export default function ChannelPlanner() {
                 </TabsContent>
                 <TabsContent value="content" className="space-y-4 mt-4">
                   <div className="space-y-4">
+                    {/* Seleção de tipo de estratégia: Orgânica vs Paga */}
+                    <Card className="border border-primary/20">
+                      <CardHeader className="pb-2">
+                        <CardTitle className="text-lg">Tipo de Estratégia de Conteúdo</CardTitle>
+                      </CardHeader>
+                      <CardContent>
+                        <div className="flex justify-center space-x-4">
+                          <Button 
+                            variant={strategyType === 'organic' ? 'default' : 'outline'}
+                            onClick={() => setStrategyType('organic')}
+                            className="flex-1"
+                          >
+                            Orgânica (Postagens)
+                          </Button>
+                          <Button 
+                            variant={strategyType === 'paid' ? 'default' : 'outline'}
+                            onClick={() => setStrategyType('paid')}
+                            className="flex-1"
+                          >
+                            Paga (Campanhas)
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
                     {/* Linha editorial de conteúdo */}
                     <div>
                       <Label htmlFor="contentStrategy">Estratégia de Conteúdo</Label>
@@ -505,6 +556,22 @@ export default function ChannelPlanner() {
                         rows={6}
                       />
                     </div>
+                    
+                    {strategyType === 'paid' && (
+                      <div className="bg-amber-50 p-4 rounded-md border border-amber-100">
+                        <h3 className="text-amber-900 font-medium text-sm mb-2">Informações para Campanhas Pagas</h3>
+                        <p className="text-amber-800 text-xs mb-2">
+                          Para maximizar o resultado de suas campanhas pagas no Instagram, certifique-se de incluir:
+                        </p>
+                        <ul className="text-amber-800 text-xs list-disc list-inside space-y-1">
+                          <li>Objetivos claros da campanha (conversão, tráfego, alcance)</li>
+                          <li>Público-alvo específico e segmentado</li>
+                          <li>Orçamento e duração planejados</li>
+                          <li>Elementos visuais atrativos e CTA claros</li>
+                          <li>Mensagem alinhada com seu posicionamento de marca</li>
+                        </ul>
+                      </div>
+                    )}
 
                     {/* Gerador de Ideias de Conteúdo */}
                     <Card className="border-dashed border-2 border-gray-200">
@@ -1358,13 +1425,56 @@ export default function ChannelPlanner() {
           
           <div className="flex justify-end space-x-2">
             <Button variant="outline" onClick={() => setIsHashtagDialogOpen(false)}>Fechar</Button>
-            <Button onClick={() => {
-              // Aqui seria integrado com a API Qwen para sugestões personalizadas
+            <Button onClick={async () => {
+              // Obter o valor do campo de nicho
+              const nichoText = document.getElementById('industryHashtags') as HTMLTextAreaElement;
+              if(!nichoText || !nichoText.value.trim()) {
+                toast({
+                  title: "Informação necessária",
+                  description: "Por favor, descreva seu nicho para gerar hashtags personalizadas",
+                  variant: "destructive"
+                });
+                return;
+              }
+              
               toast({
-                title: "Funcionalidade em desenvolvimento",
-                description: "A geração personalizada de hashtags será implementada em breve!" ,
+                title: "Gerando hashtags",
+                description: "Estamos criando hashtags personalizadas para seu nicho...",
               });
-              setIsHashtagDialogOpen(false);
+              
+              try {
+                // Fazer requisição para o backend
+                const response = await fetch('/api/generate-hashtags', {
+                  method: 'POST',
+                  headers: {
+                    'Content-Type': 'application/json',
+                  },
+                  body: JSON.stringify({
+                    nicho: nichoText.value.trim(),
+                    strategyType: strategyType,
+                  }),
+                });
+                
+                if (response.ok) {
+                  const data = await response.json();
+                  
+                  toast({
+                    title: "Hashtags geradas com sucesso",
+                    description: data.hashtags.join(' '),
+                  });
+                  
+                  setIsHashtagDialogOpen(false);
+                } else {
+                  throw new Error('Falha ao gerar hashtags');
+                }
+              } catch (error) {
+                console.error('Erro ao gerar hashtags:', error);
+                toast({
+                  title: "Erro",
+                  description: "Não foi possível gerar hashtags. Tente novamente.",
+                  variant: "destructive"
+                });
+              }
             }}>
               <FontAwesomeIcon icon={faHashtag} className="mr-2 h-4 w-4" />
               Gerar Hashtags
