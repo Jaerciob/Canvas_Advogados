@@ -225,6 +225,20 @@ export const learningProgressSchema = z.object({
   challengesCompleted: z.array(z.string()).default([]),
 });
 
+// Channel Strategy Schema
+export const channelStrategySchema = z.object({
+  channelId: z.string(),
+  name: z.string(),
+  icon: z.string().optional(),
+  objective: z.string().default(""),
+  contentStrategy: z.string().default(""),
+  frequency: z.string().default(""),
+  targetAudience: z.string().default(""),
+  metrics: z.string().default(""),
+  formats: z.array(z.string()).default([]),
+  calendar: z.record(z.string(), z.array(z.string())).default({}),
+});
+
 export type Canvas = z.infer<typeof canvasSchema>;
 export type Campaign = z.infer<typeof campaignSchema>;
 export type Implementation = z.infer<typeof implementationSchema>;
@@ -232,3 +246,4 @@ export type Evaluation = z.infer<typeof evaluationSchema>;
 export type Badge = z.infer<typeof badgeSchema>;
 export type LearningModule = z.infer<typeof learningModuleSchema>;
 export type LearningProgress = z.infer<typeof learningProgressSchema>;
+export type ChannelStrategy = z.infer<typeof channelStrategySchema>;

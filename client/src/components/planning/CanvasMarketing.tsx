@@ -1322,7 +1322,13 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 variant="outline" 
                 size="sm"
                 className="flex items-center gap-1"
-                onClick={() => window.open('/dashboard', '_blank')}
+                onClick={() => {
+                  // Usando valor fixo 1 como exemplo para plano
+                  // Em uma implementação real, você precisaria obter o ID do plano de alguma forma
+                  // Isso poderia vir das props ou de um contexto global
+                  const planId = 1;
+                  window.location.href = `/channel-planner/${planId}`;
+                }}
               >
                 <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
