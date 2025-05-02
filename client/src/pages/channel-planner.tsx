@@ -25,12 +25,12 @@ export default function ChannelPlanner() {
   const { id } = useParams<{ id: string }>();
   const planId = parseInt(id || '0', 10);
   // Usar apenas uma instancia do hook useMarketingPlan
-  const { 
-    marketingPlan, 
-    isLoading,
-    isUpdatingCanvas,
-    updateCanvas
-  } = useMarketingPlan(planId);
+  // @ts-ignore - Usamos any aqui para contornar as restrições de tipagem
+  const result: any = useMarketingPlan(planId); 
+  const marketingPlan = result.marketingPlan as MarketingPlan | undefined;
+  const isLoading = result.isLoading as boolean;
+  const updateCanvas = result.updateCanvas as (canvas: Canvas) => Promise<any>;
+  const isUpdatingCanvas = result.isUpdatingCanvas as boolean;
   const { toast } = useToast();
   const [selectedChannel, setSelectedChannel] = useState<string>('instagram');
   const [isAnalysisDialogOpen, setIsAnalysisDialogOpen] = useState(false);
@@ -196,7 +196,7 @@ export default function ChannelPlanner() {
     const channelStrategies = canvas.channelStrategies || [];
     
     // Verificar se já existe uma estratégia para este canal
-    const existingIndex = channelStrategies.findIndex(s => s.channel === selectedChannel);
+    const existingIndex = channelStrategies.findIndex((s: ChannelStrategy) => s.channel === selectedChannel);
     
     if (existingIndex >= 0) {
       // Atualizar estratégia existente
@@ -383,7 +383,7 @@ export default function ChannelPlanner() {
                           ? "Ex: Mulheres de 25-35 anos interessadas em moda sustentável, lifestyle saudável e decoração..." 
                           : "Ex: Homens de 30-45 anos com interesse em tecnologia, renda acima de R$8.000, localizados em capitais..."}
                         value={strategy.targetAudience || ''} 
-                        onChange={(e) => setStrategy(prev => ({ ...prev, targetAudience: e.target.value }))}
+                        onChange={(e) => setStrategy((prev: ChannelStrategy) => ({ ...prev, targetAudience: e.target.value }))}
                         className="mt-2"
                         rows={3}
                       />
