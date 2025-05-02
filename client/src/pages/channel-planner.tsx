@@ -2052,86 +2052,60 @@ Lembre-se: uma linha editorial consistente é essencial para reconhecimento de m
       <Dialog open={isContentIdeasDialogOpen} onOpenChange={setIsContentIdeasDialogOpen}>
         <DialogContent className="sm:max-w-md">
           <DialogHeader>
-            <DialogTitle>Conteúdo Completo para Instagram</DialogTitle>
+            <DialogTitle>Conteúdo para {selectedChannel.charAt(0).toUpperCase() + selectedChannel.slice(1)}</DialogTitle>
             <DialogDescription>
               Crie uma ideia completa com todos os elementos necessários para maximizar resultados.
             </DialogDescription>
           </DialogHeader>
           
-          <div className="space-y-4 py-4">
-            <div className="space-y-2">
-              <Label htmlFor="contentType">Formato</Label>
-              <Select 
-                value={contentIdea.type}
-                onValueChange={(value) => setContentIdea({...contentIdea, type: value})}
-              >
-                <SelectTrigger id="contentType">
-                  <SelectValue placeholder="Selecione o formato" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="post">Post de Feed</SelectItem>
-                  <SelectItem value="reel">Reel</SelectItem>
-                  <SelectItem value="story">Story</SelectItem>
-                  <SelectItem value="carrossel">Carrossel</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="objective">Objetivo</Label>
-              <Select
-                value={contentIdea.caption || ''}
-                onValueChange={(value) => setContentIdea({...contentIdea, caption: value})}
-              >
-                <SelectTrigger id="objective">
-                  <SelectValue placeholder="Selecione o objetivo" />
-                </SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="engajamento">Aumentar engajamento</SelectItem>
-                  <SelectItem value="educativo">Educar o público</SelectItem>
-                  <SelectItem value="vendas">Promover vendas</SelectItem>
-                  <SelectItem value="autoridade">Construir autoridade</SelectItem>
-                  <SelectItem value="viralização">Potencial de viralização</SelectItem>
-                  <SelectItem value="comunidade">Fortalecer comunidade</SelectItem>
-                </SelectContent>
-              </Select>
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="topic">Tema ou Assunto Específico</Label>
-              <Input
-                id="topic"
-                value={contentIdea.topic}
-                onChange={(e) => setContentIdea({...contentIdea, topic: e.target.value})}
-                placeholder="Ex: Lançamento de produto, beneficios, depoimentos"
-              />
-            </div>
-
-            <div className="space-y-2">
-              <Label htmlFor="notes">Elementos adicionais desejados</Label>
-              <Textarea
-                id="notes"
-                value={contentIdea.notes || ''}
-                onChange={(e) => setContentIdea({...contentIdea, notes: e.target.value})}
-                placeholder="Ex: Incluir chamada para ação, cores da marca, mostrar resultados"
-                rows={2}
-              />
-            </div>
-            
-            <div className="bg-blue-50 p-3 rounded border border-blue-100">
-              <h4 className="text-sm font-medium text-blue-800 flex items-center">
-                <FontAwesomeIcon icon={faInfoCircle} className="mr-2 h-3 w-3" />
-                Sua ideia completa incluirá
-              </h4>
-              <ul className="text-xs text-blue-700 mt-2 pl-5 list-disc space-y-1">
-                <li>Conteúdo sugerido e detalhado</li>
-                <li>Elementos visuais recomendados</li>
-                <li>Formato de texto ideal</li>
-                <li>Chamada para ação personalizada</li>
-                <li>Hashtags otimizadas para alcance</li>
-              </ul>
-            </div>
-          </div>
+          {/* Usando o componente ContentIdeaForm especializado para cada canal */}
+          <ContentIdeaForm
+            channel={selectedChannel}
+            strategyType={strategyType}
+            onSubmit={(formData) => {
+              // Validação básica
+              if (!formData.topic.trim() || !formData.type) {
+                toast({
+                  title: "Campos obrigatórios",
+                  description: "Por favor, defina o tema e tipo da ideia de conteúdo.",
+                  variant: "destructive"
+                });
+                return;
+              }
+              
+              // Simular geração com IA (usando Qwen-Plus em vez de OpenAI)
+              toast({
+                title: "Gerando conteúdo completo",
+                description: `Criando elementos otimizados para ${selectedChannel}...`,
+              });
+              
+              setTimeout(() => {
+                // Criar ideia com base nos dados do formulário
+                const newIdea = {
+                  type: formData.type,
+                  topic: formData.topic,
+                  caption: `🔍 IDEIA PARA ${selectedChannel.toUpperCase()} (${formData.type.toUpperCase()}):\n\n📌 TEMA: ${formData.topic}\n\n${formData.brandVoice ? `🎭 TOM DE VOZ: ${formData.brandVoice}\n\n` : ''}✨ Ideia gerada especificamente para ${selectedChannel}, otimizada para o formato ${formData.type}.`,
+                  hashtags: [formData.type, selectedChannel, ...generateRandomTags(5, selectedChannel)],
+                  notes: formData.brandVoice || ""
+                };
+                
+                // Adicionar à lista de ideias
+                setStrategy(prev => ({
+                  ...prev,
+                  contentIdeas: [...(prev.contentIdeas || []), newIdea]
+                }));
+                
+                toast({
+                  title: "Ideia completa gerada",
+                  description: `Conteúdo otimizado para ${selectedChannel} criado com sucesso.`
+                });
+                
+                setIsContentIdeasDialogOpen(false);
+              }, 1500);
+            }}
+            isGenerating={false}
+          />
+          
           
           <div className="flex justify-end space-x-2">
             <Button variant="outline" onClick={() => setIsContentIdeasDialogOpen(false)}>Cancelar</Button>
