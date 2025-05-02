@@ -7,11 +7,11 @@ async function throwIfResNotOk(res: Response) {
   }
 }
 
-export async function apiRequest(
+export async function apiRequest<T=any>(
+  method: string,
   url: string,
-  method: string = 'GET',
   data?: unknown | undefined,
-): Promise<Response> {
+): Promise<T> {
   console.log(`Making API request: ${method} ${url}`);
   
   // Ensure URL starts with a slash if it's a relative URL
@@ -27,7 +27,10 @@ export async function apiRequest(
     
     console.log(`Response status: ${res.status} for ${method} ${url}`);
     await throwIfResNotOk(res);
-    return res;
+    
+    // Parse the response as JSON and return the data
+    const responseData = await res.json();
+    return responseData as T;
   } catch (error) {
     console.error(`Error in apiRequest for ${method} ${url}:`, error);
     throw error;

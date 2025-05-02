@@ -25,6 +25,7 @@ import StoryMode from "@/pages/story-mode";
 import UserProfile from "@/pages/user-profile";
 import LearningModule from "@/pages/learning-module";
 import LearningPath from "@/pages/learning-path";
+import { ContentPerformancePage } from "@/pages/content-performance";
 import { useEffect, useState } from "react";
 import { apiRequest } from "./lib/queryClient";
 
@@ -69,6 +70,7 @@ function Router() {
       <Route path="/campaigns" component={Campaigns} />
       <Route path="/implementation" component={Implementation} />
       <Route path="/evaluation" component={Evaluation} />
+      <Route path="/content-performance" component={ContentPerformancePage} />
       <Route component={NotFound} />
     </Switch>
   );

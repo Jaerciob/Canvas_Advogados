@@ -1,5 +1,5 @@
 import { ContentPerformancePredictor } from "@/components/content-performance/performance-predictor";
-import { PageHeader } from "@/components/page-header";
+import { PageHeader } from "../components/page-header";
 
 export function ContentPerformancePage() {
   return (

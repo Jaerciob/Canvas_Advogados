@@ -137,13 +137,13 @@ export function ContentPerformancePredictor() {
     try {
       setIsPredicting(true);
       
-      const result = await apiRequest<PerformancePrediction>(
+      const response = await apiRequest<PerformancePrediction>(
         'POST',
         '/api/predict-content-performance',
         predictionData
       );
       
-      setPrediction(result);
+      setPrediction(response);
       setActiveTab('results');
       
       toast({
