@@ -264,16 +264,64 @@ export const learningProgressSchema = z.object({
 
 // Channel Strategy Schema
 export const channelStrategySchema = z.object({
-  channelId: z.string(),
-  name: z.string(),
-  icon: z.string().optional(),
+  channel: z.string(), // instagram, facebook, google, linkedin, youtube, tiktok
   objective: z.string().default(""),
+  targetAudience: z.string().default(""),
   contentStrategy: z.string().default(""),
   frequency: z.string().default(""),
-  targetAudience: z.string().default(""),
-  metrics: z.string().default(""),
   formats: z.array(z.string()).default([]),
-  calendar: z.record(z.string(), z.array(z.string())).default({}),
+  topics: z.array(z.string()).default([]),
+  metrics: z.array(z.string()).default([]),
+  
+  // Perfil e análise
+  profileAnalysis: z.object({
+    followerCount: z.number().optional(),
+    engagementRate: z.number().optional(),
+    topPerformingContent: z.string().optional(),
+    postingFrequency: z.number().optional(),
+    strengths: z.array(z.string()).optional(),
+    weaknesses: z.array(z.string()).optional()
+  }).optional(),
+  
+  competitorAnalysis: z.array(z.object({
+    name: z.string(),
+    insights: z.string().optional(),
+    successfulFormats: z.array(z.string()).optional(),
+    hashtags: z.array(z.string()).optional()
+  })).optional(),
+  
+  contentIdeas: z.array(z.object({
+    type: z.string(), // post, story, reel, carrossel
+    topic: z.string(),
+    caption: z.string().optional(),
+    hashtags: z.array(z.string()).optional(),
+    notes: z.string().optional()
+  })).optional(),
+  
+  calendar: z.array(z.object({
+    date: z.string(),
+    topic: z.string(),
+    format: z.string(),
+    description: z.string().optional(),
+    status: z.string().optional(), // draft, scheduled, published
+    mediaType: z.string().optional(), // orgânico, pago
+    isAd: z.boolean().optional().default(false)
+  })).optional(),
+  
+  optimalPostingTimes: z.array(z.string()).optional(),
+  
+  calendarConfig: z.object({
+    frequency: z.string().optional(), // Diariamente, Semanalmente, etc.
+    duration: z.number().optional(), // Duração em dias
+    contentDistribution: z.object({
+      feed: z.number().optional(),
+      reels: z.number().optional(),
+      stories: z.number().optional(),
+      carousel: z.number().optional()
+    }).optional(),
+    useOptimalTimes: z.boolean().optional(),
+    includeWeekends: z.boolean().optional()
+  }).optional(),
   
   // Campos para campanha paga
   campaignObjective: z.string().optional(),
@@ -291,6 +339,28 @@ export const channelStrategySchema = z.object({
   creativeType: z.string().optional(),
   toneOfVoice: z.string().optional(),
   callToAction: z.string().optional(),
+  
+  // Campos para upload e análise
+  adExamples: z.array(z.object({
+    name: z.string(),
+    size: z.number(),
+    type: z.string()
+  })).optional(),
+  
+  adIdeas: z.array(z.object({
+    title: z.string(),
+    description: z.string(),
+    visualSuggestion: z.string(),
+    hashtags: z.array(z.string())
+  })).optional(),
+  
+  uploadedReports: z.array(z.object({
+    name: z.string(),
+    size: z.number(),
+    type: z.string(),
+    analysisStatus: z.string().optional(),
+    analysisResults: z.any().optional()
+  })).optional()
 });
 
 export type Canvas = z.infer<typeof canvasSchema>;
