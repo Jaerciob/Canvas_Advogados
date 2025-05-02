@@ -94,8 +94,16 @@ export default function Dashboard() {
   };
   
   const getStepProgress = (step: number) => {
-    const percentage = ((step - 1) / 3) * 100;
-    return Math.round(percentage);
+    // Se o plano está no primeiro passo, mostra 25%
+    // Se está no último passo (4), mostra 100%
+    // Passos intermediários mostram valores proporcionais
+    switch (step) {
+      case 1: return 25;
+      case 2: return 50;
+      case 3: return 75;
+      case 4: return 100;
+      default: return 0;
+    }
   };
 
   const formatDate = (dateString: string) => {
@@ -119,14 +127,6 @@ export default function Dashboard() {
               <p className="text-neutral-500">Gerencie seus planos de marketing digital</p>
             </div>
             <div className="flex gap-2">
-              <Button 
-                variant="outline" 
-                className="flex items-center gap-2" 
-                onClick={() => triggerCelebration('learning_milestone')}
-              >
-                <span className="text-[#F2A007]">🎉</span>
-                Testar Celebração
-              </Button>
               <Link to="/new-canvas">
                 <Button className="flex items-center gap-2">
                   <PlusCircle className="h-4 w-4" />
@@ -284,17 +284,31 @@ export default function Dashboard() {
                               <div key={idx} className="bg-neutral-50 p-3 rounded-md border border-neutral-200">
                                 <div className="flex justify-between items-start mb-2">
                                   <h4 className="text-sm font-medium">{campaign.name}</h4>
-                                  <Badge 
-                                    variant="outline" 
-                                    className={`text-xs ${
-                                      campaign.status === 'planejada' ? 'bg-blue-50 text-blue-700 border-blue-200' :
-                                      campaign.status === 'em andamento' ? 'bg-amber-50 text-amber-700 border-amber-200' :
-                                      campaign.status === 'concluída' ? 'bg-green-50 text-green-700 border-green-200' :
-                                      'bg-red-50 text-red-700 border-red-200'
-                                    }`}
-                                  >
-                                    {campaign.status}
-                                  </Badge>
+                                  <div className="flex items-center gap-2">
+                                    <Button
+                                      variant="ghost"
+                                      size="sm"
+                                      className="h-7 p-0 px-2 text-xs text-neutral-600 hover:text-primary"
+                                      onClick={() => {
+                                        setActivePlan(plan.id);
+                                        navigate(`/edit-campaign/${campaign.id}`);
+                                      }}
+                                    >
+                                      <PenLine className="h-3.5 w-3.5 mr-1" />
+                                      Editar
+                                    </Button>
+                                    <Badge 
+                                      variant="outline" 
+                                      className={`text-xs ${
+                                        campaign.status === 'planejada' ? 'bg-blue-50 text-blue-700 border-blue-200' :
+                                        campaign.status === 'em andamento' ? 'bg-amber-50 text-amber-700 border-amber-200' :
+                                        campaign.status === 'concluída' ? 'bg-green-50 text-green-700 border-green-200' :
+                                        'bg-red-50 text-red-700 border-red-200'
+                                      }`}
+                                    >
+                                      {campaign.status}
+                                    </Badge>
+                                  </div>
                                 </div>
                                 
                                 <Accordion type="single" collapsible className="w-full">

@@ -282,7 +282,7 @@ export default function CampaignCreator() {
           <div className="lg:col-span-2">
             <Card className="shadow-sm">
               <CardHeader>
-                <CardTitle>Criador de Conteúdo</CardTitle>
+                <CardTitle>Criador de Campanhas Visuais</CardTitle>
                 <CardDescription>
                   Crie imagens para suas campanhas escolhendo uma plataforma e
                   personalizando o conteúdo visual.
