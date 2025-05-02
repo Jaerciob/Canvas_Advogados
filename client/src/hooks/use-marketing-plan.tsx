@@ -1,8 +1,6 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "../lib/queryClient";
-import type { Canvas, MarketingPlan } from "../../shared/schema";
-// Importação alternativa para garantir que os tipos estejam disponíveis
-import { canvasSchema, marketingPlanSchema } from "../../shared/schema";
+import type { Canvas, MarketingPlan } from "../types/schema";
 import { useLocation } from "wouter";
 import { useToast } from "../hooks/use-toast";
 

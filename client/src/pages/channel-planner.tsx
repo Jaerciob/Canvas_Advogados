@@ -1,9 +1,7 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { useMarketingPlan } from "../hooks/use-marketing-plan";
-import type { Canvas } from "../../shared/schema";
-// Importação alternativa para garantir que os tipos estejam disponíveis
-import { canvasSchema } from "../../shared/schema";
+import type { Canvas, ChannelStrategy, CalendarItem } from "../types/schema";
 import { useToast } from "../hooks/use-toast";
 import { 
   Tabs, 
@@ -38,26 +36,7 @@ import { ptBR } from "date-fns/locale";
 import { CalendarIcon, Plus, Save, ArrowLeft, Calendar as CalendarIcon2, Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "../components/ui/popover";
 
-// Interface for channel strategy
-interface ChannelStrategy {
-  channel: string;
-  objective: string;
-  contentStrategy: string;
-  frequency: string;
-  formats: string[];
-  topics: string[];
-  metrics: string[];
-  calendar?: CalendarItem[];
-}
-
-// Interface for calendar item
-interface CalendarItem {
-  date: string;
-  topic: string;
-  format: string;
-  description?: string;
-  status?: string;
-}
+// Utilizando as interfaces definidas em types/schema.ts
 
 // Lista de canais disponíveis
 const availableChannels = [
