@@ -1,6 +1,8 @@
 import { useQuery, useMutation } from "@tanstack/react-query";
 import { apiRequest, queryClient } from "../lib/queryClient";
-import { Canvas, MarketingPlan } from "../../shared/schema";
+import type { Canvas, MarketingPlan } from "../../shared/schema";
+// Importação alternativa para garantir que os tipos estejam disponíveis
+import { canvasSchema, marketingPlanSchema } from "../../shared/schema";
 import { useLocation } from "wouter";
 import { useToast } from "../hooks/use-toast";
 
@@ -176,5 +178,10 @@ export function useMarketingPlan(id?: number | null) {
     updateCanvas,
     updateStep,
     deletePlan,
+    // Mutation status
+    isUpdatingCanvas: updateCanvasMutation.isPending,
+    isUpdatingStep: updateStepMutation.isPending,
+    isCreatingPlan: createNewPlanMutation.isPending,
+    isDeletingPlan: deletePlanMutation.isPending,
   };
 }

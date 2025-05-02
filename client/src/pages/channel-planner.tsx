@@ -1,7 +1,9 @@
 import { useState, useEffect } from "react";
 import { useParams, useLocation } from "wouter";
 import { useMarketingPlan } from "../hooks/use-marketing-plan";
-import { Canvas } from "../../shared/schema";
+import type { Canvas } from "../../shared/schema";
+// Importação alternativa para garantir que os tipos estejam disponíveis
+import { canvasSchema } from "../../shared/schema";
 import { useToast } from "../hooks/use-toast";
 import { 
   Tabs, 
@@ -112,6 +114,18 @@ export default function ChannelPlanner() {
   const { toast } = useToast();
   const { marketingPlan, isLoading: isPlanLoading, updateCanvas } = useMarketingPlan(planId);
   
+  // Tratamento de tipo para o marketingPlan
+  type CanvasType = {
+    channelStrategies?: ChannelStrategy[];
+    [key: string]: any;
+  };
+  
+  // Adaptador para o marketingPlan para compatibilidade de tipagem
+  const marketingPlanAdapter = {
+    ...marketingPlan,
+    canvas: marketingPlan?.canvas as CanvasType || {}
+  };
+  
   const [selectedChannel, setSelectedChannel] = useState<string>("");
   const [activeTab, setActiveTab] = useState("strategy");
   const [strategies, setStrategies] = useState<ChannelStrategy[]>([]);
@@ -125,10 +139,10 @@ export default function ChannelPlanner() {
   
   // Inicializar estratégias do Canvas ou usar vazio
   useEffect(() => {
-    if (marketingPlan?.canvas?.channelStrategies) {
-      setStrategies(marketingPlan.canvas.channelStrategies);
+    if (marketingPlanAdapter?.canvas?.channelStrategies) {
+      setStrategies(marketingPlanAdapter.canvas.channelStrategies);
     }
-  }, [marketingPlan]);
+  }, [marketingPlanAdapter]);
 
   // Quando um canal é selecionado, buscar ou criar uma estratégia para ele
   useEffect(() => {
@@ -240,10 +254,10 @@ export default function ChannelPlanner() {
 
   // Salvar todas as estratégias no Canvas
   const saveStrategies = async () => {
-    if (!marketingPlan || !planId) return;
+    if (!marketingPlanAdapter || !planId) return;
     
     const updatedCanvas: Canvas = {
-      ...marketingPlan.canvas,
+      ...marketingPlanAdapter.canvas,
       channelStrategies: strategies,
       // Atualizar bloco como completo se pelo menos 1 canal foi configurado
       strategyBlockCompleted: strategies.length > 0
