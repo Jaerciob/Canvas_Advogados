@@ -996,7 +996,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
+                    onClick={() => setIsPositioningDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1042,7 +1042,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
+                    onClick={() => setIsMessagesDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1101,7 +1101,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=pc0vrb5PLhw', '_blank')}
+                    onClick={() => setIsMessagesDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
