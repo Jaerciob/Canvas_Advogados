@@ -1,14 +1,14 @@
 import { useState, useEffect } from "react";
-import { useParams, useNavigate } from "wouter";
-import { useMarketingPlan } from "@/hooks/use-marketing-plan";
-import { Canvas } from "@shared/schema";
-import { useToast } from "@/hooks/use-toast";
+import { useParams, useLocation } from "wouter";
+import { useMarketingPlan } from "../hooks/use-marketing-plan";
+import { Canvas } from "../../shared/schema";
+import { useToast } from "../hooks/use-toast";
 import { 
   Tabs, 
   TabsContent, 
   TabsList, 
   TabsTrigger 
-} from "@/components/ui/tabs";
+} from "../components/ui/tabs";
 import {
   Card,
   CardContent,
@@ -16,7 +16,7 @@ import {
   CardFooter,
   CardHeader,
   CardTitle,
-} from "@/components/ui/card";
+} from "../components/ui/card";
 import {
   Dialog,
   DialogContent,
@@ -24,17 +24,17 @@ import {
   DialogHeader,
   DialogTitle,
   DialogTrigger,
-} from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { Textarea } from "@/components/ui/textarea";
-import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
-import { Calendar } from "@/components/ui/calendar";
+} from "../components/ui/dialog";
+import { Button } from "../components/ui/button";
+import { Input } from "../components/ui/input";
+import { Label } from "../components/ui/label";
+import { Textarea } from "../components/ui/textarea";
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "../components/ui/select";
+import { Calendar } from "../components/ui/calendar";
 import { format } from "date-fns";
 import { ptBR } from "date-fns/locale";
 import { CalendarIcon, Plus, Save, ArrowLeft, Calendar as CalendarIcon2, Instagram, Facebook, Youtube, Linkedin } from "lucide-react";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
+import { Popover, PopoverContent, PopoverTrigger } from "../components/ui/popover";
 
 // Interface for channel strategy
 interface ChannelStrategy {
@@ -108,7 +108,7 @@ const frequencyOptions = [
 export default function ChannelPlanner() {
   const { id } = useParams();
   const planId = id ? parseInt(id) : null;
-  const navigate = useNavigate();
+  const [, navigate] = useLocation();
   const { toast } = useToast();
   const { marketingPlan, isLoading: isPlanLoading, updateCanvas } = useMarketingPlan(planId);
   

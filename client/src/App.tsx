@@ -12,6 +12,7 @@ import SwotAnalysis from "@/pages/swot-analysis";
 import CompetitorAnalysis from "@/pages/competitor-analysis";
 import PersonaGenerator from "@/pages/persona-generator";
 import SwotLearningPage from "@/pages/swot-learning";
+import ChannelPlanner from "@/pages/channel-planner";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import About from "@/pages/about";
@@ -54,6 +55,7 @@ function Router() {
       <Route path="/swot-learning" component={SwotLearningPage} />
       <Route path="/tools" component={Tools} />
       <Route path="/story/:id" component={StoryMode} />
+      <Route path="/channel-planner/:id" component={ChannelPlanner} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       {/* Rotas do sistema de gamificação e aprendizado */}
