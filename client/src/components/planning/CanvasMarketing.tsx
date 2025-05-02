@@ -37,6 +37,9 @@ import PersonaLearnContent from "@/components/learning/PersonaLearnContent";
 import ObjectivesLearnContent from "@/components/learning/ObjectivesLearnContent";
 import FunnelLearnContent from "@/components/learning/FunnelLearnContent";
 import StrategyLearnContent from "@/components/learning/StrategyLearnContent";
+import IndicatorsLearnContent from "@/components/learning/IndicatorsLearnContent";
+import PositioningLearnContent from "@/components/learning/PositioningLearnContent";
+import MessagesLearnContent from "@/components/learning/MessagesLearnContent";
 
 // Estilos CSS específicos para o componente
 import "./CanvasMarketing.css";
@@ -57,6 +60,8 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [isFunnelDialogOpen, setIsFunnelDialogOpen] = useState<boolean>(false);
   const [isIndicatorsDialogOpen, setIsIndicatorsDialogOpen] = useState<boolean>(false);
   const [isStrategyDialogOpen, setIsStrategyDialogOpen] = useState<boolean>(false);
+  const [isPositioningDialogOpen, setIsPositioningDialogOpen] = useState<boolean>(false);
+  const [isMessagesDialogOpen, setIsMessagesDialogOpen] = useState<boolean>(false);
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
 
@@ -1465,6 +1470,51 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             <DialogTitle>Estratégia de Marketing: Alinhando seu Posicionamento com seu Público</DialogTitle>
           </DialogHeader>
           <StrategyLearnContent />
+          <div className="flex justify-end mt-4">
+            <DialogClose asChild>
+              <Button type="button" variant="default">Fechar</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Diálogo de conteúdo educativo sobre Indicadores */}
+      <Dialog open={isIndicatorsDialogOpen} onOpenChange={setIsIndicatorsDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Indicadores de Marketing: Medindo o Que Importa</DialogTitle>
+          </DialogHeader>
+          <IndicatorsLearnContent />
+          <div className="flex justify-end mt-4">
+            <DialogClose asChild>
+              <Button type="button" variant="default">Fechar</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Diálogo de conteúdo educativo sobre Posicionamento */}
+      <Dialog open={isPositioningDialogOpen} onOpenChange={setIsPositioningDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Posicionamento de Marca: Ocupando um Lugar Distinto na Mente do Cliente</DialogTitle>
+          </DialogHeader>
+          <PositioningLearnContent />
+          <div className="flex justify-end mt-4">
+            <DialogClose asChild>
+              <Button type="button" variant="default">Fechar</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Diálogo de conteúdo educativo sobre Mensagens */}
+      <Dialog open={isMessagesDialogOpen} onOpenChange={setIsMessagesDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Mensagens de Marketing: Comunicando seu Valor com Impacto</DialogTitle>
+          </DialogHeader>
+          <MessagesLearnContent />
           <div className="flex justify-end mt-4">
             <DialogClose asChild>
               <Button type="button" variant="default">Fechar</Button>
