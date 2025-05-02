@@ -128,21 +128,33 @@ export default function CampaignCreator() {
     setGeneratingImage(true);
     
     try {
-      // Simulação da geração de imagem
-      // Em produção, isso seria substituído pela chamada à API do Qwen
-      await new Promise(resolve => setTimeout(resolve, 2000));
+      // Chama a API para gerar a imagem
+      const response = await fetch('/api/generate-image', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          prompt: imagePrompt,
+          style: imageStyle,
+          palette: colorPalette,
+          dimensions: '1080x1080', // Usamos tamanho padrão para Instagram
+        }),
+      });
       
-      // Definimos URLs de imagens de placeholder para a demonstração
-      const placeholderImages = [
-        "/templates/generated/product1.jpg",
-        "/templates/generated/social1.jpg",
-        "/templates/generated/abstract1.jpg",
-        "/templates/generated/landscape1.jpg"
-      ];
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Falha ao gerar imagem');
+      }
       
-      // Seleciona aleatoriamente uma imagem de placeholder
-      const randomIndex = Math.floor(Math.random() * placeholderImages.length);
-      setGeneratedImage(placeholderImages[randomIndex]);
+      const data = await response.json();
+      
+      if (!data.success) {
+        throw new Error(data.error || 'Falha ao gerar imagem');
+      }
+      
+      // Define a imagem gerada
+      setGeneratedImage(data.imageUrl);
       
       toast({ 
         title: "Imagem gerada", 
@@ -151,7 +163,7 @@ export default function CampaignCreator() {
     } catch (error) {
       toast({ 
         title: "Erro ao gerar imagem", 
-        description: "Não foi possível gerar a imagem. Tente novamente mais tarde.",
+        description: error instanceof Error ? error.message : "Não foi possível gerar a imagem. Tente novamente mais tarde.",
         variant: "destructive"
       });
       console.error("Erro ao gerar imagem:", error);
@@ -532,10 +544,113 @@ export default function CampaignCreator() {
               </CardDescription>
             </CardHeader>
             <CardContent className="space-y-4">
-              <div className="border-2 border-dashed rounded-md p-8 flex flex-col items-center justify-center">
+              <div 
+                className="border-2 border-dashed rounded-md p-8 flex flex-col items-center justify-center"
+                onDragOver={(e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                }}
+                onDrop={async (e) => {
+                  e.preventDefault();
+                  e.stopPropagation();
+                  
+                  if (e.dataTransfer.files && e.dataTransfer.files.length > 0) {
+                    const file = e.dataTransfer.files[0];
+                    
+                    // Verificar se é uma imagem
+                    if (!file.type.startsWith('image/')) {
+                      toast({ 
+                        title: "Tipo de arquivo inválido", 
+                        description: "Por favor, envie apenas arquivos de imagem.",
+                        variant: "destructive"
+                      });
+                      return;
+                    }
+                    
+                    // Enviar para o servidor
+                    const formData = new FormData();
+                    formData.append('image', file);
+                    
+                    try {
+                      const response = await fetch('/api/upload-image', {
+                        method: 'POST',
+                        body: file
+                      });
+                      
+                      if (!response.ok) {
+                        throw new Error('Falha ao fazer upload da imagem');
+                      }
+                      
+                      const data = await response.json();
+                      
+                      if (data.success) {
+                        setGeneratedImage(data.imageUrl);
+                        setActiveTab('ai-generator'); // Muda para a tab do gerador para mostrar a imagem
+                        
+                        toast({ 
+                          title: "Upload realizado", 
+                          description: "Sua imagem foi enviada com sucesso!"
+                        });
+                      } else {
+                        throw new Error(data.error || 'Falha ao processar imagem');
+                      }
+                    } catch (error) {
+                      toast({ 
+                        title: "Erro no upload", 
+                        description: error instanceof Error ? error.message : "Não foi possível enviar a imagem.",
+                        variant: "destructive"
+                      });
+                      console.error("Erro ao fazer upload:", error);
+                    }
+                  }
+                }}
+              >
                 <FontAwesomeIcon icon={faUpload} className="h-10 w-10 text-gray-400 mb-3" />
                 <p className="text-gray-500 mb-2">Arraste e solte arquivos aqui ou</p>
-                <Button variant="outline">Selecionar Arquivo</Button>
+                <input
+                  type="file"
+                  accept="image/*"
+                  className="hidden"
+                  id="image-upload"
+                  onChange={async (e) => {
+                    const file = e.target.files?.[0];
+                    if (!file) return;
+                    
+                    // Enviar para o servidor
+                    try {
+                      const response = await fetch('/api/upload-image', {
+                        method: 'POST',
+                        body: file
+                      });
+                      
+                      if (!response.ok) {
+                        throw new Error('Falha ao fazer upload da imagem');
+                      }
+                      
+                      const data = await response.json();
+                      
+                      if (data.success) {
+                        setGeneratedImage(data.imageUrl);
+                        setActiveTab('ai-generator'); // Muda para a tab do gerador para mostrar a imagem
+                        
+                        toast({ 
+                          title: "Upload realizado", 
+                          description: "Sua imagem foi enviada com sucesso!"
+                        });
+                      } else {
+                        throw new Error(data.error || 'Falha ao processar imagem');
+                      }
+                    } catch (error) {
+                      toast({ 
+                        title: "Erro no upload", 
+                        description: error instanceof Error ? error.message : "Não foi possível enviar a imagem.",
+                        variant: "destructive"
+                      });
+                      console.error("Erro ao fazer upload:", error);
+                    }
+                  }}
+                />
+                <Button variant="outline" onClick={() => document.getElementById('image-upload')?.click()}>Selecionar Arquivo</Button>
               </div>
               
               <div>
