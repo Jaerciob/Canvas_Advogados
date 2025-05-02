@@ -22,7 +22,8 @@ import { generateCanvasFromDescription as generateCanvasWithQwen, qwenPlusReques
 import { generateCanvasFromDescription as generateCanvasWithOpenAI } from "./services/openai-service";
 import { generateCanvasFromDescription as generateCanvasWithMock } from "./services/mock-service";
 import { generateContent, generateHashtags } from "./services/content-service";
-import { contentPredictionSchema, predictContentPerformance } from "./services/content-performance-predictor";
+import { contentPredictionSchema } from "@shared/schemas/content-prediction";
+import { predictContentPerformance } from "./services/content-performance-predictor";
 
 // Função para unificar a geração, tentando primeiro com Qwen, depois com OpenAI, e por último com Mock
 async function generateCanvasFromDescription(description: string) {

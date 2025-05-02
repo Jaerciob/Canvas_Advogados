@@ -11,7 +11,8 @@ import {
   Lightbulb, 
   Megaphone, 
   Target,
-  Workflow
+  Workflow,
+  BarChart
 } from "lucide-react";
 
 export default function Tools() {
