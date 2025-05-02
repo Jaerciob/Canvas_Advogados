@@ -25,9 +25,6 @@ export default function SwotAnalysis() {
   });
   const [newItem, setNewItem] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("strengths");
-  const [needsApiKey, setNeedsApiKey] = useState(false);
-  // Usando a chave API fornecida pelo cliente como padrão
-  const [apiKey, setApiKey] = useState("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");
 
   // Exemplos para preencher o campo de descrição da empresa
   const examples = {
@@ -105,11 +102,6 @@ export default function SwotAnalysis() {
   };
 
   const generateSwotAnalysis = async () => {
-    if (!apiKey && needsApiKey) {
-      alert("Por favor, forneça uma chave API OpenAI válida para continuar.");
-      return;
-    }
-    
     setLoading(true);
     
     try {
@@ -118,65 +110,19 @@ export default function SwotAnalysis() {
         competitors: competitors.filter(c => c.name || c.description)
       };
       
-      // Constrói o prompt para a API OpenAI com foco em dados de mercado e concorrentes
-      const prompt = `
-        Realize uma análise SWOT detalhada e estratégica para a seguinte empresa:
-        
-        ${promptData.company}
-        
-        ${promptData.competitors.length > 0 ? 'Informações sobre concorrentes:' : ''}
-        ${promptData.competitors.map(c => `
-          - ${c.name} ${c.site ? `(${c.site})` : ''}
-          ${c.description}
-        `).join('\\n')}
-        
-        IMPORTANTE: Inclua análises profundas sobre:
-        1. Dados de Mercado: Crescimento do setor, tendências atuais e futuras, oportunidades emergentes, mudanças no comportamento do consumidor, e projeções econômicas relevantes para o negócio.
-        
-        2. Análise Competitiva: Avalie o posicionamento de mercado dos concorrentes, participação de mercado estimada, estratégias de diferenciação, vantagens competitivas, e como a empresa pode se posicionar melhor em relação a eles.
-        
-        Forneça uma análise SWOT completa com pelo menos 7 itens para cada categoria:
-        1. Forças (Strengths) - Vantagens internas da empresa
-        2. Fraquezas (Weaknesses) - Desvantagens internas da empresa
-        3. Oportunidades (Opportunities) - Fatores externos favoráveis, incluindo tendências de mercado
-        4. Ameaças (Threats) - Fatores externos desfavoráveis, incluindo ações dos concorrentes
-        
-        Para cada item, forneça um título conciso seguido de uma breve explicação ou contexto.
-        
-        Formato desejado: retorne apenas um objeto JSON com os resultados organizados nas chaves "strengths", "weaknesses", "opportunities" e "threats" como arrays de strings.
-      `;
-      
-      const apiUrl = "https://api.openai.com/v1/chat/completions";
-      
-      const response = await fetch(apiUrl, {
-        method: "POST",
+      // Usa o endpoint que criamos no back-end ao invés de chamar diretamente a OpenAI
+      // Isso permite que o backend faça controle de erro e fallback para serviço mock quando necessário
+      const response = await fetch('/api/generate-swot', {
+        method: 'POST',
         headers: {
-          "Content-Type": "application/json",
-          "Authorization": `Bearer ${apiKey}`
+          'Content-Type': 'application/json'
         },
-        body: JSON.stringify({
-          model: "gpt-4o",
-          messages: [
-            {
-              role: "system",
-              content: "Você é um consultor especializado em análise SWOT para empresas. Retorne sempre no formato JSON solicitado."
-            },
-            {
-              role: "user",
-              content: prompt
-            }
-          ],
-          temperature: 0.7,
-          response_format: { type: "json_object" }
-        })
+        body: JSON.stringify(promptData)
       });
       
       if (!response.ok) {
-        if (response.status === 401) {
-          setNeedsApiKey(true);
-          throw new Error("Chave de API inválida. Por favor, verifique sua chave OpenAI API.");
-        }
-        throw new Error(`Erro na API: ${response.statusText}`);
+        const errorData = await response.json();
+        throw new Error(errorData.error || `Erro na API: ${response.statusText}`);
       }
       
       const data = await response.json();
@@ -248,19 +194,10 @@ export default function SwotAnalysis() {
                   maxLength={1000}
                 />
                 
-                <div className="mt-4 p-4 bg-muted rounded-md">
-                  <h4 className="text-sm font-medium mb-2">Precisa de inspiração? Use um dos nossos exemplos:</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-3 gap-2">
-                    <Button variant="outline" onClick={() => fillDescription("ecommerce")}>
-                      E-commerce de Moda
-                    </Button>
-                    <Button variant="outline" onClick={() => fillDescription("edtech")}>
-                      Startup de EdTech
-                    </Button>
-                    <Button variant="outline" onClick={() => fillDescription("saas")}>
-                      SaaS de Gestão
-                    </Button>
-                  </div>
+                <div className="flex flex-wrap gap-2 mt-2">
+                  <Button variant="outline" size="sm" onClick={() => fillDescription("ecommerce")}>E-commerce</Button>
+                  <Button variant="outline" size="sm" onClick={() => fillDescription("edtech")}>EdTech</Button>
+                  <Button variant="outline" size="sm" onClick={() => fillDescription("saas")}>SaaS</Button>
                 </div>
               </CardContent>
             </Card>
@@ -268,92 +205,79 @@ export default function SwotAnalysis() {
             <Card className="mt-6">
               <CardHeader>
                 <CardTitle className="flex items-center">
-                  Concorrentes Principais
+                  Informações sobre Concorrentes
                   <TooltipProvider>
                     <Tooltip>
                       <TooltipTrigger>
                         <Info className="h-4 w-4 ml-2" />
                       </TooltipTrigger>
                       <TooltipContent>
-                        Adicione informações sobre seus concorrentes para uma análise mais completa
+                        Adicione detalhes sobre os principais concorrentes para uma análise mais completa
                       </TooltipContent>
                     </Tooltip>
                   </TooltipProvider>
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                {competitors.map((competitor, index) => (
-                  <div key={index} className="relative border rounded-md p-4 mb-4">
-                    <Button 
-                      variant="destructive" 
-                      size="icon" 
-                      className="absolute top-2 right-2 h-6 w-6"
-                      onClick={() => removeCompetitor(index)}
-                    >
-                      <X className="h-4 w-4" />
-                    </Button>
-                    
-                    <div className="space-y-3">
-                      <div>
-                        <label className="text-sm font-medium">Nome do Concorrente</label>
-                        <Input 
-                          placeholder="Ex: Amazon" 
-                          value={competitor.name}
-                          onChange={(e) => updateCompetitor(index, 'name', e.target.value)}
-                        />
-                      </div>
+                <div className="space-y-4">
+                  {competitors.map((competitor, index) => (
+                    <div key={index} className="p-4 border rounded-md relative">
+                      {index > 0 && (
+                        <Button 
+                          variant="ghost" 
+                          size="icon" 
+                          className="absolute top-2 right-2 h-6 w-6"
+                          onClick={() => removeCompetitor(index)}
+                        >
+                          <X className="h-3 w-3" />
+                        </Button>
+                      )}
                       
-                      <div>
-                        <label className="text-sm font-medium">Site</label>
-                        <Input 
-                          placeholder="Ex: www.amazon.com.br" 
-                          value={competitor.site}
-                          onChange={(e) => updateCompetitor(index, 'site', e.target.value)}
-                        />
-                      </div>
-                      
-                      <div>
-                        <label className="text-sm font-medium">Pontos fortes e diferenciais</label>
-                        <Textarea 
-                          placeholder="Descreva os pontos fortes deste concorrente" 
-                          value={competitor.description}
-                          onChange={(e) => updateCompetitor(index, 'description', e.target.value)}
-                        />
+                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                          <label className="text-sm font-medium">Nome do Concorrente</label>
+                          <Input 
+                            value={competitor.name} 
+                            onChange={(e) => updateCompetitor(index, 'name', e.target.value)}
+                            className="mt-1"
+                          />
+                        </div>
+                        
+                        <div>
+                          <label className="text-sm font-medium">Site (opcional)</label>
+                          <Input 
+                            value={competitor.site} 
+                            onChange={(e) => updateCompetitor(index, 'site', e.target.value)}
+                            className="mt-1"
+                            placeholder="https://..."
+                          />
+                        </div>
+                        
+                        <div className="md:col-span-3">
+                          <label className="text-sm font-medium">Pontos fortes e diferenciais</label>
+                          <Textarea 
+                            value={competitor.description} 
+                            onChange={(e) => updateCompetitor(index, 'description', e.target.value)}
+                            className="mt-1"
+                            placeholder="Descreva os pontos fortes deste concorrente"
+                          />
+                        </div>
                       </div>
                     </div>
-                  </div>
-                ))}
-                
-                <Button variant="outline" onClick={addCompetitor} className="flex items-center">
-                  <Plus className="mr-2 h-4 w-4" /> Adicionar Concorrente
-                </Button>
+                  ))}
+                  
+                  <Button 
+                    variant="outline" 
+                    onClick={addCompetitor}
+                    className="w-full flex items-center justify-center gap-1"
+                    disabled={competitors.length >= 5}
+                  >
+                    <Plus className="h-4 w-4" />
+                    Adicionar Concorrente
+                  </Button>
+                </div>
               </CardContent>
             </Card>
-            
-            {needsApiKey && (
-              <Card className="mt-6 border-amber-500">
-                <CardContent className="pt-6">
-                  <Alert className="bg-amber-50">
-                    <AlertDescription className="text-amber-800">
-                      Esta ferramenta requer uma chave API do OpenAI para funcionar. Por favor, insira sua chave API abaixo:
-                    </AlertDescription>
-                  </Alert>
-                  <div className="mt-4">
-                    <label className="text-sm font-medium">OpenAI API Key</label>
-                    <Input 
-                      type="password"
-                      placeholder="sk-..." 
-                      value={apiKey}
-                      onChange={(e) => setApiKey(e.target.value)}
-                      className="mt-1"
-                    />
-                    <p className="text-xs text-muted-foreground mt-1">
-                      Sua chave API é usada apenas para esta requisição e não é armazenada em nossos servidores.
-                    </p>
-                  </div>
-                </CardContent>
-              </Card>
-            )}
             
             <div className="mt-6">
               <div className="mb-2 flex justify-between text-sm">
@@ -367,16 +291,10 @@ export default function SwotAnalysis() {
               <Button 
                 onClick={generateSwotAnalysis} 
                 disabled={loading || companyDescription.length < 20}
-                className="w-full md:w-auto"
+                className="flex items-center gap-2"
               >
-                {loading ? (
-                  <>
-                    <Loader2 className="mr-2 h-4 w-4 animate-spin" />
-                    Gerando análise...
-                  </>
-                ) : (
-                  'Gerar Análise SWOT Completa'
-                )}
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                Gerar análise swot completa
               </Button>
             </div>
           </TabsContent>
@@ -386,16 +304,16 @@ export default function SwotAnalysis() {
               <CardHeader>
                 <CardTitle>Adicionar Itens Manualmente</CardTitle>
                 <CardDescription>
-                  Selecione uma categoria e adicione itens personalizados à sua análise SWOT
+                  Adicione seus próprios itens à análise SWOT manualmente
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="grid grid-cols-1 md:grid-cols-4 gap-4 mb-4">
-                  <div className="md:col-span-1">
-                    <label className="text-sm font-medium">Categoria:</label>
+                <div className="grid grid-cols-1 md:grid-cols-4 gap-4">
+                  <div>
+                    <label className="text-sm font-medium">Categoria</label>
                     <Select value={selectedCategory} onValueChange={setSelectedCategory}>
-                      <SelectTrigger>
-                        <SelectValue placeholder="Selecione uma categoria" />
+                      <SelectTrigger className="mt-1">
+                        <SelectValue placeholder="Selecione a categoria" />
                       </SelectTrigger>
                       <SelectContent>
                         <SelectItem value="strengths">Forças</SelectItem>
@@ -537,7 +455,7 @@ export default function SwotAnalysis() {
           </TabsContent>
           
           <TabsContent value="swot">
-            <div className="mb-6 flex flex-wrap justify-end gap-4">
+            <div className="flex justify-end gap-2 mb-4">
               <Button 
                 variant="outline" 
                 className="flex items-center gap-2"
