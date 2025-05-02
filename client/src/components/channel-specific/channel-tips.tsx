@@ -77,90 +77,102 @@ const channelTips: Record<string, Record<'organic' | 'paid', Tip[]>> = {
   linkedin: {
     organic: [
       {
-        title: 'Conteúdo de Liderança de Pensamento',
-        description: 'Compartilhe insights originais do setor, análises de tendências e conteúdo educativo que demonstre sua expertise.'
+        title: 'Posts de Valor para Networking',
+        description: 'Compartilhe insights de mercado, aprendizados e tendências em formato de texto com imagem. Poste 3-4 vezes por semana.'
       },
       {
-        title: 'Uso Estratégico de Hashtags',
-        description: 'Utilize 3-5 hashtags relevantes e específicas do setor para aumentar a descoberta do seu conteúdo.'
+        title: 'Artigos e Documentos para Autoridade',
+        description: 'Crie artigos no LinkedIn Pulse (500-1000 palavras) e compartilhe slides/PDFs educativos para fortalecer autoridade profissional.'
       },
       {
-        title: 'Explore o Formato de Documento/PDF',
-        description: 'Posts com documentos anexados (slides, infográficos) têm taxa de engajamento superior no LinkedIn.'
+        title: 'Vídeos Curtos para Humanização',
+        description: 'Produza vídeos curtos com dicas rápidas e storytelling profissional para humanizar a marca e melhorar conexão. Poste 1-2 vezes por semana.'
+      },
+      {
+        title: 'Conteúdo Educativo em Formatos Diversos',
+        description: 'Alterne entre posts de texto, artigos, vídeos e documentos para manter o perfil dinâmico. PDFs têm alta taxa de compartilhamento.'
       }
     ],
     paid: [
       {
-        title: 'Segmentação por Cargo e Setor',
-        description: 'Aproveite as opções únicas de segmentação B2B do LinkedIn: cargo, tamanho da empresa, setor e habilidades.'
+        title: 'Sponsored Content Estratégico',
+        description: 'Impulsione posts do feed (imagem, vídeo, carrossel) que já tiveram bom desempenho orgânico para ampliar o alcance.'
       },
       {
-        title: 'Invista em Conteúdo Patrocinado',
-        description: 'Conteúdo patrocinado oferece melhor desempenho que anúncios tradicionais, especialmente para geração de leads B2B.'
+        title: 'Lead Gen e Message Ads',
+        description: 'Use formulários de Lead Gen para captura direta (sem sair da plataforma) e Message Ads para comunicação direta na caixa de entrada.'
       },
       {
-        title: 'Utilize Formulários de Geração de Lead',
-        description: 'Formulários de Lead do LinkedIn pré-preenchem os dados do usuário, aumentando significativamente as taxas de conversão.'
+        title: 'Dynamic Ads e Retargeting',
+        description: 'Crie anúncios personalizados com nome/foto do usuário e implemente campanhas de retargeting para quem já interagiu com seu conteúdo.'
       }
     ]
   },
   youtube: {
     organic: [
       {
-        title: 'Otimize para SEO',
-        description: 'O YouTube é o segundo maior mecanismo de busca. Use palavras-chave no título, descrição e tags.'
+        title: 'Distribuição Equilibrada de Formatos',
+        description: 'Combine Shorts (3-5x por semana), vídeos longos (1-2x por semana), lives (1x por mês) e posts na comunidade (2-3x por semana).'
       },
       {
-        title: 'Foque na Retenção de Visualização',
-        description: 'O algoritmo prioriza vídeos com maior tempo de visualização. Os primeiros 15 segundos são cruciais para captar atenção.'
+        title: 'Shorts para Crescimento',
+        description: 'Utilize Shorts (15-60s) para tendências e descobertas com CTA simples. São ideais para aumentar alcance e atrair novos inscritos.'
       },
       {
-        title: 'Incentive a Interação',
-        description: 'Solicite ativamente likes, comentários e inscrições no seu canal. Responda aos comentários para aumentar o engajamento.'
+        title: 'Vídeos Longos para Autoridade',
+        description: 'Crie conteúdos aprofundados (tutoriais, reviews) com títulos otimizados para SEO. Aumentam tempo de exibição e autoridade.'
+      },
+      {
+        title: 'Lives e Comunidade para Engajamento',
+        description: 'Faça lives para interação em tempo real. Use a aba Comunidade para enquetes, teasers e manter o canal ativo entre vídeos.'
       }
     ],
     paid: [
       {
-        title: 'Anuncie em Sequência',
-        description: 'Use diferentes formatos de anúncio em sequência (TrueView, bumpers) para reforçar sua mensagem aos mesmos usuários.'
+        title: 'Discovery Ads para Novas Audiências',
+        description: 'Aparecem como recomendação na página inicial ou resultados de busca. Ideais para aumentar reconhecimento e atrair novos públicos.'
       },
       {
-        title: 'Segmente por Intenção',
-        description: 'Utilize a segmentação por intenção de compra e interesse para alcançar usuários em diferentes estágios do funil.'
+        title: 'In-stream e Bumper Ads para Conversão',
+        description: 'Use In-stream (puláveis após 5s) para promoção direta e Bumper Ads (6s não puláveis) para reforço de marca e lembrança.'
       },
       {
-        title: 'Invista em Criação de Alta Qualidade',
-        description: 'No YouTube, a qualidade da produção impacta diretamente os resultados. Invista em vídeos com boa qualidade de áudio e vídeo.'
+        title: 'Remarketing Estratégico',
+        description: 'Direcione anúncios a quem já interagiu com seu canal, vídeos ou site. Ótimos para recuperar visitantes e aumentar conversão.'
       }
     ]
   },
   tiktok: {
     organic: [
       {
-        title: 'Acompanhe as Tendências',
-        description: 'Participe de desafios e tendências populares adaptáveis à sua marca para aumentar a descoberta de conteúdo.'
+        title: 'Vídeos Curtos Autênticos',
+        description: 'Crie vídeos curtos (15-60s) com conteúdo autêntico e divertido. Poste 1-2 vídeos por dia para maximizar alcance viral.'
       },
       {
-        title: 'Autenticidade Acima de Tudo',
-        description: 'O conteúdo casual e autêntico funciona melhor no TikTok. Evite conteúdo excessivamente produzido ou comercial.'
+        title: 'Responda em Vídeo aos Comentários',
+        description: 'Produza 3-4 vídeos por semana respondendo a comentários do público. Estimula engajamento e fortalece a comunidade.'
       },
       {
-        title: 'Explore Efeitos e Sons',
-        description: 'Utilize efeitos populares e músicas em tendência para aumentar o alcance. O algoritmo favorece conteúdos que usam recursos da plataforma.'
+        title: 'Séries de Conteúdo Conectado',
+        description: 'Divida temas em vários vídeos conectados (Parte 1, 2, 3...) para aumentar retenção e fidelização. Crie 1 série semanal.'
+      },
+      {
+        title: 'Lives e Tendências',
+        description: 'Realize lives para interação em tempo real (1-2x por mês) e participe de desafios/tendências para aumentar alcance.'
       }
     ],
     paid: [
       {
-        title: 'Utilize o TikTok Spark Ads',
-        description: 'Promova conteúdo orgânico com bom desempenho usando o formato Spark Ads para maior autenticidade.'
+        title: 'In-Feed e Top View Ads',
+        description: 'Use In-Feed Ads que aparecem no feed como vídeos comuns e Top View (exibido ao abrir o app) para grande visibilidade.'
       },
       {
-        title: 'Aproveite o TopView',
-        description: 'Anúncios TopView (primeiro vídeo que os usuários veem ao abrir o app) oferecem altas taxas de engajamento para campanhas de reconhecimento de marca.'
+        title: 'Hashtag Challenges e Spark Ads',
+        description: 'Crie desafios com hashtag patrocinada para gerar conteúdo do usuário (UGC) e impulsione vídeos orgânicos com Spark Ads.'
       },
       {
-        title: 'Parcerias com Criadores',
-        description: 'Colabore com criadores de conteúdo (TikTokers) do seu nicho para campanhas mais autênticas e efetivas.'
+        title: 'Remarketing e Parcerias com Creators',
+        description: 'Implemente campanhas de remarketing para recuperação de leads e colabore com criadores para conteúdo mais autêntico.'
       }
     ]
   }

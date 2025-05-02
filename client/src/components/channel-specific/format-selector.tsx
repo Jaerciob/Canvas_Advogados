@@ -39,11 +39,12 @@ const channelFormats: Record<string, FormatOption[]> = {
     { id: 'newsletter', label: 'Newsletter' }
   ],
   youtube: [
-    { id: 'video', label: 'Vídeo' },
+    { id: 'video', label: 'Vídeo Longo' },
     { id: 'shorts', label: 'Shorts' },
     { id: 'livestream', label: 'Live' },
     { id: 'premiere', label: 'Premiere' },
-    { id: 'community', label: 'Comunidade' }
+    { id: 'community', label: 'Post na Comunidade' },
+    { id: 'series', label: 'Série' }
   ],
   tiktok: [
     { id: 'video', label: 'Vídeo' },

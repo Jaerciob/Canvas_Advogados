@@ -41,29 +41,30 @@ const channelContentTypes: Record<string, ContentTypeOption[]> = {
     { value: 'live', label: 'Transmissão ao Vivo' }
   ],
   linkedin: [
-    { value: 'post', label: 'Post de Texto' },
-    { value: 'image', label: 'Post com Imagem' },
-    { value: 'article', label: 'Artigo' },
-    { value: 'video', label: 'Vídeo' },
-    { value: 'poll', label: 'Enquete' },
-    { value: 'document', label: 'Documento/PDF' },
+    { value: 'post', label: 'Post de Valor (Texto+Imagem)' },
+    { value: 'article', label: 'Artigo no LinkedIn Pulse' },
+    { value: 'video', label: 'Vídeo Curto' },
+    { value: 'document', label: 'Slides/Documento PDF' },
+    { value: 'poll', label: 'Enquete Profissional' },
+    { value: 'newsletter', label: 'Newsletter' },
     { value: 'event', label: 'Evento' }
   ],
   youtube: [
-    { value: 'standard', label: 'Vídeo Padrão' },
-    { value: 'shorts', label: 'Shorts' },
-    { value: 'tutorial', label: 'Tutorial/How-to' },
-    { value: 'review', label: 'Análise/Review' },
-    { value: 'livestream', label: 'Transmissão ao Vivo' },
-    { value: 'community', label: 'Post na Comunidade' }
+    { value: 'long-video', label: 'Vídeo Longo (Tutorial/Review)' },
+    { value: 'shorts', label: 'Shorts (15-60s)' },
+    { value: 'series', label: 'Série de Vídeos' },
+    { value: 'livestream', label: 'Transmissão ao Vivo (Q&A)' },
+    { value: 'community', label: 'Post na Comunidade' },
+    { value: 'premiere', label: 'Premiere Agendado' }
   ],
   tiktok: [
-    { value: 'video', label: 'Vídeo' },
+    { value: 'video', label: 'Vídeo Curto (15-60s)' },
+    { value: 'series', label: 'Série de Vídeos' },
     { value: 'duet', label: 'Dueto' },
     { value: 'stitch', label: 'Stitch' },
-    { value: 'trend', label: 'Trend/Desafio' },
-    { value: 'tutorial', label: 'Tutorial' },
-    { value: 'story', label: 'Story' }
+    { value: 'trend', label: 'Desafio/Tendência' },
+    { value: 'reply', label: 'Resposta à Comentário' },
+    { value: 'live', label: 'Transmissão ao Vivo' }
   ]
 };
 
