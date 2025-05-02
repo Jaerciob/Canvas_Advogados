@@ -85,8 +85,23 @@ export const canvasSchema = z.object({
   archetypeDescription: z.string().optional(),
 
   // Bloco Estratégia de Canais
-  instagramObjective: z.string().optional(),
-  instagramStrategy: z.string().optional(),
+  // Estrutura para cada canal seguindo o modelo MidiaPlanner
+  channelStrategies: z.array(z.object({
+    channel: z.string(), // instagram, facebook, google, linkedin, youtube, tiktok
+    objective: z.string().optional(), // Qual o principal objetivo para este canal
+    contentStrategy: z.string().optional(), // Linha editorial de conteúdo
+    frequency: z.string().optional(), // Frequência de postagens
+    formats: z.array(z.string()).optional(), // Formatos de conteúdo (carrossel, reels, stories, etc)
+    topics: z.array(z.string()).optional(), // Tópicos prioritários
+    metrics: z.array(z.string()).optional(), // Métricas para acompanhamento
+    calendar: z.array(z.object({
+      date: z.string(),
+      topic: z.string(),
+      format: z.string(),
+      description: z.string().optional(),
+      status: z.string().optional() // draft, scheduled, published
+    })).optional()
+  })).optional(),
 
   // Rastreamento de aplicação de exemplos
   isExampleApplied: z.boolean().optional(),
