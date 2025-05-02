@@ -68,7 +68,7 @@ export default function Login() {
     <div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100">
       <div className="mb-6">
         <Link to="/">
-          <img src="/images/Logo_intents_marketing.png" alt="Intents Marketing" className="h-16 cursor-pointer" />
+          <img src="/images/IA_MarketingHub.png" alt="IA MarketingHub" className="h-12 cursor-pointer" />
         </Link>
       </div>
       <Card className="w-[350px] mx-4">

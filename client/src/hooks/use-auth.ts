@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import { useToast } from "./use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 export function useAuth() {
   const [isAuthenticated, setIsAuthenticated] = useState(false);
@@ -12,16 +13,10 @@ export function useAuth() {
   useEffect(() => {
     const checkAuthStatus = async () => {
       try {
-        const response = await fetch('/api/auth/status');
-
-        if (response.ok) {
-          const userData = await response.json();
-          setUser(userData);
-          setIsAuthenticated(true);
-        } else {
-          setIsAuthenticated(false);
-          setUser(null);
-        }
+        // Usar apiRequest para manter padronização
+        const userData = await apiRequest("GET", "/api/auth/status");
+        setUser(userData);
+        setIsAuthenticated(true);
       } catch (error) {
         console.error("Error in apiRequest for GET /api/auth/status:", error);
         setIsAuthenticated(false);
@@ -36,38 +31,22 @@ export function useAuth() {
 
   const login = async (username: string, password: string, redirectTo?: string) => {
     try {
-      const response = await fetch('/api/auth/login', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-        },
-        body: JSON.stringify({ username, password }),
+      // Usar apiRequest para manter padronização
+      const userData = await apiRequest("POST", "/api/auth/login", { username, password });
+      
+      setUser(userData);
+      setIsAuthenticated(true);
+      toast({
+        title: "Login bem-sucedido",
+        description: "Você foi autenticado com sucesso.",
       });
-
-      if (response.ok) {
-        const userData = await response.json();
-        setUser(userData);
-        setIsAuthenticated(true);
-        toast({
-          title: "Login bem-sucedido",
-          description: "Você foi autenticado com sucesso.",
-        });
-        navigate(redirectTo || "/dashboard");
-        return true;
-      } else {
-        const error = await response.json();
-        toast({
-          title: "Erro no login",
-          description: error.message || "Credenciais inválidas.",
-          variant: "destructive",
-        });
-        return false;
-      }
+      navigate(redirectTo || "/dashboard");
+      return true;
     } catch (error) {
       console.error("Erro ao fazer login:", error);
       toast({
-        title: "Erro de conexão",
-        description: "Não foi possível conectar ao servidor.",
+        title: "Erro de login",
+        description: error instanceof Error ? error.message : "Credenciais inválidas.",
         variant: "destructive",
       });
       return false;
@@ -76,19 +55,16 @@ export function useAuth() {
 
   const logout = async () => {
     try {
-      const response = await fetch('/api/auth/logout', {
-        method: 'POST',
+      // Usar apiRequest para manter padronização
+      await apiRequest("POST", "/api/auth/logout");
+      
+      setUser(null);
+      setIsAuthenticated(false);
+      toast({
+        title: "Logout bem-sucedido",
+        description: "Você foi desconectado com sucesso.",
       });
-
-      if (response.ok) {
-        setUser(null);
-        setIsAuthenticated(false);
-        toast({
-          title: "Logout bem-sucedido",
-          description: "Você foi desconectado com sucesso.",
-        });
-        navigate("/");
-      }
+      navigate("/");
     } catch (error) {
       console.error("Erro ao fazer logout:", error);
     }
