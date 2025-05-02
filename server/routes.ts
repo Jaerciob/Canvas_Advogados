@@ -28,6 +28,7 @@ import { generateCanvasFromDescription as generateCanvasWithMock } from "./servi
 import { generateContent, generateHashtags } from "./services/content-service";
 import { contentPredictionSchema } from "@shared/schemas/content-prediction";
 import { predictContentPerformance } from "./services/content-performance-predictor";
+import { visualCampaignService, VisualCampaign } from "./services/visual-campaign-service";
 
 // Função para unificar a geração usando Qwen-Plus, com fallback para mock apenas em desenvolvimento
 async function generateCanvasFromDescription(description: string) {
@@ -837,6 +838,95 @@ export async function registerRoutes(app: Express): Promise<Server> {
         success: false,
         error: error instanceof Error ? error.message : 'Falha ao processar upload'
       });
+    }
+  });
+
+  // API de Campanhas Visuais
+  
+  // Criar uma campanha visual
+  app.post("/api/visual-campaigns", async (req, res) => {
+    try {
+      const campaignData = req.body;
+      
+      // Validação básica
+      if (!campaignData.name || !campaignData.platform) {
+        return res.status(400).json({ error: "Nome e plataforma são obrigatórios" });
+      }
+      
+      const newCampaign = visualCampaignService.createCampaign(campaignData);
+      res.status(201).json(newCampaign);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao criar campanha visual" });
+    }
+  });
+  
+  // Obter todas as campanhas visuais
+  app.get("/api/visual-campaigns", async (req, res) => {
+    try {
+      const campaigns = visualCampaignService.getAllCampaigns();
+      res.json(campaigns);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao obter campanhas visuais" });
+    }
+  });
+  
+  // Obter uma campanha visual específica
+  app.get("/api/visual-campaigns/:id", async (req, res) => {
+    try {
+      const id = req.params.id;
+      const campaign = visualCampaignService.getCampaignById(id);
+      
+      if (!campaign) {
+        return res.status(404).json({ error: "Campanha visual não encontrada" });
+      }
+      
+      res.json(campaign);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao obter campanha visual" });
+    }
+  });
+  
+  // Atualizar uma campanha visual
+  app.put("/api/visual-campaigns/:id", async (req, res) => {
+    try {
+      const id = req.params.id;
+      const campaignData = req.body;
+      
+      // Validação básica
+      if (!campaignData.name || !campaignData.platform) {
+        return res.status(400).json({ error: "Nome e plataforma são obrigatórios" });
+      }
+      
+      const updatedCampaign = visualCampaignService.updateCampaign(id, campaignData);
+      
+      if (!updatedCampaign) {
+        return res.status(404).json({ error: "Campanha visual não encontrada" });
+      }
+      
+      res.json(updatedCampaign);
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao atualizar campanha visual" });
+    }
+  });
+  
+  // Excluir uma campanha visual
+  app.delete("/api/visual-campaigns/:id", async (req, res) => {
+    try {
+      const id = req.params.id;
+      const success = visualCampaignService.deleteCampaign(id);
+      
+      if (!success) {
+        return res.status(404).json({ error: "Campanha visual não encontrada" });
+      }
+      
+      res.status(204).send();
+    } catch (error) {
+      console.error(error);
+      res.status(500).json({ error: "Falha ao excluir campanha visual" });
     }
   });
 

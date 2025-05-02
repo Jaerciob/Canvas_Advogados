@@ -81,7 +81,7 @@ export default function Header() {
                   <Link href="/new-canvas" className={`${location === "/new-canvas" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
                     Canvas
                   </Link>
-                  <Link href="/new-campaign" className={`${location === "/new-campaign" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                  <Link href="/my-campaigns" className={`${location === "/my-campaigns" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
                     Campanhas
                   </Link>
                   <Link href="/tools" className={`${location === "/tools" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
@@ -192,7 +192,7 @@ export default function Header() {
                 <Link href="/new-canvas" className={`${location === "/new-canvas" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
                   Canvas
                 </Link>
-                <Link href="/new-campaign" className={`${location === "/new-campaign" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                <Link href="/my-campaigns" className={`${location === "/my-campaigns" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
                   Campanhas
                 </Link>
                 <Link href="/tools" className={`${location === "/tools" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
