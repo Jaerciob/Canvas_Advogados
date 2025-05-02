@@ -1,379 +1,270 @@
-import { Canvas } from '@shared/schema';
+import * as dotenv from 'dotenv';
 import fetch from 'node-fetch';
 
-// Configurando a API key da DashScope (Qwen)
-const dashscopeApiKey = process.env.DASHSCOPE_API_KEY;
+// Carrega variáveis de ambiente
+dotenv.config();
 
-// Tipos para a API DashScope
-interface DashScopeResponse {
-  output: {
-    text: string;
-  };
-  usage: {
-    input_tokens: number;
-    output_tokens: number;
-    total_tokens: number;
-  };
-  request_id: string;
-}
-
-// Modelos de interface para API do ChatCompletion API (similar ao OpenAI)
-interface ChatMessage {
-  role: 'system' | 'user' | 'assistant';
-  content: string;
-}
-
-interface ChatCompletionOptions {
-  messages: ChatMessage[];
-  temperature?: number;
-  top_p?: number;
-  max_tokens?: number;
-  response_format?: { type: 'text' | 'json_object' };
-}
-
-interface ChatCompletionResponse {
-  id: string;
-  object: string;
-  created: number;
-  model: string;
-  choices: {
-    index: number;
-    message: {
-      role: string;
-      content: string;
-    };
-    finish_reason: string;
-  }[];
-  usage: {
-    prompt_tokens: number;
-    completion_tokens: number;
-    total_tokens: number;
-  };
-}
-
-interface CanvasGenerationResponse {
-  canvas: Canvas;
-  error?: string;
-}
-
-export async function generateCanvasFromDescription(description: string): Promise<CanvasGenerationResponse> {
-  try {
-    if (!description || description.trim() === '') {
-      return { 
-        canvas: getEmptyCanvas(),
-        error: 'A descrição do negócio não pode ser vazia'
-      };
-    }
-
-    // Verificar se a chave da API está disponível
-    if (!dashscopeApiKey) {
-      throw new Error('Chave API da DashScope não encontrada nas variáveis de ambiente');
-    }
-
-    const prompt = `
-Como uma IA de marketing, analise esta descrição de negócio e preencha um Canvas de Marketing com informações relevantes. Responda apenas em formato JSON:
-
-${description}
-
-Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
-{
-  "business": "Esta é a descrição do negócio que você me forneceu",
-  "personaName": "Nome da persona principal",
-  "demographics": "Dados demográficos da persona",
-  "behaviors": "Comportamentos da persona",
-  "pains": "Dores e necessidades da persona",
-  
-  "strengths": "Pontos fortes do negócio",
-  "weaknesses": "Pontos fracos do negócio",
-  "opportunities": "Oportunidades de mercado",
-  "threats": "Ameaças do mercado",
-  
-  "mainCompetitors": "Principais concorrentes",
-  "competitiveEdge": "Diferenciais competitivos",
-  
-  "objectives": "Objetivos gerais de marketing",
-  "awarenessGoals": "Metas para a fase de conscientização",
-  "considerationGoals": "Metas para a fase de consideração",
-  "purchaseGoals": "Metas para a fase de conversão/compra",
-  
-  "acquisitionKPIs": "KPIs para aquisição de clientes",
-  "engagementKPIs": "KPIs para engajamento",
-  
-  "positioning": "Posicionamento de mercado",
-  "mainMessage": "Mensagem principal da marca",
-  "secondaryMessages": "Mensagens secundárias",
-  "callsToAction": "Chamadas para ação",
-  
-  "primaryArchetype": "Arquétipo principal da marca",
-  "secondaryArchetype": "Arquétipo secundário da marca",
-  "archetypeDescription": "Descrição dos arquétipos e como se aplicam à marca",
-  
-  "brandPersonality": "Personalidade da marca",
-  "brandLanguage": "Linguagem da marca",
-  "brandTone": "Tom de voz da marca",
-  "brandPurpose": "Propósito da marca"
-}
-`;
-
-    // Chamar a API REST da DashScope diretamente
-    const response = await fetch('https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${dashscopeApiKey}`,
-        'X-DashScope-SSE': 'disable'
-      },
-      body: JSON.stringify({
-        model: 'qwen-turbo',  // Modelo qwen-turbo da Alibaba
-        input: {
-          prompt: prompt
-        },
-        parameters: {
-          temperature: 0.7,
-          result_format: 'text'
-        }
-      })
-    });
-
-    if (!response.ok) {
-      const errorData = await response.text();
-      throw new Error(`Erro na API da DashScope: ${response.status} - ${errorData}`);
-    }
-
-    const responseData = await response.json() as DashScopeResponse;
-    
-    // Extrair o conteúdo da resposta conforme a estrutura da API da DashScope
-    const content = responseData.output?.text;
-    
-    if (!content) {
-      throw new Error('A API da DashScope retornou uma resposta vazia');
-    }
-
-    console.log('Resposta da API DashScope:', content);
-    
-    // Analisar a resposta JSON - precisamos garantir que é um JSON válido
-    let parsedResponse;
-    try {
-      // Tenta extrair a parte JSON da resposta (caso venha com texto adicional)
-      const jsonMatch = content.match(/\{[\s\S]*\}/);
-      const jsonStr = jsonMatch ? jsonMatch[0] : content;
-      parsedResponse = JSON.parse(jsonStr);
-    } catch (parseError) {
-      console.error('Erro ao analisar resposta JSON:', parseError);
-      console.log('Conteúdo que não pode ser analisado:', content);
-      throw new Error('Não foi possível analisar a resposta da API como JSON válido');
-    }
-    
-    // Converter para o formato Canvas
-    const canvas: Canvas = {
-      business: description, // Guardar a descrição original
-      
-      // Status de blocos
-      marketBlockCompleted: true,
-      objectivesBlockCompleted: true,
-      strategyBlockCompleted: true,
-      
-      // Indicar que é um canvas gerado pela IAM
-      isExampleApplied: true,
-      
-      // Bloco de Mercado
-      personaName: parsedResponse.personaName || '',
-      demographics: parsedResponse.demographics || '',
-      behaviors: parsedResponse.behaviors || '',
-      pains: parsedResponse.pains || '',
-      
-      strengths: parsedResponse.strengths || '',
-      weaknesses: parsedResponse.weaknesses || '',
-      opportunities: parsedResponse.opportunities || '',
-      threats: parsedResponse.threats || '',
-      
-      mainCompetitors: parsedResponse.mainCompetitors || '',
-      competitiveEdge: parsedResponse.competitiveEdge || '',
-      
-      // Bloco de Objetivos
-      objectives: parsedResponse.objectives || '',
-      awarenessGoals: parsedResponse.awarenessGoals || '',
-      considerationGoals: parsedResponse.considerationGoals || '',
-      purchaseGoals: parsedResponse.purchaseGoals || '',
-      
-      acquisitionKPIs: parsedResponse.acquisitionKPIs || '',
-      engagementKPIs: parsedResponse.engagementKPIs || '',
-      
-      // Bloco de Estratégia
-      positioning: parsedResponse.positioning || '',
-      mainMessage: parsedResponse.mainMessage || '',
-      secondaryMessages: parsedResponse.secondaryMessages || '',
-      callsToAction: parsedResponse.callsToAction || '',
-      
-      primaryArchetype: parsedResponse.primaryArchetype || '',
-      secondaryArchetype: parsedResponse.secondaryArchetype || '',
-      archetypeDescription: parsedResponse.archetypeDescription || '',
-      
-      brandPersonality: parsedResponse.brandPersonality || '',
-      brandLanguage: parsedResponse.brandLanguage || '',
-      brandTone: parsedResponse.brandTone || '',
-      brandPurpose: parsedResponse.brandPurpose || ''
-    };
-
-    return { canvas };
-  } catch (error) {
-    console.error('Erro ao gerar Canvas com Qwen:', error);
-    return {
-      canvas: getEmptyCanvas(),
-      error: error instanceof Error ? error.message : 'Erro ao processar sua solicitação'
-    };
-  }
-}
-
-// Função auxiliar para criar um Canvas vazio
-function getEmptyCanvas(): Canvas {
-  return {
-    business: '',
-    marketBlockCompleted: false,
-    objectivesBlockCompleted: false,
-    strategyBlockCompleted: false,
-  };
-}
-
-// Implementação de interface similar à OpenAI para uso com Qwen
-export async function qwenPlusRequest(options: ChatCompletionOptions): Promise<ChatCompletionResponse> {
-  try {
-    // Verificar se a chave da API está disponível
-    if (!dashscopeApiKey) {
-      throw new Error('Chave API da DashScope não encontrada nas variáveis de ambiente');
-    }
-
-    // Preparar mensagens no formato que a API espera
-    const messages = options.messages;
-    const systemMessage = messages.find(msg => msg.role === 'system');
-    const userMessages = messages.filter(msg => msg.role === 'user');
-    
-    // O último user message será o prompt principal
-    const lastUserMessage = userMessages[userMessages.length - 1].content;
-    
-    // Se houver system message, vamos incluí-lo como contexto
-    const systemPrefix = systemMessage ? `${systemMessage.content}\n\n` : '';
-    
-    // Construir o prompt completo
-    const prompt = `${systemPrefix}${lastUserMessage}`;
-    
-    // Verificar se queremos resposta em formato JSON
-    const isJsonResponse = options.response_format?.type === 'json_object';
-    
-    // Fazer a chamada para a API da DashScope
-    const response = await fetch('https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation', {
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${dashscopeApiKey}`,
-        'X-DashScope-SSE': 'disable'
-      },
-      body: JSON.stringify({
-        model: 'qwen-plus', // Modelo mais avançado da Alibaba
-        input: {
-          prompt: prompt
-        },
-        parameters: {
-          temperature: options.temperature || 0.7,
-          top_p: options.top_p || 0.8,
-          max_tokens: options.max_tokens || 2000,
-          result_format: isJsonResponse ? 'json' : 'text'
-        }
-      })
-    });
-
-    if (!response.ok) {
-      const errorData = await response.text();
-      throw new Error(`Erro na API da DashScope: ${response.status} - ${errorData}`);
-    }
-
-    const responseData = await response.json() as DashScopeResponse;
-    
-    // Extrair o conteúdo da resposta conforme a estrutura da API da DashScope
-    const content = responseData.output?.text;
-    
-    if (!content) {
-      throw new Error('A API da DashScope retornou uma resposta vazia');
-    }
-    
-    // Vamos formatar a resposta para seguir o padrão da OpenAI
-    return {
-      id: responseData.request_id,
-      object: 'chat.completion',
-      created: Date.now(),
-      model: 'qwen-plus',
-      choices: [
-        {
-          index: 0,
-          message: {
-            role: 'assistant',
-            content: content
-          },
-          finish_reason: 'stop'
-        }
-      ],
-      usage: {
-        prompt_tokens: responseData.usage.input_tokens,
-        completion_tokens: responseData.usage.output_tokens,
-        total_tokens: responseData.usage.total_tokens
-      }
-    };
-  } catch (error) {
-    console.error('Erro ao fazer requisição para Qwen-Plus:', error);
-    throw error;
-  }
-}
+// URL para a API Qwen da Dashscope
+const QWEN_API_URL = 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation';
 
 // Função para testar a conexão com a API Qwen
-export async function testQwenConnection(): Promise<{success: boolean, message: string}> {
+export async function testQwenConnection() {
   try {
-    // Verificar se a chave da API está disponível
-    if (!dashscopeApiKey) {
+    if (!process.env.DASHSCOPE_API_KEY) {
       return {
         success: false,
-        message: 'Chave API da DashScope não encontrada nas variáveis de ambiente'
+        message: 'Chave da API não encontrada. Verifique as variáveis de ambiente.'
       };
     }
-
-    // Fazer uma requisição simples para testar a conexão
-    const testPrompt = "Teste de conexão com a API Qwen";
     
-    const response = await fetch('https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation', {
+    const response = await fetch(QWEN_API_URL, {
       method: 'POST',
       headers: {
-        'Content-Type': 'application/json',
-        'Authorization': `Bearer ${dashscopeApiKey}`,
-        'X-DashScope-SSE': 'disable'
+        'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY}`,
+        'Content-Type': 'application/json'
       },
       body: JSON.stringify({
         model: 'qwen-turbo',
         input: {
-          prompt: testPrompt
-        },
-        parameters: {
-          temperature: 0.7,
-          result_format: 'text'
+          messages: [{
+            role: 'user',
+            content: 'Olá! Teste de conexão com a API Qwen.'
+          }]
         }
       })
     });
-
-    if (!response.ok) {
-      const errorData = await response.text();
+    
+    const data = await response.json();
+    
+    if (data.output?.text) {
+      return {
+        success: true,
+        message: 'Conexão com a API Qwen estabelecida com sucesso.'
+      };
+    } else {
       return {
         success: false,
-        message: `Erro na API da DashScope: ${response.status} - ${errorData}`
+        message: `Resposta inválida da API: ${JSON.stringify(data)}`
       };
     }
-
-    const responseData = await response.json() as DashScopeResponse;
-    return {
-      success: true,
-      message: `Conexão com a API Qwen bem-sucedida. Request ID: ${responseData.request_id}`
-    };
-  } catch (error) {
+  } catch (error: any) {
     return {
       success: false,
-      message: `Erro ao testar conexão com a API Qwen: ${error instanceof Error ? error.message : String(error)}`
+      message: `Falha na conexão com a API Qwen: ${error.message || 'Erro desconhecido'}`
     };
   }
 }
+
+class QwenService {
+  /**
+   * Gera texto usando o modelo Qwen-Turbo
+   * @param prompt Prompt de texto para geração
+   * @param maxTokens Número máximo de tokens a serem gerados
+   * @returns Texto gerado
+   */
+  async generateText(prompt: string, maxTokens: number = 1000): Promise<string> {
+    try {
+      if (!process.env.DASHSCOPE_API_KEY) {
+        throw new Error('Chave da API não encontrada. Verifique as variáveis de ambiente.');
+      }
+      
+      const response = await fetch(QWEN_API_URL, {
+        method: 'POST',
+        headers: {
+          'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY}`,
+          'Content-Type': 'application/json'
+        },
+        body: JSON.stringify({
+          model: 'qwen-turbo',
+          input: {
+            messages: [{
+              role: 'user',
+              content: prompt
+            }]
+          },
+          parameters: {
+            max_tokens: maxTokens
+          }
+        })
+      });
+      
+      const data = await response.json();
+      
+      if (!data.output?.text) {
+        throw new Error('Resposta inválida da API: ' + JSON.stringify(data));
+      }
+      
+      return data.output.text;
+    } catch (error: any) {
+      console.error('Erro ao gerar texto com Qwen:', error);
+      throw new Error(`Falha ao gerar texto: ${error.message || 'Erro desconhecido'}`);
+    }
+  }
+  
+  /**
+   * Gera ideias de conteúdo para um canal específico
+   * @param channel Nome do canal social
+   * @param businessType Tipo de negócio
+   * @param audience Público-alvo
+   * @param count Número de ideias a serem geradas
+   * @returns Texto formatado com ideias de conteúdo
+   */
+  async generateContentIdeas(channel: string, businessType: string, audience: string, count: number = 5): Promise<string> {
+    const prompt = `Gere ${count} ideias de conteúdo atraentes para ${channel}. 
+    Tipo de negócio: ${businessType}
+    Público-alvo: ${audience}
+    
+    As ideias devem ser adaptadas ao formato do canal e às preferências do público-alvo. 
+    Para cada ideia, forneça um título breve, descrição do conteúdo e hashtags relevantes.`;
+    
+    return this.generateText(prompt, 1500);
+  }
+  
+  /**
+   * Analisa concorrentes e fornece insights
+   * @param competitors Lista de concorrentes para análise
+   * @param channel Canal social a ser analisado
+   * @returns Análise dos concorrentes
+   */
+  async analyzeCompetitors(competitors: string[], channel: string): Promise<string> {
+    const competitorsList = competitors.join(', ');
+    const prompt = `Analise os seguintes concorrentes no ${channel}: ${competitorsList}.
+    
+    Forneça uma análise detalhada sobre:
+    1. Pontos fortes de cada concorrente
+    2. Estratégias de conteúdo utilizadas
+    3. Frequência de postagem ideal
+    4. Tipos de conteúdo que geram mais engajamento
+    5. Hashtags populares que eles usam
+    6. Oportunidades para se destacar da concorrência`;
+    
+    return this.generateText(prompt, 2000);
+  }
+  
+  /**
+   * Gera uma estratégia para um canal específico
+   * @param channel Nome do canal
+   * @param objective Objetivo da estratégia
+   * @param businessType Tipo de negócio
+   * @returns Estratégia detalhada para o canal
+   */
+  async generateChannelStrategy(channel: string, objective: string, businessType: string): Promise<string> {
+    const prompt = `Desenvolva uma estratégia detalhada para ${channel}.
+    Objetivo principal: ${objective}
+    Tipo de negócio: ${businessType}
+    
+    A estratégia deve incluir:
+    1. Melhores tipos de conteúdo para alcançar o objetivo
+    2. Frequência de postagem recomendada
+    3. Métricas-chave para acompanhar
+    4. Táticas para aumentar engajamento
+    5. Práticas recomendadas específicas para esse canal
+    6. Exemplos de conteúdo que funcionariam bem`;
+    
+    return this.generateText(prompt, 2000);
+  }
+  
+  /**
+   * Gera descrição para uma imagem a ser criada com IA
+   * @param brief Descrição breve do que se deseja
+   * @param channel Canal onde a imagem será usada
+   * @returns Prompt detalhado para geração de imagem
+   */
+  async generateImagePrompt(brief: string, channel: string): Promise<string> {
+    const prompt = `Crie um prompt detalhado para gerar uma imagem para ${channel} baseado na seguinte descrição: "${brief}".
+    
+    O prompt deve ser detalhado e específico, incluindo:
+    - Estilo visual (fotorrealismo, ilustração, minimalista, etc.)
+    - Elementos principais a serem incluídos
+    - Cores predominantes e mood
+    - Composição e enquadramento
+    - Iluminação
+    - Qualquer detalhe específico importante
+    
+    Forneça apenas o prompt final, sem explicações adicionais.`;
+    
+    return this.generateText(prompt, 500);
+  }
+  
+  /**
+   * Sugere hashtags para um post
+   * @param content Conteúdo do post
+   * @param channel Canal onde será postado
+   * @param count Número de hashtags a serem sugeridas
+   * @returns Lista de hashtags sugeridas
+   */
+  async suggestHashtags(content: string, channel: string, count: number = 10): Promise<string[]> {
+    const prompt = `Sugira ${count} hashtags relevantes e populares para o seguinte conteúdo que será publicado no ${channel}:
+    
+    "${content}"
+    
+    Forneça apenas as hashtags, sem o símbolo #, uma por linha.`;
+    
+    const result = await this.generateText(prompt, 500);
+    return result
+      .split('\n')
+      .map(tag => tag.trim())
+      .filter(tag => tag && !tag.includes('#'))
+      .map(tag => tag.startsWith('#') ? tag.substring(1) : tag);
+  }
+  
+  /**
+   * Otimiza um texto para um canal específico
+   * @param originalText Texto original
+   * @param channel Canal onde será postado
+   * @returns Texto otimizado
+   */
+  async optimizeForChannel(originalText: string, channel: string): Promise<string> {
+    const prompt = `Otimize o seguinte texto para publicação no ${channel}, mantendo a mensagem principal mas adaptando o estilo, tom e formato para funcionar melhor nesta plataforma:
+    
+    "${originalText}"
+    
+    Forneça apenas o texto otimizado.`;
+    
+    return this.generateText(prompt, 1000);
+  }
+  
+  /**
+   * Sugere os melhores horários para postar em um canal
+   * @param channel Canal social
+   * @param audience Descrição do público-alvo
+   * @returns Recomendações de horários
+   */
+  async suggestPostingTimes(channel: string, audience: string): Promise<string> {
+    const prompt = `Recomende os melhores horários para postar no ${channel} para alcançar um público descrito como: "${audience}".
+    
+    Considere:
+    - Dias da semana vs. fim de semana
+    - Horários específicos durante o dia
+    - Frequência de postagem recomendada
+    - Qualquer variação com base em fusos horários ou características demográficas`;
+    
+    return this.generateText(prompt, 800);
+  }
+  
+  /**
+   * Gera um calendário de conteúdo para um período
+   * @param channel Canal social
+   * @param period Período (em dias)
+   * @param frequency Frequência de postagem
+   * @param contentTypes Tipos de conteúdo a incluir
+   * @returns Calendário de conteúdo formatado
+   */
+  async generateContentCalendar(channel: string, period: number, frequency: string, contentTypes: string[]): Promise<string> {
+    const contentTypesList = contentTypes.join(', ');
+    const prompt = `Crie um calendário de conteúdo para ${channel} para os próximos ${period} dias, com frequência ${frequency}, incluindo os seguintes tipos de conteúdo: ${contentTypesList}.
+    
+    Para cada post, inclua:
+    - Data sugerida
+    - Tipo de conteúdo
+    - Título/tema principal
+    - Breve descrição
+    - Objetivo do post (engajamento, informação, conversão, etc.)
+    
+    Formate como uma tabela de texto simples.`;
+    
+    return this.generateText(prompt, 2500);
+  }
+}
+
+export default new QwenService();

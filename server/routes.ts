@@ -22,13 +22,16 @@ import { fileTypeFromBuffer } from 'file-type';
 import path from 'path';
 import fs from 'fs';
 import { v4 as uuidv4 } from 'uuid';
-import { generateCanvasFromDescription as generateCanvasWithQwen, qwenPlusRequest } from "./services/qwen-service";
+// Usando o novo serviço AI que utiliza Qwen internamente
+import { generateCanvasFromDescription as generateCanvasWithQwen } from "./services/ai-service";
 // Serviço mock apenas para desenvolvimento
 import { generateCanvasFromDescription as generateCanvasWithMock } from "./services/mock-service";
 import { generateContent, generateHashtags } from "./services/content-service";
 import { contentPredictionSchema } from "@shared/schemas/content-prediction";
 import { predictContentPerformance } from "./services/content-performance-predictor";
 import { visualCampaignService, VisualCampaign } from "./services/visual-campaign-service";
+// Importando o serviço de teste para Qwen
+import { testQwenConnection } from "./services/qwen-service";
 
 // Função para unificar a geração usando Qwen-Plus, com fallback para mock apenas em desenvolvimento
 async function generateCanvasFromDescription(description: string) {
@@ -160,10 +163,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   // Rota para testar a conexão com a API Qwen
   app.get('/api/test-qwen-connection', async (req, res) => {
     try {
-      // Importar a função de teste que adicionamos
-      const { testQwenConnection } = await import('./services/qwen-service');
-      
-      // Executar o teste
+      // Executar o teste usando a função importada diretamente
       const result = await testQwenConnection();
       
       if (result.success) {
