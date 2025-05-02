@@ -1557,41 +1557,7 @@ export default function ChannelPlanner() {
                 onChange={(e) => setContentIdea({...contentIdea, topic: e.target.value})}
                 placeholder="Ex: Dicas de moda para o verão"
               />
-              <p className="text-xs text-gray-500">Apenas informe o tipo de conteúdo e tema - a IA sugerirá os demais elementos para você.</p>
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="caption">Legenda ou descrição</Label>
-              <Textarea
-                id="caption"
-                value={contentIdea.caption}
-                onChange={(e) => setContentIdea({...contentIdea, caption: e.target.value})}
-                placeholder="Ex: Confira 5 dicas essenciais para montar looks frescos e estilosos neste verão!"
-                rows={3}
-              />
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="hashtags">Hashtags</Label>
-              <Textarea
-                id="hashtags"
-                value={contentIdea.hashtags}
-                onChange={(e) => setContentIdea({...contentIdea, hashtags: e.target.value})}
-                placeholder="Ex: moda, verão, dicas, lookdodia"
-                rows={2}
-              />
-              <p className="text-xs text-gray-500">Separe as hashtags com vírgulas (sem #)</p>
-            </div>
-            
-            <div className="space-y-2">
-              <Label htmlFor="notes">Notas adicionais</Label>
-              <Textarea
-                id="notes"
-                value={contentIdea.notes}
-                onChange={(e) => setContentIdea({...contentIdea, notes: e.target.value})}
-                placeholder="Ex: Incluir fotos de produtos da coleção nova. Mencionar promoção atual."
-                rows={2}
-              />
+              <p className="text-xs text-gray-500 bg-blue-50 p-2 rounded border border-blue-100 mt-2">Apenas informe o tipo de conteúdo e tema - a IA sugerirá automaticamente todos os demais elementos para maximizar seus resultados!</p>
             </div>
           </div>
           
@@ -1777,9 +1743,10 @@ export default function ChannelPlanner() {
                 placeholder="Descreva seu nicho ou área de atuação para sugestões personalizadas"
                 rows={3}
               />
+              <p className="text-xs text-gray-500 bg-blue-50 p-2 rounded border border-blue-100 mt-2">Nossa IA vai gerar automaticamente hashtags relevantes e de alta performance especialmente para o seu nicho!</p>
             </div>
             
-            <div className="bg-blue-50 p-3 rounded border border-blue-100">
+            <div className="bg-blue-50 p-3 rounded border border-blue-100 mt-4">
               <h4 className="text-sm font-medium text-blue-800">Dicas para usar hashtags</h4>
               <ul className="text-xs text-blue-700 mt-1 list-disc list-inside space-y-1">
                 <li>Use entre 5-15 hashtags por post</li>

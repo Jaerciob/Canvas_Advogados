@@ -274,6 +274,23 @@ export const channelStrategySchema = z.object({
   metrics: z.string().default(""),
   formats: z.array(z.string()).default([]),
   calendar: z.record(z.string(), z.array(z.string())).default({}),
+  
+  // Campos para campanha paga
+  campaignObjective: z.string().optional(),
+  kpi: z.string().optional(),
+  budget: z.string().optional(),
+  campaignDuration: z.string().optional(),
+  buyerJourney: z.string().optional(),
+  competitors: z.string().optional(),
+  swotAnalysis: z.string().optional(),
+  product: z.string().optional(),
+  valueProposition: z.string().optional(),
+  headline: z.string().optional(),
+  offerType: z.string().optional(),
+  mentalTriggers: z.string().optional(),
+  creativeType: z.string().optional(),
+  toneOfVoice: z.string().optional(),
+  callToAction: z.string().optional(),
 });
 
 export type Canvas = z.infer<typeof canvasSchema>;
