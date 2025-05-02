@@ -46,12 +46,47 @@ export type Canvas = {
 export interface ChannelStrategy {
   channel: string;
   objective: string;
+  targetAudience?: string;
   contentStrategy: string;
   frequency: string;
   formats: string[];
   topics: string[];
   metrics: string[];
+  profileAnalysis?: {
+    followerCount?: number;
+    engagementRate?: number;
+    topPerformingContent?: string;
+    postingFrequency?: number;
+    strengths?: string[];
+    weaknesses?: string[];
+  };
+  competitorAnalysis?: {
+    name: string;
+    insights?: string;
+    successfulFormats?: string[];
+    hashtags?: string[];
+  }[];
+  contentIdeas?: {
+    type: string;
+    topic: string;
+    caption?: string;
+    hashtags?: string[];
+    notes?: string;
+  }[];
   calendar?: CalendarItem[];
+  optimalPostingTimes?: string[];
+  calendarConfig?: {
+    frequency?: string;
+    duration?: number;
+    contentDistribution?: {
+      feed?: number;
+      reels?: number;
+      stories?: number;
+      carousel?: number;
+    };
+    useOptimalTimes?: boolean;
+    includeWeekends?: boolean;
+  };
 }
 
 // Definição do tipo CalendarItem
@@ -61,6 +96,8 @@ export interface CalendarItem {
   format: string;
   description?: string;
   status?: string;
+  mediaType?: string;
+  isAd?: boolean;
 }
 
 // Tipo para MarketingPlan

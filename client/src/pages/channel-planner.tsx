@@ -4,7 +4,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
-import type { Canvas, ChannelStrategy } from "../types/schema";
+import type { Canvas, ChannelStrategy, MarketingPlan } from "../types/schema";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { faInstagram, faFacebookF, faYoutube, faLinkedinIn, faTiktok } from "@fortawesome/free-brands-svg-icons";
@@ -19,71 +19,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 
-type ChannelStrategyItem = {
-  channel: string;
-  objective: string;
-  targetAudience?: string;
-  contentStrategy: string;
-  frequency: string;
-  formats: string[];
-  topics: string[];
-  metrics: string[];
-  profileAnalysis?: {
-    followerCount?: number;
-    engagementRate?: number;
-    topPerformingContent?: string;
-    postingFrequency?: number;
-    strengths?: string[];
-    weaknesses?: string[];
-  };
-  competitorAnalysis?: {
-    name: string;
-    insights?: string;
-    successfulFormats?: string[];
-    hashtags?: string[];
-  }[];
-  contentIdeas?: {
-    type: string;
-    topic: string;
-    caption?: string;
-    hashtags?: string[];
-    notes?: string;
-  }[];
-  calendar?: {
-    date: string;
-    topic: string;
-    format: string;
-    description?: string;
-    status?: string;
-    mediaType?: string;
-    isAd?: boolean;
-  }[];
-  optimalPostingTimes?: string[];
-  calendarConfig?: {
-    frequency?: string;
-    duration?: number;
-    contentDistribution?: {
-      feed?: number;
-      reels?: number;
-      stories?: number;
-      carousel?: number;
-    };
-    useOptimalTimes?: boolean;
-    includeWeekends?: boolean;
-  };
-};
+// Usar o tipo ChannelStrategy importado do schema
 
 export default function ChannelPlanner() {
   const { id } = useParams<{ id: string }>();
   const planId = parseInt(id || '0', 10);
+  // Usar apenas uma instancia do hook useMarketingPlan
   const { 
     marketingPlan, 
     isLoading,
-    isUpdatingCanvas
+    isUpdatingCanvas,
+    updateCanvas
   } = useMarketingPlan(planId);
-  
-  // Usar a função updateCanvas do useMarketingPlan
-  const { updateCanvas } = useMarketingPlan(planId);
   const { toast } = useToast();
   const [selectedChannel, setSelectedChannel] = useState<string>('instagram');
   const [isAnalysisDialogOpen, setIsAnalysisDialogOpen] = useState(false);
@@ -91,7 +38,7 @@ export default function ChannelPlanner() {
   const [isCompetitorAnalysisDialogOpen, setIsCompetitorAnalysisDialogOpen] = useState(false);
   const [isContentIdeasDialogOpen, setIsContentIdeasDialogOpen] = useState(false);
   const [isHashtagDialogOpen, setIsHashtagDialogOpen] = useState(false);
-  const [strategy, setStrategy] = useState<ChannelStrategyItem>({
+  const [strategy, setStrategy] = useState<ChannelStrategy>({
     channel: 'instagram',
     objective: '',
     targetAudience: '',
@@ -154,7 +101,7 @@ export default function ChannelPlanner() {
   useEffect(() => {
     if (marketingPlan?.canvas) {
       const channelStrategies = marketingPlan.canvas.channelStrategies || [];
-      const existingStrategy = channelStrategies.find(s => s.channel === selectedChannel);
+      const existingStrategy = channelStrategies.find((s: ChannelStrategy) => s.channel === selectedChannel);
       
       if (existingStrategy) {
         setStrategy({
@@ -233,12 +180,12 @@ export default function ChannelPlanner() {
   
   // Atualizar o objetivo do canal
   const updateObjective = (objective: string) => {
-    setStrategy(prev => ({ ...prev, objective }));
+    setStrategy((prev: ChannelStrategy) => ({ ...prev, objective }));
   };
 
   // Atualizar a estratégia de conteúdo
   const updateContentStrategy = (contentStrategy: string) => {
-    setStrategy(prev => ({ ...prev, contentStrategy }));
+    setStrategy((prev: ChannelStrategy) => ({ ...prev, contentStrategy }));
   };
 
   // Salvar alterações no canvas
