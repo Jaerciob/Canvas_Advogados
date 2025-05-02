@@ -28,6 +28,7 @@ import UserProfile from "@/pages/user-profile";
 import LearningModule from "@/pages/learning-module";
 import LearningPath from "@/pages/learning-path";
 import { ContentPerformancePage } from "@/pages/content-performance";
+import MyCampaigns from "@/pages/my-campaigns";
 import { useEffect, useState } from "react";
 import { apiRequest } from "./lib/queryClient";
 
@@ -75,6 +76,7 @@ function Router() {
       <Route path="/implementation" component={Implementation} />
       <Route path="/evaluation" component={Evaluation} />
       <Route path="/content-performance" component={ContentPerformancePage} />
+      <Route path="/my-campaigns" component={MyCampaigns} />
       <Route component={NotFound} />
     </Switch>
   );
