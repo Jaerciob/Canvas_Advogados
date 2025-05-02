@@ -687,7 +687,7 @@ Lembre-se: uma linha editorial consistente é essencial para reconhecimento de m
                         <CardContent>
                           <div className="space-y-4">
                             <p className="text-sm text-gray-600">
-                              Crie ideias para suas postagens e campanhas no Instagram.
+                              Crie ideias para suas postagens e campanhas no {selectedChannel.charAt(0).toUpperCase() + selectedChannel.slice(1)}.
                             </p>
                             
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
@@ -724,6 +724,14 @@ Lembre-se: uma linha editorial consistente é essencial para reconhecimento de m
                                 channel={selectedChannel}
                                 selectedFormats={strategy.formats || []}
                                 onChange={(formats) => setStrategy(prev => ({ ...prev, formats }))}
+                              />
+                            </div>
+
+                            {/* Dicas específicas para cada canal */}
+                            <div className="mt-6">
+                              <ChannelTips 
+                                channel={selectedChannel}
+                                strategyType={strategyType}
                               />
                             </div>
                             
