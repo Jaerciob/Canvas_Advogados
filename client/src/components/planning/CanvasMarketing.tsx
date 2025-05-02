@@ -57,6 +57,13 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandPersonality, setBrandPersonality] = useState<string>("");
   const [isCompetitorDialogOpen, setIsCompetitorDialogOpen] = useState<boolean>(false);
   const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState<boolean>(false);
+  const [isObjectivesDialogOpen, setIsObjectivesDialogOpen] = useState<boolean>(false);
+  const [isFunnelDialogOpen, setIsFunnelDialogOpen] = useState<boolean>(false);
+  const [isPositioningDialogOpen, setIsPositioningDialogOpen] = useState<boolean>(false);
+  const [isMessagesDialogOpen, setIsMessagesDialogOpen] = useState<boolean>(false);
+  const [isStrategyDialogOpen, setIsStrategyDialogOpen] = useState<boolean>(false);
+  const [isIndicatorsDialogOpen, setIsIndicatorsDialogOpen] = useState<boolean>(false);
+  const [isChannelsDialogOpen, setIsChannelsDialogOpen] = useState<boolean>(false);
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
 
@@ -1319,7 +1326,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 variant="outline" 
                 size="sm"
                 className="flex items-center gap-1"
-                onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+                onClick={() => setIsChannelsDialogOpen(true)}
               >
                 <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                 Aprenda
