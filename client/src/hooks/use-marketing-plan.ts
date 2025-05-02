@@ -34,8 +34,7 @@ export function useMarketingPlan() {
   // Create a new marketing plan
   const createPlanMutation = useMutation({
     mutationFn: async (planData: Partial<MarketingPlan>) => {
-      const res = await apiRequest("/api/marketing-plans", "POST", planData);
-      return await res.json();
+      return await apiRequest("POST", "/api/marketing-plans", planData);
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans"] });
