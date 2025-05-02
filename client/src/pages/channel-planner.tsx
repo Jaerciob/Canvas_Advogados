@@ -31,6 +31,14 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Switch } from "@/components/ui/switch";
 
+// Importação dos componentes específicos para cada canal
+import { FormatSelector } from "@/components/channel-specific/format-selector";
+import { MetricsSelector } from "@/components/channel-specific/metrics-selector";
+import { ProfileAnalyzer } from "@/components/channel-specific/profile-analyzer";
+import { ChannelTips } from "@/components/channel-specific/channel-tips";
+import { ContentIdeaForm } from "@/components/channel-specific/content-idea-form";
+import { ReportUploader } from "@/components/channel-specific/report-uploader";
+
 // Usar o tipo ChannelStrategy importado do schema
 
 export default function ChannelPlanner() {
