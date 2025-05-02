@@ -14,13 +14,12 @@ export default function Header() {
   useEffect(() => {
     const checkAuthStatus = async () => {
       try {
-        const response = await apiRequest("/api/auth/status");
-        if (response.ok) {
-          const userData = await response.json();
-          setUser(userData);
-        }
+        const userData = await apiRequest("GET", "/api/auth/status");
+        setUser(userData);
       } catch (error) {
+        // Em caso de erro (como 401), mantém o usuário como null
         console.error("Erro ao verificar status de autenticação:", error);
+        setUser(null);
       } finally {
         setIsLoading(false);
       }
@@ -36,15 +35,13 @@ export default function Header() {
 
   const handleLogout = async () => {
     try {
-      const response = await apiRequest("/api/auth/logout", "POST");
-      if (response.ok) {
-        setUser(null);
-        toast({
-          title: "Logout realizado com sucesso",
-          description: "Você foi desconectado do sistema",
-        });
-        navigate("/");
-      }
+      await apiRequest("POST", "/api/auth/logout");
+      setUser(null);
+      toast({
+        title: "Logout realizado com sucesso",
+        description: "Você foi desconectado do sistema",
+      });
+      navigate("/");
     } catch (error) {
       console.error("Erro ao fazer logout:", error);
       toast({

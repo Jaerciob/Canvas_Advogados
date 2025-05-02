@@ -22,8 +22,7 @@ export function useMarketingPlan(id?: number | null) {
     queryKey: ["/api/marketing-plans"],
     queryFn: async () => {
       console.log("Making query request to: /api/marketing-plans");
-      const data = await apiRequest("GET", "/api/marketing-plans");
-      return data.json();
+      return await apiRequest("GET", "/api/marketing-plans");
     },
     refetchOnWindowFocus: false,
   });
@@ -37,8 +36,7 @@ export function useMarketingPlan(id?: number | null) {
     queryFn: async () => {
       if (!id) return undefined;
       try {
-        const data = await apiRequest("GET", `/api/marketing-plans/${id}`);
-        return data.json();
+        return await apiRequest("GET", `/api/marketing-plans/${id}`);
       } catch (error) {
         console.error("Error fetching marketing plan:", error);
         return undefined;
@@ -51,7 +49,7 @@ export function useMarketingPlan(id?: number | null) {
   // Criar novo plano
   const createNewPlanMutation = useMutation({
     mutationFn: async ({ name, additionalInfo }: { name: string, additionalInfo?: AdditionalInfo }) => {
-      const response = await apiRequest("POST", "/api/marketing-plans", { 
+      return await apiRequest("POST", "/api/marketing-plans", { 
         name,
         canvas: {
           businessDescription: additionalInfo?.business || "",
@@ -59,7 +57,6 @@ export function useMarketingPlan(id?: number | null) {
           objective: additionalInfo?.planObjective || "",
         },
       });
-      return response.json();
     },
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans"] });
@@ -83,8 +80,7 @@ export function useMarketingPlan(id?: number | null) {
   const updateCanvasMutation = useMutation({
     mutationFn: async (canvas: Canvas) => {
       if (!id) throw new Error("ID not provided");
-      const response = await apiRequest("PATCH", `/api/marketing-plans/${id}/canvas`, { canvas });
-      return response.json();
+      return await apiRequest("PATCH", `/api/marketing-plans/${id}/canvas`, { canvas });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans", id] });
@@ -104,8 +100,7 @@ export function useMarketingPlan(id?: number | null) {
   const updateStepMutation = useMutation({
     mutationFn: async (step: number) => {
       if (!id) throw new Error("ID not provided");
-      const response = await apiRequest("PATCH", `/api/marketing-plans/${id}/step`, { step });
-      return response.json();
+      return await apiRequest("PATCH", `/api/marketing-plans/${id}/step`, { step });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans", id] });
