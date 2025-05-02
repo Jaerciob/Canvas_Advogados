@@ -90,8 +90,7 @@ export function useMarketingPlan() {
   const canvasMutation = useMutation({
     mutationFn: async (canvas: Canvas) => {
       if (!activePlanId) throw new Error("No active plan");
-      const res = await apiRequest(`/api/marketing-plans/${activePlanId}/canvas`, "PATCH", canvas);
-      return await res.json();
+      return await apiRequest("PATCH", `/api/marketing-plans/${activePlanId}/canvas`, canvas);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/marketing-plans/${activePlanId}`] });
@@ -110,8 +109,7 @@ export function useMarketingPlan() {
     mutationFn: async (campaigns: Campaign[]) => {
       if (!activePlanId) throw new Error("No active plan");
       const planData = { ...marketingPlan as any, campaigns };
-      const res = await apiRequest(`/api/marketing-plans/${activePlanId}`, "PUT", planData);
-      return await res.json();
+      return await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/marketing-plans/${activePlanId}`] });
@@ -130,10 +128,7 @@ export function useMarketingPlan() {
   const addCampaignMutation = useMutation({
     mutationFn: async ({ planId, campaign }: { planId: number, campaign: Campaign }) => {
       // Primeiro, buscamos o plano atual diretamente da API para garantir os dados mais recentes
-      const response = await apiRequest(`/api/marketing-plans/${planId}`, "GET");
-      if (!response.ok) throw new Error("Plano não encontrado");
-      
-      const plan = await response.json();
+      const plan = await apiRequest("GET", `/api/marketing-plans/${planId}`);
       
       // Inicializando campaigns como array vazio se for null
       const currentCampaigns = plan.campaigns || [];
@@ -153,12 +148,7 @@ export function useMarketingPlan() {
         evaluation: plan.evaluation
       };
       
-      const res = await apiRequest(`/api/marketing-plans/${planId}`, "PUT", planData);
-      if (!res.ok) {
-        const errorData = await res.json();
-        throw new Error(errorData.error || "Erro ao adicionar campanha");
-      }
-      return await res.json();
+      return await apiRequest("PUT", `/api/marketing-plans/${planId}`, planData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans"] });
@@ -182,8 +172,7 @@ export function useMarketingPlan() {
     mutationFn: async (implementation: Implementation) => {
       if (!activePlanId) throw new Error("No active plan");
       const planData = { ...marketingPlan as any, implementation };
-      const res = await apiRequest(`/api/marketing-plans/${activePlanId}`, "PUT", planData);
-      return await res.json();
+      return await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/marketing-plans/${activePlanId}`] });
@@ -202,8 +191,7 @@ export function useMarketingPlan() {
     mutationFn: async (evaluation: Evaluation) => {
       if (!activePlanId) throw new Error("No active plan");
       const planData = { ...marketingPlan as any, evaluation };
-      const res = await apiRequest(`/api/marketing-plans/${activePlanId}`, "PUT", planData);
-      return await res.json();
+      return await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/marketing-plans/${activePlanId}`] });
@@ -221,8 +209,7 @@ export function useMarketingPlan() {
   const stepMutation = useMutation({
     mutationFn: async (step: number) => {
       if (!activePlanId) throw new Error("No active plan");
-      const res = await apiRequest(`/api/marketing-plans/${activePlanId}/step`, "PATCH", { step });
-      return await res.json();
+      return await apiRequest("PATCH", `/api/marketing-plans/${activePlanId}/step`, { step });
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [`/api/marketing-plans/${activePlanId}`] });

@@ -61,9 +61,10 @@ export default function Header() {
               <Link href="/">
                 <div className="flex items-center">
                   <img 
-                    src="/images/IA_MarketingHub.png" 
+                    src="/images/IA_MarketingHub.jpg" 
                     alt="IA MarketingHub" 
-                    className="h-10 mr-2"
+                    className="h-15 mr-2" 
+                    style={{ height: '3.75rem' }} /* Aumento de 50% do tamanho original (h-10 = 2.5rem) */
                     onError={(e) => {
                       console.error("Erro ao carregar logo IA MarketingHub");
                       e.currentTarget.src = "https://placehold.co/240x80/010D26/FFFFFF?text=IA+MarketingHub";
