@@ -777,7 +777,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('https://www.youtube.com/watch?v=dR8QNfkKOCA', '_blank')}
+                    onClick={() => setIsObjectivesDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1419,6 +1419,36 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             <DialogTitle>Criação de Personas</DialogTitle>
           </DialogHeader>
           <PersonaLearnContent />
+          <div className="flex justify-end mt-4">
+            <DialogClose asChild>
+              <Button type="button" variant="default">Fechar</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Diálogo de conteúdo educativo sobre Objetivos */}
+      <Dialog open={isObjectivesDialogOpen} onOpenChange={setIsObjectivesDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Definindo Objetivos de Marketing Eficazes</DialogTitle>
+          </DialogHeader>
+          <ObjectivesLearnContent />
+          <div className="flex justify-end mt-4">
+            <DialogClose asChild>
+              <Button type="button" variant="default">Fechar</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Diálogo de conteúdo educativo sobre Funil de Vendas */}
+      <Dialog open={isFunnelDialogOpen} onOpenChange={setIsFunnelDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Funil de Vendas: O Mapa de Jornada do Cliente</DialogTitle>
+          </DialogHeader>
+          <FunnelLearnContent />
           <div className="flex justify-end mt-4">
             <DialogClose asChild>
               <Button type="button" variant="default">Fechar</Button>
