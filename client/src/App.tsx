@@ -61,7 +61,8 @@ function Router() {
       <Route path="/tools" component={Tools} />
       <Route path="/story/:id" component={StoryMode} />
       <Route path="/channel-planner/:id" component={ChannelPlanner} />
-  <Route path="/campaign-creator/:id" component={CampaignCreator} />
+      <Route path="/campaign-creator" component={CampaignCreator} />
+      <Route path="/campaign-creator/:id" component={CampaignCreator} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       {/* Rotas do sistema de gamificação e aprendizado */}

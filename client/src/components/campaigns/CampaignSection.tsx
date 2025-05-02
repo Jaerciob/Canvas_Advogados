@@ -215,15 +215,7 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
   };
   
   const handleNavigateToCampaignCreator = () => {
-    if (marketingPlan?.id) {
-      navigate(`/campaign-creator/${marketingPlan.id}`);
-    } else {
-      toast({
-        title: "Erro",
-        description: "Você precisa salvar seu plano de marketing antes de criar campanhas visuais.",
-        variant: "destructive",
-      });
-    }
+    navigate('/campaign-creator');
   };
 
   return (
