@@ -34,6 +34,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogClose } from "@/components/ui/dialog";
 import CompetidoresLearnContent from "@/components/learning/CompetidoresLearnContent";
 import PersonaLearnContent from "@/components/learning/PersonaLearnContent";
+import ObjectivesLearnContent from "@/components/learning/ObjectivesLearnContent";
+import FunnelLearnContent from "@/components/learning/FunnelLearnContent";
+import StrategyLearnContent from "@/components/learning/StrategyLearnContent";
+import IndicatorsLearnContent from "@/components/learning/IndicatorsLearnContent";
+import PositioningLearnContent from "@/components/learning/PositioningLearnContent";
+import MessagesLearnContent from "@/components/learning/MessagesLearnContent";
+import ChannelsLearnContent from "@/components/learning/ChannelsLearnContent";
 
 // Estilos CSS específicos para o componente
 import "./CanvasMarketing.css";
