@@ -1,5 +1,4 @@
-import React, { useCallback, useEffect, useRef, useState } from 'react';
-import ReactCanvasConfetti from 'react-canvas-confetti';
+import React, { useEffect, useState } from 'react';
 
 type Props = {
   active: boolean;
@@ -7,82 +6,97 @@ type Props = {
   duration?: number;
 };
 
-const canvasStyles: React.CSSProperties = {
-  position: 'fixed',
-  pointerEvents: 'none',
-  width: '100%',
-  height: '100%',
-  top: 0,
-  left: 0,
-  zIndex: 999
-};
-
+// Custom CSS-based confetti implementation
 export default function ConfettiCelebration({ active, onComplete, duration = 3000 }: Props) {
-  const refAnimationInstance = useRef<any>(null);
-  const [isActive, setIsActive] = useState(false);
-
-  const getAnimationInstance = useCallback((animationInstance: any) => {
-    refAnimationInstance.current = animationInstance;
-  }, []);
-
-  const fireConfetti = useCallback(() => {
-    if (!refAnimationInstance.current || !isActive) return;
-    
-    // Center burst
-    refAnimationInstance.current({
-      particleCount: 100,
-      spread: 70,
-      origin: { y: 0.6 }
-    });
-    
-    // Left side burst
-    refAnimationInstance.current({
-      particleCount: 50,
-      angle: 60,
-      spread: 55,
-      origin: { x: 0, y: 0.6 }
-    });
-    
-    // Right side burst
-    refAnimationInstance.current({
-      particleCount: 50,
-      angle: 120,
-      spread: 55,
-      origin: { x: 1, y: 0.6 }
-    });
-  }, [isActive]);
+  const [container, setContainer] = useState<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (active && !isActive) {
-      setIsActive(true);
+    // Create container element if it doesn't exist yet
+    if (!container) {
+      const div = document.createElement('div');
+      div.style.position = 'fixed';
+      div.style.top = '0';
+      div.style.left = '0';
+      div.style.width = '100%';
+      div.style.height = '100%';
+      div.style.pointerEvents = 'none';
+      div.style.zIndex = '9999';
+      div.id = 'confetti-container';
+      document.body.appendChild(div);
+      setContainer(div);
+    }
+
+    // Remove container on unmount
+    return () => {
+      if (container && document.body.contains(container)) {
+        document.body.removeChild(container);
+      }
+    };
+  }, [container]);
+
+  useEffect(() => {
+    if (active && container) {
+      const fire = () => {
+        const colors = ['#0367A6', '#F2A007', '#BF5B04', '#022859', '#ffffff'];
+        const count = 150;
+        
+        // Generate confetti particles
+        for (let i = 0; i < count; i++) {
+          const particle = document.createElement('div');
+          const size = Math.random() * 10 + 5;
+          
+          // Randomly choose between circle and rectangle shapes
+          const isCircle = Math.random() > 0.7;
+          
+          // Set particle style
+          particle.style.position = 'absolute';
+          particle.style.width = `${size}px`;
+          particle.style.height = isCircle ? `${size}px` : `${size * 0.5}px`;
+          particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+          particle.style.borderRadius = isCircle ? '50%' : '0';
+          particle.style.left = `${Math.random() * 100}vw`;
+          particle.style.top = '-20px'; // Start slightly above viewport
+          particle.style.opacity = '1';
+          particle.style.transform = 'translateY(0) rotate(0deg)';
+          particle.style.transition = `all ${Math.random() * 3 + 1.5}s ease-out`;
+          
+          container.appendChild(particle);
+          
+          // Animate particle with random paths and rotations
+          setTimeout(() => {
+            particle.style.opacity = '0';
+            particle.style.transform = `
+              translateY(${Math.random() * 80 + 40}vh) 
+              translateX(${(Math.random() - 0.5) * 50}vw) 
+              rotate(${Math.random() * 720 - 360}deg)
+            `;
+          }, 10);
+          
+          // Remove particle after animation
+          setTimeout(() => {
+            if (container.contains(particle)) {
+              container.removeChild(particle);
+            }
+          }, 4500);
+        }
+      };
       
-      // Set a timeout to stop the confetti effect
+      // Multiple bursts for more excitement
+      fire();
+      const interval = setInterval(fire, 700);
+      
+      // Set timeout to complete
       const timer = setTimeout(() => {
-        setIsActive(false);
+        clearInterval(interval);
         if (onComplete) onComplete();
       }, duration);
       
-      return () => clearTimeout(timer);
+      return () => {
+        clearInterval(interval);
+        clearTimeout(timer);
+      };
     }
-  }, [active, duration, onComplete, isActive]);
+  }, [active, container, duration, onComplete]);
 
-  useEffect(() => {
-    if (isActive) {
-      // Initial burst
-      fireConfetti();
-      
-      // Add more bursts with timeouts
-      const interval = setInterval(fireConfetti, 650);
-      return () => clearInterval(interval);
-    }
-  }, [isActive, fireConfetti]);
-
-  return (
-    <div style={{ position: 'fixed', top: 0, left: 0, width: '100%', height: '100%', pointerEvents: 'none', zIndex: 999 }}>
-      <ReactCanvasConfetti
-        refConfetti={getAnimationInstance}
-        style={canvasStyles}
-      />
-    </div>
-  );
+  return null; // This component doesn't render anything directly
 }

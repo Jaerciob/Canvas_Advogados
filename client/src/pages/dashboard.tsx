@@ -3,6 +3,7 @@ import { useLocation, Link } from "wouter";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
+import { useCelebrationContext } from "@/context/celebration-context";
 import { Button } from "@/components/ui/button";
 import {
   Card,
