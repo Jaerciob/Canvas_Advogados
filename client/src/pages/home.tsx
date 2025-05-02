@@ -96,7 +96,7 @@ export default function Home() {
                   <div className="bg-[#0367A6]/10 p-6 rounded-lg border border-[#0367A6]/20 shadow-xl">
                     <img 
                       src="/canvas-marketing.svg" 
-                      alt="Canvas de Intents Marketing" 
+                      alt="Canvas de IA MarketingHub" 
                       className="w-full rounded-md"
                       // Fallback se a imagem não existir
                       onError={(e) => {
@@ -192,7 +192,7 @@ export default function Home() {
                     </div>
                     <h3 className="text-xl font-bold mb-2 text-[#010D26]">1. Planejamento</h3>
                     <p className="text-gray-600">
-                      Utilize o Canvas de Intents Marketing para estruturar sua estratégia completa, 
+                      Utilize o Canvas de IA MarketingHub para estruturar sua estratégia completa, 
                       definindo mercado, objetivos e táticas.
                     </p>
                   </CardContent>

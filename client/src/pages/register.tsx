@@ -49,27 +49,23 @@ export default function Register() {
       // Remover confirmPassword antes de enviar
       const { confirmPassword, ...registerData } = data;
       
-      const response = await apiRequest('/api/auth/register', 'POST', registerData);
-      
-      if (!response.ok) {
-        const errorData = await response.json();
-        throw new Error(errorData.message || 'Falha ao registrar');
-      }
+      // Registrar usuário usando o novo formato da API
+      await apiRequest('POST', '/api/auth/register', registerData);
       
       // Tentativa de login automático após o registro
-      const loginResponse = await apiRequest('/api/auth/login', 'POST', {
-        username: data.username,
-        password: data.password
-      });
-      
-      if (loginResponse.ok) {
+      try {
+        const userData = await apiRequest('POST', '/api/auth/login', {
+          username: data.username,
+          password: data.password
+        });
+        
         toast({
           title: 'Conta criada com sucesso!',
           description: 'Redirecionando para o dashboard...',
         });
         // Redirecionar diretamente para o dashboard se o login automático funcionar
         navigate('/dashboard');
-      } else {
+      } catch (loginError) {
         toast({
           title: 'Conta criada com sucesso!',
           description: 'Você pode fazer login agora.',
@@ -92,7 +88,7 @@ export default function Register() {
     <div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100">
       <div className="mb-6">
         <Link to="/">
-          <img src="/images/Logo_intents_marketing.png" alt="Intents Marketing" className="h-16 cursor-pointer" />
+          <img src="/images/IA_MarketingHub.png" alt="IA MarketingHub" className="h-12 cursor-pointer" />
         </Link>
       </div>
       <Card className="w-[350px] mx-4">

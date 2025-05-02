@@ -234,7 +234,7 @@ export default function LearningPathPage() {
           <div className="mb-6 p-4 bg-[#F2A007]/10 rounded-lg">
             <h2 className="text-xl font-bold mb-2">Sistema de Conquistas</h2>
             <p className="text-gray-700">
-              Ganhe badges completando módulos de aprendizado e realizando tarefas específicas no Intents Marketing.
+              Ganhe badges completando módulos de aprendizado e realizando tarefas específicas no IA MarketingHub.
               Cada badge dá acesso a novos recursos e aumenta seu nível de expertise.
             </p>
           </div>

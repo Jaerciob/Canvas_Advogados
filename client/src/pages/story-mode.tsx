@@ -89,7 +89,7 @@ export default function StoryMode() {
     : '';
   
   const shareTitle = `Plano de Marketing: ${currentPlan.name}`;
-  const shareDescription = "Veja este plano de marketing criado com Intents Marketing";
+  const shareDescription = "Veja este plano de marketing criado com IA MarketingHub";
   
   const renderStepContent = () => {
     switch (currentStep) {
