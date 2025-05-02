@@ -298,6 +298,104 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               Vertical
             </Button>
           </div>
+          
+          {/* Botões para testar as celebrações */}
+          <div className="bg-neutral-100 rounded-md p-1 flex flex-wrap gap-1">
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex items-center gap-1"
+                    onClick={() => triggerCelebration('canvas_completed')}
+                  >
+                    <span className="text-[#F2A007]">🎯</span>
+                    Canvas
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Testar celebração de Canvas</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+            
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex items-center gap-1"
+                    onClick={() => triggerCelebration('campaign_created')}
+                  >
+                    <span className="text-[#F2A007]">🚀</span>
+                    Campanha
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Testar celebração de Campanha</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+            
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex items-center gap-1"
+                    onClick={() => triggerCelebration('implementation_completed')}
+                  >
+                    <span className="text-[#F2A007]">⚙️</span>
+                    Implementação
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Testar celebração de Implementação</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+            
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex items-center gap-1"
+                    onClick={() => triggerCelebration('evaluation_submitted')}
+                  >
+                    <span className="text-[#F2A007]">📊</span>
+                    Avaliação
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Testar celebração de Avaliação</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+
+            <TooltipProvider>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <Button 
+                    variant="outline" 
+                    size="sm" 
+                    className="flex items-center gap-1"
+                    onClick={() => triggerCelebration('learning_milestone')}
+                  >
+                    <span className="text-[#F2A007]">🏆</span>
+                    Aprendizado
+                  </Button>
+                </TooltipTrigger>
+                <TooltipContent>
+                  <p>Testar celebração de Aprendizado</p>
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          </div>
 
           <TooltipProvider>
             <Tooltip>
