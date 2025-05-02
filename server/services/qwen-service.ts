@@ -4,6 +4,19 @@ import fetch from 'node-fetch';
 // Configurando a API key da DashScope (Qwen)
 const dashscopeApiKey = process.env.DASHSCOPE_API_KEY;
 
+// Tipos para a API DashScope
+interface DashScopeResponse {
+  output: {
+    text: string;
+  };
+  usage: {
+    input_tokens: number;
+    output_tokens: number;
+    total_tokens: number;
+  };
+  request_id: string;
+}
+
 interface CanvasGenerationResponse {
   canvas: Canvas;
   error?: string;
@@ -93,7 +106,7 @@ Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
       throw new Error(`Erro na API da DashScope: ${response.status} - ${errorData}`);
     }
 
-    const responseData = await response.json();
+    const responseData = await response.json() as DashScopeResponse;
     
     // Extrair o conteúdo da resposta conforme a estrutura da API da DashScope
     const content = responseData.output?.text;

@@ -17,7 +17,29 @@ import { Strategy as LocalStrategy } from "passport-local";
 import MemoryStore from "memorystore";
 import { nanoid } from "nanoid";
 import dotenv from "dotenv";
-import { generateCanvasFromDescription } from "./services/qwen-service";
+// Importamos ambos os serviços para ter um fallback
+import { generateCanvasFromDescription as generateCanvasWithQwen } from "./services/qwen-service";
+import { generateCanvasFromDescription as generateCanvasWithOpenAI } from "./services/openai-service";
+
+// Função para unificar a geração, tentando primeiro com Qwen e depois com OpenAI
+async function generateCanvasFromDescription(description: string) {
+  try {
+    // Tenta primeiro com Qwen
+    const qwenResult = await generateCanvasWithQwen(description);
+    
+    // Se tiver erro, tenta com OpenAI
+    if (qwenResult.error) {
+      console.log('Erro ao usar Qwen, tentando OpenAI como fallback:', qwenResult.error);
+      return await generateCanvasWithOpenAI(description);
+    }
+    
+    return qwenResult;
+  } catch (error) {
+    console.log('Erro ao usar Qwen, tentando OpenAI como fallback:', error);
+    // Em caso de falha, usa OpenAI como fallback
+    return await generateCanvasWithOpenAI(description);
+  }
+}
 
 // Carrega as variáveis de ambiente
 dotenv.config();
