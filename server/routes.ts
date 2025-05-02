@@ -779,7 +779,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Retorna a URL da imagem gerada
       res.json({
         success: true,
-        imageUrl: generatedImage.localPath, // Caminho relativo para servir a imagem
+        url: `/templates/generated/${generatedImage.filename}`,
+        localPath: generatedImage.localPath,
         filename: generatedImage.filename
       });
     } catch (error) {

@@ -75,20 +75,23 @@ export class QwenImageService {
     
     // Mapeia os estilos para descrições detalhadas
     switch (style) {
-      case 'natural':
+      case 'fotografico':
         styleDescription = 'com um estilo fotográfico realista, alta resolução e detalhado';
         break;
-      case 'artistic':
-        styleDescription = 'com um estilo artístico expressivo, textura de pintura a óleo';
+      case 'ilustrativo':
+        styleDescription = 'com um estilo de ilustração artística, textura rica e detalhes expressivos';
         break;
-      case 'cartoon':
-        styleDescription = 'com um estilo de ilustração em cartoon, cores vibrantes e linhas definidas';
-        break;
-      case 'minimalist':
+      case 'minimalista':
         styleDescription = 'com um estilo minimalista, limpo, com poucos elementos e muito espaço negativo';
         break;
       case '3d':
         styleDescription = 'com um estilo de render 3D, textura suave, iluminação volumétrica e sombras realistas';
+        break;
+      case 'aquarela':
+        styleDescription = 'com um estilo de pintura em aquarela, cores suaves e texturas fluidas';
+        break;
+      case 'cartoon':
+        styleDescription = 'com um estilo de ilustração em cartoon, cores vibrantes e linhas definidas';
         break;
       default:
         styleDescription = 'com aspecto natural e profissional';
@@ -96,20 +99,23 @@ export class QwenImageService {
     
     // Mapeia as paletas para descrições de cores
     switch (palette) {
-      case 'vibrant':
+      case 'vibrante':
         paletteDescription = 'usando cores vibrantes e contrastantes';
         break;
       case 'pastel':
         paletteDescription = 'usando uma paleta de cores pastel suaves e delicadas';
         break;
-      case 'monochrome':
+      case 'monocromatico':
         paletteDescription = 'usando uma paleta monocromática em tons de cinza';
         break;
-      case 'earthy':
+      case 'terrosos':
         paletteDescription = 'usando tons terrosos, marrons, verdes e ocres naturais';
         break;
-      case 'dark':
-        paletteDescription = 'usando uma paleta escura com pretos profundos e acentos brilhantes';
+      case 'preto_e_branco':
+        paletteDescription = 'usando preto e branco de alto contraste';
+        break;
+      case 'brand':
+        paletteDescription = 'usando cores corporativas próprias para a identidade visual da marca';
         break;
       default:
         paletteDescription = 'com equilíbrio de cores harmonioso';
@@ -138,12 +144,37 @@ export class QwenImageService {
   private convertDimensionsToOpenAIFormat(dimensions: string): string {
     const standardSizes = ['1024x1024', '1024x1792', '1792x1024'];
     
-    // Verifica se as dimensões já estão em um formato padrão da OpenAI
+    // Verifica se é um formato de proporção como "1:1", "4:5", etc.
+    if (dimensions.includes(':')) {
+      const [width, height] = dimensions.split(':').map(Number);
+      const ratio = width / height;
+      
+      if (ratio === 1) { // 1:1 (quadrado)
+        return '1024x1024';
+      } else if (ratio === 0.8) { // 4:5 (retrato Instagram)
+        return '1024x1792';
+      } else if (ratio === 1.78) { // 16:9 (paisagem)
+        return '1792x1024';
+      } else if (ratio === 0.5625) { // 9:16 (Stories)
+        return '1024x1792';
+      } else {
+        // Fallback para a proporção mais próxima
+        if (ratio >= 0.9 && ratio <= 1.1) {
+          return '1024x1024'; // Proporção próxima ao quadrado
+        } else if (ratio < 0.9) {
+          return '1024x1792'; // Retrato/vertical
+        } else {
+          return '1792x1024'; // Paisagem/horizontal
+        }
+      }
+    }
+    
+    // Verifica se as dimensões já estão em um formato padrão da OpenAI (NxN)
     if (standardSizes.includes(dimensions)) {
       return dimensions as "1024x1024" | "1024x1792" | "1792x1024";
     }
     
-    // Caso contrário, determina o formato mais próximo
+    // Caso seja formato NxN, mas não padrão
     const [width, height] = dimensions.split('x').map(Number);
     const ratio = width / height;
     
