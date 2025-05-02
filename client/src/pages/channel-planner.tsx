@@ -498,11 +498,11 @@ export default function ChannelPlanner() {
                       <Label htmlFor="contentStrategy">Estratégia de Conteúdo</Label>
                       <Textarea 
                         id="contentStrategy" 
-                        placeholder="Defina sua linha editorial e temas principais para seus conteúdos no Instagram..." 
+                        placeholder="Defina sua linha editorial e temas principais para seus conteúdos no instagram. Se já tiver definido coloque aqui o seu posicionamento e características da Voz de sua marca: Personalidade, Linguagem, propósitos e arquétipos (Lembre-se: você definiu estas informações no Canvas do Plano de Marketing, este é o momento de usar para criar estratégias de maior impacto)" 
                         value={strategy.contentStrategy} 
                         onChange={(e) => updateContentStrategy(e.target.value)}
                         className="mt-2"
-                        rows={4}
+                        rows={6}
                       />
                     </div>
 
@@ -1191,6 +1191,7 @@ export default function ChannelPlanner() {
                 onChange={(e) => setContentIdea({...contentIdea, topic: e.target.value})}
                 placeholder="Ex: Dicas de moda para o verão"
               />
+              <p className="text-xs text-gray-500">Apenas informe o tipo de conteúdo e tema - a IA sugerirá os demais elementos para você.</p>
             </div>
             
             <div className="space-y-2">
