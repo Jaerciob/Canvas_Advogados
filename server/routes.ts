@@ -157,6 +157,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       const user = await storage.createUser(userData);
       
       // Remover a senha da resposta
+
+
+// Rota para testar a conexão com a API Qwen
+app.get('/api/test-qwen-connection', async (req, res) => {
+  try {
+    // Importar a função de teste que adicionamos
+    const { testQwenConnection } = await import('./services/qwen-service');
+    
+    // Executar o teste
+    const result = await testQwenConnection();
+    
+    if (result.success) {
+      res.json({ success: true, message: result.message });
+    } else {
+      res.status(500).json({ success: false, message: result.message });
+    }
+  } catch (error) {
+    res.status(500).json({ 
+      success: false, 
+      message: `Erro ao testar conexão: ${error instanceof Error ? error.message : String(error)}` 
+    });
+  }
+});
+
       const { password, ...userWithoutPassword } = user;
       
       res.status(201).json(userWithoutPassword);

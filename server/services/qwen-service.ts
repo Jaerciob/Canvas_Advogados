@@ -146,6 +146,62 @@ Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
       personaName: parsedResponse.personaName || '',
       demographics: parsedResponse.demographics || '',
       behaviors: parsedResponse.behaviors || '',
+
+
+// Função para testar a conexão com a API Qwen
+export async function testQwenConnection(): Promise<{success: boolean, message: string}> {
+  try {
+    // Verificar se a chave da API está disponível
+    if (!dashscopeApiKey) {
+      return {
+        success: false,
+        message: 'Chave API da DashScope não encontrada nas variáveis de ambiente'
+      };
+    }
+
+    // Fazer uma requisição simples para testar a conexão
+    const testPrompt = "Teste de conexão com a API Qwen";
+    
+    const response = await fetch('https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${dashscopeApiKey}`,
+        'X-DashScope-SSE': 'disable'
+      },
+      body: JSON.stringify({
+        model: 'qwen-turbo',
+        input: {
+          prompt: testPrompt
+        },
+        parameters: {
+          temperature: 0.7,
+          result_format: 'text'
+        }
+      })
+    });
+
+    if (!response.ok) {
+      const errorData = await response.text();
+      return {
+        success: false,
+        message: `Erro na API da DashScope: ${response.status} - ${errorData}`
+      };
+    }
+
+    const responseData = await response.json() as DashScopeResponse;
+    return {
+      success: true,
+      message: `Conexão com a API Qwen bem-sucedida. Request ID: ${responseData.request_id}`
+    };
+  } catch (error) {
+    return {
+      success: false,
+      message: `Erro ao testar conexão com a API Qwen: ${error instanceof Error ? error.message : String(error)}`
+    };
+  }
+}
+
       pains: parsedResponse.pains || '',
       
       strengths: parsedResponse.strengths || '',
