@@ -1,5 +1,6 @@
 import { useState, useEffect } from "react";
 import { useToast } from "@/hooks/use-toast";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
 import { Campaign } from "@shared/schema";
@@ -39,7 +40,9 @@ import {
   Trash2,
   Edit,
   Save,
-  ChevronDown
+  ChevronDown,
+  Image,
+  Palette
 } from "lucide-react";
 
 type CampaignSectionProps = {
@@ -50,6 +53,7 @@ type CampaignSectionProps = {
 export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSectionProps) {
   const { toast } = useToast();
   const { marketingPlan, updateCampaigns, isPlanLoading } = useMarketingPlan();
+  const [_, navigate] = useLocation();
   
   const [campaigns, setCampaigns] = useState<Campaign[]>([]);
   const [isDialogOpen, setIsDialogOpen] = useState(false);
@@ -209,6 +213,18 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
       });
     }
   };
+  
+  const handleNavigateToCampaignCreator = () => {
+    if (marketingPlan?.id) {
+      navigate(`/campaign-creator/${marketingPlan.id}`);
+    } else {
+      toast({
+        title: "Erro",
+        description: "Você precisa salvar seu plano de marketing antes de criar campanhas visuais.",
+        variant: "destructive",
+      });
+    }
+  };
 
   return (
     <div className="mb-8">
@@ -227,6 +243,27 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
       </div>
       
       <div className="bg-white shadow-sm rounded-lg p-6 mb-6">
+        {/* Visual Campaign Creator Card */}
+        <div className="mb-6 bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-5 border border-primary/20">
+          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+            <div>
+              <h3 className="font-medium text-lg text-primary">Criador de Campanhas Visuais</h3>
+              <p className="text-sm text-neutral-600 mt-1">
+                Utilize nossa ferramenta de IA para criar imagens e materiais visuais para suas campanhas de marketing.
+                Gere imagens personalizadas, escolha templates, edite e compartilhe facilmente.
+              </p>
+            </div>
+            <Button 
+              onClick={handleNavigateToCampaignCreator}
+              className="min-w-[180px] flex items-center gap-2"
+              size="lg"
+            >
+              <Palette className="h-5 w-5" />
+              Criar Campanha Visual
+            </Button>
+          </div>
+        </div>
+
         <div className="flex flex-col lg:flex-row gap-4 mb-6">
           <div className="flex-1 bg-primary bg-opacity-10 rounded-md p-4">
             <h3 className="font-medium text-primary mb-2">Sobre esta etapa</h3>
