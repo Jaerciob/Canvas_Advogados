@@ -910,7 +910,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsObjectivesDialogOpen(true)}
+                    onClick={() => setIsIndicatorsDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1044,7 +1044,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsPositioningDialogOpen(true)}
+                    onClick={() => setIsMessagesDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
@@ -1103,7 +1103,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsPositioningDialogOpen(true)}
+                    onClick={() => setIsStrategyDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
