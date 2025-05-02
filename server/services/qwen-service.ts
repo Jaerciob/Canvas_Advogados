@@ -146,7 +146,60 @@ Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
       personaName: parsedResponse.personaName || '',
       demographics: parsedResponse.demographics || '',
       behaviors: parsedResponse.behaviors || '',
+      pains: parsedResponse.pains || '',
+      
+      strengths: parsedResponse.strengths || '',
+      weaknesses: parsedResponse.weaknesses || '',
+      opportunities: parsedResponse.opportunities || '',
+      threats: parsedResponse.threats || '',
+      
+      mainCompetitors: parsedResponse.mainCompetitors || '',
+      competitiveEdge: parsedResponse.competitiveEdge || '',
+      
+      // Bloco de Objetivos
+      objectives: parsedResponse.objectives || '',
+      awarenessGoals: parsedResponse.awarenessGoals || '',
+      considerationGoals: parsedResponse.considerationGoals || '',
+      purchaseGoals: parsedResponse.purchaseGoals || '',
+      
+      acquisitionKPIs: parsedResponse.acquisitionKPIs || '',
+      engagementKPIs: parsedResponse.engagementKPIs || '',
+      
+      // Bloco de Estratégia
+      positioning: parsedResponse.positioning || '',
+      mainMessage: parsedResponse.mainMessage || '',
+      secondaryMessages: parsedResponse.secondaryMessages || '',
+      callsToAction: parsedResponse.callsToAction || '',
+      
+      primaryArchetype: parsedResponse.primaryArchetype || '',
+      secondaryArchetype: parsedResponse.secondaryArchetype || '',
+      archetypeDescription: parsedResponse.archetypeDescription || '',
+      
+      brandPersonality: parsedResponse.brandPersonality || '',
+      brandLanguage: parsedResponse.brandLanguage || '',
+      brandTone: parsedResponse.brandTone || '',
+      brandPurpose: parsedResponse.brandPurpose || ''
+    };
 
+    return { canvas };
+  } catch (error) {
+    console.error('Erro ao gerar Canvas com Qwen:', error);
+    return {
+      canvas: getEmptyCanvas(),
+      error: error instanceof Error ? error.message : 'Erro ao processar sua solicitação'
+    };
+  }
+}
+
+// Função auxiliar para criar um Canvas vazio
+function getEmptyCanvas(): Canvas {
+  return {
+    business: '',
+    marketBlockCompleted: false,
+    objectivesBlockCompleted: false,
+    strategyBlockCompleted: false,
+  };
+}
 
 // Função para testar a conexão com a API Qwen
 export async function testQwenConnection(): Promise<{success: boolean, message: string}> {
@@ -200,59 +253,4 @@ export async function testQwenConnection(): Promise<{success: boolean, message: 
       message: `Erro ao testar conexão com a API Qwen: ${error instanceof Error ? error.message : String(error)}`
     };
   }
-}
-
-      pains: parsedResponse.pains || '',
-      
-      strengths: parsedResponse.strengths || '',
-      weaknesses: parsedResponse.weaknesses || '',
-      opportunities: parsedResponse.opportunities || '',
-      threats: parsedResponse.threats || '',
-      
-      mainCompetitors: parsedResponse.mainCompetitors || '',
-      competitiveEdge: parsedResponse.competitiveEdge || '',
-      
-      // Bloco de Objetivos
-      objectives: parsedResponse.objectives || '',
-      awarenessGoals: parsedResponse.awarenessGoals || '',
-      considerationGoals: parsedResponse.considerationGoals || '',
-      purchaseGoals: parsedResponse.purchaseGoals || '',
-      
-      acquisitionKPIs: parsedResponse.acquisitionKPIs || '',
-      engagementKPIs: parsedResponse.engagementKPIs || '',
-      
-      // Bloco de Estratégia
-      positioning: parsedResponse.positioning || '',
-      mainMessage: parsedResponse.mainMessage || '',
-      secondaryMessages: parsedResponse.secondaryMessages || '',
-      callsToAction: parsedResponse.callsToAction || '',
-      
-      primaryArchetype: parsedResponse.primaryArchetype || '',
-      secondaryArchetype: parsedResponse.secondaryArchetype || '',
-      archetypeDescription: parsedResponse.archetypeDescription || '',
-      
-      brandPersonality: parsedResponse.brandPersonality || '',
-      brandLanguage: parsedResponse.brandLanguage || '',
-      brandTone: parsedResponse.brandTone || '',
-      brandPurpose: parsedResponse.brandPurpose || '',
-    };
-
-    return { canvas };
-  } catch (error) {
-    console.error('Erro ao gerar Canvas com Qwen:', error);
-    return {
-      canvas: getEmptyCanvas(),
-      error: error instanceof Error ? error.message : 'Erro ao processar sua solicitação'
-    };
-  }
-}
-
-// Função auxiliar para criar um Canvas vazio
-function getEmptyCanvas(): Canvas {
-  return {
-    business: '',
-    marketBlockCompleted: false,
-    objectivesBlockCompleted: false,
-    strategyBlockCompleted: false,
-  };
 }
