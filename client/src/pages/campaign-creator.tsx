@@ -22,7 +22,6 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Switch } from "@/components/ui/switch";
 import { Slider } from "@/components/ui/slider";
 import { apiRequest } from "@/lib/queryClient";
 import {
@@ -37,11 +36,9 @@ import {
   Share2,
   Copy,
   Grid2X2,
-  Settings,
-  Brush,
-  Image,
-  Type,
-  PenTool,
+  Sliders,
+  SlidersHorizontal,
+  Link as LinkIcon,
 } from "lucide-react";
 
 export default function CampaignCreator() {
@@ -73,12 +70,10 @@ export default function CampaignCreator() {
       name: "Instagram", 
       dimensions: ["1:1", "4:5", "9:16"],
       formats: [
+        { id: "post", name: "Post", description: "Imagens estáticas, que podem ser quadradas, verticais ou horizontais" },
+        { id: "stories", name: "Stories", description: "Posts temporários que desaparecem após 24 horas" },
+        { id: "reels", name: "Reels", description: "Vídeos curtos e criativos, com foco em entretenimento" },
         { id: "carrossel", name: "Carrossel", description: "Posts com várias fotos ou vídeos, que podem ser deslizados horizontalmente" },
-        { id: "fotos", name: "Fotos", description: "Imagens estáticas, que podem ser quadradas, verticais ou horizontais" },
-        { id: "videos", name: "Vídeos", description: "Conteúdo em movimento, com duração de até 60 segundos no feed" },
-        { id: "stories", name: "Stories", description: "Posts temporários que desaparecem após 24 horas, ideais para conteúdo mais espontâneo e interativo" },
-        { id: "reels", name: "Reels", description: "Vídeos curtos e criativos, com foco em entretenimento e descoberta" },
-        { id: "anuncios", name: "Anúncios", description: "Posts pagos para alcançar um público maior e promover produtos ou serviços" },
       ]
     },
     { 
@@ -86,10 +81,10 @@ export default function CampaignCreator() {
       name: "Facebook", 
       dimensions: ["1:1", "16:9", "9:16"],
       formats: [
-        { id: "fotos", name: "Fotos", description: "Imagens estáticas para o feed" },
-        { id: "videos", name: "Vídeos", description: "Conteúdo em vídeo para o feed" },
+        { id: "post", name: "Post", description: "Imagens estáticas para o feed" },
         { id: "stories", name: "Stories", description: "Conteúdo temporário de 24 horas" },
-        { id: "anuncios", name: "Anúncios", description: "Posts pagos e campanhas publicitárias" },
+        { id: "video", name: "Vídeo", description: "Conteúdo em vídeo para o feed" },
+        { id: "anuncio", name: "Anúncio", description: "Posts pagos e campanhas publicitárias" },
       ]
     },
     { 
@@ -97,10 +92,10 @@ export default function CampaignCreator() {
       name: "LinkedIn", 
       dimensions: ["1:1", "16:9"],
       formats: [
-        { id: "fotos", name: "Fotos", description: "Imagens profissionais para o feed" },
-        { id: "documentos", name: "Documentos", description: "PDFs e apresentações compartilháveis" },
-        { id: "artigos", name: "Artigos", description: "Conteúdo longo em formato de blog" },
-        { id: "anuncios", name: "Anúncios", description: "Conteúdo patrocinado para geração de leads" },
+        { id: "post", name: "Post", description: "Imagens profissionais para o feed" },
+        { id: "documento", name: "Documento", description: "PDFs e apresentações compartilháveis" },
+        { id: "artigo", name: "Artigo", description: "Conteúdo longo em formato de blog" },
+        { id: "anuncio", name: "Anúncio", description: "Conteúdo patrocinado para geração de leads" },
       ]
     },
     { 
@@ -108,10 +103,9 @@ export default function CampaignCreator() {
       name: "Twitter", 
       dimensions: ["16:9", "1:1"],
       formats: [
-        { id: "tweets", name: "Tweets", description: "Mensagens curtas de texto" },
-        { id: "fotos", name: "Fotos", description: "Imagens para acompanhar tweets" },
-        { id: "videos", name: "Vídeos", description: "Vídeos curtos para a plataforma" },
-        { id: "threads", name: "Threads", description: "Sequência de tweets conectados" },
+        { id: "tweet", name: "Tweet", description: "Imagens para acompanhar tweets" },
+        { id: "video", name: "Vídeo", description: "Vídeos curtos para a plataforma" },
+        { id: "thread", name: "Thread", description: "Sequência de tweets conectados" },
       ]
     },
     { 
@@ -119,10 +113,9 @@ export default function CampaignCreator() {
       name: "TikTok", 
       dimensions: ["9:16"],
       formats: [
-        { id: "videos", name: "Vídeos", description: "Vídeos curtos e verticais" },
-        { id: "duetos", name: "Duetos", description: "Vídeos lado a lado com outros criadores" },
-        { id: "desafios", name: "Desafios", description: "Conteúdo baseado em tendências e hashtags" },
-        { id: "anuncios", name: "Anúncios", description: "Vídeos patrocinados no formato nativo" },
+        { id: "video", name: "Vídeo", description: "Vídeos curtos e verticais" },
+        { id: "dueto", name: "Dueto", description: "Vídeos lado a lado com outros criadores" },
+        { id: "desafio", name: "Desafio", description: "Conteúdo baseado em tendências e hashtags" },
       ]
     },
   ];
@@ -290,9 +283,10 @@ export default function CampaignCreator() {
   }
 
   function downloadGeneratedImage() {
-    if (generatedImage) {
+    if (generatedImage || uploadedImage) {
+      const imageUrl = generatedImage || uploadedImage;
       const link = document.createElement("a");
-      link.href = generatedImage;
+      link.href = imageUrl as string;
       link.download = `campanha_${platform}_${new Date().getTime()}.png`;
       document.body.appendChild(link);
       link.click();
@@ -360,8 +354,39 @@ export default function CampaignCreator() {
     }
   }
 
+  // Função para compartilhar a imagem (implementação básica)
+  function handleShare() {
+    if (!generatedImage && !uploadedImage) return;
+
+    toast({
+      title: "Compartilhamento",
+      description: "Função de compartilhamento será implementada em breve.",
+    });
+  }
+
+  // Função para copiar o link da imagem (implementação básica)
+  function handleCopyLink() {
+    if (!generatedImage && !uploadedImage) return;
+
+    const imageUrl = generatedImage || uploadedImage;
+    navigator.clipboard.writeText(imageUrl as string)
+      .then(() => {
+        toast({
+          title: "Link copiado",
+          description: "Link da imagem copiado para a área de transferência.",
+        });
+      })
+      .catch(() => {
+        toast({
+          title: "Erro ao copiar",
+          description: "Não foi possível copiar o link da imagem.",
+          variant: "destructive"
+        });
+      });
+  }
+
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen flex flex-col bg-gray-50">
       <Header />
 
       <main className="flex-1 container mx-auto px-4 py-8">
@@ -376,18 +401,20 @@ export default function CampaignCreator() {
           </Button>
         </div>
         
-        <div className="bg-blue-50 rounded-lg p-6 mb-6">
-          <h1 className="text-2xl font-bold text-blue-800 mb-2">Criador de Campanhas Visuais</h1>
-          <p className="text-blue-700">
-            Utilize nossa ferramenta de IA para criar imagens e materiais visuais para suas campanhas de marketing. Gere imagens personalizadas, escolha templates, edite e compartilhe facilmente.
-          </p>
-        </div>
+        <h1 className="text-2xl font-bold text-gray-800 mb-6">Criador de Campanhas Visuais</h1>
 
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          <div className="lg:col-span-2">
-            <Card className="shadow-sm">
-              <CardContent className="p-6">
-                <div className="space-y-4 mb-4">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {/* Painel principal à esquerda */}
+          <div className="md:col-span-2">
+            <Card className="shadow-sm mb-6">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-lg">Criador de Campanhas Visuais</CardTitle>
+                <CardDescription>
+                  Crie imagens para suas campanhas escolhendo uma plataforma e personalizando o conteúdo visual.
+                </CardDescription>
+              </CardHeader>
+              <CardContent>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mb-6">
                   <div>
                     <Label htmlFor="platform" className="text-base font-medium">Plataforma</Label>
                     <Select
@@ -427,7 +454,7 @@ export default function CampaignCreator() {
                       </SelectContent>
                     </Select>
                     {contentFormat && (
-                      <p className="text-xs text-neutral-500 mt-1">
+                      <p className="text-xs text-gray-500 mt-1">
                         {platformOptions
                           .find(p => p.id === platform)
                           ?.formats.find(f => f.id === contentFormat)?.description}
@@ -436,42 +463,44 @@ export default function CampaignCreator() {
                   </div>
                 </div>
 
+                {/* Botões de método de criação */}
                 <div className="grid grid-cols-3 gap-3 mb-6">
                   <Button
                     variant={activeTab === "generate" ? "default" : "outline"}
-                    className="flex items-center justify-center gap-2 py-6 hover:bg-blue-50"
+                    className="flex flex-col items-center justify-center gap-2 py-4 h-auto"
                     onClick={() => setActiveTab("generate")}
                   >
                     <Sparkles className="h-5 w-5" />
-                    <div className="flex flex-col items-start">
-                      <span className="font-medium">Gerar com IA</span>
-                      <span className="text-xs text-gray-500">Crie imagens com IA</span>
+                    <div className="text-center">
+                      <span className="font-medium text-sm block">Gerar com IA</span>
+                      <span className="text-xs text-gray-500 block">Crie imagens com IA</span>
                     </div>
                   </Button>
                   <Button
                     variant={activeTab === "upload" ? "default" : "outline"}
-                    className="flex items-center justify-center gap-2 py-6 hover:bg-blue-50"
+                    className="flex flex-col items-center justify-center gap-2 py-4 h-auto"
                     onClick={() => setActiveTab("upload")}
                   >
                     <Upload className="h-5 w-5" />
-                    <div className="flex flex-col items-start">
-                      <span className="font-medium">Upload de Imagem</span>
-                      <span className="text-xs text-gray-500">Use sua própria imagem</span>
+                    <div className="text-center">
+                      <span className="font-medium text-sm block">Upload de Imagem</span>
+                      <span className="text-xs text-gray-500 block">Use sua própria imagem</span>
                     </div>
                   </Button>
                   <Button
                     variant={activeTab === "templates" ? "default" : "outline"}
-                    className="flex items-center justify-center gap-2 py-6 hover:bg-blue-50"
+                    className="flex flex-col items-center justify-center gap-2 py-4 h-auto"
                     onClick={() => setActiveTab("templates")}
                   >
                     <Grid2X2 className="h-5 w-5" />
-                    <div className="flex flex-col items-start">
-                      <span className="font-medium">Templates</span>
-                      <span className="text-xs text-gray-500">Use modelos prontos</span>
+                    <div className="text-center">
+                      <span className="font-medium text-sm block">Templates</span>
+                      <span className="text-xs text-gray-500 block">Use modelos prontos</span>
                     </div>
                   </Button>
                 </div>
                 
+                {/* Conteúdo baseado na aba selecionada */}
                 {activeTab === "generate" && (
                   <div className="space-y-4">
                     <div>
@@ -548,7 +577,7 @@ export default function CampaignCreator() {
 
                     <Button
                       onClick={generateImageWithAI}
-                      className="w-full flex items-center gap-2"
+                      className="w-full flex items-center justify-center gap-2 py-3"
                       disabled={isGenerating}
                     >
                       {isGenerating ? (
@@ -578,16 +607,16 @@ export default function CampaignCreator() {
 
                     <div
                       ref={dropRef}
-                      className="border-2 border-dashed border-neutral-300 rounded-md p-8 text-center cursor-pointer transition-colors duration-200 bg-neutral-50 hover:bg-neutral-100"
+                      className="border-2 border-dashed border-gray-300 rounded-md p-8 text-center cursor-pointer transition-colors duration-200 bg-gray-50 hover:bg-gray-100"
                       onClick={handleBrowseClick}
                     >
-                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral-100">
-                        <ImageIcon className="h-6 w-6 text-neutral-500" />
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-gray-100">
+                        <ImageIcon className="h-6 w-6 text-gray-500" />
                       </div>
-                      <h3 className="mt-4 text-sm font-medium text-neutral-900">
+                      <h3 className="mt-4 text-sm font-medium text-gray-900">
                         Arraste uma imagem ou clique para selecionar
                       </h3>
-                      <p className="mt-2 text-xs text-neutral-500">
+                      <p className="mt-2 text-xs text-gray-500">
                         Suporta PNG, JPG e JPEG até 10MB
                       </p>
                     </div>
@@ -595,23 +624,27 @@ export default function CampaignCreator() {
                 )}
 
                 {activeTab === "templates" && (
-                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                    <div className="text-center">
-                      <p className="text-sm text-neutral-500 mt-2">
-                        Em breve: biblioteca de templates para cada plataforma
-                      </p>
-                    </div>
+                  <div className="text-center py-12">
+                    <Grid2X2 className="h-12 w-12 text-gray-300 mx-auto mb-4" />
+                    <h3 className="text-lg font-medium text-gray-700 mb-2">
+                      Biblioteca de Templates
+                    </h3>
+                    <p className="text-sm text-gray-500 max-w-md mx-auto">
+                      Em breve: uma biblioteca completa de templates para cada plataforma, formato e tipo de conteúdo.
+                    </p>
                   </div>
                 )}
                 
-                <div className="mt-6">
+                {/* Preview da imagem */}
+                <div className="mt-6 border rounded-md p-4 bg-white">
+                  <h3 className="text-sm font-medium text-gray-700 mb-3">Prévia da Imagem</h3>
                   <div
-                    className={`${dimensions === "1:1" ? "aspect-square" : dimensions === "4:5" ? "aspect-[4/5]" : dimensions === "16:9" ? "aspect-video" : "aspect-[9/16]"} bg-neutral-100 rounded-md overflow-hidden flex items-center justify-center relative`}
+                    className={`${dimensions === "1:1" ? "aspect-square" : dimensions === "4:5" ? "aspect-[4/5]" : dimensions === "16:9" ? "aspect-video" : "aspect-[9/16]"} bg-gray-100 rounded-md overflow-hidden flex items-center justify-center relative mx-auto max-w-md border shadow-sm`}
                   >
                     {isLoading ? (
                       <div className="flex flex-col items-center justify-center">
                         <div className="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent"></div>
-                        <p className="mt-4 text-sm text-neutral-500">
+                        <p className="mt-4 text-sm text-gray-500">
                           Gerando sua imagem...
                         </p>
                       </div>
@@ -629,8 +662,8 @@ export default function CampaignCreator() {
                       />
                     ) : (
                       <div className="text-center p-4">
-                        <ImageIcon className="h-16 w-16 text-neutral-300 mx-auto mb-4" />
-                        <p className="text-sm text-neutral-500">
+                        <ImageIcon className="h-16 w-16 text-gray-300 mx-auto mb-4" />
+                        <p className="text-sm text-gray-500">
                           Nenhuma imagem criada. Use uma das opções acima para
                           gerar ou carregar uma imagem.
                         </p>
@@ -639,7 +672,7 @@ export default function CampaignCreator() {
                   </div>
                 </div>
               </CardContent>
-              <CardFooter className="flex justify-between">
+              <CardFooter className="flex justify-between border-t pt-4">
                 <Button
                   variant="outline"
                   onClick={() => {
@@ -665,6 +698,7 @@ export default function CampaignCreator() {
                   </Button>
 
                   <Button
+                    variant="default"
                     onClick={downloadGeneratedImage}
                     disabled={!generatedImage && !uploadedImage}
                     className="flex items-center gap-2"
@@ -677,144 +711,84 @@ export default function CampaignCreator() {
             </Card>
           </div>
 
+          {/* Painel lateral direito */}
           <div>
+            {/* Painel de ajustes rápidos */}
             <Card className="shadow-sm mb-6">
               <CardHeader>
-                <CardTitle>Ferramentas de Edição</CardTitle>
+                <CardTitle className="text-lg">Ajustes Rápidos</CardTitle>
                 <CardDescription>
-                  Personalize sua imagem com várias ferramentas
+                  Personalize sua imagem com vários ajustes
                 </CardDescription>
               </CardHeader>
               <CardContent>
                 <div className="space-y-4">
-                  <div className="grid grid-cols-2 gap-2">
-                    <Button
-                      variant="outline"
-                      className="flex items-center justify-start gap-2 h-auto py-3"
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <Label htmlFor="brightness" className="text-xs">Brilho</Label>
+                      <span className="text-xs text-gray-500">{brightness[0]}</span>
+                    </div>
+                    <Slider
+                      id="brightness"
+                      value={brightness}
+                      min={-100}
+                      max={100}
+                      step={1}
+                      onValueChange={setBrightness}
                       disabled={!generatedImage && !uploadedImage}
-                    >
-                      <Brush className="h-4 w-4" />
-                      <div className="text-left">
-                        <div className="font-medium text-sm">Filtros</div>
-                        <div className="text-xs text-neutral-500">
-                          Ajustes de cor
-                        </div>
-                      </div>
-                    </Button>
-
-                    <Button
-                      variant="outline"
-                      className="flex items-center justify-start gap-2 h-auto py-3"
-                      disabled={!generatedImage && !uploadedImage}
-                    >
-                      <Type className="h-4 w-4" />
-                      <div className="text-left">
-                        <div className="font-medium text-sm">Texto</div>
-                        <div className="text-xs text-neutral-500">
-                          Adicionar texto
-                        </div>
-                      </div>
-                    </Button>
-
-                    <Button
-                      variant="outline"
-                      className="flex items-center justify-start gap-2 h-auto py-3"
-                      disabled={!generatedImage && !uploadedImage}
-                    >
-                      <Image className="h-4 w-4" />
-                      <div className="text-left">
-                        <div className="font-medium text-sm">Stickers</div>
-                        <div className="text-xs text-neutral-500">
-                          Elementos gráficos
-                        </div>
-                      </div>
-                    </Button>
-
-                    <Button
-                      variant="outline"
-                      className="flex items-center justify-start gap-2 h-auto py-3"
-                      disabled={!generatedImage && !uploadedImage}
-                    >
-                      <PenTool className="h-4 w-4" />
-                      <div className="text-left">
-                        <div className="font-medium text-sm">Formas</div>
-                        <div className="text-xs text-neutral-500">
-                          Adicionar formas
-                        </div>
-                      </div>
-                    </Button>
+                    />
                   </div>
 
-                  <div className="space-y-6 mt-6">
-                    <h3 className="text-sm font-medium">Ajustes Rápidos</h3>
-
-                    <div className="space-y-4">
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <Label htmlFor="brightness" className="text-xs">Brilho</Label>
-                          <span className="text-xs text-neutral-500">{brightness[0]}</span>
-                        </div>
-                        <Slider
-                          id="brightness"
-                          value={brightness}
-                          min={-100}
-                          max={100}
-                          step={1}
-                          onValueChange={setBrightness}
-                          disabled={!generatedImage && !uploadedImage}
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <Label htmlFor="contrast" className="text-xs">Contraste</Label>
-                          <span className="text-xs text-neutral-500">{contrast[0]}</span>
-                        </div>
-                        <Slider
-                          id="contrast"
-                          value={contrast}
-                          min={-100}
-                          max={100}
-                          step={1}
-                          onValueChange={setContrast}
-                          disabled={!generatedImage && !uploadedImage}
-                        />
-                      </div>
-
-                      <div className="space-y-2">
-                        <div className="flex justify-between">
-                          <Label htmlFor="saturation" className="text-xs">Saturação</Label>
-                          <span className="text-xs text-neutral-500">{saturation[0]}</span>
-                        </div>
-                        <Slider
-                          id="saturation"
-                          value={saturation}
-                          min={-100}
-                          max={100}
-                          step={1}
-                          onValueChange={setSaturation}
-                          disabled={!generatedImage && !uploadedImage}
-                        />
-                      </div>
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <Label htmlFor="contrast" className="text-xs">Contraste</Label>
+                      <span className="text-xs text-gray-500">{contrast[0]}</span>
                     </div>
+                    <Slider
+                      id="contrast"
+                      value={contrast}
+                      min={-100}
+                      max={100}
+                      step={1}
+                      onValueChange={setContrast}
+                      disabled={!generatedImage && !uploadedImage}
+                    />
+                  </div>
+
+                  <div className="space-y-2">
+                    <div className="flex justify-between">
+                      <Label htmlFor="saturation" className="text-xs">Saturação</Label>
+                      <span className="text-xs text-gray-500">{saturation[0]}</span>
+                    </div>
+                    <Slider
+                      id="saturation"
+                      value={saturation}
+                      min={-100}
+                      max={100}
+                      step={1}
+                      onValueChange={setSaturation}
+                      disabled={!generatedImage && !uploadedImage}
+                    />
                   </div>
                 </div>
               </CardContent>
             </Card>
 
+            {/* Painel de compartilhamento */}
             <Card className="shadow-sm">
               <CardHeader>
-                <CardTitle>Compartilhar</CardTitle>
+                <CardTitle className="text-lg">Compartilhar</CardTitle>
                 <CardDescription>
                   Compartilhe sua imagem nas redes sociais
                 </CardDescription>
               </CardHeader>
               <CardContent>
-                <div className="space-y-4">
+                <div className="space-y-3">
                   <Button
                     variant="outline"
                     className="w-full justify-center"
                     disabled={!generatedImage && !uploadedImage}
+                    onClick={handleShare}
                   >
                     <Share2 className="h-4 w-4 mr-2" />
                     Compartilhar
@@ -824,8 +798,9 @@ export default function CampaignCreator() {
                     variant="outline"
                     className="w-full justify-center"
                     disabled={!generatedImage && !uploadedImage}
+                    onClick={handleCopyLink}
                   >
-                    <Copy className="h-4 w-4 mr-2" />
+                    <LinkIcon className="h-4 w-4 mr-2" />
                     Copiar Link
                   </Button>
                 </div>
