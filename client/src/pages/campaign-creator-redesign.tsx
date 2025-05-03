@@ -395,21 +395,55 @@ export default function CampaignCreator() {
 
   return (
     <div className="min-h-screen flex flex-col bg-blue-50">
-      <Header />
+      {/* Cabeçalho personalizado para o criador de campanhas */}
+      <header className="border-b border-blue-100 bg-white shadow-sm">
+        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+          <div className="flex items-center">
+            <Button
+              variant="outline"
+              onClick={handleGoBack}
+              className="mr-4 border-blue-200 text-blue-700 hover:bg-blue-50 hover:text-blue-800"
+              size="sm"
+            >
+              <ArrowLeft className="h-4 w-4 mr-2" />
+              Voltar para Campanhas
+            </Button>
+            
+            <h1 className="text-lg font-medium text-blue-800">Criador de Campanhas Visuais</h1>
+          </div>
+          
+          <div className="flex items-center space-x-2">
+            <Button 
+              size="sm" 
+              variant="outline" 
+              className="border-blue-200 text-blue-700 hover:bg-blue-50"
+              onClick={() => {
+                setGeneratedImage(null);
+                setUploadedImage(null);
+                setBrightness([0]);
+                setContrast([0]);
+                setSaturation([0]);
+                setPrompt("");
+              }}
+            >
+              <RotateCcw className="h-4 w-4 mr-1" />
+              Recomeçar
+            </Button>
+            
+            <Button 
+              size="sm"
+              className="bg-blue-600 hover:bg-blue-700"
+              disabled={!generatedImage && !uploadedImage}
+              onClick={saveToGallery}
+            >
+              <CheckCircle className="h-4 w-4 mr-1" />
+              Publicar
+            </Button>
+          </div>
+        </div>
+      </header>
 
       <main className="flex-1 container mx-auto px-4 py-8">
-        <div className="flex items-center mb-4">
-          <Button
-            variant="ghost"
-            size="sm"
-            className="mr-4 flex items-center"
-            onClick={handleGoBack}
-          >
-            <ArrowLeft className="mr-2 h-4 w-4" /> Voltar para Campanhas
-          </Button>
-        </div>
-        
-        <h1 className="text-2xl font-bold text-blue-800 mb-6">Criador de Campanhas Visuais</h1>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Painel principal à esquerda */}
