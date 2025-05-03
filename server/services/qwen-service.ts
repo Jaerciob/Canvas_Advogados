@@ -24,31 +24,46 @@ export async function testQwenConnection() {
     console.log('API Key length:', process.env.DASHSCOPE_API_KEY.length);
     console.log('Modelo:', QWenModel);
     
-    const requestData = {
-      model: QWenModel,
-      input: {
-        messages: [{
-          role: 'user',
-          content: 'Olá! Teste de conexão com a API Qwen.'
-        }]
-      },
-      parameters: {}
-    };
-    
-    const response = await payload(QWEN_API_URL, requestData, process.env.DASHSCOPE_API_KEY);
-    
-    console.log('Resposta da API:', JSON.stringify(response));
-    
-    if (response && response.output && response.output.text) {
-      return {
-        success: true,
-        message: 'Conexão com a API Qwen estabelecida com sucesso. Resposta: ' + response.output.text
-      };
-    } else {
-      return {
-        success: false,
-        message: `Resposta inválida da API: ${JSON.stringify(response)}`
-      };
+    // Testando conexão diretamente usando fetch para diagnóstico completo
+    try {
+      const response = await fetch(QWEN_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY}`,
+          'X-DashScope-SSE': 'disable'
+        },
+        body: JSON.stringify({
+          model: QWenModel,
+          input: {
+            messages: [{
+              role: 'user',
+              content: 'Olá! Teste de conexão com a API Qwen.'
+            }]
+          },
+          parameters: {}
+        })
+      });
+      
+      const responseData = await response.json();
+      console.log('Resposta da API (fetch direto):', JSON.stringify(responseData));
+      
+      if (response.ok && responseData.output?.text) {
+        return {
+          success: true,
+          message: 'Conexão com a API Qwen estabelecida com sucesso. Resposta: ' + responseData.output.text
+        };
+      } else {
+        return {
+          success: false,
+          message: `Resposta inválida da API: ${JSON.stringify(responseData)}`,
+          status: response.status,
+          statusText: response.statusText
+        };
+      }
+    } catch (fetchError: any) {
+      console.error('Erro ao fazer fetch direto:', fetchError);
+      throw new Error(`Erro no fetch direto: ${fetchError.message}`);
     }
   } catch (error: any) {
     console.error('Erro detalhado:', error);
@@ -86,14 +101,31 @@ class QwenService {
         }
       };
       
-      // Chamar a API utilizando o payload da biblioteca dashscope
-      const response = await payload(QWEN_API_URL, requestData, process.env.DASHSCOPE_API_KEY);
+      // Chamar a API usando fetch para garantir compatibilidade
+      const response = await fetch(QWEN_API_URL, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY}`,
+          'X-DashScope-SSE': 'disable'
+        },
+        body: JSON.stringify(requestData)
+      });
       
-      if (!response?.output?.text) {
-        throw new Error('Resposta inválida da API: ' + JSON.stringify(response));
+      // Verificar se a resposta está OK
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(`Erro na API Qwen: ${response.status} ${response.statusText} - ${errorText}`);
       }
       
-      return response.output.text;
+      // Processar a resposta JSON
+      const responseData = await response.json();
+      
+      if (!responseData?.output?.text) {
+        throw new Error('Resposta inválida da API: ' + JSON.stringify(responseData));
+      }
+      
+      return responseData.output.text;
     } catch (error: any) {
       console.error('Erro ao gerar texto com Qwen:', error);
       throw new Error(`Falha ao gerar texto: ${error.message || 'Erro desconhecido'}`);
