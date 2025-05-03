@@ -1,6 +1,6 @@
 import React from 'react';
 
-export function Logo({ className = '', width = 150, height = 60 }: { className?: string, width?: number, height?: number }) {
+export function Logo({ className = '', width = 120, height = 48 }: { className?: string, width?: number, height?: number }) {
   return (
     <svg 
       viewBox="0 0 500 200" 

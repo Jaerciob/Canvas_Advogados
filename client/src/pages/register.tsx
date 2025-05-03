@@ -10,6 +10,7 @@ import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from '
 import { useToast } from '@/hooks/use-toast';
 import { apiRequest } from '@/lib/queryClient';
 import { Link } from 'wouter';
+import { Logo } from '@/components/ui/logo';
 import { FaGoogle } from 'react-icons/fa';
 
 const registerSchema = z.object({
@@ -88,7 +89,7 @@ export default function Register() {
     <div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-blue-50 to-blue-100">
       <div className="mb-6">
         <Link to="/">
-          <img src="/images/IA_MarketingHub.png" alt="IA MarketingHub" className="h-12 cursor-pointer" />
+          <Logo width={180} height={70} className="cursor-pointer" />
         </Link>
       </div>
       <Card className="w-[350px] mx-4">
