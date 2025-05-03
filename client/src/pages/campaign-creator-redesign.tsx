@@ -22,7 +22,7 @@ import {
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
-import { Slider } from "@/components/ui/slider";
+// Removida importação do Slider conforme solicitado (ajustes de imagem removidos)
 import { apiRequest } from "@/lib/queryClient";
 import {
   ImageIcon,
@@ -48,15 +48,15 @@ import {
 
 // SVG para o logo do X (antigo Twitter)
 const X = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-    <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 24 24">
+    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
   </svg>
 );
 
-// SVG para o logo do TikTok
+// SVG para o logo oficial do TikTok
 const TikTok = () => (
-  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
-    <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/>
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 448 512">
+    <path d="M448,209.91a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/>
   </svg>
 );
 
@@ -118,13 +118,13 @@ export default function CampaignCreator() {
       ]
     },
     { 
-      id: "twitter", 
-      name: "Twitter", 
+      id: "x", 
+      name: "X", 
       dimensions: ["16:9", "1:1"],
       formats: [
-        { id: "tweet", name: "Tweet", description: "Imagens para acompanhar tweets" },
+        { id: "post", name: "Post", description: "Imagens para acompanhar seus posts" },
         { id: "video", name: "Vídeo", description: "Vídeos curtos para a plataforma" },
-        { id: "thread", name: "Thread", description: "Sequência de tweets conectados" },
+        { id: "thread", name: "Thread", description: "Sequência de posts conectados" },
       ]
     },
     { 
