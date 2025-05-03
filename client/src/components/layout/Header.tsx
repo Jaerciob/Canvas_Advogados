@@ -83,6 +83,9 @@ export default function Header() {
                   <Link href="/tools" className={`${location === "/tools" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
                     Ferramentas
                   </Link>
+                  <Link href="/implementation" className={`${location === "/implementation" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                    Implementação
+                  </Link>
                 </>
               ) : (
                 // Menu para visitantes não logados
@@ -193,6 +196,9 @@ export default function Header() {
                 </Link>
                 <Link href="/tools" className={`${location === "/tools" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
                   Ferramentas
+                </Link>
+                <Link href="/implementation" className={`${location === "/implementation" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+                  Implementação
                 </Link>
               </>
             ) : (
