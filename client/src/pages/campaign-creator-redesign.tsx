@@ -386,22 +386,22 @@ export default function CampaignCreator() {
   }
 
   return (
-    <div className="min-h-screen flex flex-col bg-gray-50">
+    <div className="min-h-screen flex flex-col bg-blue-50">
       <Header />
 
       <main className="flex-1 container mx-auto px-4 py-8">
-        <div className="flex items-center mb-6">
+        <div className="flex items-center mb-4">
           <Button
             variant="ghost"
             size="sm"
-            className="mr-4"
+            className="mr-4 flex items-center"
             onClick={handleGoBack}
           >
             <ArrowLeft className="mr-2 h-4 w-4" /> Voltar para Campanhas
           </Button>
         </div>
         
-        <h1 className="text-2xl font-bold text-gray-800 mb-6">Criador de Campanhas Visuais</h1>
+        <h1 className="text-2xl font-bold text-blue-800 mb-6">Criador de Campanhas Visuais</h1>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Painel principal à esquerda */}
