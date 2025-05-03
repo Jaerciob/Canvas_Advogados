@@ -4,7 +4,6 @@ import { useToast } from "@/hooks/use-toast";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import {
   Card,
   CardContent,
@@ -60,8 +59,12 @@ export default function CampaignCreator() {
   const [palette, setPalette] = useState("vibrante");
   const [dimensions, setDimensions] = useState("1:1");
   const [isLoading, setIsLoading] = useState(false);
-  const fileInputRef = useRef<HTMLInputElement>(null);
+  const [activeTab, setActiveTab] = useState("generate");
+  const [brightness, setBrightness] = useState<number[]>([0]);
+  const [contrast, setContrast] = useState<number[]>([0]);
+  const [saturation, setSaturation] = useState<number[]>([0]);
   
+  const fileInputRef = useRef<HTMLInputElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
 
   const platformOptions = [
@@ -371,28 +374,27 @@ export default function CampaignCreator() {
           >
             <ArrowLeft className="mr-2 h-4 w-4" /> Voltar para Campanhas
           </Button>
-          <h1 className="text-2xl font-bold">Criador de Campanhas Visuais</h1>
+        </div>
+        
+        <div className="bg-blue-50 rounded-lg p-6 mb-6">
+          <h1 className="text-2xl font-bold text-blue-800 mb-2">Criador de Campanhas Visuais</h1>
+          <p className="text-blue-700">
+            Utilize nossa ferramenta de IA para criar imagens e materiais visuais para suas campanhas de marketing. Gere imagens personalizadas, escolha templates, edite e compartilhe facilmente.
+          </p>
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           <div className="lg:col-span-2">
             <Card className="shadow-sm">
-              <CardHeader>
-                <CardTitle>Criador de Campanhas Visuais</CardTitle>
-                <CardDescription>
-                  Crie imagens para suas campanhas escolhendo uma plataforma e
-                  personalizando o conteúdo visual.
-                </CardDescription>
-              </CardHeader>
-              <CardContent>
+              <CardContent className="p-6">
                 <div className="space-y-4 mb-4">
                   <div>
-                    <Label htmlFor="platform">Plataforma</Label>
+                    <Label htmlFor="platform" className="text-base font-medium">Plataforma</Label>
                     <Select
                       value={platform}
                       onValueChange={handlePlatformChange}
                     >
-                      <SelectTrigger id="platform">
+                      <SelectTrigger id="platform" className="mt-1">
                         <SelectValue placeholder="Selecione uma plataforma" />
                       </SelectTrigger>
                       <SelectContent>
@@ -406,12 +408,12 @@ export default function CampaignCreator() {
                   </div>
                   
                   <div>
-                    <Label htmlFor="format">Formato de Conteúdo</Label>
+                    <Label htmlFor="format" className="text-base font-medium">Formato de Conteúdo</Label>
                     <Select
                       value={contentFormat}
                       onValueChange={setContentFormat}
                     >
-                      <SelectTrigger id="format">
+                      <SelectTrigger id="format" className="mt-1">
                         <SelectValue placeholder="Selecione um formato" />
                       </SelectTrigger>
                       <SelectContent>
@@ -434,195 +436,207 @@ export default function CampaignCreator() {
                   </div>
                 </div>
 
-                <Tabs defaultValue="generate" className="mb-6">
-                  <TabsList className="w-full">
-                    <TabsTrigger
-                      value="generate"
-                      className="flex-1 flex items-center gap-2"
-                    >
-                      <Sparkles className="h-4 w-4" />
-                      Gerar com IA
-                    </TabsTrigger>
-                    <TabsTrigger
-                      value="upload"
-                      className="flex-1 flex items-center gap-2"
-                    >
-                      <Upload className="h-4 w-4" />
-                      Upload de Imagem
-                    </TabsTrigger>
-                    <TabsTrigger
-                      value="templates"
-                      className="flex-1 flex items-center gap-2"
-                    >
-                      <Grid2X2 className="h-4 w-4" />
-                      Templates
-                    </TabsTrigger>
-                  </TabsList>
-
-                  <TabsContent value="generate">
-                    <div className="space-y-4">
-                      <div>
-                        <Label htmlFor="prompt">Descrição da Imagem</Label>
-                        <Textarea
-                          id="prompt"
-                          placeholder="Descreva a imagem que você deseja criar..."
-                          className="min-h-[100px]"
-                          value={prompt}
-                          onChange={(e) => setPrompt(e.target.value)}
-                        />
-                      </div>
-
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                          <Label htmlFor="style">Estilo</Label>
-                          <Select value={style} onValueChange={setStyle}>
-                            <SelectTrigger id="style">
-                              <SelectValue placeholder="Selecione um estilo" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {styleOptions.map((option) => (
-                                <SelectItem key={option.id} value={option.id}>
-                                  {option.name}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-
-                        <div>
-                          <Label htmlFor="palette">Paleta de Cores</Label>
-                          <Select value={palette} onValueChange={setPalette}>
-                            <SelectTrigger id="palette">
-                              <SelectValue placeholder="Selecione uma paleta" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {paletteOptions.map((option) => (
-                                <SelectItem key={option.id} value={option.id}>
-                                  {option.name}
-                                </SelectItem>
-                              ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-
-                        <div>
-                          <Label htmlFor="dimensions">Dimensões</Label>
-                          <Select
-                            value={dimensions}
-                            onValueChange={setDimensions}
-                          >
-                            <SelectTrigger id="dimensions">
-                              <SelectValue placeholder="Selecione as dimensões" />
-                            </SelectTrigger>
-                            <SelectContent>
-                              {platformOptions
-                                .find((p) => p.id === platform)
-                                ?.dimensions.map((dim) => (
-                                  <SelectItem key={dim} value={dim}>
-                                    {dim === "1:1"
-                                      ? "Quadrado (1:1)"
-                                      : dim === "4:5"
-                                      ? "Retrato (4:5)"
-                                      : dim === "16:9"
-                                      ? "Paisagem (16:9)"
-                                      : "Stories (9:16)"}
-                                  </SelectItem>
-                                ))}
-                            </SelectContent>
-                          </Select>
-                        </div>
-                      </div>
-
-                      <Button
-                        onClick={generateImageWithAI}
-                        className="w-full flex items-center gap-2"
-                        disabled={isGenerating}
-                      >
-                        {isGenerating ? (
-                          <>
-                            <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
-                            Gerando...
-                          </>
-                        ) : (
-                          <>
-                            <Sparkles className="h-5 w-5" />
-                            Gerar Imagem com IA
-                          </>
-                        )}
-                      </Button>
+                <div className="grid grid-cols-3 gap-3 mb-6">
+                  <Button
+                    variant={activeTab === "generate" ? "default" : "outline"}
+                    className="flex items-center justify-center gap-2 py-6 hover:bg-blue-50"
+                    onClick={() => setActiveTab("generate")}
+                  >
+                    <Sparkles className="h-5 w-5" />
+                    <div className="flex flex-col items-start">
+                      <span className="font-medium">Gerar com IA</span>
+                      <span className="text-xs text-gray-500">Crie imagens com IA</span>
                     </div>
-                  </TabsContent>
-
-                  <TabsContent value="upload">
+                  </Button>
+                  <Button
+                    variant={activeTab === "upload" ? "default" : "outline"}
+                    className="flex items-center justify-center gap-2 py-6 hover:bg-blue-50"
+                    onClick={() => setActiveTab("upload")}
+                  >
+                    <Upload className="h-5 w-5" />
+                    <div className="flex flex-col items-start">
+                      <span className="font-medium">Upload de Imagem</span>
+                      <span className="text-xs text-gray-500">Use sua própria imagem</span>
+                    </div>
+                  </Button>
+                  <Button
+                    variant={activeTab === "templates" ? "default" : "outline"}
+                    className="flex items-center justify-center gap-2 py-6 hover:bg-blue-50"
+                    onClick={() => setActiveTab("templates")}
+                  >
+                    <Grid2X2 className="h-5 w-5" />
+                    <div className="flex flex-col items-start">
+                      <span className="font-medium">Templates</span>
+                      <span className="text-xs text-gray-500">Use modelos prontos</span>
+                    </div>
+                  </Button>
+                </div>
+                
+                {activeTab === "generate" && (
+                  <div className="space-y-4">
                     <div>
-                      <input
-                        type="file"
-                        ref={fileInputRef}
-                        accept="image/*"
-                        className="hidden"
-                        onChange={handleFileChange}
+                      <Label htmlFor="prompt">Descrição da Imagem</Label>
+                      <Textarea
+                        id="prompt"
+                        placeholder="Descreva a imagem que você deseja criar..."
+                        className="min-h-[100px]"
+                        value={prompt}
+                        onChange={(e) => setPrompt(e.target.value)}
                       />
+                    </div>
 
-                      <div
-                        ref={dropRef}
-                        className="border-2 border-dashed border-neutral-300 rounded-md p-8 text-center cursor-pointer transition-colors duration-200 bg-neutral-50 hover:bg-neutral-100"
-                        onClick={handleBrowseClick}
-                      >
-                        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral-100">
-                          <ImageIcon className="h-6 w-6 text-neutral-500" />
-                        </div>
-                        <h3 className="mt-4 text-sm font-medium text-neutral-900">
-                          Arraste uma imagem ou clique para selecionar
-                        </h3>
-                        <p className="mt-2 text-xs text-neutral-500">
-                          Suporta PNG, JPG e JPEG até 10MB
-                        </p>
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      <div>
+                        <Label htmlFor="style">Estilo</Label>
+                        <Select value={style} onValueChange={setStyle}>
+                          <SelectTrigger id="style">
+                            <SelectValue placeholder="Selecione um estilo" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {styleOptions.map((option) => (
+                              <SelectItem key={option.id} value={option.id}>
+                                {option.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <Label htmlFor="palette">Paleta de Cores</Label>
+                        <Select value={palette} onValueChange={setPalette}>
+                          <SelectTrigger id="palette">
+                            <SelectValue placeholder="Selecione uma paleta" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {paletteOptions.map((option) => (
+                              <SelectItem key={option.id} value={option.id}>
+                                {option.name}
+                              </SelectItem>
+                            ))}
+                          </SelectContent>
+                        </Select>
+                      </div>
+
+                      <div>
+                        <Label htmlFor="dimensions">Dimensões</Label>
+                        <Select
+                          value={dimensions}
+                          onValueChange={setDimensions}
+                        >
+                          <SelectTrigger id="dimensions">
+                            <SelectValue placeholder="Selecione as dimensões" />
+                          </SelectTrigger>
+                          <SelectContent>
+                            {platformOptions
+                              .find((p) => p.id === platform)
+                              ?.dimensions.map((dim) => (
+                                <SelectItem key={dim} value={dim}>
+                                  {dim === "1:1"
+                                    ? "Quadrado (1:1)"
+                                    : dim === "4:5"
+                                    ? "Retrato (4:5)"
+                                    : dim === "16:9"
+                                    ? "Paisagem (16:9)"
+                                    : "Stories (9:16)"}
+                                </SelectItem>
+                              ))}
+                          </SelectContent>
+                        </Select>
                       </div>
                     </div>
-                  </TabsContent>
 
-                  <TabsContent value="templates">
-                    <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
-                      <div className="text-center">
-                        <p className="text-sm text-neutral-500 mt-2">
-                          Em breve: biblioteca de templates para cada plataforma
+                    <Button
+                      onClick={generateImageWithAI}
+                      className="w-full flex items-center gap-2"
+                      disabled={isGenerating}
+                    >
+                      {isGenerating ? (
+                        <>
+                          <span className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></span>
+                          Gerando...
+                        </>
+                      ) : (
+                        <>
+                          <Sparkles className="h-5 w-5" />
+                          Gerar Imagem com IA
+                        </>
+                      )}
+                    </Button>
+                  </div>
+                )}
+
+                {activeTab === "upload" && (
+                  <div>
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      accept="image/*"
+                      className="hidden"
+                      onChange={handleFileChange}
+                    />
+
+                    <div
+                      ref={dropRef}
+                      className="border-2 border-dashed border-neutral-300 rounded-md p-8 text-center cursor-pointer transition-colors duration-200 bg-neutral-50 hover:bg-neutral-100"
+                      onClick={handleBrowseClick}
+                    >
+                      <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral-100">
+                        <ImageIcon className="h-6 w-6 text-neutral-500" />
+                      </div>
+                      <h3 className="mt-4 text-sm font-medium text-neutral-900">
+                        Arraste uma imagem ou clique para selecionar
+                      </h3>
+                      <p className="mt-2 text-xs text-neutral-500">
+                        Suporta PNG, JPG e JPEG até 10MB
+                      </p>
+                    </div>
+                  </div>
+                )}
+
+                {activeTab === "templates" && (
+                  <div className="grid grid-cols-2 md:grid-cols-3 gap-4">
+                    <div className="text-center">
+                      <p className="text-sm text-neutral-500 mt-2">
+                        Em breve: biblioteca de templates para cada plataforma
+                      </p>
+                    </div>
+                  </div>
+                )}
+                
+                <div className="mt-6">
+                  <div
+                    className={`${dimensions === "1:1" ? "aspect-square" : dimensions === "4:5" ? "aspect-[4/5]" : dimensions === "16:9" ? "aspect-video" : "aspect-[9/16]"} bg-neutral-100 rounded-md overflow-hidden flex items-center justify-center relative`}
+                  >
+                    {isLoading ? (
+                      <div className="flex flex-col items-center justify-center">
+                        <div className="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent"></div>
+                        <p className="mt-4 text-sm text-neutral-500">
+                          Gerando sua imagem...
                         </p>
                       </div>
-                    </div>
-                  </TabsContent>
-                </Tabs>
-
-                <div
-                  className={`${dimensions === "1:1" ? "aspect-square" : dimensions === "4:5" ? "aspect-[4/5]" : dimensions === "16:9" ? "aspect-video" : "aspect-[9/16]"} bg-neutral-100 rounded-md overflow-hidden flex items-center justify-center relative`}
-                >
-                  {isLoading ? (
-                    <div className="flex flex-col items-center justify-center">
-                      <div className="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent"></div>
-                      <p className="mt-4 text-sm text-neutral-500">
-                        Gerando sua imagem...
-                      </p>
-                    </div>
-                  ) : generatedImage ? (
-                    <img
-                      src={generatedImage}
-                      alt="Imagem gerada pela IA"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : uploadedImage ? (
-                    <img
-                      src={uploadedImage}
-                      alt="Imagem carregada"
-                      className="w-full h-full object-cover"
-                    />
-                  ) : (
-                    <div className="text-center p-4">
-                      <ImageIcon className="h-16 w-16 text-neutral-300 mx-auto mb-4" />
-                      <p className="text-sm text-neutral-500">
-                        Nenhuma imagem criada. Use uma das opções acima para
-                        gerar ou carregar uma imagem.
-                      </p>
-                    </div>
-                  )}
+                    ) : generatedImage ? (
+                      <img
+                        src={generatedImage}
+                        alt="Imagem gerada pela IA"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : uploadedImage ? (
+                      <img
+                        src={uploadedImage}
+                        alt="Imagem carregada"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="text-center p-4">
+                        <ImageIcon className="h-16 w-16 text-neutral-300 mx-auto mb-4" />
+                        <p className="text-sm text-neutral-500">
+                          Nenhuma imagem criada. Use uma das opções acima para
+                          gerar ou carregar uma imagem.
+                        </p>
+                      </div>
+                    )}
+                  </div>
                 </div>
               </CardContent>
               <CardFooter className="flex justify-between">
@@ -731,49 +745,55 @@ export default function CampaignCreator() {
                     </Button>
                   </div>
 
-                  <div className="pt-4 border-t">
-                    <h4 className="font-medium text-sm mb-3">Ajustes Rápidos</h4>
+                  <div className="space-y-6 mt-6">
+                    <h3 className="text-sm font-medium">Ajustes Rápidos</h3>
 
                     <div className="space-y-4">
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <Label htmlFor="brightness">Brilho</Label>
-                          <span className="text-xs text-neutral-500">0</span>
+                          <Label htmlFor="brightness" className="text-xs">Brilho</Label>
+                          <span className="text-xs text-neutral-500">{brightness[0]}</span>
                         </div>
                         <Slider
                           id="brightness"
-                          disabled={!generatedImage && !uploadedImage}
-                          defaultValue={[0]}
+                          value={brightness}
+                          min={-100}
                           max={100}
                           step={1}
+                          onValueChange={setBrightness}
+                          disabled={!generatedImage && !uploadedImage}
                         />
                       </div>
 
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <Label htmlFor="contrast">Contraste</Label>
-                          <span className="text-xs text-neutral-500">0</span>
+                          <Label htmlFor="contrast" className="text-xs">Contraste</Label>
+                          <span className="text-xs text-neutral-500">{contrast[0]}</span>
                         </div>
                         <Slider
                           id="contrast"
-                          disabled={!generatedImage && !uploadedImage}
-                          defaultValue={[0]}
+                          value={contrast}
+                          min={-100}
                           max={100}
                           step={1}
+                          onValueChange={setContrast}
+                          disabled={!generatedImage && !uploadedImage}
                         />
                       </div>
 
                       <div className="space-y-2">
                         <div className="flex justify-between">
-                          <Label htmlFor="saturation">Saturação</Label>
-                          <span className="text-xs text-neutral-500">0</span>
+                          <Label htmlFor="saturation" className="text-xs">Saturação</Label>
+                          <span className="text-xs text-neutral-500">{saturation[0]}</span>
                         </div>
                         <Slider
                           id="saturation"
-                          disabled={!generatedImage && !uploadedImage}
-                          defaultValue={[0]}
+                          value={saturation}
+                          min={-100}
                           max={100}
                           step={1}
+                          onValueChange={setSaturation}
+                          disabled={!generatedImage && !uploadedImage}
                         />
                       </div>
                     </div>
@@ -792,19 +812,20 @@ export default function CampaignCreator() {
               <CardContent>
                 <div className="space-y-4">
                   <Button
-                    className="w-full flex items-center gap-2"
+                    variant="outline"
+                    className="w-full justify-center"
                     disabled={!generatedImage && !uploadedImage}
                   >
-                    <Share2 className="h-4 w-4" />
+                    <Share2 className="h-4 w-4 mr-2" />
                     Compartilhar
                   </Button>
 
                   <Button
                     variant="outline"
-                    className="w-full flex items-center gap-2"
+                    className="w-full justify-center"
                     disabled={!generatedImage && !uploadedImage}
                   >
-                    <Copy className="h-4 w-4" />
+                    <Copy className="h-4 w-4 mr-2" />
                     Copiar Link
                   </Button>
                 </div>
