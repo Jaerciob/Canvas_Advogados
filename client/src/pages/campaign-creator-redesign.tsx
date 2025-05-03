@@ -42,6 +42,11 @@ import {
   Sun as SunIcon,
   CircleSlash as CircleSlashIcon,
   Palette as PaletteIcon,
+  Instagram,
+  Facebook,
+  Linkedin,
+  Twitter,
+  MessageSquare,
 } from "lucide-react";
 
 export default function CampaignCreator() {
@@ -428,11 +433,11 @@ export default function CampaignCreator() {
                         onClick={() => handlePlatformChange(option.id)}
                       >
                         <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 mb-2">
-                          {option.id === 'instagram' && <ImageIcon className="h-5 w-5 text-blue-600" />}
-                          {option.id === 'facebook' && <ImageIcon className="h-5 w-5 text-blue-600" />}
-                          {option.id === 'linkedin' && <ImageIcon className="h-5 w-5 text-blue-600" />}
-                          {option.id === 'twitter' && <ImageIcon className="h-5 w-5 text-blue-600" />}
-                          {option.id === 'tiktok' && <ImageIcon className="h-5 w-5 text-blue-600" />}
+                          {option.id === 'instagram' && <Instagram className="h-5 w-5 text-blue-600" />}
+                          {option.id === 'facebook' && <Facebook className="h-5 w-5 text-blue-600" />}
+                          {option.id === 'linkedin' && <Linkedin className="h-5 w-5 text-blue-600" />}
+                          {option.id === 'twitter' && <Twitter className="h-5 w-5 text-blue-600" />}
+                          {option.id === 'tiktok' && <MessageSquare className="h-5 w-5 text-blue-600" />}
                         </div>
                         <div className="font-medium text-sm">{option.name}</div>
                       </div>
@@ -713,11 +718,24 @@ export default function CampaignCreator() {
                   
                   {(generatedImage || uploadedImage) && (
                     <div className="mt-4 flex justify-end gap-2">
-                      <Button variant="outline" className="border-blue-200 text-blue-700 hover:bg-blue-50">
+                      <Button 
+                        variant="outline" 
+                        className="border-blue-200 text-blue-700 hover:bg-blue-50"
+                        onClick={() => {
+                          setGeneratedImage(null);
+                          setUploadedImage(null);
+                          setBrightness([0]);
+                          setContrast([0]);
+                          setSaturation([0]);
+                        }}
+                      >
                         <RotateCcw className="h-4 w-4 mr-2" />
                         Redefinir
                       </Button>
-                      <Button className="bg-blue-600 hover:bg-blue-700">
+                      <Button 
+                        className="bg-blue-600 hover:bg-blue-700"
+                        onClick={downloadGeneratedImage}
+                      >
                         <Download className="h-4 w-4 mr-2" />
                         Baixar Imagem
                       </Button>
