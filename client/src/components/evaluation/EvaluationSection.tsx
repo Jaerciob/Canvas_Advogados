@@ -23,6 +23,8 @@ import {
   LineChart,
   PieChart,
   Download,
+  Activity,
+  FileText,
 } from "lucide-react";
 import { 
   BarChart, 
@@ -34,6 +36,7 @@ import {
   ResponsiveContainer,
   Legend,
 } from 'recharts';
+import SocialMediaAnalytics from "./SocialMediaAnalytics";
 import { exportToPdf } from "@/utils/pdf-export";
 
 type EvaluationSectionProps = {
