@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { CelebrationProvider } from "./context/celebration-context";
 import { BadgeNotificationProvider } from "./context/badge-notification-context";
+import CookieConsent from "@/components/ui/cookie-consent";
 import React, { Suspense } from "react";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
@@ -31,7 +32,7 @@ import LearningModule from "@/pages/learning-module";
 import LearningPath from "@/pages/learning-path";
 import { ContentPerformancePage } from "@/pages/content-performance";
 import MyCampaigns from "@/pages/my-campaigns";
-import { useEffect, useState } from "react";
+import { useEffect } from "react";
 import { apiRequest } from "./lib/queryClient";
 
 // Páginas das etapas do processo

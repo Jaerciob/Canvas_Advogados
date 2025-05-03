@@ -12,7 +12,12 @@ import {
   Megaphone, 
   Target,
   Workflow,
-  BarChart
+  BarChart,
+  Instagram,
+  Linkedin,
+  Youtube,
+  BarChartHorizontal,
+  ListChecks
 } from "lucide-react";
 
 export default function Tools() {
@@ -34,6 +39,7 @@ export default function Tools() {
   }, []);
 
   const tools = [
+    // Ferramentas de Planejamento
     {
       title: "Gerador de Personas",
       description: "Crie personas detalhadas para seu negócio com a ajuda da inteligência artificial.",
@@ -52,6 +58,28 @@ export default function Tools() {
       icon: <Target className="h-10 w-10 text-[#0367A6]" />,
       link: "/swot-analysis"
     },
+    
+    // Estratégia de Canais
+    {
+      title: "Instagram Estratégico",
+      description: "Desenvolva estratégias eficazes para Instagram com análise e planejamento de conteúdo.",
+      icon: <Instagram className="h-10 w-10 text-[#0367A6]" />,
+      link: "/channel-planner/instagram"
+    },
+    {
+      title: "LinkedIn Profissional",
+      description: "Crie uma presença profissional no LinkedIn com foco em networking e geração de leads.",
+      icon: <Linkedin className="h-10 w-10 text-[#0367A6]" />,
+      link: "/channel-planner/linkedin"
+    },
+    {
+      title: "YouTube & Vídeo",
+      description: "Planeje sua estratégia de conteúdo em vídeo para maximizar visualizações e conversões.",
+      icon: <Youtube className="h-10 w-10 text-[#0367A6]" />,
+      link: "/channel-planner/youtube"
+    },
+    
+    // Campanhas
     {
       title: "Predição de Performance",
       description: "Preveja o desempenho do seu conteúdo nas redes sociais antes de publicar.",
@@ -70,11 +98,25 @@ export default function Tools() {
       icon: <Megaphone className="h-10 w-10 text-[#0367A6]" />,
       link: "/content-generator"
     },
+    
+    // Implementação e Avaliação
     {
       title: "Fluxo de Trabalho",
       description: "Organize e acompanhe as tarefas da sua estratégia de marketing.",
       icon: <Workflow className="h-10 w-10 text-[#0367A6]" />,
       link: "/workflow"
+    },
+    {
+      title: "Avaliação de Campanhas",
+      description: "Meça e analise os resultados das suas campanhas com relatórios detalhados.",
+      icon: <BarChartHorizontal className="h-10 w-10 text-[#0367A6]" />,
+      link: "/campaign-evaluation"
+    },
+    {
+      title: "Checklist de Otimização",
+      description: "Avalie e melhore suas campanhas com listas de verificação personalizadas.",
+      icon: <ListChecks className="h-10 w-10 text-[#0367A6]" />,
+      link: "/optimization-checklist"
     }
   ];
 
@@ -93,27 +135,112 @@ export default function Tools() {
             </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {tools.map((tool, index) => (
-              <Card key={index} className="hover:shadow-md transition-all">
-                <CardHeader className="pb-4">
-                  <div className="flex justify-center mb-4">
-                    {tool.icon}
-                  </div>
-                  <CardTitle className="text-center text-xl">{tool.title}</CardTitle>
-                  <CardDescription className="text-center">
-                    {tool.description}
-                  </CardDescription>
-                </CardHeader>
-                <CardContent className="flex justify-center pb-6">
-                  <Link href={tool.link}> {/* Corrected redirect */}
-                    <Button>
-                      Acessar Ferramenta
-                    </Button>
-                  </Link>
-                </CardContent>
-              </Card>
-            ))}
+          {/* Ferramentas de Planejamento */}
+          <div className="mb-12">
+            <h2 className="text-2xl font-bold text-[#010D26] mb-6 pb-2 border-b border-gray-200">Ferramentas de Planejamento</h2>
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+              {tools.slice(0, 3).map((tool, index) => (
+                <Card key={index} className="hover:shadow-md transition-all">
+                  <CardHeader className="pb-4">
+                    <div className="flex justify-center mb-4">
+                      {tool.icon}
+                    </div>
+                    <CardTitle className="text-center text-xl">{tool.title}</CardTitle>
+                    <CardDescription className="text-center">
+                      {tool.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex justify-center pb-6">
+                    <Link href={tool.link}>
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Estratégia de Canais */}
+          <div className="mb-12 bg-gradient-to-r from-[#f5f7fa] to-white p-8 rounded-xl">
+            <h2 className="text-2xl font-bold text-[#010D26] mb-6 pb-2 border-b border-gray-200">Estratégia de Canais Integrada</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {tools.slice(3, 6).map((tool, index) => (
+                <Card key={index} className="hover:shadow-md transition-all border-t-4 border-t-[#0367A6]">
+                  <CardHeader className="pb-4">
+                    <div className="flex justify-center mb-4">
+                      {tool.icon}
+                    </div>
+                    <CardTitle className="text-center text-xl">{tool.title}</CardTitle>
+                    <CardDescription className="text-center">
+                      {tool.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex justify-center pb-6">
+                    <Link href={tool.link}>
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Campanhas */}
+          <div className="mb-12">
+            <h2 className="text-2xl font-bold text-[#010D26] mb-6 pb-2 border-b border-gray-200">Campanhas que Convertem</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {tools.slice(6, 9).map((tool, index) => (
+                <Card key={index} className="hover:shadow-md transition-all">
+                  <CardHeader className="pb-4">
+                    <div className="flex justify-center mb-4">
+                      {tool.icon}
+                    </div>
+                    <CardTitle className="text-center text-xl">{tool.title}</CardTitle>
+                    <CardDescription className="text-center">
+                      {tool.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex justify-center pb-6">
+                    <Link href={tool.link}>
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
+          </div>
+
+          {/* Avaliação */}
+          <div className="mb-12 bg-gradient-to-r from-[#f5f7fa] to-white p-8 rounded-xl">
+            <h2 className="text-2xl font-bold text-[#010D26] mb-6 pb-2 border-b border-gray-200">Processo de Avaliação</h2>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {tools.slice(9, 12).map((tool, index) => (
+                <Card key={index} className="hover:shadow-md transition-all border-t-4 border-t-[#F2A007]">
+                  <CardHeader className="pb-4">
+                    <div className="flex justify-center mb-4">
+                      {tool.icon}
+                    </div>
+                    <CardTitle className="text-center text-xl">{tool.title}</CardTitle>
+                    <CardDescription className="text-center">
+                      {tool.description}
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent className="flex justify-center pb-6">
+                    <Link href={tool.link}>
+                      <Button>
+                        Acessar Ferramenta
+                      </Button>
+                    </Link>
+                  </CardContent>
+                </Card>
+              ))}
+            </div>
           </div>
         </div>
       </main>

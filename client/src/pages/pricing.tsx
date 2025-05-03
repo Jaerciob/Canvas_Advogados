@@ -210,6 +210,13 @@ export default function Pricing() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-200">
+                  {/* Planejamento */}
+                  <tr className="bg-gray-50">
+                    <td className="px-6 py-4 text-sm font-semibold text-[#0367A6]">Planejamento</td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
+                  </tr>
                   <tr>
                     <td className="px-6 py-4 text-sm text-gray-800">Canvas de Marketing</td>
                     <td className="px-6 py-4 text-center">Básico</td>
@@ -256,6 +263,78 @@ export default function Pricing() {
                     <td className="px-6 py-4 text-center">Básica</td>
                     <td className="px-6 py-4 text-center">Avançada</td>
                   </tr>
+                  
+                  {/* Estratégia de Canais */}
+                  <tr className="bg-gray-50">
+                    <td className="px-6 py-4 text-sm font-semibold text-[#0367A6]">Estratégia de Canais</td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 text-sm text-gray-800">Instagram Estratégico</td>
+                    <td className="px-6 py-4 text-center">
+                      <XCircle className="h-5 w-5 text-gray-300 inline-block" />
+                    </td>
+                    <td className="px-6 py-4 text-center">Básico</td>
+                    <td className="px-6 py-4 text-center">Avançado</td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 text-sm text-gray-800">LinkedIn Profissional</td>
+                    <td className="px-6 py-4 text-center">
+                      <XCircle className="h-5 w-5 text-gray-300 inline-block" />
+                    </td>
+                    <td className="px-6 py-4 text-center">Básico</td>
+                    <td className="px-6 py-4 text-center">Avançado</td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 text-sm text-gray-800">YouTube & Vídeo</td>
+                    <td className="px-6 py-4 text-center">
+                      <XCircle className="h-5 w-5 text-gray-300 inline-block" />
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <XCircle className="h-5 w-5 text-gray-300 inline-block" />
+                    </td>
+                    <td className="px-6 py-4 text-center">Completo</td>
+                  </tr>
+                  
+                  {/* Campanhas */}
+                  <tr className="bg-gray-50">
+                    <td className="px-6 py-4 text-sm font-semibold text-[#0367A6]">Campanhas</td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 text-sm text-gray-800">Predição de Performance</td>
+                    <td className="px-6 py-4 text-center">
+                      <XCircle className="h-5 w-5 text-gray-300 inline-block" />
+                    </td>
+                    <td className="px-6 py-4 text-center">Básica</td>
+                    <td className="px-6 py-4 text-center">Avançada</td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 text-sm text-gray-800">Ideias de Campanhas</td>
+                    <td className="px-6 py-4 text-center">Limitado</td>
+                    <td className="px-6 py-4 text-center">Completo</td>
+                    <td className="px-6 py-4 text-center">Avançado</td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 text-sm text-gray-800">Gerador de Conteúdo</td>
+                    <td className="px-6 py-4 text-center">
+                      <XCircle className="h-5 w-5 text-gray-300 inline-block" />
+                    </td>
+                    <td className="px-6 py-4 text-center">Limitado</td>
+                    <td className="px-6 py-4 text-center">Ilimitado</td>
+                  </tr>
+                  
+                  {/* Avaliação */}
+                  <tr className="bg-gray-50">
+                    <td className="px-6 py-4 text-sm font-semibold text-[#0367A6]">Avaliação</td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
+                  </tr>
                   <tr>
                     <td className="px-6 py-4 text-sm text-gray-800">Relatórios Detalhados</td>
                     <td className="px-6 py-4 text-center">
@@ -263,6 +342,26 @@ export default function Pricing() {
                     </td>
                     <td className="px-6 py-4 text-center">Limitados</td>
                     <td className="px-6 py-4 text-center">Completos</td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 text-sm text-gray-800">Avaliação de Campanhas</td>
+                    <td className="px-6 py-4 text-center">
+                      <XCircle className="h-5 w-5 text-gray-300 inline-block" />
+                    </td>
+                    <td className="px-6 py-4 text-center">Básica</td>
+                    <td className="px-6 py-4 text-center">Avançada</td>
+                  </tr>
+                  <tr>
+                    <td className="px-6 py-4 text-sm text-gray-800">Checklist de Otimização</td>
+                    <td className="px-6 py-4 text-center">
+                      <XCircle className="h-5 w-5 text-gray-300 inline-block" />
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <CheckCircle className="h-5 w-5 text-green-500 inline-block" />
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <CheckCircle className="h-5 w-5 text-green-500 inline-block" />
+                    </td>
                   </tr>
                   <tr>
                     <td className="px-6 py-4 text-sm text-gray-800">Exportação para PDF</td>
@@ -275,6 +374,14 @@ export default function Pricing() {
                     <td className="px-6 py-4 text-center">
                       <CheckCircle className="h-5 w-5 text-green-500 inline-block" />
                     </td>
+                  </tr>
+                  
+                  {/* Suporte */}
+                  <tr className="bg-gray-50">
+                    <td className="px-6 py-4 text-sm font-semibold text-[#0367A6]">Suporte</td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
+                    <td className="px-6 py-4 text-center"></td>
                   </tr>
                   <tr>
                     <td className="px-6 py-4 text-sm text-gray-800">Suporte</td>
