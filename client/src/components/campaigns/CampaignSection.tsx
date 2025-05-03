@@ -217,6 +217,10 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
   const handleNavigateToCampaignCreator = () => {
     navigate('/campaign-creator');
   };
+  
+  const handleNavigateToRedesignedCampaignCreator = () => {
+    navigate('/campaign-creator-redesign');
+  };
 
   return (
     <div className="mb-8">
@@ -235,24 +239,50 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
       </div>
       
       <div className="bg-white shadow-sm rounded-lg p-6 mb-6">
-        {/* Visual Campaign Creator Card */}
-        <div className="mb-6 bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-5 border border-primary/20">
-          <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-            <div>
-              <h3 className="font-medium text-lg text-primary">Criador de Campanhas Visuais</h3>
-              <p className="text-sm text-neutral-600 mt-1">
-                Utilize nossa ferramenta de IA para criar imagens e materiais visuais para suas campanhas de marketing.
-                Gere imagens personalizadas, escolha templates, edite e compartilhe facilmente.
-              </p>
+        {/* Visual Campaign Creator Cards */}
+        <div className="mb-6 space-y-4">
+          {/* Nova versão - Card de destaque */}
+          <div className="bg-gradient-to-r from-blue-600/20 to-blue-400/10 rounded-lg p-5 border border-blue-300/30 shadow-sm relative overflow-hidden">
+            <div className="absolute top-0 right-0 bg-blue-500 text-white text-xs py-1 px-3 rounded-bl-md">Novo</div>
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div>
+                <h3 className="font-medium text-lg text-blue-700">Criador de Campanhas Visuais (Nova Versão)</h3>
+                <p className="text-sm text-blue-800/70 mt-1">
+                  Experimente nossa nova interface reformulada para criar imagens com IA para suas campanhas! 
+                  Design moderno, fluxo de trabalho simplificado e opções visuais melhoradas.
+                </p>
+              </div>
+              <Button 
+                onClick={handleNavigateToRedesignedCampaignCreator}
+                className="min-w-[180px] flex items-center gap-2 bg-blue-600 hover:bg-blue-700"
+                size="lg"
+              >
+                <Palette className="h-5 w-5" />
+                Experimentar Novo Design
+              </Button>
             </div>
-            <Button 
-              onClick={handleNavigateToCampaignCreator}
-              className="min-w-[180px] flex items-center gap-2"
-              size="lg"
-            >
-              <Palette className="h-5 w-5" />
-              Criar Campanha Visual
-            </Button>
+          </div>
+          
+          {/* Versão Original */}
+          <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-5 border border-primary/20">
+            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+              <div>
+                <h3 className="font-medium text-lg text-primary">Criador de Campanhas Visuais (Versão Original)</h3>
+                <p className="text-sm text-neutral-600 mt-1">
+                  Utilize nossa ferramenta de IA para criar imagens e materiais visuais para suas campanhas de marketing.
+                  Gere imagens personalizadas, escolha templates, edite e compartilhe facilmente.
+                </p>
+              </div>
+              <Button 
+                onClick={handleNavigateToCampaignCreator}
+                className="min-w-[180px] flex items-center gap-2"
+                size="lg"
+                variant="outline"
+              >
+                <Palette className="h-5 w-5" />
+                Usar Versão Original
+              </Button>
+            </div>
           </div>
         </div>
 

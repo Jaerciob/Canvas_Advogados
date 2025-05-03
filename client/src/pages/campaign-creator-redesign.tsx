@@ -39,6 +39,9 @@ import {
   Sliders,
   SlidersHorizontal,
   Link as LinkIcon,
+  Sun as SunIcon,
+  CircleSlash as CircleSlashIcon,
+  Palette as PaletteIcon,
 } from "lucide-react";
 
 export default function CampaignCreator() {
@@ -654,40 +657,72 @@ export default function CampaignCreator() {
                 )}
                 
                 {/* Preview da imagem */}
-                <div className="mt-6 border rounded-md p-4 bg-white">
-                  <h3 className="text-sm font-medium text-gray-700 mb-3">Prévia da Imagem</h3>
-                  <div
-                    className={`${dimensions === "1:1" ? "aspect-square" : dimensions === "4:5" ? "aspect-[4/5]" : dimensions === "16:9" ? "aspect-video" : "aspect-[9/16]"} bg-gray-100 rounded-md overflow-hidden flex items-center justify-center relative mx-auto max-w-md border shadow-sm`}
-                  >
-                    {isLoading ? (
-                      <div className="flex flex-col items-center justify-center">
-                        <div className="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent"></div>
-                        <p className="mt-4 text-sm text-gray-500">
-                          Gerando sua imagem...
-                        </p>
-                      </div>
-                    ) : generatedImage ? (
-                      <img
-                        src={generatedImage}
-                        alt="Imagem gerada pela IA"
-                        className="w-full h-full object-cover"
-                      />
-                    ) : uploadedImage ? (
-                      <img
-                        src={uploadedImage}
-                        alt="Imagem carregada"
-                        className="w-full h-full object-cover"
-                      />
-                    ) : (
-                      <div className="text-center p-4">
-                        <ImageIcon className="h-16 w-16 text-gray-300 mx-auto mb-4" />
-                        <p className="text-sm text-gray-500">
-                          Nenhuma imagem criada. Use uma das opções acima para
-                          gerar ou carregar uma imagem.
-                        </p>
-                      </div>
-                    )}
+                <div className="mt-6 border rounded-lg p-5 bg-white border-blue-200">
+                  <div className="flex justify-between items-center mb-4">
+                    <h3 className="text-base font-medium text-blue-800">Prévia da Imagem</h3>
+                    <div className="flex items-center gap-2">
+                      <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
+                        {dimensions === "1:1" ? "Quadrado" : 
+                         dimensions === "4:5" ? "Retrato" : 
+                         dimensions === "16:9" ? "Paisagem" : "Stories"}
+                      </span>
+                      <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
+                        {dimensions}
+                      </span>
+                    </div>
                   </div>
+                  
+                  <div className="bg-blue-50 p-6 rounded-md border border-blue-100">
+                    <div
+                      className={`${dimensions === "1:1" ? "aspect-square" : dimensions === "4:5" ? "aspect-[4/5]" : dimensions === "16:9" ? "aspect-video" : "aspect-[9/16]"} bg-white rounded-md overflow-hidden flex items-center justify-center relative mx-auto max-w-md border border-blue-200 shadow-sm`}
+                    >
+                      {isLoading ? (
+                        <div className="flex flex-col items-center justify-center">
+                          <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent"></div>
+                          <p className="mt-4 text-sm text-blue-600 font-medium">
+                            Gerando sua imagem...
+                          </p>
+                        </div>
+                      ) : generatedImage ? (
+                        <img
+                          src={generatedImage}
+                          alt="Imagem gerada pela IA"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : uploadedImage ? (
+                        <img
+                          src={uploadedImage}
+                          alt="Imagem carregada"
+                          className="w-full h-full object-cover"
+                        />
+                      ) : (
+                        <div className="text-center p-6">
+                          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-100 mb-4">
+                            <ImageIcon className="h-10 w-10 text-blue-400" />
+                          </div>
+                          <h3 className="text-base font-medium text-blue-800 mb-2">
+                            Nenhuma imagem criada
+                          </h3>
+                          <p className="text-sm text-blue-600">
+                            Use uma das opções acima para gerar ou carregar uma imagem
+                          </p>
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  
+                  {(generatedImage || uploadedImage) && (
+                    <div className="mt-4 flex justify-end gap-2">
+                      <Button variant="outline" className="border-blue-200 text-blue-700 hover:bg-blue-50">
+                        <RotateCcw className="h-4 w-4 mr-2" />
+                        Redefinir
+                      </Button>
+                      <Button className="bg-blue-600 hover:bg-blue-700">
+                        <Download className="h-4 w-4 mr-2" />
+                        Baixar Imagem
+                      </Button>
+                    </div>
+                  )}
                 </div>
               </CardContent>
               <CardFooter className="flex justify-between border-t pt-4">
@@ -732,19 +767,24 @@ export default function CampaignCreator() {
           {/* Painel lateral direito */}
           <div>
             {/* Painel de ajustes rápidos */}
-            <Card className="shadow-sm mb-6">
-              <CardHeader>
-                <CardTitle className="text-lg">Ajustes Rápidos</CardTitle>
+            <Card className="shadow-sm mb-6 border border-blue-100">
+              <CardHeader className="bg-blue-50 border-b border-blue-100">
+                <CardTitle className="text-lg text-blue-800">Ajustes da Imagem</CardTitle>
                 <CardDescription>
-                  Personalize sua imagem com vários ajustes
+                  Personalize sua imagem com ajustes rápidos
                 </CardDescription>
               </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
+              <CardContent className="p-4">
+                <div className="space-y-5">
                   <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <Label htmlFor="brightness" className="text-xs">Brilho</Label>
-                      <span className="text-xs text-gray-500">{brightness[0]}</span>
+                    <div className="flex justify-between items-center mb-1">
+                      <div className="flex items-center gap-2">
+                        <div className="h-6 w-6 rounded-full bg-blue-100 flex items-center justify-center">
+                          <SunIcon className="h-3.5 w-3.5 text-blue-600" />
+                        </div>
+                        <Label htmlFor="brightness" className="text-sm font-medium">Brilho</Label>
+                      </div>
+                      <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">{brightness[0]}</span>
                     </div>
                     <Slider
                       id="brightness"
@@ -754,13 +794,19 @@ export default function CampaignCreator() {
                       step={1}
                       onValueChange={setBrightness}
                       disabled={!generatedImage && !uploadedImage}
+                      className="cursor-pointer"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <Label htmlFor="contrast" className="text-xs">Contraste</Label>
-                      <span className="text-xs text-gray-500">{contrast[0]}</span>
+                    <div className="flex justify-between items-center mb-1">
+                      <div className="flex items-center gap-2">
+                        <div className="h-6 w-6 rounded-full bg-blue-100 flex items-center justify-center">
+                          <CircleSlashIcon className="h-3.5 w-3.5 text-blue-600" />
+                        </div>
+                        <Label htmlFor="contrast" className="text-sm font-medium">Contraste</Label>
+                      </div>
+                      <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">{contrast[0]}</span>
                     </div>
                     <Slider
                       id="contrast"
@@ -770,13 +816,19 @@ export default function CampaignCreator() {
                       step={1}
                       onValueChange={setContrast}
                       disabled={!generatedImage && !uploadedImage}
+                      className="cursor-pointer"
                     />
                   </div>
 
                   <div className="space-y-2">
-                    <div className="flex justify-between">
-                      <Label htmlFor="saturation" className="text-xs">Saturação</Label>
-                      <span className="text-xs text-gray-500">{saturation[0]}</span>
+                    <div className="flex justify-between items-center mb-1">
+                      <div className="flex items-center gap-2">
+                        <div className="h-6 w-6 rounded-full bg-blue-100 flex items-center justify-center">
+                          <PaletteIcon className="h-3.5 w-3.5 text-blue-600" />
+                        </div>
+                        <Label htmlFor="saturation" className="text-sm font-medium">Saturação</Label>
+                      </div>
+                      <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-0.5 rounded-full">{saturation[0]}</span>
                     </div>
                     <Slider
                       id="saturation"
@@ -786,41 +838,68 @@ export default function CampaignCreator() {
                       step={1}
                       onValueChange={setSaturation}
                       disabled={!generatedImage && !uploadedImage}
+                      className="cursor-pointer"
                     />
                   </div>
+                  
+                  <Button 
+                    variant="outline" 
+                    className="w-full mt-2 border-blue-200 text-blue-700 hover:bg-blue-50 hover:text-blue-800"
+                    disabled={!generatedImage && !uploadedImage}
+                    onClick={() => {
+                      setBrightness([0]);
+                      setContrast([0]);
+                      setSaturation([0]);
+                    }}
+                  >
+                    <RotateCcw className="h-4 w-4 mr-2" />
+                    Restaurar Padrões
+                  </Button>
                 </div>
               </CardContent>
             </Card>
 
             {/* Painel de compartilhamento */}
-            <Card className="shadow-sm">
-              <CardHeader>
-                <CardTitle className="text-lg">Compartilhar</CardTitle>
+            <Card className="shadow-sm border border-blue-100">
+              <CardHeader className="bg-blue-50 border-b border-blue-100">
+                <CardTitle className="text-lg text-blue-800">Compartilhar</CardTitle>
                 <CardDescription>
                   Compartilhe sua imagem nas redes sociais
                 </CardDescription>
               </CardHeader>
-              <CardContent>
+              <CardContent className="p-4">
                 <div className="space-y-3">
                   <Button
                     variant="outline"
-                    className="w-full justify-center"
+                    className="w-full justify-center border-blue-200 text-blue-700 hover:bg-blue-50 hover:text-blue-800"
                     disabled={!generatedImage && !uploadedImage}
                     onClick={handleShare}
                   >
                     <Share2 className="h-4 w-4 mr-2" />
-                    Compartilhar
+                    Compartilhar nas Redes Sociais
                   </Button>
 
                   <Button
                     variant="outline"
-                    className="w-full justify-center"
+                    className="w-full justify-center border-blue-200 text-blue-700 hover:bg-blue-50 hover:text-blue-800"
                     disabled={!generatedImage && !uploadedImage}
                     onClick={handleCopyLink}
                   >
                     <LinkIcon className="h-4 w-4 mr-2" />
-                    Copiar Link
+                    Copiar Link da Imagem
                   </Button>
+                  
+                  <div className="pt-3 mt-3 border-t border-blue-100">
+                    <h4 className="text-sm font-medium text-blue-700 mb-2">Integrar com Canais</h4>
+                    <p className="text-xs text-gray-500 mb-3">Publique diretamente em suas redes sociais conectadas.</p>
+                    <Button
+                      className="w-full bg-blue-600 hover:bg-blue-700 flex items-center justify-center gap-2"
+                      disabled={!generatedImage && !uploadedImage}
+                    >
+                      <ImageIcon className="h-4 w-4" />
+                      Publicar Diretamente
+                    </Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>
