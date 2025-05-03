@@ -24,8 +24,8 @@ export async function testQwenConnection() {
     const response = await fetch(QWEN_API_URL, {
       method: 'POST',
       headers: {
-        // Tentando o formato com sk- prefixo
-        'Authorization': `sk-${process.env.DASHSCOPE_API_KEY}`,
+        // Usando o formato Bearer
+        'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY}`,
         'Content-Type': 'application/json'
       },
       body: JSON.stringify({
@@ -41,7 +41,7 @@ export async function testQwenConnection() {
     
     console.log('Status da resposta:', response.status);
     
-    const data = await response.json();
+    const data = await response.json() as any;
     console.log('Resposta da API:', JSON.stringify(data));
     
     if (data.output?.text) {
@@ -80,7 +80,7 @@ class QwenService {
       const response = await fetch(QWEN_API_URL, {
         method: 'POST',
         headers: {
-          'Authorization': `sk-${process.env.DASHSCOPE_API_KEY}`,
+          'Authorization': process.env.DASHSCOPE_API_KEY,
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
@@ -97,7 +97,7 @@ class QwenService {
         })
       });
       
-      const data = await response.json();
+      const data = await response.json() as any;
       
       if (!data.output?.text) {
         throw new Error('Resposta inválida da API: ' + JSON.stringify(data));
