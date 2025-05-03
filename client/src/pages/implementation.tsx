@@ -809,6 +809,45 @@ export default function Implementation() {
                           <span className="font-semibold text-blue-700 mr-2">CTR:</span>
                           <span className="text-gray-600">Taxa de Cliques - porcentagem de pessoas que clicam após verem seu anúncio. Meta: acima de 1%.</span>
                         </div>
+                        
+                        {platform === "tiktok" && (
+                          <>
+                            <div className="flex items-start">
+                              <span className="font-semibold text-blue-700 mr-2">CPV:</span>
+                              <span className="text-gray-600">Custo por Visualização - valor pago por cada visualização de vídeo. Meta TikTok: abaixo de R$ 0,05.</span>
+                            </div>
+                            <div className="flex items-start">
+                              <span className="font-semibold text-blue-700 mr-2">Spark Ads:</span>
+                              <span className="text-gray-600">Formato de anúncio que amplifica conteúdo orgânico existente com melhor desempenho.</span>
+                            </div>
+                          </>
+                        )}
+                        
+                        {platform === "twitter" && (
+                          <>
+                            <div className="flex items-start">
+                              <span className="font-semibold text-blue-700 mr-2">CPE:</span>
+                              <span className="text-gray-600">Custo por Engajamento - valor pago por cada interação (curtida, resposta, retweet). Meta: abaixo de R$ 2,00.</span>
+                            </div>
+                            <div className="flex items-start">
+                              <span className="font-semibold text-blue-700 mr-2">Cards:</span>
+                              <span className="text-gray-600">Formatos rich media para X Ads que incluem imagens maiores, vídeos ou botões de ação.</span>
+                            </div>
+                          </>
+                        )}
+                        
+                        {platform === "instagram" && (
+                          <>
+                            <div className="flex items-start">
+                              <span className="font-semibold text-blue-700 mr-2">CPM:</span>
+                              <span className="text-gray-600">Custo por Mil Impressões - valor pago a cada 1.000 exibições do anúncio. Meta: abaixo de R$ 15,00.</span>
+                            </div>
+                            <div className="flex items-start">
+                              <span className="font-semibold text-blue-700 mr-2">ROAS:</span>
+                              <span className="text-gray-600">Retorno sobre Investimento em Anúncios - quanto de receita é gerado para cada R$ 1 investido.</span>
+                            </div>
+                          </>
+                        )}
                       </div>
                     </div>
                    
@@ -857,8 +896,13 @@ export default function Implementation() {
                             <div>
                               <h5 className="font-medium text-blue-800">Defina sua segmentação de público</h5>
                               <p className="text-sm text-gray-600 mt-1">
-                                Crie uma segmentação precisa usando dados demográficos, interesses e comportamentos relevantes ao seu negócio.
-                                Para resultados avançados, use públicos semelhantes baseados em seus clientes existentes.
+                                {platform === "tiktok" ? (
+                                  "No TikTok, use a segmentação por interesses, comportamentos e demografia, mas dê maior ênfase à combinação com segmentação por afinidade criativa (estilo de vídeos que o usuário consome)."
+                                ) : platform === "twitter" ? (
+                                  "No X, você pode segmentar por palavras-chave, interesses, seguidores similares e conversações. A plataforma é mais eficaz quando você segmenta por assuntos e temas em alta no momento."
+                                ) : (
+                                  "Crie uma segmentação precisa usando dados demográficos, interesses e comportamentos relevantes ao seu negócio. Para resultados avançados, use públicos semelhantes baseados em seus clientes existentes."
+                                )}
                               </p>
                             </div>
                           </div>
@@ -870,8 +914,13 @@ export default function Implementation() {
                             <div>
                               <h5 className="font-medium text-blue-800">Crie conteúdo persuasivo</h5>
                               <p className="text-sm text-gray-600 mt-1">
-                                Desenvolva materiais visuais de alta qualidade seguindo os exemplos de anúncios eficientes mostrados acima.
-                                Assegure-se de que seu texto tenha uma proposta de valor clara e um call-to-action forte.
+                                {platform === "tiktok" ? (
+                                  "No TikTok, priorize vídeos verticais curtos (15-60s) com ritmo rápido e efeitos nativos da plataforma. Use tendências e áudios populares para maior alcance, e sempre inclua texto sobreposto para quem assiste sem som."
+                                ) : platform === "twitter" ? (
+                                  "No X, combine imagens de alto impacto com textos diretos e curtos (max 280 caracteres). Inclua 1-2 hashtags relevantes, mencione outros perfis quando apropriado e use enquetes para aumentar o engajamento."
+                                ) : (
+                                  "Desenvolva materiais visuais de alta qualidade seguindo os exemplos de anúncios eficientes mostrados acima. Assegure-se de que seu texto tenha uma proposta de valor clara e um call-to-action forte."
+                                )}
                               </p>
                             </div>
                           </div>
@@ -883,8 +932,13 @@ export default function Implementation() {
                             <div>
                               <h5 className="font-medium text-blue-800">Defina orçamento e cronograma</h5>
                               <p className="text-sm text-gray-600 mt-1">
-                                Estabeleça um orçamento adequado aos seus objetivos e distribua-o ao longo do tempo para maximizar resultados.
-                                Para novos anunciantes, recomendamos começar com campanhas de teste de pelo menos 5-7 dias.
+                                {platform === "tiktok" ? (
+                                  "No TikTok, inicie com orçamento mínimo de R$50/dia para testes, por pelo menos 3-5 dias. A plataforma requer menos investimento inicial que outras redes e oferece bons resultados com custos por clique mais baixos."
+                                ) : platform === "twitter" ? (
+                                  "Para campanhas no X, recomendamos orçamento inicial de R$70-100/dia por 5-7 dias para validar resultados. Concentre os gastos em horários de pico de engajamento para maior eficiência."
+                                ) : (
+                                  "Estabeleça um orçamento adequado aos seus objetivos e distribua-o ao longo do tempo para maximizar resultados. Para novos anunciantes, recomendamos começar com campanhas de teste de pelo menos 5-7 dias."
+                                )}
                               </p>
                             </div>
                           </div>
@@ -896,8 +950,13 @@ export default function Implementation() {
                             <div>
                               <h5 className="font-medium text-blue-800">Acompanhe e otimize</h5>
                               <p className="text-sm text-gray-600 mt-1">
-                                Monitor seus resultados diariamente e faça ajustes quando necessário. Foque nas métricas 
-                                relevantes ao seu objetivo (alcance para consciência, engajamento para consideração, conversões para vendas).
+                                {platform === "tiktok" ? (
+                                  "No TikTok, monitore os primeiros 2 dias atentamente: se um vídeo não performar bem nas primeiras horas, ajuste ou substitua-o rapidamente. Priorize métricas como compartilhamentos e tempo de visualização, que são mais relevantes que curtidas."
+                                ) : platform === "twitter" ? (
+                                  "No X, analise diariamente as taxas de engajamento e cliques. As métricas mais importantes são retweeds e respostas, que demonstram maior engajamento que curtidas. Teste diferentes formatos de postagem para identificar o que gera mais conversão."
+                                ) : (
+                                  "Monitor seus resultados diariamente e faça ajustes quando necessário. Foque nas métricas relevantes ao seu objetivo (alcance para consciência, engajamento para consideração, conversões para vendas)."
+                                )}
                               </p>
                             </div>
                           </div>
