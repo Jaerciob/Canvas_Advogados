@@ -1,0 +1,302 @@
+Vamos criar o último estágio do processo  Avaliação de Resultados. No menu superior, apenas para quem está logado na plataforma, deverá aparecer nesta ordem: Dashboard, Canvas, Campanhas, Implementação, Avaliação e Ferramentas.
+O último estágio Avaliação de Resultados fará a Avaliação de campanhas das diversas redes sociais, com métricas personalizadas, dicas e explicações dos principais indicadores, relatórios detalhados e análise com IA, neste momento não vamos usar APIs de integração com as Plataformas de Mídias sociais, a solução deverá ser manual. Se inspire no código abaixo para criar a solução.
+
+import React, { useState } from 'react';
+import { PieChart, Pie, BarChart, Bar, LineChart, Line, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { Upload, Calendar, BarChart2, FileText, Settings, Home, Plus } from 'lucide-react';
+
+const campaignsData = [
+  { name: 'Campanha de Verão', engagementRate: 4.5, clicks: 1240, impressions: 28500, reach: 18900, likes: 950, comments: 125, saves: 78 },
+  { name: 'Lançamento Produto', engagementRate: 6.8, clicks: 2310, impressions: 42000, reach: 25600, likes: 1850, comments: 320, saves: 145 },
+  { name: 'Promoção Relâmpago', engagementRate: 5.2, clicks: 1680, impressions: 32000, reach: 21500, likes: 1230, comments: 186, saves: 92 }
+];
+
+const timeData = [
+  { hour: '9:00', engagementRate: 2.1 },
+  { hour: '12:00', engagementRate: 3.8 },
+  { hour: '15:00', engagementRate: 5.2 },
+  { hour: '18:00', engagementRate: 7.3 },
+  { hour: '21:00', engagementRate: 4.7 }
+];
+
+const contentTypeData = [
+  { name: 'Carrossel', value: 45 },
+  { name: 'Reels', value: 30 },
+  { name: 'Post Único', value: 15 },
+  { name: 'Stories', value: 10 }
+];
+
+const InstagramAnalyticsApp = () => {
+  const [activeTab, setActiveTab] = useState('dashboard');
+  
+  return (
+    <div className="flex h-screen bg-gray-100">
+      {/* Sidebar */}
+      <div className="w-20 bg-indigo-800 flex flex-col items-center py-6">
+        <div className="w-10 h-10 bg-white rounded-full mb-8 flex items-center justify-center">
+          <BarChart2 size={18} color="#4338ca" />
+        </div>
+        <div className="flex flex-col gap-6 items-center">
+          <button onClick={() => setActiveTab('dashboard')} className={`w-12 h-12 rounded-lg flex items-center justify-center ${activeTab === 'dashboard' ? 'bg-indigo-700' : 'text-indigo-300 hover:bg-indigo-700/50'}`}>
+            <Home size={22} color={activeTab === 'dashboard' ? '#ffffff' : '#a5b4fc'} />
+          </button>
+          <button onClick={() => setActiveTab('campaigns')} className={`w-12 h-12 rounded-lg flex items-center justify-center ${activeTab === 'campaigns' ? 'bg-indigo-700' : 'text-indigo-300 hover:bg-indigo-700/50'}`}>
+            <BarChart2 size={22} color={activeTab === 'campaigns' ? '#ffffff' : '#a5b4fc'} />
+          </button>
+          <button onClick={() => setActiveTab('upload')} className={`w-12 h-12 rounded-lg flex items-center justify-center ${activeTab === 'upload' ? 'bg-indigo-700' : 'text-indigo-300 hover:bg-indigo-700/50'}`}>
+            <Upload size={22} color={activeTab === 'upload' ? '#ffffff' : '#a5b4fc'} />
+          </button>
+          <button onClick={() => setActiveTab('reports')} className={`w-12 h-12 rounded-lg flex items-center justify-center ${activeTab === 'reports' ? 'bg-indigo-700' : 'text-indigo-300 hover:bg-indigo-700/50'}`}>
+            <FileText size={22} color={activeTab === 'reports' ? '#ffffff' : '#a5b4fc'} />
+          </button>
+          <button onClick={() => setActiveTab('settings')} className={`w-12 h-12 rounded-lg flex items-center justify-center ${activeTab === 'settings' ? 'bg-indigo-700' : 'text-indigo-300 hover:bg-indigo-700/50'}`}>
+            <Settings size={22} color={activeTab === 'settings' ? '#ffffff' : '#a5b4fc'} />
+          </button>
+        </div>
+      </div>
+      
+      {/* Main Content */}
+      <div className="flex-1 overflow-y-auto">
+        {activeTab === 'dashboard' && (
+          <div className="p-8">
+            <div className="flex justify-between items-center mb-8">
+              <h1 className="text-2xl font-bold text-gray-800">Dashboard de Campanhas</h1>
+              <div className="flex items-center gap-4">
+                <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                  <Plus size={18} />
+                  Nova Campanha
+                </button>
+              </div>
+            </div>
+            
+            {/* Overview Cards */}
+            <div className="grid grid-cols-4 gap-6 mb-8">
+              <div className="bg-white p-6 rounded-xl shadow-sm">
+                <h3 className="text-sm font-medium text-gray-500 mb-2">Média de Engajamento</h3>
+                <p className="text-3xl font-bold text-gray-800">5.5%</p>
+                <p className="text-sm text-green-600 mt-2">↑ 0.8% vs anterior</p>
+              </div>
+              <div className="bg-white p-6 rounded-xl shadow-sm">
+                <h3 className="text-sm font-medium text-gray-500 mb-2">Alcance Total</h3>
+                <p className="text-3xl font-bold text-gray-800">66K</p>
+                <p className="text-sm text-green-600 mt-2">↑ 12% vs anterior</p>
+              </div>
+              <div className="bg-white p-6 rounded-xl shadow-sm">
+                <h3 className="text-sm font-medium text-gray-500 mb-2">Impressões</h3>
+                <p className="text-3xl font-bold text-gray-800">102.5K</p>
+                <p className="text-sm text-green-600 mt-2">↑ 8% vs anterior</p>
+              </div>
+              <div className="bg-white p-6 rounded-xl shadow-sm">
+                <h3 className="text-sm font-medium text-gray-500 mb-2">Taxa de Cliques</h3>
+                <p className="text-3xl font-bold text-gray-800">3.2%</p>
+                <p className="text-sm text-red-600 mt-2">↓ 0.5% vs anterior</p>
+              </div>
+            </div>
+            
+            {/* Charts */}
+            <div className="grid grid-cols-2 gap-6 mb-8">
+              <div className="bg-white p-6 rounded-xl shadow-sm">
+                <h3 className="text-base font-medium text-gray-800 mb-4">Engajamento por Horário</h3>
+                <ResponsiveContainer width="100%" height={250}>
+                  <LineChart data={timeData}>
+                    <CartesianGrid strokeDasharray="3 3" />
+                    <XAxis dataKey="hour" />
+                    <YAxis />
+                    <Tooltip />
+                    <Line type="monotone" dataKey="engagementRate" stroke="#4f46e5" strokeWidth={2} />
+                  </LineChart>
+                </ResponsiveContainer>
+              </div>
+              <div className="bg-white p-6 rounded-xl shadow-sm">
+                <h3 className="text-base font-medium text-gray-800 mb-4">Desempenho por Tipo de Conteúdo</h3>
+                <ResponsiveContainer width="100%" height={250}>
+                  <PieChart>
+                    <Pie
+                      data={contentTypeData}
+                      cx="50%"
+                      cy="50%"
+                      labelLine={false}
+                      outerRadius={80}
+                      fill="#8884d8"
+                      dataKey="value"
+                    />
+                    <Tooltip />
+                  </PieChart>
+                </ResponsiveContainer>
+              </div>
+            </div>
+            
+            {/* Campaign Comparison */}
+            <div className="bg-white p-6 rounded-xl shadow-sm">
+              <h3 className="text-base font-medium text-gray-800 mb-4">Comparativo entre Campanhas</h3>
+              <ResponsiveContainer width="100%" height={350}>
+                <BarChart data={campaignsData}>
+                  <CartesianGrid strokeDasharray="3 3" />
+                  <XAxis dataKey="name" />
+                  <YAxis />
+                  <Tooltip />
+                  <Legend />
+                  <Bar dataKey="engagementRate" name="Taxa de Engajamento (%)" fill="#4f46e5" />
+                  <Bar dataKey="likes" name="Curtidas" fill="#818cf8" />
+                  <Bar dataKey="comments" name="Comentários" fill="#a5b4fc" />
+                </BarChart>
+              </ResponsiveContainer>
+            </div>
+          </div>
+        )}
+        
+        {activeTab === 'upload' && (
+          <div className="p-8">
+            <h1 className="text-2xl font-bold text-gray-800 mb-8">Importar Dados</h1>
+            
+            <div className="grid grid-cols-2 gap-8">
+              <div className="bg-white p-6 rounded-xl shadow-sm">
+                <h3 className="text-lg font-medium text-gray-800 mb-4">Upload de Screenshots</h3>
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                  <Upload size={40} className="mx-auto mb-4 text-gray-400" />
+                  <p className="text-gray-600 mb-4">Arraste screenshots do Instagram Insights ou clique para selecionar</p>
+                  <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg">Selecionar Arquivos</button>
+                  <p className="text-sm text-gray-500 mt-4">Suporta JPG, PNG - máximo 5MB por arquivo</p>
+                </div>
+              </div>
+              
+              <div className="bg-white p-6 rounded-xl shadow-sm">
+                <h3 className="text-lg font-medium text-gray-800 mb-4">Importar Planilha</h3>
+                <div className="border-2 border-dashed border-gray-300 rounded-lg p-8 text-center">
+                  <FileText size={40} className="mx-auto mb-4 text-gray-400" />
+                  <p className="text-gray-600 mb-4">Arraste um arquivo de planilha ou clique para selecionar</p>
+                  <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg">Selecionar Arquivo</button>
+                  <p className="text-sm text-gray-500 mt-4">Suporta CSV, XLS, XLSX - máximo 10MB</p>
+                </div>
+              </div>
+              
+              <div className="bg-white p-6 rounded-xl shadow-sm col-span-2">
+                <h3 className="text-lg font-medium text-gray-800 mb-4">Inserir Dados Manualmente</h3>
+                <div className="grid grid-cols-3 gap-4">
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Nome da Campanha</label>
+                    <input type="text" className="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Ex: Campanha de Verão" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Data de Início</label>
+                    <input type="date" className="w-full px-3 py-2 border border-gray-300 rounded-md" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Data de Término</label>
+                    <input type="date" className="w-full px-3 py-2 border border-gray-300 rounded-md" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Impressões</label>
+                    <input type="number" className="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Ex: 25000" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Alcance</label>
+                    <input type="number" className="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Ex: 18500" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Curtidas</label>
+                    <input type="number" className="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Ex: 1250" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Comentários</label>
+                    <input type="number" className="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Ex: 85" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Salvamentos</label>
+                    <input type="number" className="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Ex: 45" />
+                  </div>
+                  <div>
+                    <label className="block text-sm font-medium text-gray-700 mb-1">Compartilhamentos</label>
+                    <input type="number" className="w-full px-3 py-2 border border-gray-300 rounded-md" placeholder="Ex: 32" />
+                  </div>
+                </div>
+                <div className="mt-6">
+                  <button className="bg-indigo-600 text-white px-6 py-2 rounded-lg">Salvar Dados</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        )}
+        
+        {activeTab === 'reports' && (
+          <div className="p-8">
+            <h1 className="text-2xl font-bold text-gray-800 mb-8">Relatórios</h1>
+            <div className="bg-white p-6 rounded-xl shadow-sm mb-8">
+              <h3 className="text-lg font-medium text-gray-800 mb-4">Relatórios Personalizados</h3>
+              <div className="grid grid-cols-3 gap-4">
+                <div className="border border-gray-200 rounded-lg p-4 flex items-center justify-between">
+                  <div>
+                    <h4 className="font-medium text-gray-800">Relatório Mensal</h4>
+                    <p className="text-sm text-gray-500">Última atualização: 01/05/2025</p>
+                  </div>
+                  <button className="text-indigo-600 hover:text-indigo-800">
+                    <FileText size={20} />
+                  </button>
+                </div>
+                <div className="border border-gray-200 rounded-lg p-4 flex items-center justify-between">
+                  <div>
+                    <h4 className="font-medium text-gray-800">Comparativo Trimestral</h4>
+                    <p className="text-sm text-gray-500">Última atualização: 30/04/2025</p>
+                  </div>
+                  <button className="text-indigo-600 hover:text-indigo-800">
+                    <FileText size={20} />
+                  </button>
+                </div>
+                <div className="border border-gray-200 rounded-lg p-4 flex items-center justify-between">
+                  <div>
+                    <h4 className="font-medium text-gray-800">Análise de ROI</h4>
+                    <p className="text-sm text-gray-500">Última atualização: 28/04/2025</p>
+                  </div>
+                  <button className="text-indigo-600 hover:text-indigo-800">
+                    <FileText size={20} />
+                  </button>
+                </div>
+              </div>
+              <div className="mt-4">
+                <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                  <Plus size={18} />
+                  Novo Relatório
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+        
+        {activeTab === 'settings' && (
+          <div className="p-8">
+            <h1 className="text-2xl font-bold text-gray-800 mb-8">Configurações</h1>
+            <div className="bg-white p-6 rounded-xl shadow-sm">
+              <h3 className="text-lg font-medium text-gray-800 mb-4">Métricas Personalizadas</h3>
+              <div className="border-b border-gray-200 pb-4 mb-4">
+                <div className="flex justify-between items-center mb-2">
+                  <h4 className="font-medium text-gray-700">Taxa de Engajamento</h4>
+                  <div className="flex items-center gap-2">
+                    <button className="text-indigo-600 hover:text-indigo-800">Editar</button>
+                    <button className="text-red-600 hover:text-red-800">Remover</button>
+                  </div>
+                </div>
+                <p className="text-sm text-gray-500">Fórmula: (Curtidas + Comentários + Compartilhamentos) / Alcance * 100</p>
+              </div>
+              <div className="border-b border-gray-200 pb-4 mb-4">
+                <div className="flex justify-between items-center mb-2">
+                  <h4 className="font-medium text-gray-700">ROI Estimado</h4>
+                  <div className="flex items-center gap-2">
+                    <button className="text-indigo-600 hover:text-indigo-800">Editar</button>
+                    <button className="text-red-600 hover:text-red-800">Remover</button>
+                  </div>
+                </div>
+                <p className="text-sm text-gray-500">Fórmula: (Valor de Conversão - Custo da Campanha) / Custo da Campanha * 100</p>
+              </div>
+              <div className="mt-4">
+                <button className="bg-indigo-600 text-white px-4 py-2 rounded-lg flex items-center gap-2">
+                  <Plus size={18} />
+                  Nova Métrica
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
