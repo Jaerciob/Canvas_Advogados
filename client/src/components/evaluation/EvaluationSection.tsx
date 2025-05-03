@@ -270,7 +270,7 @@ export default function EvaluationSection({ onPrevStep, onComplete }: Evaluation
         </div>
         
         <Tabs defaultValue="metrics" className="w-full">
-          <TabsList className="grid grid-cols-3 mb-6">
+          <TabsList className="grid grid-cols-4 mb-6">
             <TabsTrigger value="metrics" className="flex items-center gap-2">
               <BarChart4 className="h-4 w-4" />
               Métricas
@@ -279,8 +279,12 @@ export default function EvaluationSection({ onPrevStep, onComplete }: Evaluation
               <LineChart className="h-4 w-4" />
               Gráficos
             </TabsTrigger>
+            <TabsTrigger value="analytics" className="flex items-center gap-2">
+              <Activity className="h-4 w-4" />
+              Redes Sociais
+            </TabsTrigger>
             <TabsTrigger value="insights" className="flex items-center gap-2">
-              <PieChart className="h-4 w-4" />
+              <FileText className="h-4 w-4" />
               Insights
             </TabsTrigger>
           </TabsList>
@@ -459,6 +463,10 @@ export default function EvaluationSection({ onPrevStep, onComplete }: Evaluation
                 </div>
               )}
             </div>
+          </TabsContent>
+          
+          <TabsContent value="analytics" className="space-y-6">
+            <SocialMediaAnalytics />
           </TabsContent>
           
           <TabsContent value="insights" className="space-y-6">
