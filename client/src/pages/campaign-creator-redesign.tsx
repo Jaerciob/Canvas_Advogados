@@ -406,9 +406,8 @@ export default function CampaignCreator() {
 
   return (
     <div className="min-h-screen flex flex-col bg-blue-50">
-      {/* Cabeçalho personalizado para o criador de campanhas */}
-      <header className="border-b border-blue-100 bg-white shadow-sm">
-        <div className="container mx-auto px-4 py-4 flex items-center justify-between">
+      <header className="py-4 px-4 bg-white border-b border-blue-100 shadow-sm">
+        <div className="container mx-auto flex justify-between items-center">
           <div className="flex items-center">
             <Button
               variant="outline"
@@ -813,70 +812,64 @@ export default function CampaignCreator() {
                 )}
 
                 {activeTab === "templates" && (
-                  <div className="text-center py-12">
-                    <Grid2X2 className="h-12 w-12 text-gray-300 mx-auto mb-4" />
-                    <h3 className="text-lg font-medium text-gray-700 mb-2">
-                      Biblioteca de Templates
+                  <div className="text-center p-6 bg-blue-50 rounded-lg border border-blue-100">
+                    <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-blue-100 mb-4">
+                      <Grid2X2 className="h-8 w-8 text-blue-500" />
+                    </div>
+                    <h3 className="text-base font-medium text-blue-800 mb-2">
+                      Templates em breve
                     </h3>
-                    <p className="text-sm text-gray-500 max-w-md mx-auto">
-                      Em breve: uma biblioteca completa de templates para cada plataforma, formato e tipo de conteúdo.
+                    <p className="text-sm text-blue-600 max-w-md mx-auto">
+                      Estamos desenvolvendo uma biblioteca de templates personalizados para diferentes plataformas. Esta funcionalidade estará disponível em breve.
                     </p>
                   </div>
                 )}
-                
-                {/* Preview da imagem */}
-                <div className="mt-6 border rounded-lg p-5 bg-white border-blue-200">
-                  <div className="flex justify-between items-center mb-4">
-                    <h3 className="text-base font-medium text-blue-800">Prévia da Imagem</h3>
-                    <div className="flex items-center gap-2">
-                      <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
-                        {dimensions === "1:1" ? "Quadrado" : 
-                         dimensions === "4:5" ? "Retrato" : 
-                         dimensions === "16:9" ? "Paisagem" : "Stories"}
-                      </span>
-                      <span className="text-xs font-medium bg-blue-100 text-blue-700 px-2 py-1 rounded-full">
-                        {dimensions}
-                      </span>
-                    </div>
-                  </div>
-                  
-                  <div className="bg-blue-50 p-6 rounded-md border border-blue-100">
-                    <div
-                      className={`${dimensions === "1:1" ? "aspect-square" : dimensions === "4:5" ? "aspect-[4/5]" : dimensions === "16:9" ? "aspect-video" : "aspect-[9/16]"} bg-white rounded-md overflow-hidden flex items-center justify-center relative mx-auto max-w-md border border-blue-200 shadow-sm`}
-                    >
-                      {isLoading ? (
-                        <div className="flex flex-col items-center justify-center">
-                          <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent"></div>
-                          <p className="mt-4 text-sm text-blue-600 font-medium">
-                            Gerando sua imagem...
-                          </p>
+              </CardContent>
+            </Card>
+
+            {/* Preview da Imagem */}
+            <Card className="shadow-sm border border-blue-100 overflow-hidden">
+              <CardHeader className="bg-blue-50 border-b border-blue-100">
+                <CardTitle className="text-lg text-blue-800">Preview da Imagem</CardTitle>
+                <CardDescription>
+                  Visualize sua imagem antes de publicar
+                </CardDescription>
+              </CardHeader>
+              <CardContent className="p-0">
+                <div>
+                  <div className="relative aspect-square w-full max-h-[600px] overflow-hidden bg-gray-100 flex items-center justify-center">
+                    {isLoading ? (
+                      <div className="flex flex-col items-center justify-center">
+                        <div className="animate-spin rounded-full h-12 w-12 border-4 border-blue-500 border-t-transparent"></div>
+                        <p className="mt-4 text-sm text-blue-600 font-medium">
+                          Gerando sua imagem...
+                        </p>
+                      </div>
+                    ) : generatedImage ? (
+                      <img
+                        src={generatedImage}
+                        alt="Imagem gerada pela IA"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : uploadedImage ? (
+                      <img
+                        src={uploadedImage}
+                        alt="Imagem carregada"
+                        className="w-full h-full object-cover"
+                      />
+                    ) : (
+                      <div className="text-center p-6">
+                        <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-100 mb-4">
+                          <ImageIcon className="h-10 w-10 text-blue-400" />
                         </div>
-                      ) : generatedImage ? (
-                        <img
-                          src={generatedImage}
-                          alt="Imagem gerada pela IA"
-                          className="w-full h-full object-cover"
-                        />
-                      ) : uploadedImage ? (
-                        <img
-                          src={uploadedImage}
-                          alt="Imagem carregada"
-                          className="w-full h-full object-cover"
-                        />
-                      ) : (
-                        <div className="text-center p-6">
-                          <div className="mx-auto flex h-20 w-20 items-center justify-center rounded-full bg-blue-100 mb-4">
-                            <ImageIcon className="h-10 w-10 text-blue-400" />
-                          </div>
-                          <h3 className="text-base font-medium text-blue-800 mb-2">
-                            Nenhuma imagem criada
-                          </h3>
-                          <p className="text-sm text-blue-600">
-                            Use uma das opções acima para gerar ou carregar uma imagem
-                          </p>
-                        </div>
-                      )}
-                    </div>
+                        <h3 className="text-base font-medium text-blue-800 mb-2">
+                          Nenhuma imagem criada
+                        </h3>
+                        <p className="text-sm text-blue-600">
+                          Use uma das opções acima para gerar ou carregar uma imagem
+                        </p>
+                      </div>
+                    )}
                   </div>
                   
                   {(generatedImage || uploadedImage) && (
