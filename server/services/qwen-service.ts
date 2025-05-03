@@ -1,11 +1,11 @@
 import * as dotenv from 'dotenv';
-import { chat, GENERATION_URL } from 'dashscope';
+import { payload } from 'dashscope';
 
 // Carrega variáveis de ambiente
 dotenv.config();
 
 // Configuração do cliente Dashscope
-const QWenModel = 'qwen-turbo';
+const QWenModel = 'qwen-plus';
 
 // URL para a API Qwen da Dashscope (para compatibilidade com métodos anteriores)
 const QWEN_API_URL = 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation';
@@ -24,13 +24,18 @@ export async function testQwenConnection() {
     console.log('API Key length:', process.env.DASHSCOPE_API_KEY.length);
     console.log('Modelo:', QWenModel);
     
-    // A biblioteca dashscope já utiliza a variável de ambiente DASHSCOPE_API_KEY automaticamente
-    const response = await chat({
-      messages: [{
-        role: 'user',
-        content: 'Olá! Teste de conexão com a API Qwen.'
-      }]
-    });
+    const requestData = {
+      model: QWenModel,
+      input: {
+        messages: [{
+          role: 'user',
+          content: 'Olá! Teste de conexão com a API Qwen.'
+        }]
+      },
+      parameters: {}
+    };
+    
+    const response = await payload(QWEN_API_URL, requestData, process.env.DASHSCOPE_API_KEY);
     
     console.log('Resposta da API:', JSON.stringify(response));
     
@@ -56,7 +61,7 @@ export async function testQwenConnection() {
 
 class QwenService {
   /**
-   * Gera texto usando o modelo Qwen-Turbo
+   * Gera texto usando o modelo Qwen-Plus
    * @param prompt Prompt de texto para geração
    * @param maxTokens Número máximo de tokens a serem gerados
    * @returns Texto gerado
@@ -67,8 +72,8 @@ class QwenService {
         throw new Error('Chave da API não encontrada. Verifique as variáveis de ambiente.');
       }
       
-      // Usando a biblioteca dashscope
-      const response = await generation.call({
+      // Preparar os dados da requisição
+      const requestData = {
         model: QWenModel,
         input: {
           messages: [{
@@ -79,7 +84,10 @@ class QwenService {
         parameters: {
           max_tokens: maxTokens
         }
-      });
+      };
+      
+      // Chamar a API utilizando o payload da biblioteca dashscope
+      const response = await payload(QWEN_API_URL, requestData, process.env.DASHSCOPE_API_KEY);
       
       if (!response?.output?.text) {
         throw new Error('Resposta inválida da API: ' + JSON.stringify(response));
