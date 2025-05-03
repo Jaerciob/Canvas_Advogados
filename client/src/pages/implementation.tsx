@@ -585,7 +585,8 @@ export default function Implementation() {
                           <div>
                             <strong className="text-gray-800">Objetivo:</strong> 
                             <span className="ml-1 text-gray-700">
-                              {objective === "branding" ? "Branding (Awareness)" : "Conversão (Vendas/Leads)"}
+                              {objective === "awareness" ? "Consciência (Awareness)" : 
+                               objective === "consideration" ? "Consideração" : "Conversão"}
                             </span>
                           </div>
                         </li>
@@ -616,7 +617,8 @@ export default function Implementation() {
                               {knowledgeLevel === "beginner" ? "Iniciante" : knowledgeLevel === "intermediate" ? "Intermediário" : "Avançado"}
                             </span>
                             <span className="ml-2 bg-blue-100 text-blue-800 text-xs py-0.5 px-2 rounded">
-                              Estratégia: {objective === "conversion" ? "Foco em conversão com funcionalidades básicas" : "Conteúdo para criar reconhecimento da marca"}
+                              Estratégia: {objective === "conversion" ? "Foco em conversão direta" : 
+                               objective === "consideration" ? "Foco em engajamento e interatividade" : "Foco em visibilidade e reconhecimento"}
                             </span>
                           </div>
                         </li>
@@ -636,6 +638,10 @@ export default function Implementation() {
                             {objective === "conversion" ? (
                               <span className="text-gray-700">
                                 Teste um post com desconto (ex: "Use o cupom PRIMEIRACOMPRA").
+                              </span>
+                            ) : objective === "consideration" ? (
+                              <span className="text-gray-700">
+                                Crie conteúdo interativo como enquetes, perguntas e vídeos que incentivem comentários.
                               </span>
                             ) : (
                               <span className="text-gray-700">
@@ -696,27 +702,46 @@ export default function Implementation() {
                     </div>
                   </div>
                   
-                  {/* Exemplo de bom anúncio vs ruim */}
+                  {/* Comparativo detalhado de anúncios */}
                   <div className="mt-6 bg-white rounded-lg border border-blue-100 p-6 shadow-sm">
                     <h3 className="text-lg font-medium text-blue-800 mb-4">Comparativo de Anúncios</h3>
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
                       <div>
                         <h4 className="text-center font-medium text-green-700 mb-2">Anúncio Eficiente</h4>
                         <div className="aspect-square bg-gray-100 rounded-md flex items-center justify-center border border-gray-200 mb-2">
                           <span className="text-gray-400 text-sm">[Imagem de Alta Qualidade]</span>
                         </div>
-                        <ul className="mt-3 space-y-1 text-sm">
+                        <div className="bg-green-50 border border-green-100 p-3 rounded-md mb-3">
+                          <h5 className="font-medium text-green-800 mb-1">Exemplo: Curso de Marketing Digital</h5>
+                          <div className="mb-2">
+                            <span className="text-sm font-medium text-gray-700">Elemento visual:</span>
+                            <p className="text-sm text-gray-600">Vídeo curto com legendas automáticas, mostrando uma transformação real (antes e depois) de um cliente.</p>
+                          </div>
+                          <div className="mb-2">
+                            <span className="text-sm font-medium text-gray-700">Texto (caption):</span>
+                            <p className="text-sm text-gray-600 italic">"Você quer atrair mais clientes usando o Instagram? Veja como a Ana dobrou suas vendas em 30 dias! 🔥 Inscreva-se no curso gratuito agora! Link na bio ou arraste pra cima."</p>
+                          </div>
+                          <div>
+                            <span className="text-sm font-medium text-gray-700">Call-to-action:</span>
+                            <p className="text-sm text-gray-600">Claro e direto: "Inscreva-se agora!" com botão "Saiba mais".</p>
+                          </div>
+                        </div>
+                        <ul className="space-y-1 text-sm">
                           <li className="flex items-start">
                             <span className="text-green-500 mr-2">✅</span>
                             <span className="text-gray-700">Imagem nítida e bem iluminada</span>
                           </li>
                           <li className="flex items-start">
                             <span className="text-green-500 mr-2">✅</span>
-                            <span className="text-gray-700">Call-to-action claro</span>
+                            <span className="text-gray-700">Call-to-action claro e direto</span>
                           </li>
                           <li className="flex items-start">
                             <span className="text-green-500 mr-2">✅</span>
-                            <span className="text-gray-700">Texto conciso e direto</span>
+                            <span className="text-gray-700">Texto conciso com valor claro</span>
+                          </li>
+                          <li className="flex items-start">
+                            <span className="text-green-500 mr-2">✅</span>
+                            <span className="text-gray-700">Segmentação com lookalike de compradores</span>
                           </li>
                         </ul>
                       </div>
@@ -726,20 +751,125 @@ export default function Implementation() {
                         <div className="aspect-square bg-gray-100 rounded-md flex items-center justify-center border border-gray-200 mb-2">
                           <span className="text-gray-400 text-sm">[Imagem de Baixa Qualidade]</span>
                         </div>
-                        <ul className="mt-3 space-y-1 text-sm">
+                        <div className="bg-red-50 border border-red-100 p-3 rounded-md mb-3">
+                          <h5 className="font-medium text-red-800 mb-1">Exemplo problemático:</h5>
+                          <div className="mb-2">
+                            <span className="text-sm font-medium text-gray-700">Elemento visual:</span>
+                            <p className="text-sm text-gray-600">Imagem genérica de uma pessoa sorrindo com notebook.</p>
+                          </div>
+                          <div className="mb-2">
+                            <span className="text-sm font-medium text-gray-700">Texto (caption):</span>
+                            <p className="text-sm text-gray-600 italic">"Curso de marketing digital. Vagas abertas. Aproveite."</p>
+                          </div>
+                          <div>
+                            <span className="text-sm font-medium text-gray-700">Call-to-action:</span>
+                            <p className="text-sm text-gray-600">Ausente ou vago ("confira").</p>
+                          </div>
+                        </div>
+                        <ul className="space-y-1 text-sm">
                           <li className="flex items-start">
                             <span className="text-red-500 mr-2">❌</span>
-                            <span className="text-gray-700">Imagem pixelada ou desfocada</span>
+                            <span className="text-gray-700">Imagem genérica sem conexão emocional</span>
                           </li>
                           <li className="flex items-start">
                             <span className="text-red-500 mr-2">❌</span>
-                            <span className="text-gray-700">Texto excessivo na imagem</span>
+                            <span className="text-gray-700">Texto vago sem proposta de valor clara</span>
                           </li>
                           <li className="flex items-start">
                             <span className="text-red-500 mr-2">❌</span>
-                            <span className="text-gray-700">Sem chamada para ação clara</span>
+                            <span className="text-gray-700">Sem chamada para ação efetiva</span>
+                          </li>
+                          <li className="flex items-start">
+                            <span className="text-red-500 mr-2">❌</span>
+                            <span className="text-gray-700">Segmentação ampla e imprecisa</span>
                           </li>
                         </ul>
+                      </div>
+                    </div>
+                    
+                    {/* Tabela de comparação */}
+                    <div className="mt-6">
+                      <h4 className="font-medium text-blue-800 mb-3">Comparação Detalhada</h4>
+                      <div className="overflow-x-auto">
+                        <table className="w-full border-collapse">
+                          <thead>
+                            <tr>
+                              <th className="p-2 text-left bg-gray-50 border border-gray-200">Elemento</th>
+                              <th className="p-2 text-left bg-gray-50 border border-gray-200">Anúncio Eficiente</th>
+                              <th className="p-2 text-left bg-gray-50 border border-gray-200">Anúncio Ineficiente</th>
+                            </tr>
+                          </thead>
+                          <tbody>
+                            <tr>
+                              <td className="p-2 border border-gray-200 font-medium">Visual</td>
+                              <td className="p-2 border border-gray-200">Vídeo real com pessoa falando, gerando conexão</td>
+                              <td className="p-2 border border-gray-200">Foto de banco de imagens, genérica e fria</td>
+                            </tr>
+                            <tr>
+                              <td className="p-2 border border-gray-200 font-medium">Texto/Copy</td>
+                              <td className="p-2 border border-gray-200">"Dobrei minhas vendas em 30 dias!" – Promessa clara</td>
+                              <td className="p-2 border border-gray-200">"Curso de Marketing Digital. Vagas abertas." – Genérico</td>
+                            </tr>
+                            <tr>
+                              <td className="p-2 border border-gray-200 font-medium">Emoção/Gatilho</td>
+                              <td className="p-2 border border-gray-200">Mostra resultado real (prova social)</td>
+                              <td className="p-2 border border-gray-200">Não desperta curiosidade ou urgência</td>
+                            </tr>
+                            <tr>
+                              <td className="p-2 border border-gray-200 font-medium">Design</td>
+                              <td className="p-2 border border-gray-200">Cores fortes, destaque para o CTA</td>
+                              <td className="p-2 border border-gray-200">Tons neutros, sem destaque visual</td>
+                            </tr>
+                            <tr>
+                              <td className="p-2 border border-gray-200 font-medium">Call to Action</td>
+                              <td className="p-2 border border-gray-200">"Inscreva-se agora!" – Direto e com urgência</td>
+                              <td className="p-2 border border-gray-200">Nenhum CTA visível</td>
+                            </tr>
+                            <tr>
+                              <td className="p-2 border border-gray-200 font-medium">Objetivo claro</td>
+                              <td className="p-2 border border-gray-200">Levar o usuário à conversão com promessa e ação</td>
+                              <td className="p-2 border border-gray-200">Apenas informativo, não orientado à conversão</td>
+                            </tr>
+                          </tbody>
+                        </table>
+                      </div>
+                    </div>
+                    
+                    {/* Segundo exemplo */}
+                    <div className="mt-6">
+                      <h4 className="text-center font-medium text-blue-800 mb-3">Exemplo adicional: E-commerce de Roupas Fitness</h4>
+                      <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div className="bg-green-50 border border-green-100 p-3 rounded-md">
+                          <h5 className="font-medium text-green-800 mb-1">Anúncio Eficiente:</h5>
+                          <div className="mb-2">
+                            <span className="text-sm font-medium text-gray-700">Visual:</span>
+                            <p className="text-sm text-gray-600">Vídeo mostrando o produto em uso (modelo fazendo exercícios com a roupa).</p>
+                          </div>
+                          <div className="mb-2">
+                            <span className="text-sm font-medium text-gray-700">Texto:</span>
+                            <p className="text-sm text-gray-600 italic">"Legging Anticelulite + Cós Alto que não enrola! Conforto e estilo pra sua rotina fitness 💪. 20% OFF só hoje! Frete grátis pra todo Brasil."</p>
+                          </div>
+                          <div>
+                            <span className="text-sm font-medium text-gray-700">Resultados:</span>
+                            <p className="text-sm text-gray-600">Alto engajamento, boa taxa de conversão (CPA baixo).</p>
+                          </div>
+                        </div>
+                        
+                        <div className="bg-red-50 border border-red-100 p-3 rounded-md">
+                          <h5 className="font-medium text-red-800 mb-1">Anúncio Ineficiente:</h5>
+                          <div className="mb-2">
+                            <span className="text-sm font-medium text-gray-700">Visual:</span>
+                            <p className="text-sm text-gray-600">Foto do produto dobrado sobre uma mesa.</p>
+                          </div>
+                          <div className="mb-2">
+                            <span className="text-sm font-medium text-gray-700">Texto:</span>
+                            <p className="text-sm text-gray-600 italic">"Nova coleção de roupas fitness. Visite nosso site."</p>
+                          </div>
+                          <div>
+                            <span className="text-sm font-medium text-gray-700">Resultados:</span>
+                            <p className="text-sm text-gray-600">Baixo ROI, poucos cliques e vendas.</p>
+                          </div>
+                        </div>
                       </div>
                     </div>
                   </div>
