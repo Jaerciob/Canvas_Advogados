@@ -246,10 +246,10 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
             <div className="absolute top-0 right-0 bg-blue-500 text-white text-xs py-1 px-3 rounded-bl-md">Novo</div>
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
-                <h3 className="font-medium text-lg text-blue-700">Criador de Campanhas Visuais (Nova Versão)</h3>
+                <h3 className="font-medium text-lg text-blue-700">Criador de Campanhas (Nova Versão)</h3>
                 <p className="text-sm text-blue-800/70 mt-1">
-                  Experimente nossa nova interface reformulada para criar imagens com IA para suas campanhas! 
-                  Design moderno, fluxo de trabalho simplificado e opções visuais melhoradas.
+                  Experimente nossa nova interface reformulada para criar posts e campanhas com IA! 
+                  Design moderno, fluxo de trabalho simplificado e opções de formatos para redes sociais e anúncios.
                 </p>
               </div>
               <Button 
@@ -267,10 +267,10 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
           <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-5 border border-primary/20">
             <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
               <div>
-                <h3 className="font-medium text-lg text-primary">Criador de Campanhas Visuais (Versão Original)</h3>
+                <h3 className="font-medium text-lg text-primary">Criador de Campanhas (Versão Original)</h3>
                 <p className="text-sm text-neutral-600 mt-1">
-                  Utilize nossa ferramenta de IA para criar imagens e materiais visuais para suas campanhas de marketing.
-                  Gere imagens personalizadas, escolha templates, edite e compartilhe facilmente.
+                  Utilize nossa ferramenta original de IA para criar posts para suas campanhas de marketing.
+                  Gere imagens personalizadas para redes sociais, escolha templates e compartilhe facilmente.
                 </p>
               </div>
               <Button 
