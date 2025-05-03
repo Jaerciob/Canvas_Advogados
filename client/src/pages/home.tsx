@@ -874,6 +874,366 @@ export default function Home() {
             </div>
           </section>
 
+          {/* Estratégia de Canais */}
+          <section className="py-20 bg-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl font-bold text-[#010D26] mb-4">Estratégia de Canais Integrada</h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  Planeje e gerencie suas estratégias de canais digitais em uma única plataforma,
+                  adaptando sua mensagem para cada plataforma com a ajuda da IA.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <Card className="hover:shadow-lg transition-shadow">
+                  <CardHeader className="pb-4">
+                    <div className="flex justify-center mb-4">
+                      <div className="rounded-full bg-[#0367A6]/10 w-16 h-16 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-[#0367A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                          <circle cx="12" cy="12" r="3"></circle>
+                          <circle cx="17" cy="7" r="1"></circle>
+                        </svg>
+                      </div>
+                    </div>
+                    <CardTitle className="text-center text-xl">Instagram Estratégico</CardTitle>
+                    <CardDescription className="text-center">
+                      Análise de perfil, geração de conteúdo e estratégias de hashtags otimizadas.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="list-disc pl-5 space-y-1 text-sm text-gray-600 mb-4">
+                      <li>Análise de engajamento e alcance</li>
+                      <li>Calendário de publicações otimizado</li>
+                      <li>Análise de competidores</li>
+                      <li>Geração de ideias de conteúdo</li>
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                <Card className="hover:shadow-lg transition-shadow">
+                  <CardHeader className="pb-4">
+                    <div className="flex justify-center mb-4">
+                      <div className="rounded-full bg-[#0367A6]/10 w-16 h-16 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-[#0367A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M17 2h-3a4 4 0 0 0-4 4v3"></path>
+                          <path d="M8 11V7a4 4 0 0 1 4-4h7a2 2 0 0 1 2 2v7a4 4 0 0 1-4 4h-3"></path>
+                          <circle cx="8" cy="16" r="5"></circle>
+                          <path d="M9.8 17.7l-2.3 2.3-1.3-1.3"></path>
+                        </svg>
+                      </div>
+                    </div>
+                    <CardTitle className="text-center text-xl">LinkedIn Profissional</CardTitle>
+                    <CardDescription className="text-center">
+                      Desenvolvimento de presença profissional com conteúdo B2B de alto valor.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="list-disc pl-5 space-y-1 text-sm text-gray-600 mb-4">
+                      <li>Otimização de perfil empresarial</li>
+                      <li>Estratégias para geração de leads</li>
+                      <li>Conteúdo para networking qualificado</li>
+                      <li>Planejamento de campanhas pagas</li>
+                    </ul>
+                  </CardContent>
+                </Card>
+
+                <Card className="hover:shadow-lg transition-shadow">
+                  <CardHeader className="pb-4">
+                    <div className="flex justify-center mb-4">
+                      <div className="rounded-full bg-[#0367A6]/10 w-16 h-16 flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-8 w-8 text-[#0367A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.33z"></path>
+                          <polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon>
+                        </svg>
+                      </div>
+                    </div>
+                    <CardTitle className="text-center text-xl">YouTube e Vídeo</CardTitle>
+                    <CardDescription className="text-center">
+                      Estratégias de vídeo marketing para engajamento e autoridade de marca.
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <ul className="list-disc pl-5 space-y-1 text-sm text-gray-600 mb-4">
+                      <li>Planejamento de pautas com SEO</li>
+                      <li>Estratégias de descrição e tags</li>
+                      <li>Criação de miniaturas que convertem</li>
+                      <li>Análise de retenção e conversão</li>
+                    </ul>
+                  </CardContent>
+                </Card>
+              </div>
+            </div>
+          </section>
+
+          {/* Funcionalidades de Campanhas */}
+          <section className="py-20 bg-gray-50">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl font-bold text-[#010D26] mb-4">Campanhas que Convertem</h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  Crie, gerencie e otimize campanhas de marketing digital com funcionalidades integradas
+                  que maximizam resultados em todos os canais.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div className="bg-white p-8 rounded-lg shadow-md">
+                  <h3 className="text-xl font-bold text-[#010D26] mb-4">Orgânico & Pago Integrados</h3>
+                  <div className="flex items-start mb-4">
+                    <div className="mr-4 rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center flex-shrink-0">
+                      <Megaphone className="h-6 w-6 text-[#0367A6]" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-[#010D26] mb-2">Estratégia Omnichannel</h4>
+                      <p className="text-gray-600 text-sm">
+                        Gerencie facilmente campanhas orgânicas e pagas em uma única plataforma, mantendo
+                        consistência de mensagem e otimizando o investimento em cada canal.
+                      </p>
+                      <ul className="mt-3 space-y-1 text-sm text-gray-600">
+                        <li className="flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                          </svg>
+                          Planejamento simultâneo de conteúdo orgânico e anúncios
+                        </li>
+                        <li className="flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                          </svg>
+                          Reaproveitamento inteligente de conteúdo entre canais
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start">
+                    <div className="mr-4 rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center flex-shrink-0">
+                      <Target className="h-6 w-6 text-[#0367A6]" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-[#010D26] mb-2">Segmentação Avançada</h4>
+                      <p className="text-gray-600 text-sm">
+                        Utilize segmentação baseada em dados comportamentais e demográficos para
+                        atingir o público certo com a mensagem certa, no momento ideal.
+                      </p>
+                      <ul className="mt-3 space-y-1 text-sm text-gray-600">
+                        <li className="flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                          </svg>
+                          Personalização de conteúdo para diferentes segmentos
+                        </li>
+                        <li className="flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                          </svg>
+                          Teste A/B automatizado para otimização de conversão
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="bg-white p-8 rounded-lg shadow-md">
+                  <h3 className="text-xl font-bold text-[#010D26] mb-4">Gestão e Automação</h3>
+                  
+                  <div className="flex items-start mb-4">
+                    <div className="mr-4 rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center flex-shrink-0">
+                      <Workflow className="h-6 w-6 text-[#0367A6]" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-[#010D26] mb-2">Fluxos de Trabalho Automatizados</h4>
+                      <p className="text-gray-600 text-sm">
+                        Automatize tarefas repetitivas e mantenha seus processos de marketing organizados
+                        com checklists e fluxos de trabalho inteligentes.
+                      </p>
+                      <ul className="mt-3 space-y-1 text-sm text-gray-600">
+                        <li className="flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                          </svg>
+                          Checklists automatizados para campanhas
+                        </li>
+                        <li className="flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                          </svg>
+                          Calendário de publicação centralizado
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                  
+                  <div className="flex items-start">
+                    <div className="mr-4 rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center flex-shrink-0">
+                      <Users className="h-6 w-6 text-[#0367A6]" />
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-[#010D26] mb-2">Colaboração em Equipe</h4>
+                      <p className="text-gray-600 text-sm">
+                        Facilite a colaboração entre membros da equipe com ferramentas de aprovação,
+                        comentários e atribuição de tarefas integradas.
+                      </p>
+                      <ul className="mt-3 space-y-1 text-sm text-gray-600">
+                        <li className="flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                          </svg>
+                          Fluxos de aprovação para campanhas
+                        </li>
+                        <li className="flex items-center">
+                          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2 text-green-500" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                            <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                          </svg>
+                          Compartilhamento de insights e resultados
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+          
+          {/* Processo de Avaliação */}
+          <section className="py-20 bg-white">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+              <div className="text-center mb-16">
+                <h2 className="text-3xl font-bold text-[#010D26] mb-4">Processo de Avaliação Completo</h2>
+                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
+                  Visualize o desempenho de suas estratégias com métricas claras e relatórios detalhados,
+                  transformando dados em decisões estratégicas.
+                </p>
+              </div>
+              
+              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <Card className="hover:shadow-lg transition-all border-t-4 border-t-[#0367A6]">
+                  <CardHeader>
+                    <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <line x1="18" y1="20" x2="18" y2="10"></line>
+                        <line x1="12" y1="20" x2="12" y2="4"></line>
+                        <line x1="6" y1="20" x2="6" y2="14"></line>
+                      </svg>
+                    </div>
+                    <CardTitle>KPIs Personalizáveis</CardTitle>
+                    <CardDescription>
+                      Configure e acompanhe indicadores de desempenho alinhados aos seus objetivos específicos
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-gray-600">
+                      Defina suas métricas de sucesso com base em seus objetivos de negócio e 
+                      acompanhe sua evolução em tempo real. Visualize tendências e tome decisões 
+                      baseadas em dados concretos.                      
+                    </p>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover:shadow-lg transition-all border-t-4 border-t-[#F2A007]">
+                  <CardHeader>
+                    <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"></path>
+                        <path d="m17.8 19.2-2.8-2.8"></path>
+                        <path d="m6.2 19.2 2.8-2.8"></path>
+                        <path d="m6.2 4.8 2.8 2.8"></path>
+                        <path d="m17.8 4.8-2.8 2.8"></path>
+                      </svg>
+                    </div>
+                    <CardTitle>Análise Multichannel</CardTitle>
+                    <CardDescription>
+                      Compare o desempenho entre diferentes canais e campanhas em uma única interface
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-gray-600">
+                      Identifique quais canais geram melhor ROI e otimize sua distribuição de recursos. 
+                      Entenda como as diferentes plataformas se complementam na jornada do cliente.
+                    </p>
+                  </CardContent>
+                </Card>
+                
+                <Card className="hover:shadow-lg transition-all border-t-4 border-t-[#0367A6]">
+                  <CardHeader>
+                    <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="m3 7 5 5 5-5"></path>
+                        <path d="m16 7 5 5-5-5"></path>
+                        <path d="m3 17 5-5 5 5"></path>
+                        <path d="m16 17 5-5-5 5"></path>
+                      </svg>
+                    </div>
+                    <CardTitle>Relatórios Automatizados</CardTitle>
+                    <CardDescription>
+                      Receba relatórios periódicos com insights acionáveis sobre suas campanhas
+                    </CardDescription>
+                  </CardHeader>
+                  <CardContent>
+                    <p className="text-sm text-gray-600">
+                      Economize tempo com relatórios gerados automaticamente e personalizados para 
+                      diferentes stakeholders. Transforme dados em narrativas estratégicas para 
+                      apresentar resultados.
+                    </p>
+                  </CardContent>
+                </Card>
+              </div>
+              
+              <div className="mt-12 p-8 bg-gradient-to-r from-[#010D26] to-[#022859] rounded-lg shadow-lg text-white">
+                <div className="flex flex-col md:flex-row items-center gap-8">
+                  <div className="md:w-2/3">
+                    <h3 className="text-xl font-bold mb-4">Análise Inteligente com IA</h3>
+                    <p className="mb-4">
+                      Nossa inteligência artificial analisa dados de suas campanhas e sugere otimizações 
+                      baseadas em padrões de desempenho e melhores práticas do mercado.
+                    </p>
+                    <ul className="space-y-2">
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#F2A007]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <span>Detecta padrões e tendências que passariam despercebidos</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#F2A007]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <span>Recomenda ajustes específicos para melhorar o desempenho</span>
+                      </li>
+                      <li className="flex items-start">
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#F2A007]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                          <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                        </svg>
+                        <span>Prevê resultados futuros com base em dados históricos</span>
+                      </li>
+                    </ul>
+                  </div>
+                  <div className="md:w-1/3 flex justify-center">
+                    <div className="bg-white/10 p-5 rounded-full w-48 h-48 flex items-center justify-center">
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-24 w-24 text-[#F2A007]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M12 2a8 8 0 0 1 8 8v12H4V10a8 8 0 0 1 8-8z"></path>
+                        <path d="M10 16v-3a2 2 0 1 1 4 0v3"></path>
+                      </svg>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </section>
+
           {/* CTA Section */}
           <section className="bg-[#022859] text-white py-16">
             <div className="max-w-7xl mx-auto px-4 text-center sm:px-6 lg:px-8">
