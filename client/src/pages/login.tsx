@@ -68,22 +68,9 @@ export default function Login() {
   return (
     <div className="h-screen flex flex-col items-center justify-center bg-gradient-to-br from-[#0b1121] to-[#162042]">
       <div className="mb-6">
-        <svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg" width="220" height="80" className="cursor-pointer">
-          <rect width="500" height="200" fill="transparent" />
-          <g>
-            <rect x="100" y="70" width="60" height="60" rx="5" fill="#14b8e4" />
-            <rect x="100" y="70" width="12" height="12" fill="#13a8d2" opacity="0.7" />
-            <rect x="124" y="70" width="12" height="12" fill="#15c8f4" opacity="0.7" />
-            <rect x="148" y="70" width="12" height="12" fill="#13a8d2" opacity="0.7" />
-            <rect x="100" y="94" width="12" height="12" fill="#15c8f4" opacity="0.7" />
-            <rect x="148" y="94" width="12" height="12" fill="#15c8f4" opacity="0.7" />
-            <rect x="100" y="118" width="12" height="12" fill="#13a8d2" opacity="0.7" />
-            <rect x="124" y="118" width="12" height="12" fill="#15c8f4" opacity="0.7" />
-            <rect x="148" y="118" width="12" height="12" fill="#13a8d2" opacity="0.7" />
-          </g>
-          <text x="130" y="100" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#0b1121" text-anchor="middle" dominant-baseline="middle">IA</text>
-          <text x="170" y="115" font-family="Arial, sans-serif" font-size="42" font-weight="400" fill="white">MarketingHub</text>
-        </svg>
+        <Link to="/">
+          <Logo width={220} height={80} className="cursor-pointer" />
+        </Link>
       </div>
       <Card className="w-[350px] mx-4 bg-[#1e293b] border-[#334155] text-white">
         <CardHeader className="space-y-1">
