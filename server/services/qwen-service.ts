@@ -30,7 +30,7 @@ export async function testQwenConnection() {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
-          'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY}`,
+          'Authorization': process.env.DASHSCOPE_API_KEY,
           'X-DashScope-SSE': 'disable'
         },
         body: JSON.stringify({
