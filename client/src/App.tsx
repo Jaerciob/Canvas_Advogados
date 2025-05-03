@@ -86,12 +86,32 @@ function Router() {
 }
 
 function App() {
+  const handleAcceptAllCookies = () => {
+    console.log('Aceitou todos os cookies');
+    // Aqui poderia ativar scripts de analytics, etc
+  };
+
+  const handleRejectNonEssentialCookies = () => {
+    console.log('Rejeitou cookies não essenciais');
+    // Aqui poderia desativar scripts não essenciais
+  };
+
+  const handleManageCookies = () => {
+    console.log('Gerenciar cookies');
+    // Aqui poderia abrir modal com configurações detalhadas
+  };
+
   return (
     <QueryClientProvider client={queryClient}>
       <CelebrationProvider>
         <BadgeNotificationProvider>
           <Router />
           <Toaster />
+          <CookieConsent 
+            onAcceptAll={handleAcceptAllCookies}
+            onRejectNonEssential={handleRejectNonEssentialCookies}
+            onManageCookies={handleManageCookies}
+          />
         </BadgeNotificationProvider>
       </CelebrationProvider>
     </QueryClientProvider>
