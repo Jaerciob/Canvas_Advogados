@@ -114,7 +114,7 @@ export default function MyCampaigns() {
             {isLoadingVisual ? (
               <div className="text-center py-10">
                 <div className="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent mx-auto mb-4"></div>
-                <p>Carregando campanhas visuais...</p>
+                <p>Carregando campanhas...</p>
               </div>
             ) : visualCampaigns.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
