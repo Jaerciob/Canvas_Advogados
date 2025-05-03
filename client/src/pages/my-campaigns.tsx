@@ -162,7 +162,6 @@ export default function MyCampaigns() {
               </div>
             ) : (
               <div className="text-center py-12 border border-dashed rounded-lg bg-neutral-50">
-                <Grid2X2 className="h-12 w-12 text-neutral-300 mx-auto mb-4" />
                 <h3 className="text-xl font-medium text-neutral-800 mb-2">Nenhuma campanha encontrada</h3>
                 <p className="text-neutral-500 mb-6 max-w-md mx-auto">
                   Crie campanhas para Instagram, Facebook, LinkedIn e outras redes sociais.

@@ -471,9 +471,9 @@ export default function CampaignCreator() {
             </CardHeader>
             
             <CardContent className="pt-6">
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
-                <div className="border rounded-lg p-5">
-                  <h4 className="text-lg font-medium mb-4">Escolha o tipo de conteúdo</h4>
+              <div className="flex justify-center mb-8">
+                <div className="border rounded-lg p-5 max-w-xl w-full">
+                  <h4 className="text-lg font-medium mb-4 text-center">Escolha o tipo de conteúdo</h4>
                   <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div
                       className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${campaignType === "ad" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}

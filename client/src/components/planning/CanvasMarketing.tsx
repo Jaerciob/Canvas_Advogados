@@ -473,7 +473,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               >
                 <div className="flex items-center gap-2 justify-center">
                   <span>Inicie o seu Canvas com IAM</span>
-                  <img src="/Logo_intents_marketing.png" alt="IAM" className="w-5 h-5 rounded-full" />
+                  <img src="/iam_icon.svg" alt="IAM" className="w-5 h-5" />
                 </div>
               </Button>
             </div>
