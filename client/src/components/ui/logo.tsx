@@ -9,12 +9,12 @@ export function Logo({ className = '', width = 120, height = 48 }: { className?:
       width={width}
       height={height}
     >
-      {/* Dark background */}
-      <rect width="500" height="200" fill="#0b1121" />
+      {/* Transparent background */}
+      <rect width="500" height="200" fill="transparent" />
       
       {/* Blue square with IA */}
       <rect x="100" y="70" width="60" height="60" rx="5" fill="#14b8e4" />
-      <text x="110" y="115" fontFamily="Arial, sans-serif" fontSize="34" fontWeight="bold" fill="#0b1121">IA</text>
+      <text x="130" y="105" fontFamily="Arial, sans-serif" fontSize="34" fontWeight="bold" fill="#0b1121" textAnchor="middle">IA</text>
       
       {/* MarketingHub text */}
       <text x="170" y="115" fontFamily="Arial, sans-serif" fontSize="42" fontWeight="400" fill="white">MarketingHub</text>

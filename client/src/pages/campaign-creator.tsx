@@ -337,7 +337,7 @@ export default function CampaignCreator() {
       
       toast({
         title: "Campanha salva",
-        description: "A campanha visual foi salva com sucesso.",
+        description: "A campanha foi salva com sucesso.",
       });
       
       // Oferece redirecionamento para a página de campanhas
@@ -401,14 +401,14 @@ export default function CampaignCreator() {
           </Button>
         </div>
         
-        <h1 className="text-2xl font-bold text-blue-800 mb-6">Criador de Campanhas Visuais</h1>
+        <h1 className="text-2xl font-bold text-blue-800 mb-6">Criador de Campanhas</h1>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {/* Painel principal à esquerda */}
           <div className="md:col-span-2">
             <Card className="shadow-sm mb-6">
               <CardHeader className="pb-3">
-                <CardTitle className="text-lg">Criador de Campanhas Visuais</CardTitle>
+                <CardTitle className="text-lg">Criador de Campanhas</CardTitle>
                 <CardDescription>
                   Crie imagens para suas campanhas escolhendo uma plataforma e personalizando o conteúdo visual.
                 </CardDescription>

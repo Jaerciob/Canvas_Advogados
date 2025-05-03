@@ -90,7 +90,7 @@ export default function MyCampaigns() {
             className="flex items-center gap-2"
           >
             <PlusCircle className="h-4 w-4" />
-            {activeTab === "visual" ? "Nova Campanha Visual" : "Nova Campanha Orgânica"}
+            {activeTab === "visual" ? "Nova Campanha" : "Nova Campanha Orgânica"}
           </Button>
         </div>
 
@@ -102,7 +102,7 @@ export default function MyCampaigns() {
           <TabsList className="grid w-full grid-cols-2">
             <TabsTrigger value="visual" className="flex items-center gap-2">
               <Image className="h-4 w-4" />
-              Campanhas Visuais
+              Campanhas
             </TabsTrigger>
             <TabsTrigger value="organic" className="flex items-center gap-2">
               <Megaphone className="h-4 w-4" />
@@ -167,16 +167,16 @@ export default function MyCampaigns() {
             ) : (
               <div className="text-center py-12 border border-dashed rounded-lg bg-neutral-50">
                 <Grid2X2 className="h-12 w-12 text-neutral-300 mx-auto mb-4" />
-                <h3 className="text-xl font-medium text-neutral-800 mb-2">Nenhuma campanha visual encontrada</h3>
+                <h3 className="text-xl font-medium text-neutral-800 mb-2">Nenhuma campanha encontrada</h3>
                 <p className="text-neutral-500 mb-6 max-w-md mx-auto">
-                  Crie campanhas visuais para Instagram, Facebook, LinkedIn e outras redes sociais.
+                  Crie campanhas para Instagram, Facebook, LinkedIn e outras redes sociais.
                 </p>
                 <Button
                   onClick={() => navigate("/campaign-creator")}
                   variant="outline"
                 >
                   <PlusCircle className="h-4 w-4 mr-2" />
-                  Criar Campanha Visual
+                  Criar Campanha
                 </Button>
               </div>
             )}
