@@ -61,7 +61,7 @@ export default function Header() {
             <div className="flex-shrink-0 flex items-center">
               <Link href="/">
                 <div className="flex items-center">
-                  <Logo width={160} height={60} className="py-2" />
+                  <Logo width={320} height={120} className="py-2" />
                 </div>
               </Link>
             </div>
