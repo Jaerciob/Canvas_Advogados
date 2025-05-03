@@ -146,20 +146,34 @@ export default function Implementation() {
                   </CardDescription>
                 </CardHeader>
                 <CardContent>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                    {/* Card Branding */}
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    {/* Card Consciência */}
                     <div 
-                      className={`cursor-pointer rounded-lg border p-6 transition-all hover:border-blue-300 hover:shadow ${objective === "branding" ? 'border-blue-500 bg-blue-50 shadow-md' : 'border-gray-200'}`}
-                      onClick={() => setObjective("branding")}
+                      className={`cursor-pointer rounded-lg border p-6 transition-all hover:border-blue-300 hover:shadow ${objective === "awareness" ? 'border-blue-500 bg-blue-50 shadow-md' : 'border-gray-200'}`}
+                      onClick={() => setObjective("awareness")}
                     >
                       <div className="flex items-center mb-4">
                         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 mr-4">
                           <span className="text-2xl">🎯</span>
                         </div>
-                        <h3 className="text-xl font-semibold text-blue-800">Branding (Awareness)</h3>
+                        <h3 className="text-xl font-semibold text-blue-800">Consciência (Awareness)</h3>
                       </div>
                       
                       <div className="space-y-4">
+                        <div>
+                          <h4 className="font-medium text-gray-800 mb-2">Objetivos:</h4>
+                          <ul className="space-y-1">
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Reconhecimento de marca</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Alcance máximo</span>
+                            </li>
+                          </ul>
+                        </div>
+                        
                         <div>
                           <h4 className="font-medium text-gray-800 mb-2">Vantagens:</h4>
                           <ul className="space-y-1">
@@ -169,44 +183,72 @@ export default function Implementation() {
                             </li>
                             <li className="flex items-start">
                               <span className="text-green-500 mr-2">✅</span>
-                              <span>Custo baixo por impressão</span>
+                              <span>Melhor visibilidade da marca</span>
                             </li>
                           </ul>
-                        </div>
-                        
-                        <div>
-                          <h4 className="font-medium text-gray-800 mb-2">Desvantagens:</h4>
-                          <ul className="space-y-1">
-                            <li className="flex items-start">
-                              <span className="text-red-500 mr-2">❌</span>
-                              <span>Dificuldade em medir vendas diretas</span>
-                            </li>
-                          </ul>
-                        </div>
-                        
-                        <div className="bg-gray-50 p-3 rounded-md border border-gray-200">
-                          <h4 className="font-medium text-gray-800 mb-1">Exemplo Real:</h4>
-                          <p className="text-sm text-gray-600">Post da @MarcaX mostrando o processo artesanal de produção (alto engajamento, mas sem link de compra).</p>
                         </div>
                       </div>
                       
-                      <div className="mt-6 flex justify-between items-center">
+                      <div className="mt-4 flex justify-center">
                         <Button 
-                          variant="ghost" 
-                          className="text-blue-600 hover:text-blue-800 hover:bg-blue-50"
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            alert("Estudo de caso completo será exibido aqui");
-                          }}
+                          variant={objective === "awareness" ? "default" : "outline"}
+                          className={objective === "awareness" ? "bg-blue-600 hover:bg-blue-700" : "border-blue-200 text-blue-700"}
                         >
-                          Ver case completo
+                          {objective === "awareness" ? "Selecionado" : "Selecionar"}
                         </Button>
-                        
+                      </div>
+                    </div>
+                    
+                    {/* Card Consideração */}
+                    <div 
+                      className={`cursor-pointer rounded-lg border p-6 transition-all hover:border-blue-300 hover:shadow ${objective === "consideration" ? 'border-blue-500 bg-blue-50 shadow-md' : 'border-gray-200'}`}
+                      onClick={() => setObjective("consideration")}
+                    >
+                      <div className="flex items-center mb-4">
+                        <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 mr-4">
+                          <span className="text-2xl">🔄</span>
+                        </div>
+                        <h3 className="text-xl font-semibold text-blue-800">Consideração</h3>
+                      </div>
+                      
+                      <div className="space-y-4">
+                        <div>
+                          <h4 className="font-medium text-gray-800 mb-2">Objetivos:</h4>
+                          <ul className="space-y-1">
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Tráfego</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Engajamento</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Instalações de apps</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Visualizações de vídeo</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Geração de leads</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Mensagens</span>
+                            </li>
+                          </ul>
+                        </div>
+                      </div>
+                      
+                      <div className="mt-4 flex justify-center">
                         <Button 
-                          variant={objective === "branding" ? "default" : "outline"}
-                          className={objective === "branding" ? "bg-blue-600 hover:bg-blue-700" : "border-blue-200 text-blue-700"}
+                          variant={objective === "consideration" ? "default" : "outline"}
+                          className={objective === "consideration" ? "bg-blue-600 hover:bg-blue-700" : "border-blue-200 text-blue-700"}
                         >
-                          {objective === "branding" ? "Selecionado" : "Selecionar"}
+                          {objective === "consideration" ? "Selecionado" : "Selecionar"}
                         </Button>
                       </div>
                     </div>
@@ -220,18 +262,26 @@ export default function Implementation() {
                         <div className="flex h-12 w-12 items-center justify-center rounded-full bg-blue-100 mr-4">
                           <span className="text-2xl">💰</span>
                         </div>
-                        <h3 className="text-xl font-semibold text-blue-800">Conversão (Vendas/Leads)</h3>
+                        <h3 className="text-xl font-semibold text-blue-800">Conversão</h3>
                       </div>
                       
                       <div className="space-y-4">
-                        <div className="bg-yellow-50 border border-yellow-200 p-3 rounded-md">
-                          <h4 className="font-medium text-yellow-800 mb-1">Dica em Destaque:</h4>
-                          <p className="text-sm text-yellow-700">Use ofertas exclusivas (ex: '10% OFF nos primeiros 50 pedidos')</p>
-                        </div>
-                        
-                        <div className="bg-gray-50 p-3 rounded-md border border-gray-200">
-                          <h4 className="font-medium text-gray-800 mb-1">Exemplo Real:</h4>
-                          <p className="text-sm text-gray-600">Anúncio da @LojaY com produto em promoção + botão 'Compre Agora' direto no Instagram.</p>
+                        <div>
+                          <h4 className="font-medium text-gray-800 mb-2">Objetivos:</h4>
+                          <ul className="space-y-1">
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Conversões</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Vendas no catálogo</span>
+                            </li>
+                            <li className="flex items-start">
+                              <span className="text-blue-500 mr-2">•</span>
+                              <span>Tráfego para lojas físicas</span>
+                            </li>
+                          </ul>
                         </div>
                         
                         <div>
@@ -249,7 +299,7 @@ export default function Implementation() {
                         </div>
                       </div>
                       
-                      <div className="mt-6 flex justify-end">
+                      <div className="mt-4 flex justify-center">
                         <Button 
                           variant={objective === "conversion" ? "default" : "outline"}
                           className={objective === "conversion" ? "bg-blue-600 hover:bg-blue-700" : "border-blue-200 text-blue-700"}
