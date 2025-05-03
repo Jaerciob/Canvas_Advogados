@@ -26,18 +26,13 @@ const PlatformIcons = {
     </svg>
   ),
   twitter: (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z" />
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
     </svg>
   ),
   tiktok: (
-    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-      <path d="M9 12a4 4 0 1 0 0 8 4 4 0 0 0 0-8z" />
-      <path d="M15 8h.01" />
-      <path d="M15 2h-4c-2 0-5 1-7 3 0 0 2 2.5 2 5" />
-      <path d="M19 2h-4" />
-      <path d="M12 12c0-2.5 1.5-4 4-4" />
-      <path d="M15 12h4" />
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="currentColor">
+      <path d="M12.53.02C13.84 0 15.14.01 16.44 0c.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/>
     </svg>
   ),
 };
@@ -635,18 +630,54 @@ export default function Implementation() {
                             <span className="text-xs font-bold">1</span>
                           </div>
                           <div>
-                            {objective === "conversion" ? (
-                              <span className="text-gray-700">
-                                Teste um post com desconto (ex: "Use o cupom PRIMEIRACOMPRA").
-                              </span>
-                            ) : objective === "consideration" ? (
-                              <span className="text-gray-700">
-                                Crie conteúdo interativo como enquetes, perguntas e vídeos que incentivem comentários.
-                              </span>
+                            {platform === "tiktok" ? (
+                              <>
+                                {objective === "conversion" ? (
+                                  <span className="text-gray-700">
+                                    Crie um vídeo curto (15-30s) mostrando transformação antes/depois do seu produto com CTA claro.
+                                  </span>
+                                ) : objective === "consideration" ? (
+                                  <span className="text-gray-700">
+                                    Utilize desafios e hashtags com músicas virais que incentivem UGC (conteúdo gerado por usuários).
+                                  </span>
+                                ) : (
+                                  <span className="text-gray-700">
+                                    Aposte em vídeos de tendência com formato nativo da plataforma (9:16) e áudio original.
+                                  </span>
+                                )}
+                              </>
+                            ) : platform === "twitter" ? (
+                              <>
+                                {objective === "conversion" ? (
+                                  <span className="text-gray-700">
+                                    Utilize Twitter Cards com CTA para direcionar tráfego direto para sua página de vendas.
+                                  </span>
+                                ) : objective === "consideration" ? (
+                                  <span className="text-gray-700">
+                                    Crie enquetes e tweets com threads que incentivem interação sobre temas do seu nicho.
+                                  </span>
+                                ) : (
+                                  <span className="text-gray-700">
+                                    Participe ativamente de tendências e use hashtags estratégicas para ampliar alcance orgânico.
+                                  </span>
+                                )}
+                              </>
                             ) : (
-                              <span className="text-gray-700">
-                                Crie conteúdo mostrando os bastidores da sua marca e o processo de produção.
-                              </span>
+                              <>
+                                {objective === "conversion" ? (
+                                  <span className="text-gray-700">
+                                    Teste um post com desconto (ex: "Use o cupom PRIMEIRACOMPRA").
+                                  </span>
+                                ) : objective === "consideration" ? (
+                                  <span className="text-gray-700">
+                                    Crie conteúdo interativo como enquetes, perguntas e vídeos que incentivem comentários.
+                                  </span>
+                                ) : (
+                                  <span className="text-gray-700">
+                                    Crie conteúdo mostrando os bastidores da sua marca e o processo de produção.
+                                  </span>
+                                )}
+                              </>
                             )}
                           </div>
                         </li>
@@ -655,18 +686,54 @@ export default function Implementation() {
                             <span className="text-xs font-bold">2</span>
                           </div>
                           <div>
-                            {objective === "conversion" ? (
-                              <span className="text-gray-700">
-                                Ative o botão "Compre Agora" no perfil e implemente o pixel para rastreamento de conversões.
-                              </span>
-                            ) : objective === "consideration" ? (
-                              <span className="text-gray-700">
-                                Configure um fluxo de mensagens automáticas para captar leads via WhatsApp ou Messenger.
-                              </span>
+                            {platform === "tiktok" ? (
+                              <>
+                                {objective === "conversion" ? (
+                                  <span className="text-gray-700">
+                                    Configure o TikTok Pixel e use TikTok Shop ou link direto para página de vendas no perfil.
+                                  </span>
+                                ) : objective === "consideration" ? (
+                                  <span className="text-gray-700">
+                                    Utilize o formato "Collection Ads" para combinar vídeos com produtos clicáveis no feed.
+                                  </span>
+                                ) : (
+                                  <span className="text-gray-700">
+                                    Poste diariamente (1-2x) e use o recurso TikTok Analytics para identificar horários de pico.
+                                  </span>
+                                )}
+                              </>
+                            ) : platform === "twitter" ? (
+                              <>
+                                {objective === "conversion" ? (
+                                  <span className="text-gray-700">
+                                    Implemente o pixel de conversão do X Ads e use Twitter Cards com botões de ação.
+                                  </span>
+                                ) : objective === "consideration" ? (
+                                  <span className="text-gray-700">
+                                    Explore os Spaces (salas de áudio) para discutir temas relevantes e capture leads ao vivo.
+                                  </span>
+                                ) : (
+                                  <span className="text-gray-700">
+                                    Crie cronograma com 3-5 tweets diários incluindo imagens e vídeos curtos para maior alcance.
+                                  </span>
+                                )}
+                              </>
                             ) : (
-                              <span className="text-gray-700">
-                                Estabeleça um calendário de conteúdo com postagens regulares (3-5x por semana).
-                              </span>
+                              <>
+                                {objective === "conversion" ? (
+                                  <span className="text-gray-700">
+                                    Ative o botão "Compre Agora" no perfil e implemente o pixel para rastreamento de conversões.
+                                  </span>
+                                ) : objective === "consideration" ? (
+                                  <span className="text-gray-700">
+                                    Configure um fluxo de mensagens automáticas para captar leads via WhatsApp ou Messenger.
+                                  </span>
+                                ) : (
+                                  <span className="text-gray-700">
+                                    Estabeleça um calendário de conteúdo com postagens regulares (3-5x por semana).
+                                  </span>
+                                )}
+                              </>
                             )}
                           </div>
                         </li>
@@ -676,18 +743,54 @@ export default function Implementation() {
                           </div>
                           <div>
                             <span className="text-gray-700">
-                              {objective === "conversion" ? (
-                                <span>
-                                  Segmentação: Focada em compradores ativos com interesse em {platform === "instagram" ? "produtos similares aos seus" : "seu nicho específico"}.
-                                </span>
-                              ) : objective === "consideration" ? (
-                                <span>
-                                  Implemente remarketing para pessoas que interagiram com seu conteúdo nos últimos 30 dias.
-                                </span>
+                              {platform === "tiktok" ? (
+                                <>
+                                  {objective === "conversion" ? (
+                                    <span>
+                                      Use a segmentação "Custom Audiences" do TikTok para atingir usuários que já interagiram com seu perfil.
+                                    </span>
+                                  ) : objective === "consideration" ? (
+                                    <span>
+                                      Experimente anúncios do tipo "Spark Ads" para impulsionar conteúdo orgânico que já teve bom desempenho.
+                                    </span>
+                                  ) : (
+                                    <span>
+                                      Use a ferramenta TikTok Creative Center para identificar tendências e hashtags populares no momento.
+                                    </span>
+                                  )}
+                                </>
+                              ) : platform === "twitter" ? (
+                                <>
+                                  {objective === "conversion" ? (
+                                    <span>
+                                      Segmente por palavras-chave e interesses específicos de pessoas buscando ativamente soluções.
+                                    </span>
+                                  ) : objective === "consideration" ? (
+                                    <span>
+                                      Use as listas Tailored Audiences (segmentos personalizados) para remarketing de visitantes do site.
+                                    </span>
+                                  ) : (
+                                    <span>
+                                      Participe de conversas relevantes com sua hashtag principal para aumentar a visibilidade da marca.
+                                    </span>
+                                  )}
+                                </>
                               ) : (
-                                <span>
-                                  Utilize hashtags relevantes e segmentação ampla para maximizar alcance e visibilidade.
-                                </span>
+                                <>
+                                  {objective === "conversion" ? (
+                                    <span>
+                                      Segmentação: Focada em compradores ativos com interesse em produtos similares aos seus.
+                                    </span>
+                                  ) : objective === "consideration" ? (
+                                    <span>
+                                      Implemente remarketing para pessoas que interagiram com seu conteúdo nos últimos 30 dias.
+                                    </span>
+                                  ) : (
+                                    <span>
+                                      Utilize hashtags relevantes e segmentação ampla para maximizar alcance e visibilidade.
+                                    </span>
+                                  )}
+                                </>
                               )}
                             </span>
                           </div>
@@ -736,8 +839,13 @@ export default function Implementation() {
                             <div>
                               <h5 className="font-medium text-blue-800">Configure sua conta de anúncios</h5>
                               <p className="text-sm text-gray-600 mt-1">
-                                Certifique-se de que sua conta de negócios está configurada corretamente e conectada à sua página.
-                                Para anúncios no Instagram, utilize o Facebook Business Manager.
+                                {platform === "tiktok" ? (
+                                  "Configure sua conta TikTok For Business com todas as informações de pagamento e verificação. Instale o TikTok Pixel no seu site para otimizar o desempenho."
+                                ) : platform === "twitter" ? (
+                                  "Utilize a plataforma de anúncios X Ads (antigo Twitter Ads) e verifique que sua conta atende aos requisitos de elegibilidade. Adicione o pixel de rastreamento no seu site."
+                                ) : (
+                                  "Certifique-se de que sua conta de negócios está configurada corretamente e conectada à sua página. Para anúncios no Instagram, utilize o Facebook Business Manager."
+                                )}
                               </p>
                             </div>
                           </div>
