@@ -45,9 +45,22 @@ import {
   Instagram,
   Facebook,
   Linkedin,
-  Twitter,
   MessageSquare,
 } from "lucide-react";
+
+// SVG para o logo do X (antigo Twitter)
+const X = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M12.6.75h2.454l-5.36 6.142L16 15.25h-4.937l-3.867-5.07-4.425 5.07H.316l5.733-6.57L0 .75h5.063l3.495 4.633L12.601.75Zm-.86 13.028h1.36L4.323 2.145H2.865l8.875 11.633Z"/>
+  </svg>
+);
+
+// SVG para o logo do TikTok
+const TikTok = () => (
+  <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" viewBox="0 0 16 16">
+    <path d="M9 0h1.98c.144.715.54 1.617 1.235 2.512C12.895 3.389 13.797 4 15 4v2c-1.753 0-3.07-.814-4-1.829V11a5 5 0 1 1-5-5v2a3 3 0 1 0 3 3V0Z"/>
+  </svg>
+);
 
 export default function CampaignCreator() {
   const { id } = useParams();
@@ -409,7 +422,7 @@ export default function CampaignCreator() {
               Voltar para Campanhas
             </Button>
             
-            <h1 className="text-lg font-medium text-blue-800">Criador de Campanhas Visuais</h1>
+            <h1 className="text-lg font-medium text-blue-800">Criador de Campanhas</h1>
           </div>
           
           <div className="flex items-center space-x-2">
@@ -450,7 +463,7 @@ export default function CampaignCreator() {
           <div className="md:col-span-2">
             <Card className="shadow-sm mb-6 border border-blue-100">
               <CardHeader className="pb-3 bg-blue-50 border-b border-blue-100">
-                <CardTitle className="text-lg text-blue-800">Criador de Campanhas Visuais</CardTitle>
+                <CardTitle className="text-lg text-blue-800">Criador de Campanhas</CardTitle>
                 <CardDescription>
                   Crie imagens para suas campanhas escolhendo uma plataforma e personalizando o conteúdo visual.
                 </CardDescription>
@@ -470,8 +483,8 @@ export default function CampaignCreator() {
                           {option.id === 'instagram' && <Instagram className="h-5 w-5 text-blue-600" />}
                           {option.id === 'facebook' && <Facebook className="h-5 w-5 text-blue-600" />}
                           {option.id === 'linkedin' && <Linkedin className="h-5 w-5 text-blue-600" />}
-                          {option.id === 'twitter' && <Twitter className="h-5 w-5 text-blue-600" />}
-                          {option.id === 'tiktok' && <MessageSquare className="h-5 w-5 text-blue-600" />}
+                          {option.id === 'twitter' && <div className="h-5 w-5 text-blue-600"><X /></div>}
+                          {option.id === 'tiktok' && <div className="h-5 w-5 text-blue-600"><TikTok /></div>}
                         </div>
                         <div className="font-medium text-sm">{option.name}</div>
                       </div>
