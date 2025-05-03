@@ -1,13 +1,16 @@
 import * as dotenv from 'dotenv';
-import fetch from 'node-fetch';
+import { chat, GENERATION_URL } from 'dashscope';
 
 // Carrega variáveis de ambiente
 dotenv.config();
 
-// URL para a API Qwen da Dashscope
+// Configuração do cliente Dashscope
+const QWenModel = 'qwen-turbo';
+
+// URL para a API Qwen da Dashscope (para compatibilidade com métodos anteriores)
 const QWEN_API_URL = 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation';
 
-// Função para testar a conexão com a API Qwen
+// Função para testar a conexão com a API Qwen usando a biblioteca oficial
 export async function testQwenConnection() {
   try {
     if (!process.env.DASHSCOPE_API_KEY) {
@@ -17,42 +20,29 @@ export async function testQwenConnection() {
       };
     }
     
-    console.log('Testando conexão com Qwen API...');
-    console.log('API URL:', QWEN_API_URL);
+    console.log('Testando conexão com Qwen API usando a biblioteca dashscope...');
     console.log('API Key length:', process.env.DASHSCOPE_API_KEY.length);
+    console.log('Modelo:', QWenModel);
     
-    const response = await fetch(QWEN_API_URL, {
-      method: 'POST',
-      headers: {
-        // Usando o formato Bearer
-        'Authorization': `Bearer ${process.env.DASHSCOPE_API_KEY}`,
-        'Content-Type': 'application/json'
-      },
-      body: JSON.stringify({
-        model: 'qwen-turbo',
-        input: {
-          messages: [{
-            role: 'user',
-            content: 'Olá! Teste de conexão com a API Qwen.'
-          }]
-        }
-      })
+    // A biblioteca dashscope já utiliza a variável de ambiente DASHSCOPE_API_KEY automaticamente
+    const response = await chat({
+      messages: [{
+        role: 'user',
+        content: 'Olá! Teste de conexão com a API Qwen.'
+      }]
     });
     
-    console.log('Status da resposta:', response.status);
+    console.log('Resposta da API:', JSON.stringify(response));
     
-    const data = await response.json() as any;
-    console.log('Resposta da API:', JSON.stringify(data));
-    
-    if (data.output?.text) {
+    if (response && response.output && response.output.text) {
       return {
         success: true,
-        message: 'Conexão com a API Qwen estabelecida com sucesso.'
+        message: 'Conexão com a API Qwen estabelecida com sucesso. Resposta: ' + response.output.text
       };
     } else {
       return {
         success: false,
-        message: `Resposta inválida da API: ${JSON.stringify(data)}`
+        message: `Resposta inválida da API: ${JSON.stringify(response)}`
       };
     }
   } catch (error: any) {
@@ -77,33 +67,25 @@ class QwenService {
         throw new Error('Chave da API não encontrada. Verifique as variáveis de ambiente.');
       }
       
-      const response = await fetch(QWEN_API_URL, {
-        method: 'POST',
-        headers: {
-          'Authorization': process.env.DASHSCOPE_API_KEY,
-          'Content-Type': 'application/json'
+      // Usando a biblioteca dashscope
+      const response = await generation.call({
+        model: QWenModel,
+        input: {
+          messages: [{
+            role: 'user',
+            content: prompt
+          }]
         },
-        body: JSON.stringify({
-          model: 'qwen-turbo',
-          input: {
-            messages: [{
-              role: 'user',
-              content: prompt
-            }]
-          },
-          parameters: {
-            max_tokens: maxTokens
-          }
-        })
+        parameters: {
+          max_tokens: maxTokens
+        }
       });
       
-      const data = await response.json() as any;
-      
-      if (!data.output?.text) {
-        throw new Error('Resposta inválida da API: ' + JSON.stringify(data));
+      if (!response?.output?.text) {
+        throw new Error('Resposta inválida da API: ' + JSON.stringify(response));
       }
       
-      return data.output.text;
+      return response.output.text;
     } catch (error: any) {
       console.error('Erro ao gerar texto com Qwen:', error);
       throw new Error(`Falha ao gerar texto: ${error.message || 'Erro desconhecido'}`);
