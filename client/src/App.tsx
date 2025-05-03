@@ -17,6 +17,7 @@ import SwotLearningPage from "@/pages/swot-learning";
 import ChannelPlanner from "@/pages/channel-planner";
 import CampaignCreator from "@/pages/campaign-creator";
 import CampaignCreatorRedesign from "@/pages/campaign-creator-redesign";
+import CampaignCreatorNew from "@/pages/campaign-creator-new";
 import Login from "@/pages/login";
 import Register from "@/pages/register";
 import About from "@/pages/about";
@@ -63,10 +64,8 @@ function Router() {
       <Route path="/tools" component={Tools} />
       <Route path="/story/:id" component={StoryMode} />
       <Route path="/channel-planner/:id" component={ChannelPlanner} />
-      <Route path="/campaign-creator" component={CampaignCreator} />
-      <Route path="/campaign-creator/:id" component={CampaignCreator} />
-      <Route path="/campaign-creator-redesign" component={CampaignCreatorRedesign} />
-      <Route path="/campaign-creator-redesign/:id" component={CampaignCreatorRedesign} />
+      <Route path="/campaign-creator" component={CampaignCreatorNew} />
+      <Route path="/campaign-creator/:id" component={CampaignCreatorNew} />
       <Route path="/login" component={Login} />
       <Route path="/register" component={Register} />
       {/* Rotas do sistema de gamificação e aprendizado */}
