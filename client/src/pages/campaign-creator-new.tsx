@@ -466,15 +466,15 @@ export default function CampaignCreator() {
         {activeTab === "setup" && (
           <Card className="shadow-sm border border-blue-100">
             <CardHeader className="pb-4 bg-blue-50 border-b border-blue-100">
-              <CardTitle className="text-xl text-blue-800">Create new post</CardTitle>
-              <CardDescription>Select the type of content you want to create</CardDescription>
+              <CardTitle className="text-xl text-blue-800">Criar nova campanha</CardTitle>
+              <CardDescription>Escolha o tipo de conteúdo que deseja criar</CardDescription>
             </CardHeader>
             
             <CardContent className="pt-6">
               <div className="grid grid-cols-1 md:grid-cols-2 gap-5 mb-8">
                 <div className="border rounded-lg p-5">
-                  <h4 className="text-lg font-medium mb-4">For Business & Services</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                  <h4 className="text-lg font-medium mb-4">Escolha o tipo de conteúdo</h4>
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                     <div
                       className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${campaignType === "ad" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
                       onClick={() => setCampaignType("ad")}
@@ -484,8 +484,8 @@ export default function CampaignCreator() {
                           <ImageIcon className="h-5 w-5 text-blue-600" />
                         </div>
                         <div>
-                          <h4 className="font-medium">Ad Creatives</h4>
-                          <p className="text-xs text-gray-500">Design impactful ads to drive results</p>
+                          <h4 className="font-medium">Campanhas</h4>
+                          <p className="text-xs text-gray-500">Crie anúncios impactantes para gerar resultados</p>
                         </div>
                       </div>
                     </div>
@@ -499,49 +499,8 @@ export default function CampaignCreator() {
                           <MessageSquare className="h-5 w-5 text-purple-600" />
                         </div>
                         <div>
-                          <h4 className="font-medium">Social Media</h4>
-                          <p className="text-xs text-gray-500">Boost your brand's online presence</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-                
-                <div className="border rounded-lg p-5">
-                  <h4 className="text-lg font-medium mb-4">For eCommerce Products</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-                    <div
-                      className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${campaignType === "ad" && platform === "ecommerce" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => {
-                        setCampaignType("ad");
-                        setPlatform("ecommerce");
-                      }}
-                    >
-                      <div className="flex items-center">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 mr-3">
-                          <ImageIcon className="h-5 w-5 text-blue-600" />
-                        </div>
-                        <div>
-                          <h4 className="font-medium">Ad Creatives</h4>
-                          <p className="text-xs text-gray-500">Paid promotions to drive sales and conversions</p>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div
-                      className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${campaignType === "social" && platform === "ecommerce" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => {
-                        setCampaignType("social");
-                        setPlatform("ecommerce");
-                      }}
-                    >
-                      <div className="flex items-center">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 mr-3">
-                          <MessageSquare className="h-5 w-5 text-purple-600" />
-                        </div>
-                        <div>
-                          <h4 className="font-medium">Social Media</h4>
-                          <p className="text-xs text-gray-500">Showcase your products to build brand awareness</p>
+                          <h4 className="font-medium">Postagens</h4>
+                          <p className="text-xs text-gray-500">Aumente a presença digital da sua marca</p>
                         </div>
                       </div>
                     </div>
@@ -549,40 +508,105 @@ export default function CampaignCreator() {
                 </div>
               </div>
               
-              {campaignType === "ad" && (
+              {campaignType && (
                 <div className="mb-8">
-                  <h3 className="text-lg font-medium text-blue-800 mb-4 text-center">Select Creative Type</h3>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
-                    <div
-                      className={`cursor-pointer rounded-md border p-5 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "image" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => setCreativeType("image")}
-                    >
-                      <div className="flex flex-col items-center text-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-md bg-blue-50 mb-3 border border-blue-100">
-                          <ImageIcon className="h-8 w-8 text-blue-500" />
+                  <h3 className="text-lg font-medium text-blue-800 mb-4 text-center">Selecione o Tipo de Criativo</h3>
+                  
+                  {campaignType === "ad" ? (
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
+                      <div
+                        className={`cursor-pointer rounded-md border p-5 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "image" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
+                        onClick={() => setCreativeType("image")}
+                      >
+                        <div className="flex flex-col items-center text-center">
+                          <div className="flex h-16 w-16 items-center justify-center rounded-md bg-blue-50 mb-3 border border-blue-100">
+                            <ImageIcon className="h-8 w-8 text-blue-500" />
+                          </div>
+                          <div>
+                            <h4 className="font-medium">Imagem Única</h4>
+                            <p className="text-xs text-gray-500 mt-1">Uma publicação com template único</p>
+                          </div>
                         </div>
-                        <div>
-                          <h4 className="font-medium">Single Image</h4>
-                          <p className="text-xs text-gray-500 mt-1">A single template post</p>
+                      </div>
+                      
+                      <div
+                        className={`cursor-pointer rounded-md border p-5 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "video" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
+                        onClick={() => setCreativeType("video")}
+                      >
+                        <div className="flex flex-col items-center text-center">
+                          <div className="flex h-16 w-16 items-center justify-center rounded-md bg-blue-50 mb-3 border border-blue-100">
+                            <VideoIcon className="h-8 w-8 text-blue-500" />
+                          </div>
+                          <div>
+                            <h4 className="font-medium">Vídeo</h4>
+                            <p className="text-xs text-gray-500 mt-1">Vídeos curtos com até 15 segundos</p>
+                          </div>
                         </div>
                       </div>
                     </div>
-                    
-                    <div
-                      className={`cursor-pointer rounded-md border p-5 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "video" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => setCreativeType("video")}
-                    >
-                      <div className="flex flex-col items-center text-center">
-                        <div className="flex h-16 w-16 items-center justify-center rounded-md bg-blue-50 mb-3 border border-blue-100">
-                          <VideoIcon className="h-8 w-8 text-blue-500" />
+                  ) : (
+                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-w-4xl mx-auto">
+                      <div
+                        className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "image" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
+                        onClick={() => setCreativeType("image")}
+                      >
+                        <div className="flex flex-col items-center text-center">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-md bg-green-50 mb-2 border border-green-100">
+                            <ImageIcon className="h-6 w-6 text-green-500" />
+                          </div>
+                          <div>
+                            <h4 className="font-medium text-sm">Imagem Única</h4>
+                            <p className="text-xs text-gray-500 mt-1">Post com uma única imagem</p>
+                          </div>
                         </div>
-                        <div>
-                          <h4 className="font-medium">Video</h4>
-                          <p className="text-xs text-gray-500 mt-1">Quick videos up to 15 seconds</p>
+                      </div>
+                      
+                      <div
+                        className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "shortVideo" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
+                        onClick={() => setCreativeType("shortVideo")}
+                      >
+                        <div className="flex flex-col items-center text-center">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-md bg-blue-50 mb-2 border border-blue-100">
+                            <VideoIcon className="h-6 w-6 text-blue-500" />
+                          </div>
+                          <div>
+                            <h4 className="font-medium text-sm">Vídeo Curto</h4>
+                            <p className="text-xs text-gray-500 mt-1">Vídeos de até 15 segundos</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div
+                        className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "longVideo" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
+                        onClick={() => setCreativeType("longVideo")}
+                      >
+                        <div className="flex flex-col items-center text-center">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-md bg-purple-50 mb-2 border border-purple-100">
+                            <VideoIcon className="h-6 w-6 text-purple-500" />
+                          </div>
+                          <div>
+                            <h4 className="font-medium text-sm">Vídeo Longo</h4>
+                            <p className="text-xs text-gray-500 mt-1">Vídeos maiores que 15 segundos</p>
+                          </div>
+                        </div>
+                      </div>
+                      
+                      <div
+                        className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "carousel" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
+                        onClick={() => setCreativeType("carousel")}
+                      >
+                        <div className="flex flex-col items-center text-center">
+                          <div className="flex h-14 w-14 items-center justify-center rounded-md bg-red-50 mb-2 border border-red-100">
+                            <Grid2X2 className="h-6 w-6 text-red-500" />
+                          </div>
+                          <div>
+                            <h4 className="font-medium text-sm">Carrossel</h4>
+                            <p className="text-xs text-gray-500 mt-1">Várias imagens em sequência</p>
+                          </div>
                         </div>
                       </div>
                     </div>
-                  </div>
+                  )}
                 </div>
               )}
               
@@ -695,9 +719,9 @@ export default function CampaignCreator() {
                 <CardContent>
                   <div className="space-y-6 pt-4">
                     <div className="bg-blue-50 p-4 rounded-md border border-blue-100">
-                      <h3 className="text-base font-medium text-blue-800 mb-2">Descrição da Imagem</h3>
+                      <h3 className="text-base font-medium text-blue-800 mb-2">Escreva o que gostaria de criar</h3>
                       <Textarea
-                        placeholder="Descreva a imagem que você quer gerar. Ex: Uma matriz SWOT ilustrada com pessoas analisando dados em um quadro..."
+                        placeholder="Descreva seu conteúdo, ex: 'Uma publicação moderna sobre a importância da estratégia digital para pequenas empresas, com estatísticas e exemplos..."
                         className="min-h-[100px] bg-white"
                         value={prompt}
                         onChange={(e) => setPrompt(e.target.value)}
@@ -822,12 +846,11 @@ export default function CampaignCreator() {
                     </div>
                   </div>
                   
-                  <div className="flex justify-center mt-6">
+                  <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
                     <Button
                       onClick={generateImageWithAI}
                       disabled={isGenerating || !prompt.trim()}
                       className="bg-blue-600 hover:bg-blue-700 gap-2"
-                      size="lg"
                     >
                       {isGenerating ? (
                         <>
@@ -836,10 +859,40 @@ export default function CampaignCreator() {
                         </>
                       ) : (
                         <>
-                          <Sparkles className="h-4 w-4" />
+                          <ImageIcon className="h-4 w-4" />
                           Gerar Imagem
                         </>
                       )}
+                    </Button>
+                    
+                    <Button
+                      onClick={() => {
+                        toast({
+                          title: "Gerar Conteúdo",
+                          description: "Funcionalidade em desenvolvimento"
+                        });
+                      }}
+                      disabled={isGenerating || !prompt.trim()}
+                      className="bg-purple-600 hover:bg-purple-700 gap-2"
+                    >
+                      <MessageSquare className="h-4 w-4" />
+                      Gerar Conteúdo
+                    </Button>
+                    
+                    <Button
+                      onClick={() => {
+                        generateImageWithAI();
+                        // Adicionar lógica para gerar conteúdo também
+                        toast({
+                          title: "Geração completa",
+                          description: "Imagem e conteúdo em desenvolvimento"
+                        });
+                      }}
+                      disabled={isGenerating || !prompt.trim()}
+                      className="bg-green-600 hover:bg-green-700 gap-2"
+                    >
+                      <Sparkles className="h-4 w-4" />
+                      Gerar Imagem e Conteúdo
                     </Button>
                   </div>
                 </CardContent>
@@ -910,7 +963,7 @@ export default function CampaignCreator() {
                       <div>
                         <h4 className="text-sm font-medium text-gray-700 mb-1">Tipo de Campanha</h4>
                         <p className="text-sm bg-blue-50 p-2 rounded border border-blue-100">
-                          {campaignType === "social" ? "Social Media" : "Ad Creatives"}
+                          {campaignType === "social" ? "Postagens" : "Campanhas"}
                         </p>
                       </div>
                       
