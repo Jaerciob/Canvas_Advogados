@@ -76,7 +76,7 @@ export default function CampaignCreator() {
   const [isLoading, setIsLoading] = useState(false);
   const [activeTab, setActiveTab] = useState("setup"); // setup, generate, preview
   const [campaignType, setCampaignType] = useState<"social" | "ad">('social');
-  const [creativeType, setCreativeType] = useState<"image" | "video">('image');
+  const [creativeType, setCreativeType] = useState<string>('image');
   const [canvasSize, setCanvasSize] = useState<string>("");
   const [caption, setCaption] = useState<string>("");
   
@@ -612,7 +612,7 @@ export default function CampaignCreator() {
               
               {campaignType === "ad" && creativeType && (
                 <div className="mb-6">
-                  <h3 className="text-center text-lg font-medium text-blue-800 mb-4">Select a canvas size to proceed</h3>
+                  <h3 className="text-center text-lg font-medium text-blue-800 mb-4">Selecione um tamanho de canvas para continuar</h3>
                   <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
                     <div
                       className={`cursor-pointer rounded-md border p-3 text-center transition-all hover:border-blue-300 hover:bg-blue-50 ${canvasSize === "1080x1080" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
@@ -668,7 +668,7 @@ export default function CampaignCreator() {
                         setActiveTab("generate");
                       }}
                     >
-                      Continue
+                      Continuar
                     </Button>
                     <div className="mt-2">
                       <button 
@@ -681,7 +681,7 @@ export default function CampaignCreator() {
                           });
                         }}
                       >
-                        Create Manually
+                        Criar Manualmente
                       </button>
                     </div>
                   </div>
@@ -697,7 +697,7 @@ export default function CampaignCreator() {
                       setActiveTab("generate");
                     }}
                   >
-                    Continue
+                    Continuar
                   </Button>
                 </div>
               )}
