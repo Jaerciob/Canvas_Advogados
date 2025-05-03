@@ -37,7 +37,6 @@ import {
   Copy,
   Grid2X2,
   Sliders,
-  SlidersHorizontal,
   Link as LinkIcon,
   Video as VideoIcon,
   Instagram,
@@ -356,7 +355,7 @@ export default function CampaignCreator() {
       
       toast({
         title: "Campanha salva",
-        description: "A campanha visual foi salva com sucesso.",
+        description: "A campanha foi salva com sucesso.",
       });
       
       // Oferece redirecionamento para a página de campanhas
@@ -459,7 +458,7 @@ export default function CampaignCreator() {
               <CardHeader className="pb-3 bg-blue-50 border-b border-blue-100">
                 <CardTitle className="text-lg text-blue-800">Criador de Campanhas</CardTitle>
                 <CardDescription>
-                  Crie imagens para suas campanhas escolhendo uma plataforma e personalizando o conteúdo visual.
+                  Crie posts e campanhas com texto e imagem personalizados com ajuda da IAM escolhendo uma plataforma e formato.
                 </CardDescription>
               </CardHeader>
               <CardContent>
@@ -598,7 +597,7 @@ export default function CampaignCreator() {
                           {option.id === 'instagram' && <Instagram className="h-5 w-5 text-blue-600" />}
                           {option.id === 'facebook' && <Facebook className="h-5 w-5 text-blue-600" />}
                           {option.id === 'linkedin' && <Linkedin className="h-5 w-5 text-blue-600" />}
-                          {option.id === 'twitter' && <div className="h-5 w-5 text-blue-600"><X /></div>}
+                          {option.id === 'x' && <div className="h-5 w-5 text-blue-600"><X /></div>}
                           {option.id === 'tiktok' && <div className="h-5 w-5 text-blue-600"><TikTok /></div>}
                         </div>
                         <div className="font-medium text-sm">{option.name}</div>
