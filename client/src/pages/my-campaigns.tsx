@@ -90,7 +90,7 @@ export default function MyCampaigns() {
             className="flex items-center gap-2"
           >
             <PlusCircle className="h-4 w-4" />
-            {activeTab === "visual" ? "Nova Campanha" : "Nova Campanha Orgânica"}
+            Nova Campanha
           </Button>
         </div>
 
@@ -99,14 +99,10 @@ export default function MyCampaigns() {
           onValueChange={setActiveTab}
           className="mb-6"
         >
-          <TabsList className="grid w-full grid-cols-2">
+          <TabsList className="grid w-full grid-cols-1">
             <TabsTrigger value="visual" className="flex items-center gap-2">
               <Image className="h-4 w-4" />
               Campanhas
-            </TabsTrigger>
-            <TabsTrigger value="organic" className="flex items-center gap-2">
-              <Megaphone className="h-4 w-4" />
-              Campanhas Orgânicas
             </TabsTrigger>
           </TabsList>
 
@@ -116,9 +112,9 @@ export default function MyCampaigns() {
                 <div className="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent mx-auto mb-4"></div>
                 <p>Carregando campanhas...</p>
               </div>
-            ) : visualCampaigns.length > 0 ? (
+            ) : visualCampaigns.length > 0 || organicCampaigns.length > 0 ? (
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {visualCampaigns.map((campaign) => (
+                {[...visualCampaigns, ...organicCampaigns].map((campaign) => (
                   <Card key={campaign.id} className="overflow-hidden">
                     <div className="aspect-video w-full overflow-hidden bg-neutral-100">
                       {campaign.imageUrl ? (
@@ -182,106 +178,7 @@ export default function MyCampaigns() {
             )}
           </TabsContent>
 
-          <TabsContent value="organic" className="mt-6">
-            {isLoading ? (
-              <div className="text-center py-10">
-                <div className="animate-spin rounded-full h-10 w-10 border-4 border-primary border-t-transparent mx-auto mb-4"></div>
-                <p>Carregando campanhas orgânicas...</p>
-              </div>
-            ) : organicCampaigns.length > 0 ? (
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                {organicCampaigns.map((campaign) => (
-                  <Card key={campaign.id} className="overflow-hidden">
-                    <CardHeader>
-                      <div className="flex justify-between items-start">
-                        <div>
-                          <CardTitle className="text-base">{campaign.name}</CardTitle>
-                          <CardDescription>{campaign.type}</CardDescription>
-                        </div>
-                        <span className="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-primary-light bg-opacity-20 text-primary">
-                          {campaign.channel}
-                        </span>
-                      </div>
-                    </CardHeader>
-                    <CardContent>
-                      <div className="space-y-2 text-sm">
-                        <div className="flex items-start gap-2">
-                          <Target className="h-4 w-4 text-neutral-500 mt-0.5" />
-                          <div>
-                            <span className="font-medium block">Objetivo:</span> 
-                            <p>{campaign.objective}</p>
-                          </div>
-                        </div>
-                        <div className="flex items-start gap-2">
-                          <Users className="h-4 w-4 text-neutral-500 mt-0.5" />
-                          <div>
-                            <span className="font-medium block">Público-alvo:</span>
-                            <p>{campaign.audience}</p>
-                          </div>
-                        </div>
-                        {campaign.budget && (
-                          <div className="flex items-start gap-2">
-                            <DollarSign className="h-4 w-4 text-neutral-500 mt-0.5" />
-                            <div>
-                              <span className="font-medium block">Orçamento:</span>
-                              <p>{campaign.budget}</p>
-                            </div>
-                          </div>
-                        )}
-                        {(campaign.startDate || campaign.endDate) && (
-                          <div className="flex items-start gap-2">
-                            <Calendar className="h-4 w-4 text-neutral-500 mt-0.5" />
-                            <div>
-                              <span className="font-medium block">Período:</span>
-                              <p>
-                                {campaign.startDate && campaign.endDate
-                                  ? `${campaign.startDate} até ${campaign.endDate}`
-                                  : campaign.startDate || campaign.endDate}
-                              </p>
-                            </div>
-                          </div>
-                        )}
-                      </div>
-                    </CardContent>
-                    <CardFooter className="flex justify-between border-t pt-4">
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        onClick={() => handleEditCampaign(campaign.id, "organic")}
-                      >
-                        <Edit className="h-4 w-4 mr-1" />
-                        Editar
-                      </Button>
-                      <Button
-                        size="sm"
-                        onClick={() => toast({
-                          title: "Compartilhar campanha",
-                          description: "Esta funcionalidade será implementada em breve."
-                        })}
-                      >
-                        Compartilhar
-                      </Button>
-                    </CardFooter>
-                  </Card>
-                ))}
-              </div>
-            ) : (
-              <div className="text-center py-12 border border-dashed rounded-lg bg-neutral-50">
-                <Megaphone className="h-12 w-12 text-neutral-300 mx-auto mb-4" />
-                <h3 className="text-xl font-medium text-neutral-800 mb-2">Nenhuma campanha orgânica encontrada</h3>
-                <p className="text-neutral-500 mb-6 max-w-md mx-auto">
-                  Crie campanhas orgânicas para definir seus objetivos, público-alvo, mensagens-chave e mais.
-                </p>
-                <Button
-                  onClick={() => navigate("/new-campaign")}
-                  variant="outline"
-                >
-                  <PlusCircle className="h-4 w-4 mr-2" />
-                  Criar Campanha Orgânica
-                </Button>
-              </div>
-            )}
-          </TabsContent>
+
         </Tabs>
       </main>
 
