@@ -657,7 +657,11 @@ export default function Implementation() {
                           <div>
                             {objective === "conversion" ? (
                               <span className="text-gray-700">
-                                Ative o botão "Compre Agora" no perfil.
+                                Ative o botão "Compre Agora" no perfil e implemente o pixel para rastreamento de conversões.
+                              </span>
+                            ) : objective === "consideration" ? (
+                              <span className="text-gray-700">
+                                Configure um fluxo de mensagens automáticas para captar leads via WhatsApp ou Messenger.
                               </span>
                             ) : (
                               <span className="text-gray-700">
@@ -674,11 +678,15 @@ export default function Implementation() {
                             <span className="text-gray-700">
                               {objective === "conversion" ? (
                                 <span>
-                                  Segmentação: Mulheres 25-40, interesse em {platform === "instagram" ? "moda sustentável" : "seu nicho de produtos"}.
+                                  Segmentação: Focada em compradores ativos com interesse em {platform === "instagram" ? "produtos similares aos seus" : "seu nicho específico"}.
+                                </span>
+                              ) : objective === "consideration" ? (
+                                <span>
+                                  Implemente remarketing para pessoas que interagiram com seu conteúdo nos últimos 30 dias.
                                 </span>
                               ) : (
                                 <span>
-                                  Utilize hashtags relevantes e específicas para aumentar a descoberta de conteúdo.
+                                  Utilize hashtags relevantes e segmentação ampla para maximizar alcance e visibilidade.
                                 </span>
                               )}
                             </span>
@@ -697,6 +705,94 @@ export default function Implementation() {
                         <div className="flex items-start">
                           <span className="font-semibold text-blue-700 mr-2">CTR:</span>
                           <span className="text-gray-600">Taxa de Cliques - porcentagem de pessoas que clicam após verem seu anúncio. Meta: acima de 1%.</span>
+                        </div>
+                      </div>
+                    </div>
+                   
+                    {/* Execução de Campanha Guiada */}
+                    <div className="mt-6 bg-white rounded-lg border border-blue-100 p-6 shadow-sm">
+                      <h3 className="text-lg font-medium text-blue-800 mb-4">Execução de Campanha Guiada</h3>
+                      <div className="bg-blue-50 border border-blue-100 p-5 rounded-lg mb-4">
+                        <h4 className="font-medium text-blue-800 mb-3">Passo a passo para execução eficiente</h4>
+                        
+                        <div className="space-y-4">
+                          <div className="flex">
+                            <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 mr-3 flex-shrink-0">
+                              <span className="text-sm font-bold">1</span>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-blue-800">Defina seu objetivo de marketing</h5>
+                              <p className="text-sm text-gray-600 mt-1">
+                                Escolha entre consciência, consideração ou conversão com base nos objetivos do seu negócio.
+                                Cada objetivo usará diferentes métricas e estratégias criativas.                              
+                              </p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex">
+                            <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 mr-3 flex-shrink-0">
+                              <span className="text-sm font-bold">2</span>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-blue-800">Configure sua conta de anúncios</h5>
+                              <p className="text-sm text-gray-600 mt-1">
+                                Certifique-se de que sua conta de negócios está configurada corretamente e conectada à sua página.
+                                Para anúncios no Instagram, utilize o Facebook Business Manager.
+                              </p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex">
+                            <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 mr-3 flex-shrink-0">
+                              <span className="text-sm font-bold">3</span>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-blue-800">Defina sua segmentação de público</h5>
+                              <p className="text-sm text-gray-600 mt-1">
+                                Crie uma segmentação precisa usando dados demográficos, interesses e comportamentos relevantes ao seu negócio.
+                                Para resultados avançados, use públicos semelhantes baseados em seus clientes existentes.
+                              </p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex">
+                            <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 mr-3 flex-shrink-0">
+                              <span className="text-sm font-bold">4</span>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-blue-800">Crie conteúdo persuasivo</h5>
+                              <p className="text-sm text-gray-600 mt-1">
+                                Desenvolva materiais visuais de alta qualidade seguindo os exemplos de anúncios eficientes mostrados acima.
+                                Assegure-se de que seu texto tenha uma proposta de valor clara e um call-to-action forte.
+                              </p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex">
+                            <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 mr-3 flex-shrink-0">
+                              <span className="text-sm font-bold">5</span>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-blue-800">Defina orçamento e cronograma</h5>
+                              <p className="text-sm text-gray-600 mt-1">
+                                Estabeleça um orçamento adequado aos seus objetivos e distribua-o ao longo do tempo para maximizar resultados.
+                                Para novos anunciantes, recomendamos começar com campanhas de teste de pelo menos 5-7 dias.
+                              </p>
+                            </div>
+                          </div>
+                          
+                          <div className="flex">
+                            <div className="h-8 w-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-800 mr-3 flex-shrink-0">
+                              <span className="text-sm font-bold">6</span>
+                            </div>
+                            <div>
+                              <h5 className="font-medium text-blue-800">Acompanhe e otimize</h5>
+                              <p className="text-sm text-gray-600 mt-1">
+                                Monitor seus resultados diariamente e faça ajustes quando necessário. Foque nas métricas 
+                                relevantes ao seu objetivo (alcance para consciência, engajamento para consideração, conversões para vendas).
+                              </p>
+                            </div>
+                          </div>
                         </div>
                       </div>
                     </div>
