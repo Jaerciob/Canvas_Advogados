@@ -79,7 +79,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
     strategyBlockCompleted: true,
 
     // Descrição do negócio
-    business: "A LookUp é um e-commerce de moda sustentável dedicado a oferecer uma curadoria exclusiva de roupas, acessórios e tendências para pessoas que buscam praticidade, estilo e exclusividade em suas compras. Com materiais eco-friendly e processos de produção responsáveis, a marca prioriza o compromisso ambiental sem abrir mão da qualidade e design. Seu diferencial está no atendimento personalizado, experiência de compra diferenciada e entrega rápida. A LookUp se destaca por valorizar a individualidade dos clientes, promover a autoestima e consciência ecológica, acompanhando as últimas novidades do universo fashion de forma sustentável.",
+    business: "",
 
     // SWOT
     strengths: "Marca com presença digital consolidada, variedade de produtos, logística eficiente, atendimento ao cliente diferenciado, parcerias com influenciadores.",

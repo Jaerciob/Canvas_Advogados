@@ -391,7 +391,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             id="business-description"
             value={localCanvas.business || ""}
             onChange={(e) => handleTextChange("business", e.target.value)}
-            placeholder="Ex: A nossa loja online é dedicada a oferecer uma curadoria exclusiva de produtos para pessoas que buscam praticidade, estilo e exclusividade. Com foco em atendimento personalizado, experiência de compra diferenciada e entrega rápida..."
+            placeholder="Descreva seu negócio aqui..."
             className="mt-1 h-24"
           />
 
@@ -530,7 +530,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => window.open('/swot-learning', '_blank')}
+                    onClick={() => setIsSwotDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
