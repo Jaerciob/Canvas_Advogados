@@ -30,8 +30,9 @@ import { generateContent, generateHashtags } from "./services/content-service";
 import { contentPredictionSchema } from "@shared/schemas/content-prediction";
 import { predictContentPerformance } from "./services/content-performance-predictor";
 import { visualCampaignService, VisualCampaign } from "./services/visual-campaign-service";
-// Importando o serviço de teste para Qwen
+// Importando os serviços de teste para Qwen e OpenAI
 import { testQwenConnection } from "./services/qwen-service";
+import { testOpenAIConnection } from "./services/openai-service";
 
 // Função para unificar a geração usando Qwen-Plus, com fallback para mock apenas em desenvolvimento
 async function generateCanvasFromDescription(description: string) {
@@ -175,6 +176,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ 
         success: false, 
         message: `Erro ao testar conexão: ${error instanceof Error ? error.message : String(error)}` 
+      });
+    }
+  });
+  
+  // Rota para testar a conexão com a API OpenAI
+  app.get('/api/test-openai-connection', async (req, res) => {
+    try {
+      // Executar o teste da API OpenAI
+      await testOpenAIConnection();
+      res.json({ success: true, message: 'Conexão com a OpenAI estabelecida com sucesso!' });
+    } catch (error) {
+      console.error('Erro ao testar conexão com OpenAI:', error);
+      res.status(500).json({ 
+        success: false, 
+        message: `Erro ao testar conexão com OpenAI: ${error instanceof Error ? error.message : String(error)}` 
       });
     }
   });
