@@ -36,34 +36,10 @@ import { testOpenAIConnection } from "./services/openai-service";
 // Importando o serviço OpenAI diretamente
 import openaiService from "./services/openai-service";
 
-// Função para unificar a geração usando OpenAI, com fallback para mock apenas em desenvolvimento
+// Função para unificar a geração usando OpenAI, sem fallback para mock
 async function generateCanvasFromDescription(description: string) {
-  // Flag para indicar se estamos em modo de desenvolvimento ou produção
-  const isProduction = process.env.NODE_ENV === 'production';
-
-  try {
-    // Usar OpenAI como serviço principal
-    const aiResult = await generateCanvasWithAI(description); // Função que usa o serviço OpenAI
-    
-    // Se tiver erro e não estiver em produção, usar mock
-    if (aiResult.error) {
-      if (isProduction) {
-        throw new Error(aiResult.error);
-      } else {
-        console.log('Erro ao usar OpenAI, usando mock como fallback:', aiResult.error);
-        return await generateCanvasWithMock(description);
-      }
-    }
-    
-    return aiResult;
-  } catch (error) {
-    console.error('Serviço de IA falhou:', error);
-    if (isProduction) {
-      throw error; // Em produção, propagamos o erro
-    } else {
-      return await generateCanvasWithMock(description); // Em dev, usamos mock
-    }
-  }
+  console.log('Usando OpenAI para geração de canvas - descrição:', description);
+  return await generateCanvasWithAI(description); // Função que usa exclusivamente o serviço OpenAI
 }
 
 // Carrega as variáveis de ambiente
@@ -208,83 +184,15 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       console.log('Gerando canvas com OpenAI para descrição:', description);
       
-      // Por enquanto, vamos usar o modo fallback para desenvolvimento mais rápido
-      // enquanto trabalhamos na integração com a OpenAI
-      const canvas = await generateCanvasWithMock(description);
-      res.json(canvas.canvas);
-      
-      /* DESCOMENTE ESTE BLOCO QUANDO A OPENAI ESTIVER FUNCIONANDO CORRETAMENTE
-      // Construir o prompt para a OpenAI
-      const prompt = `
-Como uma IA de marketing, analise esta descrição de negócio e preencha um Canvas de Marketing com informações relevantes:
-
-${description}
-
-Crie um Canvas de Marketing completo com as seguintes seções:
-1. Persona (nome, dados demográficos, comportamentos, dores)
-2. Análise SWOT (forças, fraquezas, oportunidades, ameaças)
-3. Concorrentes (principais, diferenciais)
-4. Objetivos (gerais, conscientização, consideração, conversão)
-5. KPIs (aquisição, engajamento)
-6. Posicionamento e Mensagens (posicionamento, mensagem principal, mensagens secundárias, CTAs)
-7. Arquétipos (principal, secundário, descrição)
-8. Personalidade da Marca (personalidade, linguagem, tom, propósito)
-
-Resposta em formato JSON.
-`;
-
       try {
-        // Gerar o Canvas usando a API OpenAI diretamente
-        const canvasData = await openaiService.generateStructuredJSON(prompt, 2000);
+        // Gerar o Canvas usando OpenAI
+        const result = await generateCanvasFromDescription(description);
         
-        // Converter para o formato Canvas usado na aplicação
-        const canvas = {
-          business: description,
-          marketBlockCompleted: true,
-          objectivesBlockCompleted: true,
-          strategyBlockCompleted: true,
-          isExampleApplied: true,
-          
-          // Bloco de Mercado
-          personaName: canvasData.personaName || '',
-          demographics: canvasData.demographics || '',
-          behaviors: canvasData.behaviors || '',
-          pains: canvasData.pains || '',
-          
-          strengths: canvasData.strengths || '',
-          weaknesses: canvasData.weaknesses || '',
-          opportunities: canvasData.opportunities || '',
-          threats: canvasData.threats || '',
-          
-          mainCompetitors: canvasData.mainCompetitors || '',
-          competitiveEdge: canvasData.competitiveEdge || '',
-          
-          // Bloco de Objetivos
-          objectives: canvasData.objectives || '',
-          awarenessGoals: canvasData.awarenessGoals || '',
-          considerationGoals: canvasData.considerationGoals || '',
-          purchaseGoals: canvasData.purchaseGoals || '',
-          
-          acquisitionKPIs: canvasData.acquisitionKPIs || '',
-          engagementKPIs: canvasData.engagementKPIs || '',
-          
-          // Bloco de Estratégia
-          positioning: canvasData.positioning || '',
-          mainMessage: canvasData.mainMessage || '',
-          secondaryMessages: canvasData.secondaryMessages || '',
-          callsToAction: canvasData.callsToAction || '',
-          
-          primaryArchetype: canvasData.primaryArchetype || '',
-          secondaryArchetype: canvasData.secondaryArchetype || '',
-          archetypeDescription: canvasData.archetypeDescription || '',
-          
-          brandPersonality: canvasData.brandPersonality || '',
-          brandLanguage: canvasData.brandLanguage || '',
-          brandTone: canvasData.brandTone || '',
-          brandPurpose: canvasData.brandPurpose || ''
-        };
+        if (result.error) {
+          throw new Error(result.error);
+        }
         
-        res.json(canvas);
+        res.json(result.canvas);
       } catch (aiError) {
         console.error('Erro ao gerar Canvas com OpenAI:', aiError);
         return res.status(500).json({ 
@@ -292,7 +200,6 @@ Resposta em formato JSON.
           message: aiError instanceof Error ? aiError.message : 'Erro desconhecido' 
         });
       }
-      */
     } catch (error) {
       console.error('Erro na rota de geração de Canvas com OpenAI:', error);
       res.status(500).json({ 
