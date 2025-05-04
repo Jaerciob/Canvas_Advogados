@@ -321,7 +321,7 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
           </div>
           
           {campaigns.length === 0 ? (
-            <div className="bg-neutral-50 border border-dashed border-neutral-200 rounded-lg p-8 text-center">
+            <div className="bg-neutral-50 rounded-lg p-8 text-center">
               <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-neutral-100">
                 <PlusCircle className="h-6 w-6 text-neutral-600" />
               </div>

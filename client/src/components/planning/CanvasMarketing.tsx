@@ -41,6 +41,7 @@ import IndicatorsLearnContent from "@/components/learning/IndicatorsLearnContent
 import PositioningLearnContent from "@/components/learning/PositioningLearnContent";
 import MessagesLearnContent from "@/components/learning/MessagesLearnContent";
 import ChannelsLearnContent from "@/components/learning/ChannelsLearnContent";
+import SwotLearning from "@/components/learning/SwotLearning";
 
 // Estilos CSS específicos para o componente
 import "./CanvasMarketing.css";
