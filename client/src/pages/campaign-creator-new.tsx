@@ -432,7 +432,8 @@ export default function CampaignCreator() {
     // Aqui você pode implementar lógica adicional para gerar o post completo
     if (!caption) {
       // Se não houver caption, gerar uma automaticamente com base no prompt
-      setCaption("Entenda a Matriz SWOT de uma vez por todas!\n\nSWOT significa Forças, Fraquezas, Oportunidades e Ameaças. É uma ferramenta vital para analisar tanto o seu negócio quanto o cenário competitivo.");
+      const defaultCaption = `${platform.charAt(0).toUpperCase() + platform.slice(1)}: ${prompt}`;
+      setCaption(defaultCaption);
     }
   }
 
