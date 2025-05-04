@@ -57,6 +57,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [brandPersonality, setBrandPersonality] = useState<string>("");
   const [isCompetitorDialogOpen, setIsCompetitorDialogOpen] = useState<boolean>(false);
   const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState<boolean>(false);
+  const [isSwotDialogOpen, setIsSwotDialogOpen] = useState<boolean>(false);
   const [isObjectivesDialogOpen, setIsObjectivesDialogOpen] = useState<boolean>(false);
   const [isFunnelDialogOpen, setIsFunnelDialogOpen] = useState<boolean>(false);
   const [isPositioningDialogOpen, setIsPositioningDialogOpen] = useState<boolean>(false);
@@ -1220,7 +1221,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                     variant="outline" 
                     size="sm"
                     className="flex items-center gap-1"
-                    onClick={() => setIsFunnelDialogOpen(true)}
+                    onClick={() => setIsStrategyDialogOpen(true)}
                   >
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
