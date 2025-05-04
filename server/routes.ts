@@ -889,24 +889,31 @@ Resposta em formato JSON.
         return res.status(400).json({ error: "A descrição da imagem é obrigatória" });
       }
       
-      // Inicializa o serviço de geração de imagens
-      const imageService = new QwenImageService();
+      console.log('Gerando imagem com OpenAI para:', prompt);
       
-      // Gera a imagem
-      const generatedImage = await imageService.generateImage({
-        prompt,
-        style,
-        palette,
-        dimensions
-      });
-      
-      // Retorna a URL da imagem gerada
-      res.json({
-        success: true,
-        url: `/templates/generated/${generatedImage.filename}`,
-        localPath: generatedImage.localPath,
-        filename: generatedImage.filename
-      });
+      try {
+        // Inicializa o serviço de geração de imagens (usando a API OpenAI)
+        const imageService = new QwenImageService();
+        
+        // Gera a imagem
+        const generatedImage = await imageService.generateImage({
+          prompt,
+          style,
+          palette,
+          dimensions
+        });
+        
+        // Retorna a URL da imagem gerada
+        res.json({
+          success: true,
+          url: `/templates/generated/${generatedImage.filename}`,
+          localPath: generatedImage.localPath,
+          filename: generatedImage.filename
+        });
+      } catch (imageError) {
+        console.error('Erro detalhado ao gerar imagem com OpenAI:', imageError);
+        throw new Error(`Falha ao gerar imagem: ${imageError instanceof Error ? imageError.message : 'Erro desconhecido'}`);
+      }
     } catch (error) {
       console.error('Erro ao gerar imagem com IA:', error);
       res.status(500).json({ 

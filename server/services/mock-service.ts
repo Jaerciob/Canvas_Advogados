@@ -50,8 +50,13 @@ export async function generateCanvasFromDescription(description: string): Promis
     // Bloco de Estratégia
     positioning: 'Solução premium que entrega valor superior com foco em qualidade e experiência',
     mainMessage: 'Transforme sua experiência com nossos produtos/serviços de alta qualidade',
-    secondaryMessages: 'Compromisso com qualidade, Atendimento excepcional, Resultados comprovados',
-    callsToAction: 'Experimente agora, Solicite uma demonstração, Fale com um especialista',
+    // Garantir que estamos usando strings, mesmo se o modelo original estiver usando arrays
+    secondaryMessages: Array.isArray(['Compromisso com qualidade', 'Atendimento excepcional', 'Resultados comprovados']) 
+      ? ['Compromisso com qualidade', 'Atendimento excepcional', 'Resultados comprovados'].join(', ')
+      : 'Compromisso com qualidade, Atendimento excepcional, Resultados comprovados',
+    callsToAction: Array.isArray(['Experimente agora', 'Solicite uma demonstração', 'Fale com um especialista'])
+      ? ['Experimente agora', 'Solicite uma demonstração', 'Fale com um especialista'].join(', ')
+      : 'Experimente agora, Solicite uma demonstração, Fale com um especialista',
     
     primaryArchetype: 'Criador',
     secondaryArchetype: 'Sábio',

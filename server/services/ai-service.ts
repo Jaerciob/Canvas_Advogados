@@ -106,8 +106,13 @@ Certifique-se de que a resposta seja um JSON válido sem explicações adicionai
       // Bloco de Estratégia
       positioning: parsedResponse.positioning || '',
       mainMessage: parsedResponse.mainMessage || '',
-      secondaryMessages: parsedResponse.secondaryMessages || '',
-      callsToAction: parsedResponse.callsToAction || '',
+      // Garantir que secondaryMessages e callsToAction sejam strings, mesmo se retornados como arrays
+      secondaryMessages: Array.isArray(parsedResponse.secondaryMessages) 
+        ? parsedResponse.secondaryMessages.join(', ') 
+        : (parsedResponse.secondaryMessages || ''),
+      callsToAction: Array.isArray(parsedResponse.callsToAction) 
+        ? parsedResponse.callsToAction.join(', ') 
+        : (parsedResponse.callsToAction || ''),
       
       primaryArchetype: parsedResponse.primaryArchetype || '',
       secondaryArchetype: parsedResponse.secondaryArchetype || '',
