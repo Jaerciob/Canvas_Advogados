@@ -1442,6 +1442,20 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
         </DialogContent>
       </Dialog>
 
+      <Dialog open={isSwotDialogOpen} onOpenChange={setIsSwotDialogOpen}>
+        <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
+          <DialogHeader>
+            <DialogTitle>Análise SWOT</DialogTitle>
+          </DialogHeader>
+          <SwotLearning />
+          <div className="flex justify-end mt-4">
+            <DialogClose asChild>
+              <Button type="button" variant="default">Fechar</Button>
+            </DialogClose>
+          </div>
+        </DialogContent>
+      </Dialog>
+
       <Dialog open={isObjectivesDialogOpen} onOpenChange={setIsObjectivesDialogOpen}>
         <DialogContent className="max-w-4xl max-h-[90vh] overflow-y-auto">
           <DialogHeader>
