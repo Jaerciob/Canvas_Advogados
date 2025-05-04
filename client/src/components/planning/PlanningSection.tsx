@@ -331,7 +331,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
               : (
                 <div className="flex items-center gap-2">
                   <span>Inicie o seu Canvas com IAM</span>
-                  <img src="/Logo_intents_marketing.png" alt="IAM" className="w-6 h-6 rounded-full" />
+                  <img src="/images/iam_logo.png" alt="IAM" className="w-6 h-6 rounded-full" />
                 </div>
               )}
           </h2>
