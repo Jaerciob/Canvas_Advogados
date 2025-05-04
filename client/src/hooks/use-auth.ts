@@ -14,11 +14,13 @@ export function useAuth() {
     const checkAuthStatus = async () => {
       try {
         // Usar apiRequest para manter padronização
+        console.log("[use-auth] Verificando status de autenticação...");
         const userData = await apiRequest("GET", "/api/auth/status");
+        console.log("[use-auth] Status de autenticação:", userData);
         setUser(userData);
         setIsAuthenticated(true);
       } catch (error) {
-        console.error("Error in apiRequest for GET /api/auth/status:", error);
+        console.error("[use-auth] Error in apiRequest for GET /api/auth/status:", error);
         setIsAuthenticated(false);
         setUser(null);
       } finally {
@@ -27,12 +29,20 @@ export function useAuth() {
     };
 
     checkAuthStatus();
+    
+    // Verificar a autenticação a cada 1 minuto para manter a sessão atualizada
+    const intervalId = setInterval(checkAuthStatus, 60000);
+    
+    // Limpar o intervalo quando o componente for desmontado
+    return () => clearInterval(intervalId);
   }, []);
 
   const login = async (username: string, password: string, redirectTo?: string) => {
     try {
       // Usar apiRequest para manter padronização
+      console.log("[use-auth] Tentando login para usuário:", username);
       const userData = await apiRequest("POST", "/api/auth/login", { username, password });
+      console.log("[use-auth] Login bem-sucedido, dados do usuário:", userData);
       
       setUser(userData);
       setIsAuthenticated(true);
@@ -40,10 +50,15 @@ export function useAuth() {
         title: "Login bem-sucedido",
         description: "Você foi autenticado com sucesso.",
       });
-      navigate(redirectTo || "/dashboard");
+      
+      // Pequeno atraso para garantir que os estados foram atualizados antes da navegação
+      setTimeout(() => {
+        navigate(redirectTo || "/dashboard");
+      }, 100);
+      
       return true;
     } catch (error) {
-      console.error("Erro ao fazer login:", error);
+      console.error("[use-auth] Erro ao fazer login:", error);
       toast({
         title: "Erro de login",
         description: error instanceof Error ? error.message : "Credenciais inválidas.",

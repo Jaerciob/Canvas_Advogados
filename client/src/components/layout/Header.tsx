@@ -15,7 +15,9 @@ export default function Header() {
   useEffect(() => {
     const checkAuthStatus = async () => {
       try {
+        console.log("Verificando status de autenticação...");
         const userData = await apiRequest("GET", "/api/auth/status");
+        console.log("Status de autenticação:", userData);
         setUser(userData);
       } catch (error) {
         // Em caso de erro (como 401), mantém o usuário como null
@@ -27,7 +29,7 @@ export default function Header() {
     };
 
     checkAuthStatus();
-  }, [location]);
+  }, []); // Removida dependência de location para evitar loops
 
   useEffect(() => {
     // Fechar o menu mobile quando navegar para uma nova rota
