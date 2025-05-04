@@ -348,11 +348,9 @@ export default function CampaignCreator() {
       
       // Nome default com data para identificação fácil
       const defaultName = `Campanha ${platform} - ${new Date().toLocaleDateString()}`;
-      // Usar o window.prompt para evitar conflitos de tipagem
-      const campaignName = window.prompt ? window.prompt("Digite um nome para esta campanha:", defaultName) : defaultName;
       
-      // Se o usuário cancelar o prompt
-      if (campaignName === null) return;
+      // Definir nome automaticamente em vez de solicitar ao usuário
+      const campaignName = defaultName;
       
       // Prepara os dados da campanha
       const campaignData = {
@@ -376,15 +374,16 @@ export default function CampaignCreator() {
       // Envia para a API
       const response = await apiRequest("POST", "/api/visual-campaigns", campaignData);
       
+      // Usa uma caixa de diálogo personalizada para confirmação
       toast({
-        title: "Campanha salva",
-        description: "A campanha foi salva com sucesso.",
+        title: "Salvo com sucesso",
+        description: "A campanha foi salva em sua galeria.",
       });
       
-      // Oferece redirecionamento para a página de campanhas
-      if (confirm("Deseja ver suas campanhas?")) {
+      // Redirecionamento automático após 1.5 segundos
+      setTimeout(() => {
         navigate("/my-campaigns");
-      }
+      }, 1500);
     } catch (error) {
       console.error('Erro ao salvar campanha:', error);
       toast({
@@ -1070,11 +1069,11 @@ export default function CampaignCreator() {
                 <div className="p-6">
                   <div className="flex items-center mb-4">
                     <div className="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-3">
-                      <span className="font-semibold">P</span>
+                      <span className="font-semibold">IA</span>
                     </div>
                     <div>
-                      <h3 className="font-medium">Predis.ai</h3>
-                      <p className="text-xs text-gray-500">from your idea</p>
+                      <h3 className="font-medium">MarketingAI</h3>
+                      <p className="text-xs text-gray-500">Criado com IA</p>
                     </div>
                   </div>
                   
