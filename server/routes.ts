@@ -50,6 +50,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
   const SessionStore = MemoryStore(session);
   
   // Configuração da sessão
+  const isProduction = process.env.NODE_ENV === 'production';
+  
   app.use(session({
     secret: process.env.SESSION_SECRET || 'marketing-pro-secret',
     resave: false,
@@ -59,16 +61,23 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }),
     cookie: {
       maxAge: 24 * 60 * 60 * 1000, // 24 horas
-      // Em produção, permitimos cookies em qualquer contexto para garantir compatibilidade com Replit
-      secure: false,
+      secure: false, // Mesmo em produção, usar false para garantir compatibilidade com Replit
       httpOnly: true,
-      sameSite: 'lax' // Ajuda a melhorar a segurança mantendo compatibilidade
+      sameSite: 'lax', // Ajuda a melhorar a segurança mantendo compatibilidade
+      path: '/' // Garantir que o cookie esteja disponível em toda a aplicação
     }
   }));
   
   // Inicialização do Passport
   app.use(passport.initialize());
   app.use(passport.session());
+
+  // Adicionar logs para debug de sessão
+  app.use((req, res, next) => {
+    console.log(`[Session] isAuthenticated: ${req.isAuthenticated ? req.isAuthenticated() : 'undefined'}, sessionID: ${req.sessionID?.substr(0, 8) || 'undefined'}...`);
+    next();
+  });
+  
   
   // Estratégia local do Passport
   passport.use(new LocalStrategy(async (username, password, done) => {
@@ -213,45 +222,77 @@ export async function registerRoutes(app: Express): Promise<Server> {
   
   // Rota de login
   app.post('/api/auth/login', (req, res, next) => {
+    console.log('[Auth] Tentativa de login para:', req.body.username);
+    
     passport.authenticate('local', (err: any, user: any, info: { message: string }) => {
       if (err) {
+        console.error('[Auth] Erro na autenticação:', err);
         return next(err);
       }
       
       if (!user) {
+        console.log('[Auth] Login falhou:', info.message);
         return res.status(401).json({ message: info.message });
       }
       
       req.logIn(user, (loginErr: any) => {
         if (loginErr) {
+          console.error('[Auth] Erro no login:', loginErr);
           return next(loginErr);
         }
         
         // Remover a senha da resposta
         const { password, ...userWithoutPassword } = user;
         
+        console.log('[Auth] Login bem sucedido para:', user.username, 'SessionID:', req.sessionID?.substr(0, 8));
         return res.json(userWithoutPassword);
       });
     })(req, res, next);
   });
   
+  // Adicionar uma rota para debugar as informações da sessão
+  app.get('/api/debug-session', (req, res) => {
+    const sessionInfo = {
+      isAuthenticated: req.isAuthenticated(),
+      sessionID: req.sessionID?.substr(0, 8) + '...',
+      user: req.user ? `ID: ${(req.user as any).id}, Username: ${(req.user as any).username}` : 'None',
+      cookies: req.headers.cookie
+    };
+    
+    res.json(sessionInfo);
+  });
+  
   // Rota de logout
   app.post('/api/auth/logout', (req, res) => {
+    // Capturar informações do usuário antes de fazer logout
+    const isAuth = req.isAuthenticated();
+    const userInfo = req.user ? `ID: ${(req.user as any).id}, Username: ${(req.user as any).username}` : 'None';
+    const sessionID = req.sessionID?.substr(0, 8);
+    
+    console.log(`[Auth] Tentativa de logout - isAuthenticated: ${isAuth}, User: ${userInfo}, SessionID: ${sessionID}`);
+    
     req.logout((err: any) => {
       if (err) {
+        console.error('[Auth] Erro ao fazer logout:', err);
         return res.status(500).json({ message: 'Erro ao fazer logout' });
       }
+      console.log('[Auth] Logout realizado com sucesso');
       res.json({ message: 'Logout realizado com sucesso' });
     });
   });
   
   // Rota para verificar se o usuário está autenticado
   app.get('/api/auth/status', (req, res) => {
+    const sessionID = req.sessionID?.substr(0, 8) || 'undefined';
+    
     if (req.isAuthenticated()) {
       // Remover a senha da resposta
       const { password, ...userWithoutPassword } = req.user as any;
+      console.log(`[Auth] Status - Autenticado, User: ID ${userWithoutPassword.id}, Username: ${userWithoutPassword.username}, SessionID: ${sessionID}`);
       return res.json(userWithoutPassword);
     }
+    
+    console.log(`[Auth] Status - Não autenticado, SessionID: ${sessionID}`);
     res.status(401).json({ message: 'Usuário não autenticado' });
   });
   
