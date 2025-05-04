@@ -34,26 +34,26 @@ import { visualCampaignService, VisualCampaign } from "./services/visual-campaig
 import { testQwenConnection } from "./services/qwen-service";
 import { testOpenAIConnection } from "./services/openai-service";
 
-// Função para unificar a geração usando Qwen-Plus, com fallback para mock apenas em desenvolvimento
+// Função para unificar a geração usando OpenAI, com fallback para mock apenas em desenvolvimento
 async function generateCanvasFromDescription(description: string) {
   // Flag para indicar se estamos em modo de desenvolvimento ou produção
   const isProduction = process.env.NODE_ENV === 'production';
 
   try {
-    // Usar Qwen-Plus como serviço principal
-    const qwenResult = await generateCanvasWithQwen(description);
+    // Usar OpenAI como serviço principal
+    const aiResult = await generateCanvasWithQwen(description); // Mantendo o nome da função, mas internamente usa OpenAI
     
     // Se tiver erro e não estiver em produção, usar mock
-    if (qwenResult.error) {
+    if (aiResult.error) {
       if (isProduction) {
-        throw new Error(qwenResult.error);
+        throw new Error(aiResult.error);
       } else {
-        console.log('Erro ao usar Qwen, usando mock como fallback:', qwenResult.error);
+        console.log('Erro ao usar OpenAI, usando mock como fallback:', aiResult.error);
         return await generateCanvasWithMock(description);
       }
     }
     
-    return qwenResult;
+    return aiResult;
   } catch (error) {
     console.error('Serviço de IA falhou:', error);
     if (isProduction) {
