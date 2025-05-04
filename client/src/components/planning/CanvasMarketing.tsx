@@ -200,12 +200,14 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
 
     if (localCanvas.planObjective && localCanvas.planObjective.trim() !== '') completedItems++;
     if (localCanvas.objectives && localCanvas.objectives.trim() !== '') completedItems++;
-    if ((localCanvas.awarenessGoals && localCanvas.awarenessGoals.trim() !== '') || 
-        (localCanvas.considerationGoals && localCanvas.considerationGoals.trim() !== '') || 
-        (localCanvas.purchaseGoals && localCanvas.purchaseGoals.trim() !== '')) completedItems++;
-    if ((localCanvas.acquisitionKPIs && localCanvas.acquisitionKPIs.trim() !== '') || 
-        (localCanvas.engagementKPIs && localCanvas.engagementKPIs.trim() !== '') || 
-        (localCanvas.metrics && localCanvas.metrics.trim() !== '')) completedItems++;
+    // Garantir que todas as propriedades sejam tratadas como string antes de chamar trim()
+    if ((localCanvas.awarenessGoals && String(localCanvas.awarenessGoals).trim() !== '') || 
+        (localCanvas.considerationGoals && String(localCanvas.considerationGoals).trim() !== '') || 
+        (localCanvas.purchaseGoals && String(localCanvas.purchaseGoals).trim() !== '')) completedItems++;
+    // Garantir que todas as propriedades sejam tratadas como string antes de chamar trim()
+    if ((localCanvas.acquisitionKPIs && String(localCanvas.acquisitionKPIs).trim() !== '') || 
+        (localCanvas.engagementKPIs && String(localCanvas.engagementKPIs).trim() !== '') || 
+        (localCanvas.metrics && String(localCanvas.metrics || '').trim() !== '')) completedItems++;
 
     return Math.round((completedItems / totalItems) * 100);
   };
