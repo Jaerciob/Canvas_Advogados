@@ -1,5 +1,5 @@
 import { Canvas } from '@shared/schema';
-import qwenService from './qwen-service';
+import openaiService from './openai-service';
 
 interface CanvasGenerationResponse {
   canvas: Canvas;
@@ -62,14 +62,11 @@ Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
 Certifique-se de que a resposta seja um JSON válido sem explicações adicionais.
 `;
 
-    // Chamar o serviço Qwen
-    const content = await qwenService.generateText(prompt, 2000);
-    if (!content) {
-      throw new Error('A API Qwen retornou uma resposta vazia');
+    // Chamar o serviço OpenAI
+    const parsedResponse = await openaiService.generateStructuredJSON(prompt, 2000);
+    if (!parsedResponse) {
+      throw new Error('A API OpenAI retornou uma resposta vazia');
     }
-
-    // Analisar a resposta JSON
-    const parsedResponse = JSON.parse(content);
     
     // Converter para o formato Canvas
     const canvas: Canvas = {
@@ -124,7 +121,7 @@ Certifique-se de que a resposta seja um JSON válido sem explicações adicionai
 
     return { canvas };
   } catch (error) {
-    console.error('Erro ao gerar Canvas com Qwen:', error);
+    console.error('Erro ao gerar Canvas com OpenAI:', error);
     return {
       canvas: getEmptyCanvas(),
       error: error instanceof Error ? error.message : 'Erro ao processar sua solicitação'
@@ -143,13 +140,13 @@ function getEmptyCanvas(): Canvas {
 }
 
 /**
- * Gera estratégia para um canal específico usando o modelo Qwen
+ * Gera estratégia para um canal específico usando o modelo OpenAI
  */
 export async function generateChannelStrategy(channel: string, objective: string, businessType: string): Promise<string> {
   try {
-    return await qwenService.generateChannelStrategy(channel, objective, businessType);
-  } catch (error) {
-    console.error('Erro ao gerar estratégia de canal com Qwen:', error);
+    return await openaiService.generateChannelStrategy(channel, objective, businessType);
+  } catch (error: any) {
+    console.error('Erro ao gerar estratégia de canal com OpenAI:', error);
     throw new Error(`Falha ao gerar estratégia: ${error.message || 'Erro desconhecido'}`);
   }
 }
@@ -159,9 +156,9 @@ export async function generateChannelStrategy(channel: string, objective: string
  */
 export async function generateContentIdeas(channel: string, businessType: string, audience: string, count: number = 5): Promise<string> {
   try {
-    return await qwenService.generateContentIdeas(channel, businessType, audience, count);
-  } catch (error) {
-    console.error('Erro ao gerar ideias de conteúdo com Qwen:', error);
+    return await openaiService.generateContentIdeas(channel, businessType, audience, count);
+  } catch (error: any) {
+    console.error('Erro ao gerar ideias de conteúdo com OpenAI:', error);
     throw new Error(`Falha ao gerar ideias de conteúdo: ${error.message || 'Erro desconhecido'}`);
   }
 }
@@ -171,9 +168,9 @@ export async function generateContentIdeas(channel: string, businessType: string
  */
 export async function analyzeCompetitors(competitors: string[], channel: string): Promise<string> {
   try {
-    return await qwenService.analyzeCompetitors(competitors, channel);
-  } catch (error) {
-    console.error('Erro ao analisar concorrentes com Qwen:', error);
+    return await openaiService.analyzeCompetitors(competitors, channel);
+  } catch (error: any) {
+    console.error('Erro ao analisar concorrentes com OpenAI:', error);
     throw new Error(`Falha ao analisar concorrentes: ${error.message || 'Erro desconhecido'}`);
   }
 }
@@ -183,9 +180,9 @@ export async function analyzeCompetitors(competitors: string[], channel: string)
  */
 export async function generateImagePrompt(brief: string, channel: string): Promise<string> {
   try {
-    return await qwenService.generateImagePrompt(brief, channel);
-  } catch (error) {
-    console.error('Erro ao gerar prompt de imagem com Qwen:', error);
+    return await openaiService.generateImagePrompt(brief, channel);
+  } catch (error: any) {
+    console.error('Erro ao gerar prompt de imagem com OpenAI:', error);
     throw new Error(`Falha ao gerar prompt de imagem: ${error.message || 'Erro desconhecido'}`);
   }
 }
@@ -195,9 +192,21 @@ export async function generateImagePrompt(brief: string, channel: string): Promi
  */
 export async function suggestHashtags(content: string, channel: string, count: number = 10): Promise<string[]> {
   try {
-    return await qwenService.suggestHashtags(content, channel, count);
-  } catch (error) {
-    console.error('Erro ao sugerir hashtags com Qwen:', error);
+    return await openaiService.suggestHashtags(content, channel, count);
+  } catch (error: any) {
+    console.error('Erro ao sugerir hashtags com OpenAI:', error);
     throw new Error(`Falha ao sugerir hashtags: ${error.message || 'Erro desconhecido'}`);
+  }
+}
+
+/**
+ * Gera uma imagem usando DALL-E
+ */
+export async function generateImage(prompt: string): Promise<string> {
+  try {
+    return await openaiService.generateImage(prompt);
+  } catch (error: any) {
+    console.error('Erro ao gerar imagem com DALL-E:', error);
+    throw new Error(`Falha ao gerar imagem: ${error.message || 'Erro desconhecido'}`);
   }
 }
