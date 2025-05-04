@@ -4,6 +4,7 @@ import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { CelebrationProvider } from "./context/celebration-context";
 import { BadgeNotificationProvider } from "./context/badge-notification-context";
+import { AuthProvider } from "./context/auth-context";
 import CookieConsent from "@/components/ui/cookie-consent";
 import React, { Suspense } from "react";
 import NotFound from "@/pages/not-found";
@@ -103,17 +104,19 @@ function App() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <CelebrationProvider>
-        <BadgeNotificationProvider>
-          <Router />
-          <Toaster />
-          <CookieConsent 
-            onAcceptAll={handleAcceptAllCookies}
-            onRejectNonEssential={handleRejectNonEssentialCookies}
-            onManageCookies={handleManageCookies}
-          />
-        </BadgeNotificationProvider>
-      </CelebrationProvider>
+      <AuthProvider>
+        <CelebrationProvider>
+          <BadgeNotificationProvider>
+            <Router />
+            <Toaster />
+            <CookieConsent 
+              onAcceptAll={handleAcceptAllCookies}
+              onRejectNonEssential={handleRejectNonEssentialCookies}
+              onManageCookies={handleManageCookies}
+            />
+          </BadgeNotificationProvider>
+        </CelebrationProvider>
+      </AuthProvider>
     </QueryClientProvider>
   );
 }

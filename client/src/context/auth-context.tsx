@@ -1,0 +1,114 @@
+import React, { createContext, useContext, useState, useEffect, ReactNode } from 'react';
+import { useLocation } from 'wouter';
+import { apiRequest } from '@/lib/queryClient';
+import { useToast } from '@/hooks/use-toast';
+
+type User = {
+  id: number;
+  username: string;
+  // Adicione mais campos conforme necessário
+};
+
+type AuthContextType = {
+  user: User | null;
+  isAuthenticated: boolean;
+  isLoading: boolean;
+  login: (username: string, password: string, redirectTo?: string) => Promise<boolean>;
+  logout: () => Promise<void>;
+};
+
+const AuthContext = createContext<AuthContextType | undefined>(undefined);
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(null);
+  const [isAuthenticated, setIsAuthenticated] = useState(false);
+  const [isLoading, setIsLoading] = useState(true);
+  const { toast } = useToast();
+  const [, navigate] = useLocation();
+
+  useEffect(() => {
+    const checkAuthStatus = async () => {
+      try {
+        console.log("[auth-context] Verificando status de autenticação...");
+        const userData = await apiRequest("GET", "/api/auth/status");
+        console.log("[auth-context] Status de autenticação:", userData);
+        setUser(userData);
+        setIsAuthenticated(true);
+      } catch (error) {
+        console.error("[auth-context] Error in apiRequest for GET /api/auth/status:", error);
+        setIsAuthenticated(false);
+        setUser(null);
+      } finally {
+        setIsLoading(false);
+      }
+    };
+
+    checkAuthStatus();
+    
+    // Verificar a autenticação a cada 30 segundos para manter a sessão atualizada
+    const intervalId = setInterval(checkAuthStatus, 30000);
+    
+    // Limpar o intervalo quando o componente for desmontado
+    return () => clearInterval(intervalId);
+  }, []);
+
+  const login = async (username: string, password: string, redirectTo?: string) => {
+    try {
+      console.log("[auth-context] Tentando login para usuário:", username);
+      const userData = await apiRequest("POST", "/api/auth/login", { username, password });
+      console.log("[auth-context] Login bem-sucedido, dados do usuário:", userData);
+      
+      setUser(userData);
+      setIsAuthenticated(true);
+      toast({
+        title: "Login bem-sucedido",
+        description: "Você foi autenticado com sucesso.",
+      });
+      
+      // Pequeno atraso para garantir que os estados foram atualizados antes da navegação
+      setTimeout(() => {
+        navigate(redirectTo || "/dashboard");
+      }, 100);
+      
+      return true;
+    } catch (error) {
+      console.error("[auth-context] Erro ao fazer login:", error);
+      toast({
+        title: "Erro de login",
+        description: error instanceof Error ? error.message : "Credenciais inválidas.",
+        variant: "destructive",
+      });
+      return false;
+    }
+  };
+
+  const logout = async () => {
+    try {
+      await apiRequest("POST", "/api/auth/logout");
+      
+      setUser(null);
+      setIsAuthenticated(false);
+      toast({
+        title: "Logout bem-sucedido",
+        description: "Você foi desconectado com sucesso.",
+      });
+      navigate("/");
+    } catch (error) {
+      console.error("[auth-context] Erro ao fazer logout:", error);
+    }
+  };
+
+  return (
+    <AuthContext.Provider value={{ user, isAuthenticated, isLoading, login, logout }}>
+      {children}
+    </AuthContext.Provider>
+  );
+}
+
+export function useAuth() {
+  const context = useContext(AuthContext);
+  if (context === undefined) {
+    throw new Error('useAuth must be used within an AuthProvider');
+  }
+  return context;
+}

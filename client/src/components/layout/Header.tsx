@@ -1,50 +1,25 @@
 import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
-import { apiRequest } from "@/lib/queryClient";
 import { Button } from "@/components/ui/button";
 import { useToast } from "@/hooks/use-toast";
 import { Logo } from "@/components/ui/logo";
+import { useAuth } from "@/context/auth-context";
 
 export default function Header() {
   const [location, navigate] = useLocation();
-  const [user, setUser] = useState<{ id: number; username: string } | null>(null);
-  const [isLoading, setIsLoading] = useState(true);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const { user, isLoading, logout } = useAuth();
   const { toast } = useToast();
 
+  // Efeito para fechar o menu mobile ao navegar
   useEffect(() => {
-    const checkAuthStatus = async () => {
-      try {
-        console.log("Verificando status de autenticação...");
-        const userData = await apiRequest("GET", "/api/auth/status");
-        console.log("Status de autenticação:", userData);
-        setUser(userData);
-      } catch (error) {
-        // Em caso de erro (como 401), mantém o usuário como null
-        console.error("Erro ao verificar status de autenticação:", error);
-        setUser(null);
-      } finally {
-        setIsLoading(false);
-      }
-    };
-
-    checkAuthStatus();
-  }, []); // Removida dependência de location para evitar loops
-
-  useEffect(() => {
-    // Fechar o menu mobile quando navegar para uma nova rota
     setMobileMenuOpen(false);
   }, [location]);
 
+  // Usar a função de logout do contexto de autenticação
   const handleLogout = async () => {
     try {
-      await apiRequest("POST", "/api/auth/logout");
-      setUser(null);
-      toast({
-        title: "Logout realizado com sucesso",
-        description: "Você foi desconectado do sistema",
-      });
-      navigate("/");
+      await logout();
     } catch (error) {
       console.error("Erro ao fazer logout:", error);
       toast({
