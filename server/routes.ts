@@ -810,11 +810,17 @@ export async function registerRoutes(app: Express): Promise<Server> {
           dimensions
         });
         
+        console.log('Imagem gerada com sucesso:', {
+          url: generatedImage.url,
+          localPath: generatedImage.localPath,
+          filename: generatedImage.filename
+        });
+        
         // Retorna a URL da imagem gerada
         res.json({
           success: true,
-          url: `/templates/generated/${generatedImage.filename}`,
-          localPath: generatedImage.localPath,
+          url: generatedImage.url, // URL original da DALL-E
+          localPath: generatedImage.localPath, // Caminho local relativo para a imagem
           filename: generatedImage.filename
         });
       } catch (imageError) {
