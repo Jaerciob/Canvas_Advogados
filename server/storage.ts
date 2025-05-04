@@ -59,6 +59,32 @@ export class MemStorage implements IStorage {
     // Inicializar com badges padrão e módulos de aprendizado após definir
     this.initializeDefaultBadges();
     this.initializeLearningModules();
+    this.initializeDefaultUser();
+  }
+  
+  private initializeDefaultUser() {
+    // Criar um usuário demo para testes
+    const demoUser: User = {
+      id: this.userIdCounter++,
+      username: 'demo',
+      password: 'demo123',
+      xp: 100,
+      level: 2,
+      learningProgress: {
+        completedModules: ['marketing-basics'],
+        currentModule: 'digital-marketing',
+        quizScores: {},
+        challengesCompleted: []
+      },
+      earnedBadges: ['canvas-master'] as any,
+      googleId: null,
+      avatar: null,
+      email: 'demo@example.com',
+      name: 'Usuário Demo'
+    };
+    
+    console.log('[Storage] Criando usuário demo:', demoUser.username);
+    this.users.set(demoUser.id, demoUser);
   }
 
   private initializeDefaultBadges() {
