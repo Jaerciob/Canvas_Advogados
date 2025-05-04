@@ -394,9 +394,6 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
             placeholder="Ex: A nossa loja online é dedicada a oferecer uma curadoria exclusiva de produtos para pessoas que buscam praticidade, estilo e exclusividade. Com foco em atendimento personalizado, experiência de compra diferenciada e entrega rápida..."
             className="mt-1 h-24"
           />
-          <p className="text-xs text-gray-500 mt-1">
-            Exemplo: "A LookUp é um e-commerce de moda dedicado a oferecer uma curadoria exclusiva de roupas, acessórios e tendências para pessoas que buscam praticidade, estilo e exclusividade em suas compras..."
-          </p>
 
           {!localCanvas.isExampleApplied && (
             <div className="mt-4 flex justify-center">
@@ -475,7 +472,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
               >
                 <div className="flex items-center gap-2 justify-center">
                   <span>Inicie o seu Canvas com IAM</span>
-                  <img src="/iam_icon.svg" alt="IAM" className="w-5 h-5" />
+                  <img src="/images/iam_icon.png" alt="IAM" className="w-5 h-5" />
                 </div>
               </Button>
             </div>
