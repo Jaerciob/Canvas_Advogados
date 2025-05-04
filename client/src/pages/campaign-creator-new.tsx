@@ -243,18 +243,33 @@ export default function CampaignCreator() {
 
       console.log('Resposta da API de geração de imagem:', response);
       
+      // Usar o caminho local da imagem com um timestamp para evitar cache
       if (response.localPath) {
-        // Usar o caminho local da imagem salva
-        setGeneratedImage(response.localPath);
-        console.log('Imagem gerada com sucesso - caminho local:', response.localPath);
+        const imagePath = `${response.localPath}?t=${Date.now()}`;
+        setGeneratedImage(imagePath);
+        console.log('Imagem gerada com sucesso - caminho local:', imagePath);
+        
+        // Armazenar o nome do arquivo para usar na criação da campanha
+        setCampaignData(prev => ({
+          ...prev,
+          imageUrl: response.localPath,
+          imageName: response.filename
+        }));
+        
         toast({
           title: "Imagem gerada com sucesso!",
           description: "A imagem foi gerada conforme solicitado.",
         });
       } else if (response.url) {
-        // Fallback para URL direta se o caminho local não estiver disponível
+        // Fallback para URL remota se o caminho local não estiver disponível
         setGeneratedImage(response.url);
         console.log('Imagem gerada com sucesso - URL remota:', response.url);
+        
+        setCampaignData(prev => ({
+          ...prev,
+          imageUrl: response.url
+        }));
+        
         toast({
           title: "Imagem gerada com sucesso!",
           description: "A imagem foi gerada conforme solicitado.",

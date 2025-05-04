@@ -1,10 +1,57 @@
 import express, { type Request, Response, NextFunction } from "express";
 import { registerRoutes } from "./routes";
 import { setupVite, serveStatic, log } from "./vite";
+import path from "path";
+import fs from "fs";
 
 const app = express();
 app.use(express.json());
 app.use(express.urlencoded({ extended: false }));
+
+// Configurar rota personalizada para servir imagens geradas com o tipo de conteúdo correto
+app.get("/templates/generated/:filename", (req, res) => {
+  const filename = req.params.filename;
+  const filePath = path.join(process.cwd(), "public", "templates", "generated", filename);
+  
+  // Verificar se o arquivo existe
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).send("Imagem não encontrada");
+  }
+  
+  // Detectar o tipo de conteúdo com base na extensão
+  const ext = path.extname(filename).toLowerCase();
+  let contentType = "application/octet-stream";
+  
+  if (ext === ".png") contentType = "image/png";
+  else if (ext === ".jpg" || ext === ".jpeg") contentType = "image/jpeg";
+  else if (ext === ".gif") contentType = "image/gif";
+  else if (ext === ".webp") contentType = "image/webp";
+  
+  // Definir o tipo de conteúdo e enviar o arquivo
+  res.setHeader("Content-Type", contentType);
+  fs.createReadStream(filePath).pipe(res);
+});
+
+// Configurar rota similar para uploads
+app.get("/templates/uploads/:filename", (req, res) => {
+  const filename = req.params.filename;
+  const filePath = path.join(process.cwd(), "public", "templates", "uploads", filename);
+  
+  if (!fs.existsSync(filePath)) {
+    return res.status(404).send("Imagem não encontrada");
+  }
+  
+  const ext = path.extname(filename).toLowerCase();
+  let contentType = "application/octet-stream";
+  
+  if (ext === ".png") contentType = "image/png";
+  else if (ext === ".jpg" || ext === ".jpeg") contentType = "image/jpeg";
+  else if (ext === ".gif") contentType = "image/gif";
+  else if (ext === ".webp") contentType = "image/webp";
+  
+  res.setHeader("Content-Type", contentType);
+  fs.createReadStream(filePath).pipe(res);
+});
 
 app.use((req, res, next) => {
   const start = Date.now();
