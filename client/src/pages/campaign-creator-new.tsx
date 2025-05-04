@@ -234,15 +234,19 @@ export default function CampaignCreator() {
     setIsLoading(true);
 
     try {
-      const response = await apiRequest<{url: string}>("POST", "/api/generate-image", {
+      const response = await apiRequest<{success: boolean, url: string, localPath: string, filename: string}>("POST", "/api/generate-image", {
         prompt,
         style,
         palette,
         dimensions
       });
 
+      console.log('Resposta da API de geração de imagem:', response);
+      
       if (response.url) {
+        // Garantir que a URL seja absoluta ou relativa correta
         setGeneratedImage(response.url);
+        console.log('Imagem gerada com sucesso:', response.url);
         toast({
           title: "Imagem gerada com sucesso!",
           description: "A imagem foi gerada conforme solicitado.",
@@ -917,6 +921,12 @@ export default function CampaignCreator() {
                           src={generatedImage || uploadedImage || ""}
                           alt="Preview"
                           className="max-h-full object-contain rounded"
+                          onError={(e) => {
+                            console.error('Erro ao carregar imagem preview:', generatedImage || uploadedImage);
+                            const target = e.target as HTMLImageElement;
+                            target.onerror = null; // prevenir loop infinito
+                            target.src = '/placeholder-image.png';
+                          }}
                         />
                       ) : (
                         <>
@@ -1024,6 +1034,12 @@ export default function CampaignCreator() {
                     src={generatedImage || uploadedImage || ""}
                     alt="Post Preview"
                     className="w-full rounded-t-lg"
+                    onError={(e) => {
+                      console.error('Erro ao carregar imagem preview no post:', generatedImage || uploadedImage);
+                      const target = e.target as HTMLImageElement;
+                      target.onerror = null; // prevenir loop infinito
+                      target.src = '/placeholder-image.png';
+                    }}
                   />
                   <div className="absolute top-4 right-4 bg-white/80 backdrop-blur-sm rounded-full p-1">
                     <button className="p-1" onClick={downloadGeneratedImage}>
