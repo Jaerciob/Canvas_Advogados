@@ -485,6 +485,44 @@ export default function CampaignCreator() {
       </header>
 
       <main className="flex-1 container mx-auto px-4 py-8">
+        {/* Tab Navigation */}
+        <div className="mb-6">
+          <div className="border-b border-gray-200">
+            <nav className="-mb-px flex space-x-8">
+              <button
+                onClick={() => setActiveTab("setup")}
+                className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
+                  activeTab === "setup"
+                    ? "border-blue-500 text-blue-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                }`}
+              >
+                1. Configuração
+              </button>
+              <button
+                onClick={() => setActiveTab("generate")}
+                className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
+                  activeTab === "generate"
+                    ? "border-blue-500 text-blue-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                }`}
+              >
+                2. Gerar Conteúdo
+              </button>
+              <button
+                onClick={() => setActiveTab("preview")}
+                className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
+                  activeTab === "preview"
+                    ? "border-blue-500 text-blue-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                }`}
+              >
+                3. Preview
+              </button>
+            </nav>
+          </div>
+        </div>
+
         {activeTab === "setup" && (
           <Card className="shadow-sm border border-blue-100">
             <CardHeader className="pb-4 bg-blue-50 border-b border-blue-100">
@@ -1043,64 +1081,91 @@ export default function CampaignCreator() {
           </div>
         )}
         
-        {activeTab === "preview" && (generatedImage || uploadedImage) && (
+        {activeTab === "preview" && (
           <div className="max-w-2xl mx-auto">
-            <Card className="shadow-lg border-0">
-              <CardContent className="p-0">
-                <div className="relative">
-                  <img
-                    src={generatedImage || uploadedImage || ""}
-                    alt="Post Preview"
-                    className="w-full rounded-t-lg"
-                    onError={(e) => {
-                      console.error('Erro ao carregar imagem preview no post:', generatedImage || uploadedImage);
-                      const target = e.target as HTMLImageElement;
-                      target.onerror = null; // prevenir loop infinito
-                      target.src = '/placeholder-image.png';
-                    }}
-                  />
-                  <div className="absolute top-4 right-4 bg-white/80 backdrop-blur-sm rounded-full p-1">
-                    <button className="p-1" onClick={downloadGeneratedImage}>
-                      <Download className="h-5 w-5 text-gray-700" />
-                    </button>
-                  </div>
-                </div>
-                
-                <div className="p-6">
-                  <div className="flex items-center mb-4">
-                    <div className="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-3">
-                      <span className="font-semibold">IA</span>
-                    </div>
-                    <div>
-                      <h3 className="font-medium">MarketingAI</h3>
-                      <p className="text-xs text-gray-500">Criado com IA</p>
+            {(generatedImage || uploadedImage) ? (
+              <Card className="shadow-lg border-0">
+                <CardContent className="p-0">
+                  <div className="relative">
+                    <img
+                      src={generatedImage || uploadedImage || ""}
+                      alt="Post Preview"
+                      className="w-full rounded-t-lg"
+                      onError={(e) => {
+                        console.error('Erro ao carregar imagem preview no post:', generatedImage || uploadedImage);
+                        const target = e.target as HTMLImageElement;
+                        target.onerror = null; // prevenir loop infinito
+                        target.src = '/placeholder-image.png';
+                      }}
+                    />
+                    <div className="absolute top-4 right-4 bg-white/80 backdrop-blur-sm rounded-full p-1">
+                      <button className="p-1" onClick={downloadGeneratedImage}>
+                        <Download className="h-5 w-5 text-gray-700" />
+                      </button>
                     </div>
                   </div>
                   
-                  <div className="mb-4">
-                    <h4 className="font-medium mb-2">Caption</h4>
-                    <div className="whitespace-pre-line text-sm">
-                      {caption || "Sem legenda disponível"}
+                  <div className="p-6">
+                    <div className="flex items-center mb-4">
+                      <div className="h-10 w-10 rounded-full bg-blue-600 flex items-center justify-center text-white mr-3">
+                        <span className="font-semibold">IA</span>
+                      </div>
+                      <div>
+                        <h3 className="font-medium">MarketingAI</h3>
+                        <p className="text-xs text-gray-500">Criado com IA</p>
+                      </div>
+                    </div>
+                    
+                    <div className="mb-4">
+                      <h4 className="font-medium mb-2">Caption</h4>
+                      <div className="whitespace-pre-line text-sm">
+                        {caption || "Sem legenda disponível"}
+                      </div>
+                    </div>
+                    
+                    <div className="flex gap-2 justify-center">
+                      <Button 
+                        className="bg-blue-600 hover:bg-blue-700 flex-1"
+                        onClick={saveToGallery}
+                      >
+                        Publish
+                      </Button>
+                      <Button variant="outline" className="flex-1">
+                        Edit
+                      </Button>
+                      <Button variant="outline" className="flex-1" onClick={downloadGeneratedImage}>
+                        Download
+                      </Button>
                     </div>
                   </div>
-                  
-                  <div className="flex gap-2 justify-center">
-                    <Button 
-                      className="bg-blue-600 hover:bg-blue-700 flex-1"
-                      onClick={saveToGallery}
-                    >
-                      Publish
-                    </Button>
-                    <Button variant="outline" className="flex-1">
-                      Edit
-                    </Button>
-                    <Button variant="outline" className="flex-1" onClick={downloadGeneratedImage}>
-                      Download
-                    </Button>
+                </CardContent>
+              </Card>
+            ) : (
+              <Card className="shadow-sm border border-blue-100">
+                <CardContent className="p-8 text-center">
+                  <div className="flex flex-col items-center">
+                    <div className="h-16 w-16 rounded-full bg-blue-50 flex items-center justify-center mb-4">
+                      <ImageIcon className="h-8 w-8 text-blue-500" />
+                    </div>
+                    <h3 className="text-lg font-medium text-gray-900 mb-2">
+                      Nenhuma imagem para preview
+                    </h3>
+                    <p className="text-sm text-gray-500 mb-6 max-w-md">
+                      Para visualizar o preview do seu post, você precisa primeiro gerar uma imagem com IA ou fazer upload de uma imagem.
+                    </p>
+                    <div className="flex gap-3">
+                      <Button 
+                        onClick={() => setActiveTab("generate")}
+                        className="bg-blue-600 hover:bg-blue-700"
+                      >
+                        <ArrowLeft className="h-4 w-4 mr-2" />
+                        Voltar para Geração
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              </CardContent>
-            </Card>
+                </CardContent>
+              </Card>
+            )}
           </div>
         )}
       </main>
