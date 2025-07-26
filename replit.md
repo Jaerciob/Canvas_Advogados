@@ -14,11 +14,12 @@ A comprehensive digital marketing strategy development platform that leverages A
 - OpenAI API integration for strategic recommendations
 
 ## Recent Changes
-✓ Removed configuration screen from campaign creator (25/07/2025)
-✓ Campaign creator now starts directly at "Generate Content" step
-✓ Simplified workflow from 3 tabs to 2 tabs (Generate Content + Preview)
-✓ Fixed preview functionality with proper error handling
-✓ Added tab navigation system with visual indicators
+✓ Implemented 3-step campaign creator workflow (26/07/2025)
+✓ Added comprehensive form step with campaign details
+✓ Removed old campaign creator versions, leaving single "Criar Campanha" button
+✓ Form includes: name, type, channel, audience, objective, budget, dates, key messages
+✓ Workflow: 1. Formulário → 2. Gerar Conteúdo → 3. Preview
+✓ Form validation ensures required fields completed before proceeding
 
 ## User Preferences
 - Language: Portuguese (Brazilian)

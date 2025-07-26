@@ -95,7 +95,7 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
   };
 
   useEffect(() => {
-    if (marketingPlan?.campaigns && !isPlanLoading) {
+    if (marketingPlan && 'campaigns' in marketingPlan && marketingPlan.campaigns && !isPlanLoading) {
       setCampaigns(marketingPlan.campaigns);
     }
   }, [marketingPlan, isPlanLoading]);
@@ -214,12 +214,8 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
     }
   };
   
-  const handleNavigateToCampaignCreator = () => {
-    navigate('/campaign-creator');
-  };
-  
-  const handleNavigateToRedesignedCampaignCreator = () => {
-    navigate('/campaign-creator-redesign');
+  const handleNavigateToNewCampaignCreator = () => {
+    navigate('/campaign-creator-new');
   };
 
   return (
@@ -239,50 +235,22 @@ export default function CampaignSection({ onNextStep, onPrevStep }: CampaignSect
       </div>
       
       <div className="bg-white shadow-sm rounded-lg p-6 mb-6">
-        {/* Visual Campaign Creator Cards */}
-        <div className="mb-6 space-y-4">
-          {/* Nova versão - Card de destaque */}
-          <div className="bg-gradient-to-r from-blue-600/20 to-blue-400/10 rounded-lg p-5 border border-blue-300/30 shadow-sm relative overflow-hidden">
-            <div className="absolute top-0 right-0 bg-blue-500 text-white text-xs py-1 px-3 rounded-bl-md">Novo</div>
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <div>
-                <h3 className="font-medium text-lg text-blue-700">Criador de Campanhas (Nova Versão)</h3>
-                <p className="text-sm text-blue-800/70 mt-1">
-                  Experimente nossa nova interface reformulada para criar posts e campanhas com IA! 
-                  Design moderno, fluxo de trabalho simplificado e opções de formatos para redes sociais e anúncios.
-                </p>
-              </div>
-              <Button 
-                onClick={handleNavigateToRedesignedCampaignCreator}
-                className="min-w-[180px] flex items-center gap-2 bg-blue-600 hover:bg-blue-700"
-                size="lg"
-              >
-                <Palette className="h-5 w-5" />
-                Experimentar Novo Design
-              </Button>
-            </div>
-          </div>
-          
-          {/* Versão Original */}
-          <div className="bg-gradient-to-r from-primary/10 to-primary/5 rounded-lg p-5 border border-primary/20">
-            <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-              <div>
-                <h3 className="font-medium text-lg text-primary">Criador de Campanhas (Versão Original)</h3>
-                <p className="text-sm text-neutral-600 mt-1">
-                  Utilize nossa ferramenta original de IA para criar posts para suas campanhas de marketing.
-                  Gere imagens personalizadas para redes sociais, escolha templates e compartilhe facilmente.
-                </p>
-              </div>
-              <Button 
-                onClick={handleNavigateToCampaignCreator}
-                className="min-w-[180px] flex items-center gap-2"
-                size="lg"
-                variant="outline"
-              >
-                <Palette className="h-5 w-5" />
-                Usar Versão Original
-              </Button>
-            </div>
+        {/* Criador de Campanhas - Botão único */}
+        <div className="mb-6">
+          <div className="bg-gradient-to-r from-blue-600/20 to-blue-400/10 rounded-lg p-6 border border-blue-300/30 shadow-sm text-center">
+            <h3 className="font-medium text-xl text-blue-700 mb-3">Criador de Campanhas</h3>
+            <p className="text-sm text-blue-800/70 mb-6 max-w-2xl mx-auto">
+              Crie campanhas completas com formulário detalhado, geração de conteúdo com IA e preview em tempo real. 
+              Fluxo simplificado em 3 etapas para resultados profissionais.
+            </p>
+            <Button 
+              onClick={handleNavigateToNewCampaignCreator}
+              className="bg-blue-600 hover:bg-blue-700 text-white px-8 py-3"
+              size="lg"
+            >
+              <PlusCircle className="h-5 w-5 mr-2" />
+              Criar Campanha
+            </Button>
           </div>
         </div>
 

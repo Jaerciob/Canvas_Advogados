@@ -42,6 +42,8 @@ import {
   Facebook,
   Linkedin,
   MessageSquare,
+  PlusCircle,
+  Trash2,
 } from "lucide-react";
 
 // SVG para o logo do X (antigo Twitter)
@@ -74,11 +76,22 @@ export default function CampaignCreator() {
   const [palette, setPalette] = useState("vibrante");
   const [dimensions, setDimensions] = useState("1:1");
   const [isLoading, setIsLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState("generate"); // generate, preview
+  const [activeTab, setActiveTab] = useState("form"); // form, generate, preview
   const [campaignType, setCampaignType] = useState<"social" | "ad">('social');
   const [creativeType, setCreativeType] = useState<string>('image');
   const [canvasSize, setCanvasSize] = useState<string>("");
   const [caption, setCaption] = useState<string>("");
+  
+  // Formulário states
+  const [campaignName, setCampaignName] = useState<string>("");
+  const [campaignTypeForm, setCampaignTypeForm] = useState<string>("");
+  const [mainChannel, setMainChannel] = useState<string>("");
+  const [targetAudience, setTargetAudience] = useState<string>("");
+  const [campaignObjective, setCampaignObjective] = useState<string>("");
+  const [budget, setBudget] = useState<string>("");
+  const [startDate, setStartDate] = useState<string>("");
+  const [endDate, setEndDate] = useState<string>("");
+  const [keyMessages, setKeyMessages] = useState<string[]>([]);
   
   const fileInputRef = useRef<HTMLInputElement>(null);
   const dropRef = useRef<HTMLDivElement>(null);
@@ -490,6 +503,16 @@ export default function CampaignCreator() {
           <div className="border-b border-gray-200">
             <nav className="-mb-px flex space-x-8">
               <button
+                onClick={() => setActiveTab("form")}
+                className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
+                  activeTab === "form"
+                    ? "border-blue-500 text-blue-600"
+                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
+                }`}
+              >
+                1. Formulário
+              </button>
+              <button
                 onClick={() => setActiveTab("generate")}
                 className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
                   activeTab === "generate"
@@ -497,7 +520,7 @@ export default function CampaignCreator() {
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
                 }`}
               >
-                1. Gerar Conteúdo
+                2. Gerar Conteúdo
               </button>
               <button
                 onClick={() => setActiveTab("preview")}
@@ -507,12 +530,211 @@ export default function CampaignCreator() {
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
                 }`}
               >
-                2. Preview
+                3. Preview
               </button>
             </nav>
           </div>
         </div>
 
+
+        {activeTab === "form" && (
+          <Card className="shadow-sm border border-blue-100">
+            <CardHeader className="pb-4 bg-blue-50 border-b border-blue-100">
+              <CardTitle className="text-xl text-blue-800">Editar Campanha</CardTitle>
+              <CardDescription>Preencha os detalhes da campanha abaixo. Os campos marcados com * são obrigatórios.</CardDescription>
+            </CardHeader>
+            
+            <CardContent className="pt-6">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* Nome da Campanha */}
+                <div className="md:col-span-2">
+                  <Label htmlFor="campaignName" className="text-sm font-medium text-gray-700">
+                    Nome da Campanha *
+                  </Label>
+                  <Input
+                    id="campaignName"
+                    value={campaignName}
+                    onChange={(e) => setCampaignName(e.target.value)}
+                    placeholder="Ex: Lançamento Produto X"
+                    className="mt-1"
+                  />
+                </div>
+
+                {/* Tipo de Campanha */}
+                <div>
+                  <Label htmlFor="campaignTypeForm" className="text-sm font-medium text-gray-700">
+                    Tipo de Campanha *
+                  </Label>
+                  <Select value={campaignTypeForm} onValueChange={setCampaignTypeForm}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Selecione o tipo" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="awareness">Reconhecimento de marca</SelectItem>
+                      <SelectItem value="acquisition">Aquisição</SelectItem>
+                      <SelectItem value="conversion">Conversão</SelectItem>
+                      <SelectItem value="retention">Retenção</SelectItem>
+                      <SelectItem value="engagement">Engajamento</SelectItem>
+                      <SelectItem value="launch">Lançamento de produto</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Canal Principal */}
+                <div>
+                  <Label htmlFor="mainChannel" className="text-sm font-medium text-gray-700">
+                    Canal Principal *
+                  </Label>
+                  <Select value={mainChannel} onValueChange={setMainChannel}>
+                    <SelectTrigger className="mt-1">
+                      <SelectValue placeholder="Selecione o canal" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="instagram">Instagram</SelectItem>
+                      <SelectItem value="facebook">Facebook</SelectItem>
+                      <SelectItem value="linkedin">LinkedIn</SelectItem>
+                      <SelectItem value="tiktok">TikTok</SelectItem>
+                      <SelectItem value="youtube">YouTube</SelectItem>
+                      <SelectItem value="email">Email Marketing</SelectItem>
+                      <SelectItem value="google-ads">Google Ads</SelectItem>
+                      <SelectItem value="whatsapp">WhatsApp</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Público-Alvo */}
+                <div className="md:col-span-2">
+                  <Label htmlFor="targetAudience" className="text-sm font-medium text-gray-700">
+                    Público-Alvo *
+                  </Label>
+                  <Textarea
+                    id="targetAudience"
+                    value={targetAudience}
+                    onChange={(e) => setTargetAudience(e.target.value)}
+                    placeholder="Descreva o público-alvo desta campanha"
+                    className="mt-1"
+                    rows={3}
+                  />
+                </div>
+
+                {/* Objetivo da Campanha */}
+                <div className="md:col-span-2">
+                  <Label htmlFor="campaignObjective" className="text-sm font-medium text-gray-700">
+                    Objetivo da Campanha *
+                  </Label>
+                  <Textarea
+                    id="campaignObjective"
+                    value={campaignObjective}
+                    onChange={(e) => setCampaignObjective(e.target.value)}
+                    placeholder="Qual o objetivo específico desta campanha?"
+                    className="mt-1"
+                    rows={3}
+                  />
+                </div>
+
+                {/* Orçamento */}
+                <div>
+                  <Label htmlFor="budget" className="text-sm font-medium text-gray-700">
+                    Orçamento
+                  </Label>
+                  <Input
+                    id="budget"
+                    value={budget}
+                    onChange={(e) => setBudget(e.target.value)}
+                    placeholder="Ex: R$ 1.000,00"
+                    className="mt-1"
+                  />
+                </div>
+
+                {/* Período */}
+                <div>
+                  <Label className="text-sm font-medium text-gray-700">
+                    Período
+                  </Label>
+                  <div className="flex gap-2 mt-1">
+                    <Input
+                      type="date"
+                      value={startDate}
+                      onChange={(e) => setStartDate(e.target.value)}
+                      className="flex-1"
+                    />
+                    <Input
+                      type="date"
+                      value={endDate}
+                      onChange={(e) => setEndDate(e.target.value)}
+                      className="flex-1"
+                    />
+                  </div>
+                </div>
+
+                {/* Mensagens-chave */}
+                <div className="md:col-span-2">
+                  <div className="flex justify-between items-center mb-2">
+                    <Label className="text-sm font-medium text-gray-700">
+                      Mensagens-chave
+                    </Label>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setKeyMessages([...keyMessages, ""])}
+                      className="text-xs"
+                    >
+                      <PlusCircle className="h-3 w-3 mr-1" />
+                      Adicionar
+                    </Button>
+                  </div>
+                  {keyMessages.length === 0 ? (
+                    <p className="text-sm text-gray-500 italic">Adicione mensagens-chave para sua campanha.</p>
+                  ) : (
+                    <div className="space-y-2">
+                      {keyMessages.map((message, index) => (
+                        <div key={index} className="flex gap-2">
+                          <Input
+                            value={message}
+                            onChange={(e) => {
+                              const updated = [...keyMessages];
+                              updated[index] = e.target.value;
+                              setKeyMessages(updated);
+                            }}
+                            placeholder={`Mensagem ${index + 1}`}
+                            className="flex-1"
+                          />
+                          <Button
+                            type="button"
+                            variant="outline"
+                            size="sm"
+                            onClick={() => {
+                              const updated = keyMessages.filter((_, i) => i !== index);
+                              setKeyMessages(updated);
+                            }}
+                            className="text-red-600 hover:text-red-700"
+                          >
+                            <Trash2 className="h-3 w-3" />
+                          </Button>
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              </div>
+
+              {/* Botões de ação */}
+              <div className="flex justify-between mt-8">
+                <Button variant="outline" onClick={() => navigate('/campaigns')}>
+                  Cancelar
+                </Button>
+                <Button
+                  onClick={() => setActiveTab("generate")}
+                  className="bg-blue-600 hover:bg-blue-700"
+                  disabled={!campaignName || !campaignTypeForm || !mainChannel || !targetAudience || !campaignObjective}
+                >
+                  Salvar Campanha
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        )}
 
         {activeTab === "generate" && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
