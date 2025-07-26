@@ -30,11 +30,19 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     try {
       console.log("[auth-context] Verificando status de autenticação...");
       const userData = await apiRequest("GET", "/api/auth/status");
-      console.log("[auth-context] Status de autenticação:", userData);
-      setUser(userData);
-      setIsAuthenticated(true);
+      console.log("[auth-context] Status de autenticação recebido:", userData);
+      
+      if (userData && userData.id) {
+        setUser(userData);
+        setIsAuthenticated(true);
+        console.log("[auth-context] Usuário autenticado:", userData.username);
+      } else {
+        setUser(null);
+        setIsAuthenticated(false);
+        console.log("[auth-context] Resposta inválida, usuário não autenticado");
+      }
     } catch (error) {
-      console.error("[auth-context] Error in apiRequest for GET /api/auth/status:", error);
+      console.error("[auth-context] Erro ao verificar status:", error);
       setIsAuthenticated(false);
       setUser(null);
     } finally {

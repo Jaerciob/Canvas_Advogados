@@ -8,7 +8,7 @@ import { useAuth } from "@/context/auth-context";
 export default function Header() {
   const [location, navigate] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, isLoading, logout } = useAuth();
+  const { user, isAuthenticated, isLoading, logout } = useAuth();
   const { toast } = useToast();
 
   // Efeito para fechar o menu mobile ao navegar
@@ -45,7 +45,7 @@ export default function Header() {
 
             {/* Menu desktop - Exibe menu diferente baseado no status de login */}
             <nav className="hidden md:ml-8 md:flex md:space-x-6">
-              {user ? (
+              {isAuthenticated && user ? (
                 // Menu para usuários logados
                 <>
                   <Link href="/dashboard" className={`${location === "/dashboard" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
