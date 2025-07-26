@@ -269,6 +269,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       
       // Usar o serviço Gemini diretamente para análise de marketing
       const analysis = await geminiService.analyzeCanvasForMarketing(canvasData);
+      console.log('Análise gerada pelo Gemini:', JSON.stringify(analysis, null, 2));
       
       res.json(analysis);
     } catch (error) {
