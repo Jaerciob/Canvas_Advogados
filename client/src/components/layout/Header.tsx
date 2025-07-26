@@ -114,9 +114,13 @@ export default function Header() {
 
           {/* Área de usuário */}
           <div className="hidden md:flex items-center space-x-4">
-            {!isLoading && (
+            {isLoading ? (
+              <div className="flex items-center">
+                <div className="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full"></div>
+              </div>
+            ) : (
               <>
-                {user ? (
+                {isAuthenticated && user ? (
                   <div className="flex items-center gap-4">
                     <span className="text-sm text-white">Olá, {user.username}</span>
                     <Button 

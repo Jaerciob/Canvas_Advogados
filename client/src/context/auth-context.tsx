@@ -76,7 +76,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   useEffect(() => {
     checkAuthStatus();
     
-    // Verificar a autenticação a cada 5 minutos para manter a sessão atualizada (menos frequente)
+    // Verificar a autenticação a cada 5 minutos para manter a sessão atualizada
     const intervalId = setInterval(checkAuthStatus, 300000);
     
     // Limpar o intervalo quando o componente for desmontado
