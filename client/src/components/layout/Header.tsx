@@ -10,6 +10,8 @@ export default function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { user, isAuthenticated, isLoading, logout } = useAuth();
   const { toast } = useToast();
+  
+
 
   // Efeito para fechar o menu mobile ao navegar
   useEffect(() => {

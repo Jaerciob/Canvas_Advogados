@@ -15,6 +15,7 @@ type AuthContextType = {
   isLoading: boolean;
   login: (username: string, password: string, redirectTo?: string) => Promise<boolean>;
   logout: () => Promise<void>;
+  forceAuthCheck: () => Promise<void>;
 };
 
 const AuthContext = createContext<AuthContextType | undefined>(undefined);
@@ -25,6 +26,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [isLoading, setIsLoading] = useState(true);
   const { toast } = useToast();
   const [, navigate] = useLocation();
+  
+  // Função para forçar atualização do estado
+  const forceAuthCheck = async () => {
+    setIsLoading(true);
+    await checkAuthStatus();
+  };
 
   const checkAuthStatus = async () => {
     try {
@@ -76,8 +83,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         description: "Você foi autenticado com sucesso.",
       });
       
-      // Forçar uma verificação de status para garantir sincronização
-      setTimeout(checkAuthStatus, 50);
+      // Verificações adicionais para garantir sincronização robusta
+      setTimeout(checkAuthStatus, 100);
+      setTimeout(checkAuthStatus, 500);
       
       // Navegar após pequeno atraso para garantir que a UI foi atualizada
       setTimeout(() => {
@@ -113,7 +121,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, isAuthenticated, isLoading, login, logout }}>
+    <AuthContext.Provider value={{ user, isAuthenticated, isLoading, login, logout, forceAuthCheck }}>
       {children}
     </AuthContext.Provider>
   );
