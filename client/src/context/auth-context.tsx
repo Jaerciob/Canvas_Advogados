@@ -26,27 +26,27 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const { toast } = useToast();
   const [, navigate] = useLocation();
 
-  useEffect(() => {
-    const checkAuthStatus = async () => {
-      try {
-        console.log("[auth-context] Verificando status de autenticação...");
-        const userData = await apiRequest("GET", "/api/auth/status");
-        console.log("[auth-context] Status de autenticação:", userData);
-        setUser(userData);
-        setIsAuthenticated(true);
-      } catch (error) {
-        console.error("[auth-context] Error in apiRequest for GET /api/auth/status:", error);
-        setIsAuthenticated(false);
-        setUser(null);
-      } finally {
-        setIsLoading(false);
-      }
-    };
+  const checkAuthStatus = async () => {
+    try {
+      console.log("[auth-context] Verificando status de autenticação...");
+      const userData = await apiRequest("GET", "/api/auth/status");
+      console.log("[auth-context] Status de autenticação:", userData);
+      setUser(userData);
+      setIsAuthenticated(true);
+    } catch (error) {
+      console.error("[auth-context] Error in apiRequest for GET /api/auth/status:", error);
+      setIsAuthenticated(false);
+      setUser(null);
+    } finally {
+      setIsLoading(false);
+    }
+  };
 
+  useEffect(() => {
     checkAuthStatus();
     
-    // Verificar a autenticação a cada 30 segundos para manter a sessão atualizada
-    const intervalId = setInterval(checkAuthStatus, 30000);
+    // Verificar a autenticação a cada 5 minutos para manter a sessão atualizada (menos frequente)
+    const intervalId = setInterval(checkAuthStatus, 300000);
     
     // Limpar o intervalo quando o componente for desmontado
     return () => clearInterval(intervalId);
@@ -58,14 +58,20 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       const userData = await apiRequest("POST", "/api/auth/login", { username, password });
       console.log("[auth-context] Login bem-sucedido, dados do usuário:", userData);
       
+      // Atualizar estados imediatamente
       setUser(userData);
       setIsAuthenticated(true);
+      setIsLoading(false);
+      
       toast({
         title: "Login bem-sucedido",
         description: "Você foi autenticado com sucesso.",
       });
       
-      // Pequeno atraso para garantir que os estados foram atualizados antes da navegação
+      // Forçar uma verificação de status para garantir sincronização
+      setTimeout(checkAuthStatus, 50);
+      
+      // Navegar após pequeno atraso para garantir que a UI foi atualizada
       setTimeout(() => {
         navigate(redirectTo || "/dashboard");
       }, 100);
