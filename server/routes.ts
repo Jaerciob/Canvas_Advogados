@@ -17,7 +17,7 @@ import { Strategy as LocalStrategy } from "passport-local";
 import MemoryStore from "memorystore";
 import { nanoid } from "nanoid";
 import dotenv from "dotenv";
-import { QwenImageService } from "./services/qwen-image-service";
+// import { QwenImageService } from "./services/qwen-image-service"; // Removido - usando Gemini agora
 import { fileTypeFromBuffer } from 'file-type';
 import path from 'path';
 import fs from 'fs';
@@ -32,14 +32,14 @@ import { predictContentPerformance } from "./services/content-performance-predic
 import { visualCampaignService, VisualCampaign } from "./services/visual-campaign-service";
 // Importando os serviços de teste para Qwen e OpenAI
 import { testQwenConnection } from "./services/qwen-service";
-import { testOpenAIConnection } from "./services/openai-service";
-// Importando o serviço OpenAI diretamente
-import openaiService from "./services/openai-service";
+import { testGeminiConnection } from "./services/gemini-service";
+// Importando o serviço Gemini diretamente
+import geminiService from "./services/gemini-service";
 
-// Função para unificar a geração usando OpenAI, sem fallback para mock
+// Função para unificar a geração usando Gemini, sem fallback para mock
 async function generateCanvasFromDescription(description: string) {
-  console.log('Usando OpenAI para geração de canvas - descrição:', description);
-  return await generateCanvasWithAI(description); // Função que usa exclusivamente o serviço OpenAI
+  console.log('Usando Gemini para geração de canvas - descrição:', description);
+  return await generateCanvasWithAI(description); // Função que usa exclusivamente o serviço Gemini
 }
 
 // Carrega as variáveis de ambiente
@@ -169,23 +169,28 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
-  // Rota para testar a conexão com a API OpenAI
-  app.get('/api/test-openai-connection', async (req, res) => {
+  // Rota para testar a conexão com a API Google Gemini
+  app.get('/api/test-gemini-connection', async (req, res) => {
     try {
-      // Executar o teste da API OpenAI
-      await testOpenAIConnection();
-      res.json({ success: true, message: 'Conexão com a OpenAI estabelecida com sucesso!' });
+      // Executar o teste da API Gemini
+      const result = await testGeminiConnection();
+      
+      if (result.success) {
+        res.json({ success: true, message: result.message });
+      } else {
+        res.status(500).json({ success: false, message: result.message });
+      }
     } catch (error) {
-      console.error('Erro ao testar conexão com OpenAI:', error);
+      console.error('Erro ao testar conexão com Gemini:', error);
       res.status(500).json({ 
         success: false, 
-        message: `Erro ao testar conexão com OpenAI: ${error instanceof Error ? error.message : String(error)}` 
+        message: `Erro ao testar conexão com Gemini: ${error instanceof Error ? error.message : String(error)}` 
       });
     }
   });
   
-  // Rota para gerar Canvas usando diretamente a OpenAI (sem fallbacks)
-  app.post('/api/openai-generate-canvas', async (req, res) => {
+  // Rota para gerar Canvas usando diretamente a Gemini (sem fallbacks)
+  app.post('/api/gemini-generate-canvas', async (req, res) => {
     try {
       const { description } = req.body;
       
@@ -193,10 +198,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(400).json({ error: "A descrição do negócio é obrigatória" });
       }
       
-      console.log('Gerando canvas com OpenAI para descrição:', description);
+      console.log('Gerando canvas com Gemini para descrição:', description);
       
       try {
-        // Gerar o Canvas usando OpenAI
+        // Gerar o Canvas usando Gemini
         const result = await generateCanvasFromDescription(description);
         
         if (result.error) {
@@ -205,14 +210,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         
         res.json(result.canvas);
       } catch (aiError) {
-        console.error('Erro ao gerar Canvas com OpenAI:', aiError);
+        console.error('Erro ao gerar Canvas com Gemini:', aiError);
         return res.status(500).json({ 
-          error: "Falha ao gerar Canvas com OpenAI", 
+          error: "Falha ao gerar Canvas com Gemini", 
           message: aiError instanceof Error ? aiError.message : 'Erro desconhecido' 
         });
       }
     } catch (error) {
-      console.error('Erro na rota de geração de Canvas com OpenAI:', error);
+      console.error('Erro na rota de geração de Canvas com Gemini:', error);
       res.status(500).json({ 
         error: "Falha na rota de geração de Canvas", 
         message: error instanceof Error ? error.message : 'Erro desconhecido' 
@@ -830,51 +835,31 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Rota para gerar imagens com IA
+  // Rota para gerar imagens com IA usando Google Gemini
   app.post("/api/generate-image", async (req, res) => {
     try {
-      const { prompt, style, palette, dimensions } = req.body;
+      const { prompt } = req.body;
       
-      if (!prompt) {
-        return res.status(400).json({ error: "A descrição da imagem é obrigatória" });
+      if (!prompt || typeof prompt !== 'string') {
+        return res.status(400).json({ error: "Prompt da imagem é obrigatório" });
       }
       
-      console.log('Gerando imagem com OpenAI para:', prompt);
+      console.log('Gerando imagem com Gemini para:', prompt);
       
-      try {
-        // Inicializa o serviço de geração de imagens (usando a API OpenAI)
-        const imageService = new QwenImageService();
-        
-        // Gera a imagem
-        const generatedImage = await imageService.generateImage({
-          prompt,
-          style,
-          palette,
-          dimensions
-        });
-        
-        console.log('Imagem gerada com sucesso:', {
-          url: generatedImage.url,
-          localPath: generatedImage.localPath,
-          filename: generatedImage.filename
-        });
-        
-        // Retorna a URL da imagem gerada
-        res.json({
-          success: true,
-          url: generatedImage.url, // URL original da DALL-E
-          localPath: generatedImage.localPath, // Caminho local relativo para a imagem
-          filename: generatedImage.filename
-        });
-      } catch (imageError) {
-        console.error('Erro detalhado ao gerar imagem com OpenAI:', imageError);
-        throw new Error(`Falha ao gerar imagem: ${imageError instanceof Error ? imageError.message : 'Erro desconhecido'}`);
-      }
+      // Gerar imagem usando Gemini
+      const imageData = await geminiService.generateImage(prompt);
+      
+      res.json({ 
+        success: true,
+        imageUrl: imageData,
+        url: imageData // Compatibilidade com código existente
+      });
     } catch (error) {
-      console.error('Erro ao gerar imagem com IA:', error);
+      console.error('Erro ao gerar imagem:', error);
       res.status(500).json({ 
         success: false,
-        error: error instanceof Error ? error.message : 'Falha ao gerar imagem'
+        error: "Falha ao gerar imagem", 
+        message: error instanceof Error ? error.message : 'Erro desconhecido' 
       });
     }
   });
@@ -1015,6 +1000,37 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Falha ao excluir campanha visual" });
     }
   });
+  
+  // Rota para gerar conteúdo de campanha usando Gemini
+  app.post('/api/generate-campaign-content', async (req, res) => {
+    try {
+      const { platform, campaignType, audience, objective, keyMessages } = req.body;
+      
+      if (!platform || !campaignType || !audience || !objective) {
+        return res.status(400).json({ error: "Todos os campos obrigatórios devem ser preenchidos" });
+      }
+      
+      console.log('Gerando conteúdo de campanha com Gemini:', { platform, campaignType, audience, objective });
+      
+      // Gerar conteúdo usando Gemini
+      const content = await geminiService.generatePostContent({
+        platform,
+        campaignType,
+        audience,
+        objective,
+        keyMessages: keyMessages || []
+      });
+      
+      res.json({ content });
+    } catch (error) {
+      console.error('Erro ao gerar conteúdo de campanha:', error);
+      res.status(500).json({ 
+        error: "Falha ao gerar conteúdo", 
+        message: error instanceof Error ? error.message : 'Erro desconhecido' 
+      });
+    }
+  });
+
 
   const httpServer = createServer(app);
   return httpServer;

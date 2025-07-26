@@ -11,12 +11,14 @@ A comprehensive digital marketing strategy development platform that leverages A
 - AI-powered competitive analysis and strategy generation
 - Platform-specific content strategy tools
 - Responsive design with Tailwind CSS
-- OpenAI API integration for strategic recommendations
+- Google Gemini API integration for strategic recommendations and content generation
 
 ## Recent Changes
-✓ Implemented 3-step campaign creator workflow (26/07/2025)
+✓ Replaced OpenAI API with Google Gemini API (26/07/2025)
+✓ Created new Gemini service with content generation capabilities
+✓ Updated all AI-powered features to use Google Gemini
+✓ Implemented 3-step campaign creator workflow
 ✓ Added comprehensive form step with campaign details
-✓ Removed old campaign creator versions, leaving single "Criar Campanha" button
 ✓ Form includes: name, type, channel, audience, objective, budget, dates, key messages
 ✓ Workflow: 1. Formulário → 2. Gerar Conteúdo → 3. Preview
 ✓ Form validation ensures required fields completed before proceeding

@@ -1,5 +1,5 @@
 import { Canvas } from '@shared/schema';
-import openaiService from './openai-service';
+import geminiService from './gemini-service';
 
 interface CanvasGenerationResponse {
   canvas: Canvas;
@@ -62,10 +62,10 @@ Gere um objeto JSON com a seguinte estrutura para o Canvas de Marketing:
 Certifique-se de que a resposta seja um JSON válido sem explicações adicionais.
 `;
 
-    // Chamar o serviço OpenAI
-    const parsedResponse = await openaiService.generateStructuredJSON(prompt, 2000);
+    // Chamar o serviço Gemini
+    const parsedResponse = await geminiService.generateJson(prompt, 2000);
     if (!parsedResponse) {
-      throw new Error('A API OpenAI retornou uma resposta vazia');
+      throw new Error('A API Gemini retornou uma resposta vazia');
     }
     
     // Converter para o formato Canvas
@@ -145,13 +145,13 @@ function getEmptyCanvas(): Canvas {
 }
 
 /**
- * Gera estratégia para um canal específico usando o modelo OpenAI
+ * Gera estratégia para um canal específico usando o modelo Gemini
  */
 export async function generateChannelStrategy(channel: string, objective: string, businessType: string): Promise<string> {
   try {
-    return await openaiService.generateChannelStrategy(channel, objective, businessType);
+    return await geminiService.generateChannelStrategy(channel, objective, businessType);
   } catch (error: any) {
-    console.error('Erro ao gerar estratégia de canal com OpenAI:', error);
+    console.error('Erro ao gerar estratégia de canal com Gemini:', error);
     throw new Error(`Falha ao gerar estratégia: ${error.message || 'Erro desconhecido'}`);
   }
 }
@@ -161,9 +161,9 @@ export async function generateChannelStrategy(channel: string, objective: string
  */
 export async function generateContentIdeas(channel: string, businessType: string, audience: string, count: number = 5): Promise<string> {
   try {
-    return await openaiService.generateContentIdeas(channel, businessType, audience, count);
+    return await geminiService.generateContentIdeas(channel, businessType, audience, count);
   } catch (error: any) {
-    console.error('Erro ao gerar ideias de conteúdo com OpenAI:', error);
+    console.error('Erro ao gerar ideias de conteúdo com Gemini:', error);
     throw new Error(`Falha ao gerar ideias de conteúdo: ${error.message || 'Erro desconhecido'}`);
   }
 }
@@ -173,9 +173,9 @@ export async function generateContentIdeas(channel: string, businessType: string
  */
 export async function analyzeCompetitors(competitors: string[], channel: string): Promise<string> {
   try {
-    return await openaiService.analyzeCompetitors(competitors, channel);
+    return await geminiService.analyzeCompetitors(competitors, channel);
   } catch (error: any) {
-    console.error('Erro ao analisar concorrentes com OpenAI:', error);
+    console.error('Erro ao analisar concorrentes com Gemini:', error);
     throw new Error(`Falha ao analisar concorrentes: ${error.message || 'Erro desconhecido'}`);
   }
 }
@@ -185,9 +185,9 @@ export async function analyzeCompetitors(competitors: string[], channel: string)
  */
 export async function generateImagePrompt(brief: string, channel: string): Promise<string> {
   try {
-    return await openaiService.generateImagePrompt(brief, channel);
+    return await geminiService.generateImagePrompt(brief, channel);
   } catch (error: any) {
-    console.error('Erro ao gerar prompt de imagem com OpenAI:', error);
+    console.error('Erro ao gerar prompt de imagem com Gemini:', error);
     throw new Error(`Falha ao gerar prompt de imagem: ${error.message || 'Erro desconhecido'}`);
   }
 }
@@ -197,21 +197,21 @@ export async function generateImagePrompt(brief: string, channel: string): Promi
  */
 export async function suggestHashtags(content: string, channel: string, count: number = 10): Promise<string[]> {
   try {
-    return await openaiService.suggestHashtags(content, channel, count);
+    return await geminiService.suggestHashtags(content, channel, count);
   } catch (error: any) {
-    console.error('Erro ao sugerir hashtags com OpenAI:', error);
+    console.error('Erro ao sugerir hashtags com Gemini:', error);
     throw new Error(`Falha ao sugerir hashtags: ${error.message || 'Erro desconhecido'}`);
   }
 }
 
 /**
- * Gera uma imagem usando DALL-E
+ * Gera uma imagem usando Gemini Image Generation
  */
 export async function generateImage(prompt: string): Promise<string> {
   try {
-    return await openaiService.generateImage(prompt);
+    return await geminiService.generateImage(prompt);
   } catch (error: any) {
-    console.error('Erro ao gerar imagem com DALL-E:', error);
+    console.error('Erro ao gerar imagem com Gemini:', error);
     throw new Error(`Falha ao gerar imagem: ${error.message || 'Erro desconhecido'}`);
   }
 }
