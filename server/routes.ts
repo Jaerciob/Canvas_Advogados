@@ -131,7 +131,11 @@ export async function registerRoutes(app: Express): Promise<Server> {
       // Verificar se o usuário já existe
       const existingUser = await storage.getUserByUsername(userData.username);
       if (existingUser) {
-        return res.status(400).json({ message: 'Nome de usuário já existe' });
+        return res.status(400).json({ 
+          message: 'Nome de usuário já existe',
+          code: 'USER_EXISTS',
+          suggestion: 'Este usuário já está cadastrado. Tente fazer login ou escolha outro nome de usuário.'
+        });
       }
       
       // Em uma aplicação real, você deve fazer hash da senha com bcrypt

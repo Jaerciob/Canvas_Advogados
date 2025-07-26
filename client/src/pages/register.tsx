@@ -75,11 +75,26 @@ export default function Register() {
         navigate('/login');
       }
     } catch (error) {
-      toast({
-        title: 'Erro ao registrar',
-        description: error instanceof Error ? error.message : 'Ocorreu um erro ao criar sua conta',
-        variant: 'destructive',
-      });
+      const errorMessage = error instanceof Error ? error.message : 'Ocorreu um erro ao criar sua conta';
+      
+      // Verificar se é erro de usuário já existente
+      if (errorMessage.includes('Nome de usuário já existe') || errorMessage.includes('já existe')) {
+        toast({
+          title: 'Usuário já cadastrado',
+          description: `O usuário "${data.username}" já existe. Você pode fazer login diretamente.`,
+          variant: 'destructive',
+        });
+        // Redirecionar para login após 2 segundos
+        setTimeout(() => {
+          navigate('/login');
+        }, 2000);
+      } else {
+        toast({
+          title: 'Erro ao registrar',
+          description: errorMessage,
+          variant: 'destructive',
+        });
+      }
     } finally {
       setIsLoading(false);
     }
@@ -169,6 +184,9 @@ export default function Register() {
             <Link to="/login" className="text-[#14b8e4] hover:underline">
               Faça login
             </Link>
+          </div>
+          <div className="text-center text-xs text-gray-400">
+            Se você vê erro de "usuário já existe", pode fazer login diretamente
           </div>
         </CardFooter>
       </Card>
