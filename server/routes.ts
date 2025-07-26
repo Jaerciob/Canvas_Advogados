@@ -255,6 +255,30 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     }
   });
+
+  // Rota específica para análise de marketing do canvas
+  app.post('/api/analyze-canvas-marketing', isAuthenticated, async (req, res) => {
+    try {
+      const canvasData = req.body;
+      
+      if (!canvasData || !canvasData.business) {
+        return res.status(400).json({ error: "Dados do canvas são obrigatórios" });
+      }
+      
+      console.log('Analisando canvas para marketing com Gemini:', canvasData.business?.substring(0, 50) + '...');
+      
+      // Usar o serviço Gemini diretamente para análise de marketing
+      const analysis = await geminiService.analyzeCanvasForMarketing(canvasData);
+      
+      res.json(analysis);
+    } catch (error) {
+      console.error('Erro ao analisar canvas para marketing:', error);
+      res.status(500).json({ 
+        error: "Falha ao analisar canvas para marketing", 
+        message: error instanceof Error ? error.message : 'Erro desconhecido' 
+      });
+    }
+  });
   
   // Rota de login
   app.post('/api/auth/login', (req, res, next) => {

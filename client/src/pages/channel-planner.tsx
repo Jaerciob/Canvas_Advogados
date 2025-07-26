@@ -375,7 +375,10 @@ export default function ChannelPlanner() {
       </div>
 
       {/* AI Marketing Analysis Section */}
-      {marketingPlan.canvas?.marketingAnalysis && (
+      {marketingPlan.canvas?.marketingAnalysis && 
+       marketingPlan.canvas.marketingAnalysis.campaigns && 
+       marketingPlan.canvas.marketingAnalysis.channels && 
+       marketingPlan.canvas.marketingAnalysis.strategies && (
         <Card className="mb-6 border-green-200 bg-green-50/30">
           <CardHeader>
             <CardTitle className="flex items-center gap-2 text-green-800">

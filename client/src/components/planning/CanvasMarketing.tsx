@@ -257,7 +257,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
       onSave(localCanvas);
       
       // Call the analysis API
-      const analysisData = await apiRequest('POST', '/api/analyze-canvas', localCanvas);
+      const analysisData = await apiRequest('POST', '/api/analyze-canvas-marketing', localCanvas);
       console.log('Análise gerada:', analysisData);
 
       // Update the canvas with the analysis data
