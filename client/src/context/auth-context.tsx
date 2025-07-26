@@ -36,17 +36,33 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const checkAuthStatus = async () => {
     try {
       console.log("[auth-context] Verificando status de autenticação...");
-      const userData = await apiRequest("GET", "/api/auth/status");
-      console.log("[auth-context] Status de autenticação recebido:", userData);
+      const response = await fetch("/api/auth/status", {
+        method: "GET",
+        credentials: "include", // Importante para incluir cookies de sessão
+        headers: {
+          "Content-Type": "application/json"
+        }
+      });
       
-      if (userData && userData.id) {
-        setUser(userData);
-        setIsAuthenticated(true);
-        console.log("[auth-context] Usuário autenticado:", userData.username);
+      console.log("[auth-context] Status HTTP:", response.status);
+      
+      if (response.ok) {
+        const userData = await response.json();
+        console.log("[auth-context] Status de autenticação recebido:", userData);
+        
+        if (userData && userData.id) {
+          setUser(userData);
+          setIsAuthenticated(true);
+          console.log("[auth-context] Usuário autenticado:", userData.username);
+        } else {
+          setUser(null);
+          setIsAuthenticated(false);
+          console.log("[auth-context] Resposta inválida, usuário não autenticado");
+        }
       } else {
+        console.log("[auth-context] Status não OK:", response.status);
         setUser(null);
         setIsAuthenticated(false);
-        console.log("[auth-context] Resposta inválida, usuário não autenticado");
       }
     } catch (error) {
       console.error("[auth-context] Erro ao verificar status:", error);
@@ -70,29 +86,45 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const login = async (username: string, password: string, redirectTo?: string) => {
     try {
       console.log("[auth-context] Tentando login para usuário:", username);
-      const userData = await apiRequest("POST", "/api/auth/login", { username, password });
-      console.log("[auth-context] Login bem-sucedido, dados do usuário:", userData);
       
-      // Atualizar estados imediatamente
-      setUser(userData);
-      setIsAuthenticated(true);
-      setIsLoading(false);
-      
-      toast({
-        title: "Login bem-sucedido",
-        description: "Você foi autenticado com sucesso.",
+      const response = await fetch("/api/auth/login", {
+        method: "POST",
+        credentials: "include", // Importante para cookies de sessão
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({ username, password })
       });
       
-      // Verificações adicionais para garantir sincronização robusta
-      setTimeout(checkAuthStatus, 100);
-      setTimeout(checkAuthStatus, 500);
-      
-      // Navegar após pequeno atraso para garantir que a UI foi atualizada
-      setTimeout(() => {
-        navigate(redirectTo || "/dashboard");
-      }, 100);
-      
-      return true;
+      if (response.ok) {
+        const userData = await response.json();
+        console.log("[auth-context] Login bem-sucedido, dados do usuário:", userData);
+        
+        // Atualizar estados imediatamente
+        setUser(userData);
+        setIsAuthenticated(true);
+        setIsLoading(false);
+        
+        toast({
+          title: "Login bem-sucedido",
+          description: "Você foi autenticado com sucesso.",
+        });
+        
+        // Força atualização da UI imediatamente
+        setTimeout(() => {
+          checkAuthStatus();
+        }, 100);
+        
+        // Navegar após pequeno atraso para garantir que a UI foi atualizada
+        setTimeout(() => {
+          navigate(redirectTo || "/dashboard");
+        }, 200);
+        
+        return true;
+      } else {
+        const errorData = await response.json();
+        throw new Error(errorData.message || "Credenciais inválidas");
+      }
     } catch (error) {
       console.error("[auth-context] Erro ao fazer login:", error);
       toast({
@@ -106,7 +138,13 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
   const logout = async () => {
     try {
-      await apiRequest("POST", "/api/auth/logout");
+      const response = await fetch("/api/auth/logout", {
+        method: "POST",
+        credentials: "include",
+        headers: {
+          "Content-Type": "application/json"
+        }
+      });
       
       setUser(null);
       setIsAuthenticated(false);
@@ -117,6 +155,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       navigate("/");
     } catch (error) {
       console.error("[auth-context] Erro ao fazer logout:", error);
+      // Mesmo em caso de erro, limpar o estado local
+      setUser(null);
+      setIsAuthenticated(false);
+      navigate("/");
     }
   };
 

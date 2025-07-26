@@ -26,6 +26,10 @@ A comprehensive digital marketing strategy development platform that leverages A
 ✓ Form includes: name, type, channel, audience, objective, budget, dates, key messages
 ✓ Workflow: 1. Formulário → 2. Gerar Conteúdo → 3. Preview
 ✓ Form validation ensures required fields completed before proceeding
+✓ Fixed critical authentication issue - replaced apiRequest with direct fetch calls (26/07/2025)
+✓ Corrected session cookie handling with credentials: "include" 
+✓ Resolved header menu not updating after login - now shows authenticated user correctly
+✓ Enhanced prompt field validation in campaign creator with visual feedback
 
 ## User Preferences
 - Language: Portuguese (Brazilian)
