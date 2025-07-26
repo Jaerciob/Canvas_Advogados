@@ -749,13 +749,21 @@ export default function CampaignCreator() {
                 <CardContent>
                   <div className="space-y-6 pt-4">
                     <div className="bg-blue-50 p-4 rounded-md border border-blue-100">
-                      <h3 className="text-base font-medium text-blue-800 mb-2">Escreva o que gostaria de criar</h3>
+                      <h3 className="text-base font-medium text-blue-800 mb-2">
+                        Escreva o que gostaria de criar
+                        <span className="text-red-500 ml-1">*</span>
+                      </h3>
                       <Textarea
                         placeholder="Descreva seu conteúdo, ex: 'Uma publicação moderna sobre a importância da estratégia digital para pequenas empresas, com estatísticas e exemplos..."
-                        className="min-h-[100px] bg-white"
+                        className={`min-h-[100px] bg-white ${!prompt.trim() ? 'border-red-200 focus:border-red-400' : ''}`}
                         value={prompt}
                         onChange={(e) => setPrompt(e.target.value)}
                       />
+                      {!prompt.trim() && (
+                        <p className="text-xs text-red-600 mt-1">
+                          Este campo é obrigatório para gerar conteúdo
+                        </p>
+                      )}
                     </div>
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
@@ -877,54 +885,71 @@ export default function CampaignCreator() {
                   </div>
                   
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-3 mt-6">
-                    <Button
-                      onClick={generateImageWithAI}
-                      disabled={isGenerating || !prompt.trim()}
-                      className="bg-blue-600 hover:bg-blue-700 gap-2"
-                    >
-                      {isGenerating ? (
-                        <>
-                          <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full mr-2"></div>
-                          Gerando...
-                        </>
-                      ) : (
-                        <>
-                          <ImageIcon className="h-4 w-4" />
-                          Gerar Imagem
-                        </>
-                      )}
-                    </Button>
+                    <div className="relative">
+                      <Button
+                        onClick={generateImageWithAI}
+                        disabled={isGenerating || !prompt.trim()}
+                        className="w-full bg-blue-600 hover:bg-blue-700 gap-2 disabled:opacity-50"
+                        title={!prompt.trim() ? "Preencha a descrição do conteúdo para gerar imagem" : ""}
+                      >
+                        {isGenerating ? (
+                          <>
+                            <div className="animate-spin h-4 w-4 border-2 border-white border-t-transparent rounded-full mr-2"></div>
+                            Gerando...
+                          </>
+                        ) : (
+                          <>
+                            <ImageIcon className="h-4 w-4" />
+                            Gerar Imagem
+                          </>
+                        )}
+                      </Button>
+                    </div>
                     
-                    <Button
-                      onClick={() => {
-                        toast({
-                          title: "Gerar Conteúdo",
-                          description: "Funcionalidade em desenvolvimento"
-                        });
-                      }}
-                      disabled={isGenerating || !prompt.trim()}
-                      className="bg-purple-600 hover:bg-purple-700 gap-2"
-                    >
-                      <MessageSquare className="h-4 w-4" />
-                      Gerar Conteúdo
-                    </Button>
+                    <div className="relative">
+                      <Button
+                        onClick={() => {
+                          toast({
+                            title: "Gerar Conteúdo",
+                            description: "Funcionalidade em desenvolvimento"
+                          });
+                        }}
+                        disabled={isGenerating || !prompt.trim()}
+                        className="w-full bg-purple-600 hover:bg-purple-700 gap-2 disabled:opacity-50"
+                        title={!prompt.trim() ? "Preencha a descrição do conteúdo para gerar texto" : ""}
+                      >
+                        <MessageSquare className="h-4 w-4" />
+                        Gerar Conteúdo
+                      </Button>
+                    </div>
                     
-                    <Button
-                      onClick={() => {
-                        generateImageWithAI();
-                        // Adicionar lógica para gerar conteúdo também
-                        toast({
-                          title: "Geração completa",
-                          description: "Imagem e conteúdo em desenvolvimento"
-                        });
-                      }}
-                      disabled={isGenerating || !prompt.trim()}
-                      className="bg-green-600 hover:bg-green-700 gap-2"
-                    >
-                      <Sparkles className="h-4 w-4" />
-                      Gerar Imagem e Conteúdo
-                    </Button>
+                    <div className="relative">
+                      <Button
+                        onClick={() => {
+                          generateImageWithAI();
+                          // Adicionar lógica para gerar conteúdo também
+                          toast({
+                            title: "Geração completa",
+                            description: "Imagem e conteúdo em desenvolvimento"
+                          });
+                        }}
+                        disabled={isGenerating || !prompt.trim()}
+                        className="w-full bg-green-600 hover:bg-green-700 gap-2 disabled:opacity-50"
+                        title={!prompt.trim() ? "Preencha a descrição do conteúdo para gerar imagem e texto" : ""}
+                      >
+                        <Sparkles className="h-4 w-4" />
+                        Gerar Imagem e Conteúdo
+                      </Button>
+                    </div>
                   </div>
+                  
+                  {!prompt.trim() && (
+                    <div className="mt-4 p-3 bg-yellow-50 border border-yellow-200 rounded-md">
+                      <p className="text-sm text-yellow-800">
+                        ⚠️ Para habilitar os botões de geração, primeiro descreva o conteúdo que você deseja criar no campo acima.
+                      </p>
+                    </div>
+                  )}
                 </CardContent>
               </Card>
             </div>
