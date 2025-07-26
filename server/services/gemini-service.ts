@@ -410,6 +410,62 @@ Retorne apenas o JSON válido, sem explicações adicionais.`;
 
     return this.generateJson(prompt, 4000);
   }
+
+  /**
+   * Analisa um canvas de marketing e gera recomendações estruturadas
+   * @param canvasData Dados do canvas de marketing
+   * @returns Análise estruturada com campanhas, canais e estratégias
+   */
+  async analyzeCanvasForMarketing(canvasData: any): Promise<any> {
+    const prompt = `Analise o seguinte canvas de marketing e gere recomendações estratégicas estruturadas:
+
+**Dados do Canvas:**
+- Negócio: ${canvasData.business || 'Não especificado'}
+- Setor: ${canvasData.industry || 'Não especificado'}
+- Objetivo do Plano: ${canvasData.planObjective || 'Não especificado'}
+- Personas: ${canvasData.personas || 'Não especificado'}
+- Objetivos: ${canvasData.objectives || 'Não especificado'}
+- Conteúdo: ${canvasData.content || 'Não especificado'}
+- Diferencial: ${canvasData.differentiator || 'Não especificado'}
+- Métricas: ${canvasData.metrics || 'Não especificado'}
+- Posicionamento: ${canvasData.positioning || 'Não especificado'}
+- Mensagem Principal: ${canvasData.mainMessage || 'Não especificado'}
+- Arquétipo Principal: ${canvasData.primaryArchetype || 'Não especificado'}
+
+Com base nessa análise, gere um JSON estruturado com as seguintes seções:
+
+{
+  "campaigns": [
+    {
+      "name": "Nome da Campanha",
+      "description": "Descrição breve da campanha",
+      "channels": ["instagram", "facebook", "linkedin"],
+      "objectives": ["reconhecimento", "conversão", "engajamento"],
+      "duration": "30 dias"
+    }
+  ],
+  "channels": [
+    {
+      "name": "instagram",
+      "priority": "alta",
+      "reasoning": "Justificativa para escolha do canal"
+    }
+  ],
+  "strategies": [
+    {
+      "type": "Conteúdo Educativo",
+      "description": "Descrição da estratégia",
+      "tactics": ["Criar posts informativos", "Desenvolver tutoriais"]
+    }
+  ]
+}
+
+Gere 3-4 campanhas, 4-5 canais recomendados e 3-4 estratégias de conteúdo. Seja específico e baseie as recomendações nos dados fornecidos do canvas.
+
+Retorne apenas o JSON válido, sem explicações adicionais.`;
+
+    return this.generateJson(prompt, 4000);
+  }
 }
 
 // Exporta uma instância única do serviço
