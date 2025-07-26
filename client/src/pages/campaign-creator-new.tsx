@@ -247,7 +247,7 @@ export default function CampaignCreator() {
     setIsLoading(true);
 
     try {
-      const response = await apiRequest<{success: boolean, url: string, localPath: string, filename: string}>("POST", "/api/generate-image", {
+      const response = await apiRequest<{success: boolean, imageUrl: string, url?: string}>("POST", "/api/generate-image", {
         prompt,
         style,
         palette,
@@ -256,18 +256,17 @@ export default function CampaignCreator() {
 
       console.log('Resposta da API de geração de imagem:', response);
       
-      // Usar o caminho local da imagem com um timestamp para evitar cache
-      if (response.localPath) {
-        const imagePath = `${response.localPath}?t=${Date.now()}`;
-        setGeneratedImage(imagePath);
-        console.log('Imagem gerada com sucesso - caminho local:', imagePath);
-                
+      // Verificar se a resposta contém a imagem (novo formato do Gemini)
+      if (response.imageUrl) {
+        setGeneratedImage(response.imageUrl);
+        console.log('Imagem gerada com sucesso - Gemini base64:', response.imageUrl.substring(0, 50) + '...');
+        
         toast({
           title: "Imagem gerada com sucesso!",
-          description: "A imagem foi gerada conforme solicitado.",
+          description: "A imagem foi gerada com Gemini conforme solicitado.",
         });
       } else if (response.url) {
-        // Fallback para URL remota se o caminho local não estiver disponível
+        // Fallback para URL remota (compatibilidade com versões anteriores)
         setGeneratedImage(response.url);
         console.log('Imagem gerada com sucesso - URL remota:', response.url);
         
