@@ -11,7 +11,7 @@ type PlanningProps = {
 };
 
 export default function PlanningSection({ onNextStep }: PlanningProps) {
-  const { marketingPlan, saveCanvas, isPlanLoading } = useMarketingPlan();
+  const { marketingPlan, saveCanvas, isPlanLoading, activePlanId } = useMarketingPlan();
   const { toast } = useToast();
 
   // Define o nome do plano com fallback
@@ -397,6 +397,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
         <CanvasMarketing 
           canvasData={canvasData}
           onSave={handleSaveCanvas}
+          planId={activePlanId || undefined}
         />
       </div>
 

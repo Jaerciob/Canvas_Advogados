@@ -1,5 +1,5 @@
 import { useState, useEffect } from "react";
-import { useParams, useLocation } from "wouter";
+import { useParams, useLocation, useRouter } from "wouter";
 import { useToast } from "@/hooks/use-toast";
 import { Button } from "@/components/ui/button";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
@@ -65,6 +65,7 @@ import { ReportUploader } from "@/components/channel-specific/report-uploader";
 
 export default function ChannelPlanner() {
   const { id } = useParams<{ id: string }>();
+  const navigate = useRouter()[1];
   const planId = parseInt(id || '0', 10);
   // Usar apenas uma instancia do hook useMarketingPlan
   // @ts-ignore - Usamos any aqui para contornar as restrições de tipagem
@@ -137,7 +138,6 @@ export default function ChannelPlanner() {
     adIdeas: [],
     uploadedReports: []
   });
-  const [, navigate] = useLocation();
   const [manualAnalysisData, setManualAnalysisData] = useState({
     followerCount: 0,
     avgLikes: 0,
@@ -373,6 +373,83 @@ export default function ChannelPlanner() {
           </Button>
         </div>
       </div>
+
+      {/* AI Marketing Analysis Section */}
+      {marketingPlan.canvas?.marketingAnalysis && (
+        <Card className="mb-6 border-green-200 bg-green-50/30">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-green-800">
+              <FontAwesomeIcon icon={faWandMagicSparkles} className="h-5 w-5" />
+              Análise de Marketing IA
+            </CardTitle>
+            <CardDescription className="text-green-700">
+              Recomendações geradas pela inteligência artificial baseadas no seu canvas
+            </CardDescription>
+          </CardHeader>
+          <CardContent>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+              {/* Campanhas */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-green-800">Campanhas Sugeridas</h4>
+                <div className="space-y-2">
+                  {marketingPlan.canvas.marketingAnalysis.campaigns.map((campaign, index) => (
+                    <div key={index} className="p-3 bg-white rounded-lg border border-green-200">
+                      <h5 className="font-medium text-sm">{campaign.name}</h5>
+                      <p className="text-xs text-gray-600 mt-1">{campaign.description}</p>
+                      <div className="flex flex-wrap gap-1 mt-2">
+                        {campaign.channels.map((channel, i) => (
+                          <span key={i} className="px-2 py-1 bg-green-100 text-green-700 text-xs rounded">
+                            {channel}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Canais */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-green-800">Canais Recomendados</h4>
+                <div className="space-y-2">
+                  {marketingPlan.canvas.marketingAnalysis.channels.map((channel, index) => (
+                    <div key={index} className="p-3 bg-white rounded-lg border border-green-200">
+                      <h5 className="font-medium text-sm">{channel.name}</h5>
+                      <p className="text-xs text-gray-600 mt-1">{channel.reasoning}</p>
+                      <div className="mt-2">
+                        <span className="px-2 py-1 bg-blue-100 text-blue-700 text-xs rounded">
+                          Prioridade: {channel.priority}
+                        </span>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Estratégias */}
+              <div className="space-y-3">
+                <h4 className="font-medium text-green-800">Estratégias de Conteúdo</h4>
+                <div className="space-y-2">
+                  {marketingPlan.canvas.marketingAnalysis.strategies.map((strategy, index) => (
+                    <div key={index} className="p-3 bg-white rounded-lg border border-green-200">
+                      <h5 className="font-medium text-sm">{strategy.type}</h5>
+                      <p className="text-xs text-gray-600 mt-1">{strategy.description}</p>
+                      <ul className="text-xs text-gray-600 mt-2 space-y-1">
+                        {strategy.tactics.slice(0, 2).map((tactic, i) => (
+                          <li key={i} className="flex items-start">
+                            <span className="mr-1">•</span>
+                            {tactic}
+                          </li>
+                        ))}
+                      </ul>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+          </CardContent>
+        </Card>
+      )}
 
       <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
         <div className="md:col-span-1">

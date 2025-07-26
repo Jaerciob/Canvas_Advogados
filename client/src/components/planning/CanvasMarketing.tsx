@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
 import { Canvas } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 import { exportToPdf } from "@/utils/pdf-export";
 import {
   Save,
@@ -49,9 +50,10 @@ import "./CanvasMarketing.css";
 type CanvasMarketingProps = {
   onSave: (canvas: Canvas) => void;
   canvasData: Canvas;
+  planId?: number;
 };
 
-export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingProps) {
+export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMarketingProps) {
   const { toast } = useToast();
   const canvasRef = useRef<HTMLDivElement>(null);
   const [localCanvas, setLocalCanvas] = useState<Canvas>(canvasData);
@@ -68,6 +70,7 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
   const [isChannelsDialogOpen, setIsChannelsDialogOpen] = useState<boolean>(false);
   const [brandLanguage, setBrandLanguage] = useState<string>("");
   const [brandTone, setBrandTone] = useState<string>("");
+  const [isAnalyzing, setIsAnalyzing] = useState<boolean>(false);
 
   // Estado de controle de visualização
   const [viewMode, setViewMode] = useState<"parallel" | "vertical">("parallel");
@@ -235,6 +238,57 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
       title: "Canvas salvo com sucesso!",
       description: "Seu Canvas de Marketing Exponencial foi salvo.",
     });
+  };
+
+  const handleAnalyzeAndApply = async () => {
+    if (!planId) {
+      toast({
+        title: "Erro",
+        description: "ID do plano não encontrado.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    setIsAnalyzing(true);
+    
+    try {
+      // First save the current canvas
+      onSave(localCanvas);
+      
+      // Call the analysis API
+      const analysisData = await apiRequest('POST', '/api/analyze-canvas', localCanvas);
+      console.log('Análise gerada:', analysisData);
+
+      // Update the canvas with the analysis data
+      const updatedCanvas = {
+        ...localCanvas,
+        marketingAnalysis: analysisData
+      };
+
+      // Save the updated canvas with analysis
+      onSave(updatedCanvas);
+
+      toast({
+        title: "Análise concluída!",
+        description: "Recomendações geradas com sucesso. Redirecionando para o planejamento de canais...",
+      });
+
+      // Redirect to channel planner after a short delay
+      setTimeout(() => {
+        window.location.href = `/channel-planner/${planId}`;
+      }, 1500);
+
+    } catch (error: any) {
+      console.error('Erro ao analisar canvas:', error);
+      toast({
+        title: "Erro na análise",
+        description: error.message || "Falha ao gerar recomendações. Tente novamente.",
+        variant: "destructive"
+      });
+    } finally {
+      setIsAnalyzing(false);
+    }
   };
 
   return (
@@ -1337,19 +1391,23 @@ export default function CanvasMarketing({ onSave, canvasData }: CanvasMarketingP
                 variant="outline" 
                 size="sm"
                 className="flex items-center gap-1"
-                onClick={() => {
-                  // Usando valor fixo 1 como exemplo para plano
-                  // Em uma implementação real, você precisaria obter o ID do plano de alguma forma
-                  // Isso poderia vir das props ou de um contexto global
-                  const planId = 1;
-                  window.location.href = `/channel-planner/${planId}`;
-                }}
+                onClick={handleAnalyzeAndApply}
+                disabled={isAnalyzing}
               >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                  <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                  <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                </svg>
-                Aplique
+                {isAnalyzing ? (
+                  <>
+                    <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-current"></div>
+                    Analisando...
+                  </>
+                ) : (
+                  <>
+                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                    </svg>
+                    Aplique
+                  </>
+                )}
               </Button>
             </div>
           </div>

@@ -228,6 +228,33 @@ export async function registerRoutes(app: Express): Promise<Server> {
       });
     }
   });
+
+  // Rota para analisar canvas e gerar recomendações com Gemini
+  app.post('/api/analyze-canvas', isAuthenticated, async (req, res) => {
+    try {
+      const canvasData = req.body;
+      
+      if (!canvasData || !canvasData.business) {
+        return res.status(400).json({ error: "Dados do canvas são obrigatórios" });
+      }
+      
+      console.log('Analisando canvas com Gemini para negócio:', canvasData.business.substring(0, 50) + '...');
+      
+      // Importar a função de análise
+      const { analyzeCanvasAndGenerateRecommendations } = await import('./services/ai-service');
+      
+      // Gerar análise usando Gemini
+      const analysis = await analyzeCanvasAndGenerateRecommendations(canvasData);
+      
+      res.json(analysis);
+    } catch (error) {
+      console.error('Erro ao analisar canvas:', error);
+      res.status(500).json({ 
+        error: "Falha ao analisar canvas", 
+        message: error instanceof Error ? error.message : 'Erro desconhecido' 
+      });
+    }
+  });
   
   // Rota de login
   app.post('/api/auth/login', (req, res, next) => {

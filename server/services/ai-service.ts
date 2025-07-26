@@ -205,6 +205,18 @@ export async function suggestHashtags(content: string, channel: string, count: n
 }
 
 /**
+ * Analisa dados do canvas e gera recomendações de campanhas e estratégias de marketing
+ */
+export async function analyzeCanvasAndGenerateRecommendations(canvasData: any): Promise<any> {
+  try {
+    return await geminiService.analyzeCanvasAndGenerateRecommendations(canvasData);
+  } catch (error: any) {
+    console.error('Erro ao analisar canvas com Gemini:', error);
+    throw new Error(`Falha ao analisar canvas: ${error.message || 'Erro desconhecido'}`);
+  }
+}
+
+/**
  * Gera uma imagem usando Gemini Image Generation
  */
 export async function generateImage(prompt: string): Promise<string> {

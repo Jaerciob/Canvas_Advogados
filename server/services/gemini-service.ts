@@ -288,6 +288,128 @@ class GeminiService {
     
     return this.generateText(prompt, 800);
   }
+
+  /**
+   * Analisa dados do canvas e gera recomendações de campanhas e estratégias de marketing
+   * @param canvasData Dados completos do canvas
+   * @returns Análise estruturada com recomendações
+   */
+  async analyzeCanvasAndGenerateRecommendations(canvasData: any): Promise<any> {
+    const prompt = `Com base no seguinte Canvas de Marketing Digital, analise e gere recomendações estratégicas detalhadas:
+
+INFORMAÇÕES DO NEGÓCIO:
+Descrição: ${canvasData.business || 'Não informado'}
+
+ANÁLISE DE MERCADO:
+- Persona: ${canvasData.personaName || 'Não definida'}
+- Demografia: ${canvasData.demographics || 'Não informada'}
+- Comportamentos: ${canvasData.behaviors || 'Não informados'}
+- Dores: ${canvasData.pains || 'Não informadas'}
+
+ANÁLISE SWOT:
+- Forças: ${canvasData.strengths || 'Não informadas'}
+- Fraquezas: ${canvasData.weaknesses || 'Não informadas'}
+- Oportunidades: ${canvasData.opportunities || 'Não informadas'}
+- Ameaças: ${canvasData.threats || 'Não informadas'}
+
+COMPETIDORES:
+- Principais: ${canvasData.mainCompetitors || 'Não informados'}
+- Diferencial competitivo: ${canvasData.competitiveEdge || 'Não informado'}
+
+OBJETIVOS:
+- Objetivo principal: ${canvasData.planObjective || 'Não informado'}
+- Objetivos gerais: ${canvasData.objectives || 'Não informados'}
+- Metas de consciência: ${canvasData.awarenessGoals || 'Não informadas'}
+- Metas de consideração: ${canvasData.considerationGoals || 'Não informadas'}
+- Metas de compra: ${canvasData.purchaseGoals || 'Não informadas'}
+
+ESTRATÉGIA:
+- Posicionamento: ${canvasData.positioning || 'Não informado'}
+- Mensagem principal: ${canvasData.mainMessage || 'Não informada'}
+- Mensagens secundárias: ${canvasData.secondaryMessages || 'Não informadas'}
+- Canais selecionados: ${canvasData.channels?.join(', ') || 'Nenhum canal selecionado'}
+- Diferenciador: ${canvasData.differentiator || 'Não informado'}
+- Arquétipo primário: ${canvasData.primaryArchetype || 'Não informado'}
+
+KPIs:
+- Aquisição: ${canvasData.acquisitionKPIs || 'Não informados'}
+- Engajamento: ${canvasData.engagementKPIs || 'Não informados'}
+
+Gere uma análise estratégica completa em formato JSON seguindo esta estrutura:
+
+{
+  "analiseGeral": {
+    "pontosFortesIdentificados": [],
+    "oportunidadesPrioritarias": [],
+    "principaisDesafios": [],
+    "recomendacaoEstrategica": ""
+  },
+  "recomendacoesCampanhas": [
+    {
+      "nomeCampanha": "",
+      "objetivo": "",
+      "publico": "",
+      "canaisRecomendados": [],
+      "orcamentoSugerido": "",
+      "duracaoSugerida": "",
+      "kpisRecomendados": [],
+      "mensagemPrincipal": "",
+      "estrategiaConteudo": ""
+    }
+  ],
+  "estrategiasCanais": {
+    "instagram": {
+      "estrategia": "",
+      "tiposConteudo": [],
+      "frequenciaPosting": "",
+      "melhorHorario": "",
+      "kpisPrioritarios": []
+    },
+    "facebook": {
+      "estrategia": "",
+      "tiposConteudo": [],
+      "frequenciaPosting": "",
+      "melhorHorario": "",
+      "kpisPrioritarios": []
+    },
+    "linkedin": {
+      "estrategia": "",
+      "tiposConteudo": [],
+      "frequenciaPosting": "",
+      "melhorHorario": "",
+      "kpisPrioritarios": []
+    },
+    "youtube": {
+      "estrategia": "",
+      "tiposConteudo": [],
+      "frequenciaPosting": "",
+      "melhorHorario": "",
+      "kpisPrioritarios": []
+    },
+    "tiktok": {
+      "estrategia": "",
+      "tiposConteudo": [],
+      "frequenciaPosting": "",
+      "melhorHorario": "",
+      "kpisPrioritarios": []
+    }
+  },
+  "cronogramaExecucao": {
+    "primeiroMes": [],
+    "segundoMes": [],
+    "terceiroMes": []
+  },
+  "metricas": {
+    "kpisObrigatorios": [],
+    "ferramentasRecomendadas": [],
+    "frequenciaAnalise": ""
+  }
+}
+
+Retorne apenas o JSON válido, sem explicações adicionais.`;
+
+    return this.generateJson(prompt, 4000);
+  }
 }
 
 // Exporta uma instância única do serviço

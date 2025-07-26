@@ -142,6 +142,44 @@ export const canvasSchema = z.object({
 
   // Rastreamento de aplicação de exemplos
   isExampleApplied: z.boolean().optional(),
+
+  // Análise de marketing gerada pelo Gemini
+  marketingAnalysis: z.object({
+    analiseGeral: z.object({
+      pontosFortesIdentificados: z.array(z.string()).optional(),
+      oportunidadesPrioritarias: z.array(z.string()).optional(),
+      principaisDesafios: z.array(z.string()).optional(),
+      recomendacaoEstrategica: z.string().optional()
+    }).optional(),
+    recomendacoesCampanhas: z.array(z.object({
+      nomeCampanha: z.string().optional(),
+      objetivo: z.string().optional(),
+      publico: z.string().optional(),
+      canaisRecomendados: z.array(z.string()).optional(),
+      orcamentoSugerido: z.string().optional(),
+      duracaoSugerida: z.string().optional(),
+      kpisRecomendados: z.array(z.string()).optional(),
+      mensagemPrincipal: z.string().optional(),
+      estrategiaConteudo: z.string().optional()
+    })).optional(),
+    estrategiasCanais: z.record(z.object({
+      estrategia: z.string().optional(),
+      tiposConteudo: z.array(z.string()).optional(),
+      frequenciaPosting: z.string().optional(),
+      melhorHorario: z.string().optional(),
+      kpisPrioritarios: z.array(z.string()).optional()
+    })).optional(),
+    cronogramaExecucao: z.object({
+      primeiroMes: z.array(z.string()).optional(),
+      segundoMes: z.array(z.string()).optional(),
+      terceiroMes: z.array(z.string()).optional()
+    }).optional(),
+    metricas: z.object({
+      kpisObrigatorios: z.array(z.string()).optional(),
+      ferramentasRecomendadas: z.array(z.string()).optional(),
+      frequenciaAnalise: z.string().optional()
+    }).optional()
+  }).optional(),
 });
 
 // Campaign Schema Structure
