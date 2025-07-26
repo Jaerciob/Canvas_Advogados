@@ -74,7 +74,7 @@ export default function CampaignCreator() {
   const [palette, setPalette] = useState("vibrante");
   const [dimensions, setDimensions] = useState("1:1");
   const [isLoading, setIsLoading] = useState(false);
-  const [activeTab, setActiveTab] = useState("setup"); // setup, generate, preview
+  const [activeTab, setActiveTab] = useState("generate"); // generate, preview
   const [campaignType, setCampaignType] = useState<"social" | "ad">('social');
   const [creativeType, setCreativeType] = useState<string>('image');
   const [canvasSize, setCanvasSize] = useState<string>("");
@@ -463,7 +463,7 @@ export default function CampaignCreator() {
                 setGeneratedImage(null);
                 setUploadedImage(null);
                 setPrompt("");
-                setActiveTab("setup");
+                setActiveTab("generate");
               }}
             >
               <RotateCcw className="h-4 w-4 mr-1" />
@@ -490,16 +490,6 @@ export default function CampaignCreator() {
           <div className="border-b border-gray-200">
             <nav className="-mb-px flex space-x-8">
               <button
-                onClick={() => setActiveTab("setup")}
-                className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
-                  activeTab === "setup"
-                    ? "border-blue-500 text-blue-600"
-                    : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
-                }`}
-              >
-                1. Configuração
-              </button>
-              <button
                 onClick={() => setActiveTab("generate")}
                 className={`whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm ${
                   activeTab === "generate"
@@ -507,7 +497,7 @@ export default function CampaignCreator() {
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
                 }`}
               >
-                2. Gerar Conteúdo
+                1. Gerar Conteúdo
               </button>
               <button
                 onClick={() => setActiveTab("preview")}
@@ -517,254 +507,13 @@ export default function CampaignCreator() {
                     : "border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300"
                 }`}
               >
-                3. Preview
+                2. Preview
               </button>
             </nav>
           </div>
         </div>
 
-        {activeTab === "setup" && (
-          <Card className="shadow-sm border border-blue-100">
-            <CardHeader className="pb-4 bg-blue-50 border-b border-blue-100">
-              <CardTitle className="text-xl text-blue-800">Criar nova campanha</CardTitle>
-              <CardDescription>Escolha o tipo de conteúdo que deseja criar</CardDescription>
-            </CardHeader>
-            
-            <CardContent className="pt-6">
-              <div className="flex justify-center mb-8">
-                <div className="border rounded-lg p-5 max-w-xl w-full">
-                  <h4 className="text-lg font-medium mb-4 text-center">Escolha o tipo de conteúdo</h4>
-                  <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-                    <div
-                      className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${campaignType === "ad" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => setCampaignType("ad")}
-                    >
-                      <div className="flex items-center">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-blue-100 mr-3">
-                          <ImageIcon className="h-5 w-5 text-blue-600" />
-                        </div>
-                        <div>
-                          <h4 className="font-medium">Campanhas</h4>
-                          <p className="text-xs text-gray-500">Crie anúncios impactantes para gerar resultados</p>
-                        </div>
-                      </div>
-                    </div>
-                    
-                    <div
-                      className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${campaignType === "social" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => setCampaignType("social")}
-                    >
-                      <div className="flex items-center">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-full bg-purple-100 mr-3">
-                          <MessageSquare className="h-5 w-5 text-purple-600" />
-                        </div>
-                        <div>
-                          <h4 className="font-medium">Postagens</h4>
-                          <p className="text-xs text-gray-500">Aumente a presença digital da sua marca</p>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {campaignType && (
-                <div className="mb-8">
-                  <h3 className="text-lg font-medium text-blue-800 mb-4 text-center">Selecione o Tipo de Criativo</h3>
-                  
-                  {campaignType === "ad" ? (
-                    <div className="grid grid-cols-1 md:grid-cols-2 gap-4 max-w-2xl mx-auto">
-                      <div
-                        className={`cursor-pointer rounded-md border p-5 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "image" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                        onClick={() => setCreativeType("image")}
-                      >
-                        <div className="flex flex-col items-center text-center">
-                          <div className="flex h-16 w-16 items-center justify-center rounded-md bg-blue-50 mb-3 border border-blue-100">
-                            <ImageIcon className="h-8 w-8 text-blue-500" />
-                          </div>
-                          <div>
-                            <h4 className="font-medium">Imagem Única</h4>
-                            <p className="text-xs text-gray-500 mt-1">Uma publicação com template único</p>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div
-                        className={`cursor-pointer rounded-md border p-5 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "video" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                        onClick={() => setCreativeType("video")}
-                      >
-                        <div className="flex flex-col items-center text-center">
-                          <div className="flex h-16 w-16 items-center justify-center rounded-md bg-blue-50 mb-3 border border-blue-100">
-                            <VideoIcon className="h-8 w-8 text-blue-500" />
-                          </div>
-                          <div>
-                            <h4 className="font-medium">Vídeo</h4>
-                            <p className="text-xs text-gray-500 mt-1">Vídeos curtos com até 15 segundos</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3 max-w-4xl mx-auto">
-                      <div
-                        className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "image" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                        onClick={() => setCreativeType("image")}
-                      >
-                        <div className="flex flex-col items-center text-center">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-md bg-green-50 mb-2 border border-green-100">
-                            <ImageIcon className="h-6 w-6 text-green-500" />
-                          </div>
-                          <div>
-                            <h4 className="font-medium text-sm">Imagem Única</h4>
-                            <p className="text-xs text-gray-500 mt-1">Post com uma única imagem</p>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div
-                        className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "shortVideo" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                        onClick={() => setCreativeType("shortVideo")}
-                      >
-                        <div className="flex flex-col items-center text-center">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-md bg-blue-50 mb-2 border border-blue-100">
-                            <VideoIcon className="h-6 w-6 text-blue-500" />
-                          </div>
-                          <div>
-                            <h4 className="font-medium text-sm">Vídeo Curto</h4>
-                            <p className="text-xs text-gray-500 mt-1">Vídeos de até 15 segundos</p>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div
-                        className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "longVideo" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                        onClick={() => setCreativeType("longVideo")}
-                      >
-                        <div className="flex flex-col items-center text-center">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-md bg-purple-50 mb-2 border border-purple-100">
-                            <VideoIcon className="h-6 w-6 text-purple-500" />
-                          </div>
-                          <div>
-                            <h4 className="font-medium text-sm">Vídeo Longo</h4>
-                            <p className="text-xs text-gray-500 mt-1">Vídeos maiores que 15 segundos</p>
-                          </div>
-                        </div>
-                      </div>
-                      
-                      <div
-                        className={`cursor-pointer rounded-md border p-4 transition-all hover:border-blue-300 hover:bg-blue-50 ${creativeType === "carousel" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                        onClick={() => setCreativeType("carousel")}
-                      >
-                        <div className="flex flex-col items-center text-center">
-                          <div className="flex h-14 w-14 items-center justify-center rounded-md bg-red-50 mb-2 border border-red-100">
-                            <Grid2X2 className="h-6 w-6 text-red-500" />
-                          </div>
-                          <div>
-                            <h4 className="font-medium text-sm">Carrossel</h4>
-                            <p className="text-xs text-gray-500 mt-1">Várias imagens em sequência</p>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              )}
-              
-              {campaignType === "ad" && creativeType && (
-                <div className="mb-6">
-                  <h3 className="text-center text-lg font-medium text-blue-800 mb-4">Selecione um tamanho de canvas para continuar</h3>
-                  <div className="grid grid-cols-2 md:grid-cols-4 gap-4 max-w-4xl mx-auto">
-                    <div
-                      className={`cursor-pointer rounded-md border p-3 text-center transition-all hover:border-blue-300 hover:bg-blue-50 ${canvasSize === "1080x1080" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => setCanvasSize("1080x1080")}
-                    >
-                      <div className="aspect-square bg-gray-50 rounded mb-2 flex items-center justify-center border border-gray-100">
-                        <div className="w-16 h-16 bg-white border rounded-sm"></div>
-                      </div>
-                      <p className="text-sm font-medium">Square</p>
-                      <p className="text-xs text-gray-500">1080 × 1080</p>
-                    </div>
-                    
-                    <div
-                      className={`cursor-pointer rounded-md border p-3 text-center transition-all hover:border-blue-300 hover:bg-blue-50 ${canvasSize === "1080x1920" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => setCanvasSize("1080x1920")}
-                    >
-                      <div className="aspect-square bg-gray-50 rounded mb-2 flex items-center justify-center border border-gray-100">
-                        <div className="w-10 h-16 bg-white border rounded-sm"></div>
-                      </div>
-                      <p className="text-sm font-medium">Portrait</p>
-                      <p className="text-xs text-gray-500">1080 × 1920</p>
-                    </div>
-                    
-                    <div
-                      className={`cursor-pointer rounded-md border p-3 text-center transition-all hover:border-blue-300 hover:bg-blue-50 ${canvasSize === "1080x1350" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => setCanvasSize("1080x1350")}
-                    >
-                      <div className="aspect-square bg-gray-50 rounded mb-2 flex items-center justify-center border border-gray-100">
-                        <div className="w-12 h-16 bg-white border rounded-sm"></div>
-                      </div>
-                      <p className="text-sm font-medium">Portrait</p>
-                      <p className="text-xs text-gray-500">1080 × 1350</p>
-                    </div>
-                    
-                    <div
-                      className={`cursor-pointer rounded-md border p-3 text-center transition-all hover:border-blue-300 hover:bg-blue-50 ${canvasSize === "1280x720" ? 'border-blue-500 bg-blue-50 shadow-sm' : 'border-gray-200'}`}
-                      onClick={() => setCanvasSize("1280x720")}
-                    >
-                      <div className="aspect-square bg-gray-50 rounded mb-2 flex items-center justify-center border border-gray-100">
-                        <div className="w-16 h-10 bg-white border rounded-sm"></div>
-                      </div>
-                      <p className="text-sm font-medium">Landscape</p>
-                      <p className="text-xs text-gray-500">1280 × 720</p>
-                    </div>
-                  </div>
-                  
-                  <div className="text-center mt-6">
-                    <Button 
-                      className="bg-blue-600 hover:bg-blue-700"
-                      size="sm"
-                      onClick={() => {
-                        // Avançar para a próxima etapa do fluxo
-                        setActiveTab("generate");
-                      }}
-                    >
-                      Continuar
-                    </Button>
-                    <div className="mt-2">
-                      <button 
-                        className="text-xs text-blue-600 hover:underline"
-                        onClick={() => {
-                          // Opção alternativa para criação manual
-                          toast({
-                            title: "Criação Manual",
-                            description: "Funcionalidade em desenvolvimento"
-                          });
-                        }}
-                      >
-                        Criar Manualmente
-                      </button>
-                    </div>
-                  </div>
-                </div>
-              )}
-              
-              {campaignType === "social" && (
-                <div className="text-center mt-6">
-                  <Button 
-                    className="bg-blue-600 hover:bg-blue-700"
-                    onClick={() => {
-                      // Avançar para a próxima etapa do fluxo
-                      setActiveTab("generate");
-                    }}
-                  >
-                    Continuar
-                  </Button>
-                </div>
-              )}
-            </CardContent>
-          </Card>
-        )}
-        
+
         {activeTab === "generate" && (
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {/* Painel principal à esquerda */}

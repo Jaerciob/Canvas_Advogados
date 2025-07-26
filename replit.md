@@ -14,10 +14,11 @@ A comprehensive digital marketing strategy development platform that leverages A
 - OpenAI API integration for strategic recommendations
 
 ## Recent Changes
-✓ Fixed preview functionality in campaign creator (25/07/2025)
-✓ Added proper tab navigation system with visual indicators
-✓ Improved error handling for preview when no image is available
-✓ Enhanced UX with clear navigation between setup, generate, and preview tabs
+✓ Removed configuration screen from campaign creator (25/07/2025)
+✓ Campaign creator now starts directly at "Generate Content" step
+✓ Simplified workflow from 3 tabs to 2 tabs (Generate Content + Preview)
+✓ Fixed preview functionality with proper error handling
+✓ Added tab navigation system with visual indicators
 
 ## User Preferences
 - Language: Portuguese (Brazilian)
