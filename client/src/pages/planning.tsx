@@ -59,57 +59,45 @@ export default function Planning() {
     }
   ];
 
-  // Canvas inicialmente vazio, será preenchido com dados temporários ou dados de exemplo
+  // Canvas inicialmente vazio com apenas exemplos simples nos placeholders
   const [canvasData, setCanvasData] = useState<Canvas>({
-    marketBlockCompleted: true,
-    objectivesBlockCompleted: true,
-    strategyBlockCompleted: true,
+    marketBlockCompleted: false,
+    objectivesBlockCompleted: false,
+    strategyBlockCompleted: false,
     
-    // SWOT Analysis
-    strengths: "Marca com presença digital consolidada, variedade de produtos, logística eficiente, atendimento ao cliente diferenciado, parcerias com influenciadores.",
-    weaknesses: "Alta competitividade no setor, margens de lucro reduzidas, dependência de plataformas de terceiros, dificuldade em fidelizar clientes.",
-    opportunities: "Crescimento do mercado de moda online, aumento do uso de redes sociais para compras, possibilidade de expansão para novos nichos (moda sustentável, plus size), uso de tecnologia para personalização.",
-    threats: "Concorrência de grandes marketplaces, mudanças nas tendências de moda, instabilidade econômica, aumento de custos logísticos.",
-
-    // Competidores
-    mainCompetitors: "Grandes marketplaces (ex: Mercado Livre, Amazon), outros e-commerces de moda (ex: Dafiti, Zattini), lojas físicas com presença online.",
-    competitiveEdge: "Curadoria exclusiva de produtos, atendimento personalizado, experiência de compra diferenciada, programas de fidelidade, foco em moda sustentável.",
-
-    // Persona
-    personas: "Mulheres de 25 a 40 anos, classe média/alta, que valorizam moda sustentável",
-    personaName: "Ana Silva",
-    demographics: "Mulher, 32 anos, formada em administração, renda mensal de R$ 8.000, mora em São Paulo",
-    behaviors: "Ativa nas redes sociais, busca produtos de qualidade, preocupa-se com sustentabilidade, faz compras online frequentemente",
-    pains: "Dificuldade de encontrar roupas que combinem estilo e sustentabilidade, falta de tempo para ir a lojas físicas, incerteza sobre qualidade ao comprar online",
-
-    // Objetivos
-    objectives: "Aumentar vendas online em 30% nos próximos 6 meses, melhorar reconhecimento da marca, expandir base de clientes para o público jovem (18-25 anos)",
-    awarenessGoals: "Aumentar reconhecimento da marca em 40% no público-alvo, gerar 500 mil impressões mensais",
-    considerationGoals: "Obter 50 mil visitantes únicos no site por mês, conseguir 10 mil seguidores nas redes sociais",
-    purchaseGoals: "Converter 3% dos visitantes em compradores, aumentar ticket médio em 20%",
-
-    // Estratégia de Posicionamento
-    positioning: "Para mulheres modernas que buscam estilo sem abrir mão da sustentabilidade, nossa marca é a opção de moda online que oferece peças exclusivas e eco-friendly, ao contrário da fast fashion, garantindo qualidade e responsabilidade ambiental.",
-    mainMessage: "Moda consciente para mulheres que fazem a diferença no mundo",
-    secondaryMessages: "Estilo único, planeta preservado; Qualidade que você vê, sustentabilidade que você sente; Sua moda, nossa responsabilidade",
-
-    // Métricas e Canais
-    acquisitionKPIs: "CAC (Custo de Aquisição de Cliente), taxa de conversão, número de novos clientes",
-    engagementKPIs: "Taxa de engajamento nas redes sociais, tempo no site, taxa de rejeição",
-    channels: ["Instagram", "Facebook", "Google Ads", "E-mail Marketing", "Influencers"],
-
-    // Personalidade da Marca
-    brandPersonality: "Autêntica, responsável, inovadora, próxima, inspiradora",
-    brandLanguage: "Tom conversacional, próximo e inspirador, com foco em empoderamento feminino e consciência ambiental",
-    brandTone: "Positivo, encorajador e educativo",
-    brandPurpose: "Democratizar a moda sustentável e empoderar mulheres através de escolhas conscientes",
-
-    // Campos obrigatórios
+    // Campos inicialmente vazios
+    business: "",
+    strengths: "",
+    weaknesses: "",
+    opportunities: "",
+    threats: "",
+    mainCompetitors: "",
+    competitiveEdge: "",
+    personas: "",
+    personaName: "",
+    demographics: "",
+    behaviors: "",
+    pains: "",
+    objectives: "",
+    awarenessGoals: "",
+    considerationGoals: "",
+    purchaseGoals: "",
+    positioning: "",
+    mainMessage: "",
+    secondaryMessages: "",
+    acquisitionKPIs: "",
+    engagementKPIs: "",
+    channels: [],
+    brandPersonality: "",
+    brandLanguage: "",
+    brandTone: "",
+    brandPurpose: "",
     content: "",
     differentiator: "",
     metrics: "",
     budget: "",
-    callsToAction: ""
+    callsToAction: "",
+    isExampleApplied: false
   });
 
   // Carregar dados temporários quando a página carrega
