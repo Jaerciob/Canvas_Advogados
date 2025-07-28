@@ -137,6 +137,51 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
     setChannelsCompleted(Boolean(canvasData.strategyBlockCompleted));
   }, [canvasData]);
 
+  // Efeito para verificar e carregar dados do SWOT enviados da análise SWOT
+  useEffect(() => {
+    const swotDataFromStorage = localStorage.getItem('swotDataForCanvas');
+    if (swotDataFromStorage) {
+      try {
+        const swotData = JSON.parse(swotDataFromStorage);
+        console.log("Dados SWOT recebidos:", swotData);
+        
+        // Atualizar o canvas local com os dados do SWOT
+        setLocalCanvas(prev => ({
+          ...prev,
+          business: swotData.companyDescription || prev.business,
+          mainCompetitors: swotData.competitors?.map((c: any) => c.name).join(', ') || prev.mainCompetitors,
+          strengths: swotData.swotAnalysis?.strengths?.join(', ') || prev.strengths,
+          weaknesses: swotData.swotAnalysis?.weaknesses?.join(', ') || prev.weaknesses,
+          opportunities: swotData.swotAnalysis?.opportunities?.join(', ') || prev.opportunities,
+          threats: swotData.swotAnalysis?.threats?.join(', ') || prev.threats,
+          marketBlockCompleted: true // Marcar como concluído pois tem dados do SWOT
+        }));
+
+        // Marcar estados de conclusão relacionados ao mercado
+        setSwotCompleted(true);
+        setCompetitorsCompleted(true);
+
+        // Mostrar notificação de sucesso
+        toast({
+          title: "Dados SWOT carregados!",
+          description: "Os dados da análise SWOT foram importados para o Canvas com sucesso.",
+        });
+
+        // Limpar os dados do localStorage após usar
+        localStorage.removeItem('swotDataForCanvas');
+        
+      } catch (error) {
+        console.error("Erro ao carregar dados SWOT:", error);
+        toast({
+          title: "Erro ao carregar dados",
+          description: "Houve um problema ao importar os dados do SWOT.",
+          variant: "destructive"
+        });
+        localStorage.removeItem('swotDataForCanvas'); // Limpar dados corrompidos
+      }
+    }
+  }, [toast]);
+
   // Efeito para atualizar canais no estado local quando selectedChannels muda
   useEffect(() => {
     setLocalCanvas(prev => ({

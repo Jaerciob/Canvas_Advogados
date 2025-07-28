@@ -8,8 +8,10 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/com
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { Progress } from "@/components/ui/progress";
-import { Info, X, Plus, Loader2, FileText, RefreshCcw } from "lucide-react";
+import { Info, X, Plus, Loader2, FileText, RefreshCcw, Send, Save } from "lucide-react";
 import { exportToPdf } from "@/utils/pdf-export";
+import { useToast } from "@/hooks/use-toast";
+import { apiRequest } from "@/lib/queryClient";
 
 export default function SwotAnalysis() {
   const [activeTab, setActiveTab] = useState("company");
@@ -17,6 +19,7 @@ export default function SwotAnalysis() {
   const [competitors, setCompetitors] = useState([{ name: "", site: "", description: "" }]);
   const [progress, setProgress] = useState(0);
   const [loading, setLoading] = useState(false);
+  const [sendingToCanvas, setSendingToCanvas] = useState(false);
   const [swotAnalysis, setSwotAnalysis] = useState({
     strengths: [] as string[],
     weaknesses: [] as string[],
@@ -25,6 +28,7 @@ export default function SwotAnalysis() {
   });
   const [newItem, setNewItem] = useState("");
   const [selectedCategory, setSelectedCategory] = useState("strengths");
+  const { toast } = useToast();
 
   // Exemplos para preencher o campo de descrição da empresa
   const examples = {
@@ -146,6 +150,84 @@ export default function SwotAnalysis() {
     }
   };
 
+  const sendToCanvas = async () => {
+    setSendingToCanvas(true);
+    
+    try {
+      // Verifica se há dados de SWOT para enviar
+      const hasSwotData = swotAnalysis.strengths.length > 0 || 
+                         swotAnalysis.weaknesses.length > 0 || 
+                         swotAnalysis.opportunities.length > 0 || 
+                         swotAnalysis.threats.length > 0;
+      
+      if (!hasSwotData) {
+        toast({
+          title: "Nenhum dado para enviar",
+          description: "Gere uma análise SWOT primeiro ou adicione itens manualmente.",
+          variant: "destructive"
+        });
+        return;
+      }
+
+      // Prepara os dados para enviar ao Canvas
+      const swotData = {
+        swotAnalysis,
+        companyDescription,
+        competitors: competitors.filter(c => c.name || c.description)
+      };
+
+      // Salva os dados no localStorage para serem acessados pelo Canvas
+      localStorage.setItem('swotDataForCanvas', JSON.stringify(swotData));
+      
+      toast({
+        title: "Enviado para o Canvas!",
+        description: "Os dados da análise SWOT foram enviados para o Canvas. Redirecionando...",
+      });
+
+      // Redireciona para a página de planejamento de marketing
+      setTimeout(() => {
+        window.location.href = '/marketing-planning';
+      }, 1500);
+      
+    } catch (error) {
+      console.error("Erro ao enviar para o Canvas:", error);
+      toast({
+        title: "Erro ao enviar",
+        description: "Não foi possível enviar os dados para o Canvas. Tente novamente.",
+        variant: "destructive"
+      });
+    } finally {
+      setSendingToCanvas(false);
+    }
+  };
+
+  const saveSwotAnalysis = async () => {
+    try {
+      const swotData = {
+        swotAnalysis,
+        companyDescription,
+        competitors: competitors.filter(c => c.name || c.description),
+        savedAt: new Date().toISOString()
+      };
+
+      // Salva no localStorage (pode ser expandido para salvar no backend)
+      localStorage.setItem('savedSwotAnalysis', JSON.stringify(swotData));
+      
+      toast({
+        title: "Análise salva!",
+        description: "Sua análise SWOT foi salva com sucesso.",
+      });
+      
+    } catch (error) {
+      console.error("Erro ao salvar análise:", error);
+      toast({
+        title: "Erro ao salvar",
+        description: "Não foi possível salvar a análise. Tente novamente.",
+        variant: "destructive"
+      });
+    }
+  };
+
   // Atualiza o progresso quando os campos são alterados
   useEffect(() => {
     updateProgress();
@@ -159,8 +241,8 @@ export default function SwotAnalysis() {
         <Tabs value={activeTab} onValueChange={setActiveTab}>
           <TabsList className="w-full mb-6">
             <TabsTrigger value="company" className="flex-1">Descrição da Empresa</TabsTrigger>
-            <TabsTrigger value="manual" className="flex-1">Adicionar Itens</TabsTrigger>
             <TabsTrigger value="swot" className="flex-1">Análise SWOT</TabsTrigger>
+            <TabsTrigger value="manual" className="flex-1">Adicionar Itens</TabsTrigger>
           </TabsList>
           
           <TabsContent value="company">
@@ -194,10 +276,13 @@ export default function SwotAnalysis() {
                   maxLength={1000}
                 />
                 
-                <div className="flex flex-wrap gap-2 mt-2">
-                  <Button variant="outline" size="sm" onClick={() => fillDescription("ecommerce")}>E-commerce</Button>
-                  <Button variant="outline" size="sm" onClick={() => fillDescription("edtech")}>EdTech</Button>
-                  <Button variant="outline" size="sm" onClick={() => fillDescription("saas")}>SaaS</Button>
+                <div className="mt-2">
+                  <p className="text-sm text-muted-foreground mb-2">Exemplos para preenchimento rápido:</p>
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="outline" size="sm" onClick={() => fillDescription("ecommerce")}>E-commerce</Button>
+                    <Button variant="outline" size="sm" onClick={() => fillDescription("edtech")}>EdTech</Button>
+                    <Button variant="outline" size="sm" onClick={() => fillDescription("saas")}>SaaS</Button>
+                  </div>
                 </div>
               </CardContent>
             </Card>
@@ -457,12 +542,30 @@ export default function SwotAnalysis() {
           <TabsContent value="swot">
             <div className="flex justify-end gap-2 mb-4">
               <Button 
+                className="flex items-center gap-2"
+                onClick={sendToCanvas}
+                disabled={sendingToCanvas}
+              >
+                {sendingToCanvas ? <Loader2 className="h-4 w-4 animate-spin" /> : <Send className="h-4 w-4" />}
+                Envie para Canvas
+              </Button>
+              
+              <Button 
+                variant="outline" 
+                className="flex items-center gap-2"
+                onClick={saveSwotAnalysis}
+              >
+                <Save className="h-4 w-4" />
+                Salve
+              </Button>
+              
+              <Button 
                 variant="outline" 
                 className="flex items-center gap-2"
                 onClick={() => exportToPdf('swot-analysis-content', 'Análise SWOT')}
               >
                 <FileText className="h-4 w-4" />
-                Salvar em PDF
+                PDF
               </Button>
               
               <Button
