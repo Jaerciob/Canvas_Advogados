@@ -198,11 +198,11 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
         const updatedCanvas = {
           ...localCanvas,
           business: swotData.companyDescription || localCanvas.business,
-          mainCompetitors: swotData.competitors?.map((c: any) => c.name).join(', ') || localCanvas.mainCompetitors,
-          strengths: swotData.swotAnalysis?.strengths?.join(', ') || localCanvas.strengths,
-          weaknesses: swotData.swotAnalysis?.weaknesses?.join(', ') || localCanvas.weaknesses,
-          opportunities: swotData.swotAnalysis?.opportunities?.join(', ') || localCanvas.opportunities,
-          threats: swotData.swotAnalysis?.threats?.join(', ') || localCanvas.threats,
+          mainCompetitors: swotData.competitors?.map((c: any) => c.name).filter(Boolean).join(', ') || localCanvas.mainCompetitors,
+          strengths: swotData.swotAnalysis?.strengths?.join('\n• ') ? `• ${swotData.swotAnalysis.strengths.join('\n• ')}` : localCanvas.strengths,
+          weaknesses: swotData.swotAnalysis?.weaknesses?.join('\n• ') ? `• ${swotData.swotAnalysis.weaknesses.join('\n• ')}` : localCanvas.weaknesses,
+          opportunities: swotData.swotAnalysis?.opportunities?.join('\n• ') ? `• ${swotData.swotAnalysis.opportunities.join('\n• ')}` : localCanvas.opportunities,
+          threats: swotData.swotAnalysis?.threats?.join('\n• ') ? `• ${swotData.swotAnalysis.threats.join('\n• ')}` : localCanvas.threats,
           marketBlockCompleted: true // Marcar como concluído pois tem dados do SWOT
         };
 
@@ -242,7 +242,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
         localStorage.removeItem('swotDataForCanvas'); // Limpar dados corrompidos
       }
     }
-  }, [toast]);
+  }, [localCanvas, onSave, toast]);
 
   // Efeito para atualizar canais no estado local quando selectedChannels muda
   useEffect(() => {

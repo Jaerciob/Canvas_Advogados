@@ -63,6 +63,10 @@ A comprehensive digital marketing strategy development platform that leverages A
 ✓ Updated Header component to remove login/logout buttons and user management
 ✓ Removed login and register route handling from App.tsx
 ✓ All tools and features now accessible without user registration or authentication
+✓ Enhanced SWOT to Canvas data transfer functionality (28/07/2025)
+✓ Improved SWOT data formatting with bullet points for better readability
+✓ Fixed useEffect dependencies for proper data transfer lifecycle
+✓ Added competitor name filtering to prevent empty entries in Canvas
 
 ## User Preferences
 - Language: Portuguese (Brazilian)
