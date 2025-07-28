@@ -379,50 +379,28 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
   };
 
   const handleAnalyzeAndApply = async () => {
-    if (!planId) {
-      toast({
-        title: "Erro",
-        description: "ID do plano não encontrado.",
-        variant: "destructive"
-      });
-      return;
-    }
-
     setIsAnalyzing(true);
     
     try {
-      // First save the current canvas
+      // Salvar o canvas atual
       onSave(localCanvas);
       
-      // Call the analysis API
-      console.log('Sending canvas data for analysis:', localCanvas);
-      const analysisData = await apiRequest('POST', '/api/analyze-canvas-marketing', localCanvas);
-      console.log('Análise gerada:', analysisData);
-
-      // Update the canvas with the analysis data
-      const updatedCanvas = {
-        ...localCanvas,
-        marketingAnalysis: analysisData
-      };
-
-      // Save the updated canvas with analysis
-      console.log('Saving updated canvas with analysis:', updatedCanvas);
-      onSave(updatedCanvas);
-
       toast({
-        title: "Análise concluída!",
-        description: "Recomendações geradas com sucesso. Redirecionando para o planejamento de canais...",
+        title: "Redirecionando para Planejamento de Canais!",
+        description: "Você será redirecionado para escolher e configurar seus canais de marketing.",
       });
 
-      // Redirect to channel planner after a short delay
+      // Redirecionar para o planejamento de canais
       setTimeout(() => {
-        window.location.href = `/channel-planner/${planId}`;
+        // Usar um ID padrão se planId não estiver disponível
+        const targetPlanId = planId || 1;
+        window.location.href = `/channel-planner/${targetPlanId}`;
       }, 1500);
 
     } catch (error: any) {
-      console.error('Erro ao analisar canvas:', error);
+      console.error('Erro ao redirecionar:', error);
       toast({
-        title: "Erro na análise",
+        title: "Erro no redirecionamento",
         description: error.message || "Falha ao gerar recomendações. Tente novamente.",
         variant: "destructive"
       });
