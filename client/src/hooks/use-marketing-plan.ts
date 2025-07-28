@@ -167,43 +167,7 @@ export function useMarketingPlan() {
     }
   });
 
-  // Update implementation
-  const implementationMutation = useMutation({
-    mutationFn: async (implementation: Implementation) => {
-      if (!activePlanId) throw new Error("No active plan");
-      const planData = { ...marketingPlan as any, implementation };
-      return await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [`/api/marketing-plans/${activePlanId}`] });
-    },
-    onError: (error) => {
-      toast({
-        title: "Erro ao salvar implementação",
-        description: error instanceof Error ? error.message : "Ocorreu um erro ao salvar a implementação",
-        variant: "destructive",
-      });
-    }
-  });
 
-  // Update evaluation
-  const evaluationMutation = useMutation({
-    mutationFn: async (evaluation: Evaluation) => {
-      if (!activePlanId) throw new Error("No active plan");
-      const planData = { ...marketingPlan as any, evaluation };
-      return await apiRequest("PUT", `/api/marketing-plans/${activePlanId}`, planData);
-    },
-    onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [`/api/marketing-plans/${activePlanId}`] });
-    },
-    onError: (error) => {
-      toast({
-        title: "Erro ao salvar avaliação",
-        description: error instanceof Error ? error.message : "Ocorreu um erro ao salvar a avaliação",
-        variant: "destructive",
-      });
-    }
-  });
 
   // Update step
   const stepMutation = useMutation({
@@ -262,17 +226,14 @@ export function useMarketingPlan() {
     setActivePlan,
     
     saveCanvas: canvasMutation.mutateAsync,
+    updateCanvas: canvasMutation.mutateAsync,
     updateCampaigns: campaignsMutation.mutateAsync,
-    updateImplementation: implementationMutation.mutateAsync,
-    updateEvaluation: evaluationMutation.mutateAsync,
     updateStep: stepMutation.mutateAsync,
     addCampaign: addCampaignMutation.mutateAsync,
     deletePlan: deletePlanMutation.mutateAsync,
     
     isSavingCanvas: canvasMutation.isPending,
     isSavingCampaigns: campaignsMutation.isPending,
-    isSavingImplementation: implementationMutation.isPending,
-    isSavingEvaluation: evaluationMutation.isPending,
     isSavingStep: stepMutation.isPending,
     isAddingCampaign: addCampaignMutation.isPending,
     isDeletingPlan: deletePlanMutation.isPending,

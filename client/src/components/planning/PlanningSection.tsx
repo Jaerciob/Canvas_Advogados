@@ -15,7 +15,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
   const { toast } = useToast();
   
   // Usar o primeiro plano disponível ou criar um novo se não existir
-  const marketingPlan = marketingPlans?.[0];
+  const marketingPlan = Array.isArray(marketingPlans) ? marketingPlans[0] : undefined;
   const activePlanId = marketingPlan?.id;
 
   // Define o nome do plano com fallback
