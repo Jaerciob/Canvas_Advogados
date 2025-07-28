@@ -5,6 +5,8 @@ import Footer from "@/components/layout/Footer";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Textarea } from "@/components/ui/textarea";
+import { Label } from "@/components/ui/label";
 import { 
   ShoppingBag, 
   Rocket, 
@@ -28,9 +30,19 @@ export default function Planning() {
   const isAuthenticated = true;
   const { toast } = useToast();
   const [selectedExample, setSelectedExample] = useState<string | null>(null);
+  const [businessDescription, setBusinessDescription] = useState<string>("");
   
   // Hook para persistência do canvas
   const { getTemporaryCanvas, hasTemporaryData } = useCanvasPersistence();
+
+  // Business description examples
+  const businessDescriptions = {
+    ecommerce: "Somos uma loja online de moda que foca em peças sustentáveis e com estilo único. Nossa marca valoriza a qualidade, a praticidade e a consciência ambiental, oferecendo uma curadoria exclusiva de produtos que combinam tendências com responsabilidade social. Atendemos mulheres de 25 a 40 anos que buscam se expressar através da moda de forma consciente e elegante.",
+    
+    startup: "A EduMind é uma plataforma educacional baseada em IA que personaliza a experiência de aprendizado para cada aluno. Nossa tecnologia proprietária analisa o perfil do estudante, seus pontos fortes e fracos, e cria um caminho de aprendizagem adaptativo que maximiza o potencial de cada um. Atendemos escolas e instituições educacionais com um sistema completo que aumenta engajamento, melhora resultados acadêmicos e facilita o trabalho do professor.",
+    
+    saas: "A UniFlow é uma plataforma SaaS de gestão empresarial que oferece um dashboard unificado capaz de integrar todos os sistemas internos de PMEs. Nosso software centraliza dados de finanças, vendas, marketing, RH e operações em uma única interface intuitiva, eliminando a necessidade de alternar entre múltiplos programas. Com implementação rápida em apenas 48 horas e suporte 24/7, ajudamos empresas a economizar tempo, reduzir erros e tomar decisões mais estratégicas."
+  };
 
   const examples = [
     {
@@ -142,6 +154,83 @@ export default function Planning() {
     }
   };
 
+  const handleExampleSelect = (exampleId: string) => {
+    const exampleDescription = businessDescriptions[exampleId as keyof typeof businessDescriptions];
+    if (exampleDescription) {
+      setBusinessDescription(exampleDescription);
+      setSelectedExample(exampleId);
+      toast({
+        title: "Exemplo selecionado",
+        description: "A descrição foi preenchida automaticamente. Clique em 'Preencher Canvas com IA' para continuar.",
+      });
+    }
+  };
+
+  const handleFillCanvasWithAI = async () => {
+    if (!businessDescription.trim()) {
+      toast({
+        title: "Descrição vazia",
+        description: "Por favor, preencha a descrição do seu negócio.",
+        variant: "destructive"
+      });
+      return;
+    }
+
+    toast({
+      title: "Processando descrição do negócio",
+      description: "A IA está analisando sua descrição e preenchendo o canvas.",
+    });
+
+    try {
+      const response = await fetch('/api/generate-canvas', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({ description: businessDescription }),
+      });
+
+      if (!response.ok) {
+        const errorData = await response.json();
+        throw new Error(errorData.error || 'Erro ao processar descrição com IA');
+      }
+
+      const responseData = await response.json();
+
+      // Guarantee that we are cleaning the previous canvas and using only the new data
+      const updatedCanvas = {
+        // Start with a base canvas to clean all previous fields
+        marketBlockCompleted: false,
+        objectivesBlockCompleted: false,
+        strategyBlockCompleted: false,
+        personas: "",
+        objectives: "",
+        channels: [],
+        content: "",
+        differentiator: "",
+        metrics: "",
+        // Add the new AI data
+        ...responseData,
+        // Mark as applied
+        isExampleApplied: true
+      };
+      
+      setCanvasData(updatedCanvas);
+
+      toast({
+        title: "Canvas preenchido com sucesso!",
+        description: "A IA do Marketing (IAM) preencheu o seu canvas com base na descrição fornecida.",
+      });
+    } catch (error) {
+      console.error('Erro ao gerar canvas com IA:', error);
+      toast({
+        title: "Erro ao processar descrição",
+        description: error instanceof Error ? error.message : 'Ocorreu um erro ao processar sua solicitação',
+        variant: "destructive"
+      });
+    }
+  };
+
   return (
     <div className="min-h-screen flex flex-col">
       <Header />
@@ -162,6 +251,80 @@ export default function Planning() {
           </div>
         </section>
 
+        {/* Business Description Section */}
+        <section className="py-8">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-[#010D26]">Descreva o seu negócio</CardTitle>
+                <p className="text-gray-600">
+                  Quanto mais detalhada for a sua descrição, mais vamos te ajudar a avançar o seu negócio.
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-4">
+                  <div>
+                    <Label htmlFor="business-description">Descrição do Negócio</Label>
+                    <Textarea
+                      id="business-description"
+                      value={businessDescription}
+                      onChange={(e) => setBusinessDescription(e.target.value)}
+                      placeholder="Exemplo: Somos uma loja online de moda que foca em peças sustentáveis e com estilo único. Nossa marca valoriza a qualidade, a praticidade e a consciência ambiental..."
+                      className="mt-1 min-h-[120px]"
+                    />
+                  </div>
+                  
+                  <div className="text-center">
+                    <Button 
+                      onClick={handleFillCanvasWithAI}
+                      className="bg-[#0367A6] hover:bg-[#022859] text-white px-8 py-3"
+                      disabled={!businessDescription.trim()}
+                    >
+                      <div className="flex items-center gap-2">
+                        <span>Preencher Canvas com IA</span>
+                        <img src="/images/iam_icon.png" alt="IAM" className="w-5 h-5" />
+                      </div>
+                    </Button>
+                  </div>
+
+                  <div className="mt-6">
+                    <p className="text-gray-600 mb-4 text-center">
+                      💡 Precisa de inspiração? Use um dos nossos exemplos:
+                    </p>
+                    
+                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+                      {examples.map((example) => (
+                        <Card
+                          key={example.id}
+                          className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
+                            selectedExample === example.id ? 'ring-2 ring-[#0367A6]' : ''
+                          }`}
+                          onClick={() => handleExampleSelect(example.id)}
+                        >
+                          <CardContent className="p-4 text-center">
+                            <div className={`${example.color} w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3`}>
+                              <example.icon className="h-6 w-6 text-white" />
+                            </div>
+                            <h3 className="font-semibold text-[#010D26] mb-2">{example.title}</h3>
+                            <p className="text-sm text-gray-600 mb-3">{example.description}</p>
+                            <div className="flex flex-wrap gap-1 justify-center">
+                              {example.tags.map((tag) => (
+                                <Badge key={tag} variant="secondary" className="text-xs">
+                                  {tag}
+                                </Badge>
+                              ))}
+                            </div>
+                          </CardContent>
+                        </Card>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </section>
+
         {/* Canvas Introduction */}
         <section className="py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -173,36 +336,9 @@ export default function Planning() {
                 </CardTitle>
               </CardHeader>
               <CardContent>
-                <p className="text-gray-600 mb-4">
-                  💡 Precisa de inspiração? Use um dos nossos exemplos:
+                <p className="text-gray-600 text-center">
+                  Após preencher a descrição do seu negócio acima, o canvas será automaticamente preenchido pela IA.
                 </p>
-                
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-                  {examples.map((example) => (
-                    <Card
-                      key={example.id}
-                      className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                        selectedExample === example.id ? 'ring-2 ring-[#0367A6]' : ''
-                      }`}
-                      onClick={() => setSelectedExample(example.id)}
-                    >
-                      <CardContent className="p-4 text-center">
-                        <div className={`${example.color} w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3`}>
-                          <example.icon className="h-6 w-6 text-white" />
-                        </div>
-                        <h3 className="font-semibold text-[#010D26] mb-2">{example.title}</h3>
-                        <p className="text-sm text-gray-600 mb-3">{example.description}</p>
-                        <div className="flex flex-wrap gap-1 justify-center">
-                          {example.tags.map((tag) => (
-                            <Badge key={tag} variant="secondary" className="text-xs">
-                              {tag}
-                            </Badge>
-                          ))}
-                        </div>
-                      </CardContent>
-                    </Card>
-                  ))}
-                </div>
               </CardContent>
             </Card>
           </div>
@@ -243,7 +379,7 @@ export default function Planning() {
                 <div className="canvas-container">
                   <CanvasMarketing 
                     onSave={handleSaveCanvas}
-                    canvasData={canvasData}
+                    canvasData={{...canvasData, business: businessDescription}}
                     planId={undefined}
                   />
                 </div>
@@ -260,36 +396,7 @@ export default function Planning() {
           </div>
         </section>
 
-        {/* Business Description Section */}
-        <section className="py-8">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Card>
-              <CardHeader>
-                <CardTitle className="text-[#010D26]">Descreva o seu negócio</CardTitle>
-                <p className="text-gray-600">
-                  Quanto mais detalhado for a sua descrição, mais vamos te ajudar a avançar o seu negócio.
-                </p>
-              </CardHeader>
-              <CardContent>
-                <div className="bg-gray-50 rounded-lg p-6 min-h-[200px] flex items-center justify-center">
-                  <div className="text-center">
-                    <p className="text-gray-600 mb-4">
-                      Área para descrição detalhada do negócio
-                    </p>
-                    <Button 
-                      onClick={() => handleApplyTool("canvas")}
-                      className="bg-[#0367A6] hover:bg-[#022859] text-white"
-                    >
-                      {!isAuthenticated && <Lock className="w-4 h-4 mr-2" />}
-                      Começar Planejamento
-                      <ArrowRight className="w-4 h-4 ml-2" />
-                    </Button>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
+
 
         {/* CTA Section */}
         <section className="py-12 bg-gradient-to-r from-[#010D26] to-[#022859] text-white">
