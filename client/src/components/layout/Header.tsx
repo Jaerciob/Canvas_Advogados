@@ -1,36 +1,15 @@
 import { Link, useLocation } from "wouter";
 import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { useToast } from "@/hooks/use-toast";
 import { Logo } from "@/components/ui/logo";
-import { useAuth } from "@/context/auth-context";
 
 export default function Header() {
-  const [location, navigate] = useLocation();
+  const [location] = useLocation();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-  const { user, isAuthenticated, isLoading, logout } = useAuth();
-  const { toast } = useToast();
-  
-
 
   // Efeito para fechar o menu mobile ao navegar
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [location]);
-
-  // Usar a função de logout do contexto de autenticação
-  const handleLogout = async () => {
-    try {
-      await logout();
-    } catch (error) {
-      console.error("Erro ao fazer logout:", error);
-      toast({
-        title: "Erro ao fazer logout",
-        description: "Ocorreu um erro ao tentar desconectar. Tente novamente.",
-        variant: "destructive",
-      });
-    }
-  };
 
   return (
     <header className="bg-[#010D26] text-white sticky top-0 z-50 header-shadow">
@@ -45,47 +24,20 @@ export default function Header() {
               </Link>
             </div>
 
-            {/* Menu desktop - Exibe menu diferente baseado no status de login */}
+            {/* Menu desktop simplificado - sem necessidade de login */}
             <nav className="hidden md:ml-8 md:flex md:space-x-6">
-              {isAuthenticated && user ? (
-                // Menu para usuários logados
-                <>
-                  <Link href="/dashboard" className={`${location === "/dashboard" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Dashboard
-                  </Link>
-                  <Link href="/new-canvas" className={`${location === "/new-canvas" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Canvas
-                  </Link>
-                  <Link href="/my-campaigns" className={`${location === "/my-campaigns" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Campanhas
-                  </Link>
-                  <Link href="/tools" className={`${location === "/tools" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Ferramentas
-                  </Link>
-                </>
-              ) : (
-                // Menu para visitantes não logados
-                <>
-                  <Link href="/about" className={`${location === "/about" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Sobre
-                  </Link>
-                  <Link href="/iam" className={`${location === "/iam" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    IAM
-                  </Link>
-                  <Link href="/planning" className={`${location === "/planning" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Planejamento
-                  </Link>
-                  <Link href="/methodology" className={`${location === "/methodology" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    2Passos
-                  </Link>
-                  <Link href="/tools" className={`${location === "/tools" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Ferramentas
-                  </Link>
-                  <Link href="/pricing" className={`${location === "/pricing" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Preços
-                  </Link>
-                </>
-              )}
+              <Link href="/" className={`${location === "/" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Canvas Marketing
+              </Link>
+              <Link href="/swot-analysis" className={`${location === "/swot-analysis" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Análise SWOT
+              </Link>
+              <Link href="/competitor-analysis" className={`${location === "/competitor-analysis" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Concorrentes
+              </Link>
+              <Link href="/persona-generator" className={`${location === "/persona-generator" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Persona
+              </Link>
             </nav>
           </div>
 
@@ -108,143 +60,25 @@ export default function Header() {
               )}
             </button>
           </div>
-
-          {/* Área de usuário */}
-          <div className="hidden md:flex items-center space-x-4">
-            {isLoading ? (
-              <div className="flex items-center">
-                <div className="animate-spin h-5 w-5 border-2 border-white border-t-transparent rounded-full"></div>
-              </div>
-            ) : (
-              <>
-                {isAuthenticated && user ? (
-                  <div className="flex items-center gap-4">
-                    <span className="text-sm text-white">Olá, {user.username}</span>
-                    <Button 
-                      variant="ghost" 
-                      size="sm" 
-                      onClick={handleLogout}
-                      className="text-white hover:text-[#F2A007] transition-colors"
-                    >
-                      Sair
-                    </Button>
-                    <Link href="/user-profile">
-                      <div className="h-8 w-8 rounded-full bg-[#0367A6] text-white flex items-center justify-center cursor-pointer hover:bg-[#0367A6]/80 transition-colors">
-                        <span className="font-medium">{user.username.charAt(0).toUpperCase()}</span>
-                      </div>
-                    </Link>
-                  </div>
-                ) : (
-                  <div className="flex items-center gap-2">
-                    <Link href="/login">
-                      <Button 
-                        variant="ghost" 
-                        size="sm"
-                        className="text-white hover:text-[#F2A007] transition-colors"
-                      >
-                        Entrar
-                      </Button>
-                    </Link>
-                    <Link href="/register">
-                      <Button 
-                        size="sm"
-                        className="bg-[#F2A007] hover:bg-[#BF5B04] text-white transition-colors"
-                      >
-                        Cadastrar
-                      </Button>
-                    </Link>
-                  </div>
-                )}
-              </>
-            )}
-          </div>
         </div>
       </div>
 
-      {/* Menu mobile */}
+      {/* Menu mobile simplificado */}
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#022859] text-white">
           <div className="px-4 pt-2 pb-3 space-y-1 border-t border-[#0367A6]/20">
-            {user ? (
-              // Menu mobile para usuários logados
-              <>
-                <Link href="/dashboard" className={`${location === "/dashboard" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Dashboard
-                </Link>
-                <Link href="/new-canvas" className={`${location === "/new-canvas" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Canvas
-                </Link>
-                <Link href="/my-campaigns" className={`${location === "/my-campaigns" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Campanhas
-                </Link>
-                <Link href="/tools" className={`${location === "/tools" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Ferramentas
-                </Link>
-              </>
-            ) : (
-              // Menu mobile para visitantes
-              <>
-                <Link href="/about" className={`${location === "/about" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Sobre
-                </Link>
-                <Link href="/iam" className={`${location === "/iam" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  IAM
-                </Link>
-                <Link href="/planning" className={`${location === "/planning" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Planejamento
-                </Link>
-                <Link href="/methodology" className={`${location === "/methodology" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  2Passos
-                </Link>
-                <Link href="/tools" className={`${location === "/tools" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Ferramentas
-                </Link>
-                <Link href="/pricing" className={`${location === "/pricing" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Preços
-                </Link>
-              </>
-            )}
-
-            {/* Área de usuário para mobile */}
-            {!isLoading && (
-              <div className="pt-4 pb-3 border-t border-[#0367A6]/20">
-                {user ? (
-                  <div className="flex items-center px-3">
-                    <div className="flex-shrink-0">
-                      <Link href="/user-profile">
-                        <div className="h-10 w-10 rounded-full bg-[#0367A6] text-white flex items-center justify-center cursor-pointer hover:bg-[#0367A6]/80 transition-colors">
-                          <span className="font-medium">{user.username.charAt(0).toUpperCase()}</span>
-                        </div>
-                      </Link>
-                    </div>
-                    <div className="ml-3">
-                      <div className="text-base font-medium">{user.username}</div>
-                      <Link href="/user-profile" className="block text-sm text-gray-200 hover:text-white transition-colors mb-1">
-                        Perfil
-                      </Link>
-                      <Link href="/learning-path" className="block text-sm text-gray-200 hover:text-white transition-colors mb-1">
-                        Caminho de Aprendizado
-                      </Link>
-                      <button 
-                        onClick={handleLogout}
-                        className="text-sm text-gray-200 hover:text-white transition-colors"
-                      >
-                        Sair
-                      </button>
-                    </div>
-                  </div>
-                ) : (
-                  <div className="space-y-2 px-3">
-                    <Link href="/login" className="block bg-[#0367A6] hover:bg-[#0367A6]/80 text-center text-white p-2 rounded-md font-medium transition-colors">
-                      Entrar
-                    </Link>
-                    <Link href="/register" className="block bg-[#F2A007] hover:bg-[#BF5B04] text-center text-white p-2 rounded-md font-medium transition-colors">
-                      Cadastrar
-                    </Link>
-                  </div>
-                )}
-              </div>
-            )}
+            <Link href="/" className={`${location === "/" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Canvas Marketing
+            </Link>
+            <Link href="/swot-analysis" className={`${location === "/swot-analysis" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Análise SWOT
+            </Link>
+            <Link href="/competitor-analysis" className={`${location === "/competitor-analysis" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Concorrentes
+            </Link>
+            <Link href="/persona-generator" className={`${location === "/persona-generator" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Persona
+            </Link>
           </div>
         </div>
       )}

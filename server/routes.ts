@@ -113,12 +113,10 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
   
-  // Middleware para verificar se o usuário está autenticado
+  // Middleware para verificar se o usuário está autenticado (removido - sem necessidade de login)
   const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
-    if (req.isAuthenticated()) {
-      return next();
-    }
-    res.status(401).json({ message: 'Usuário não autenticado' });
+    // Permitir acesso sem autenticação
+    return next();
   };
   
   // Rota de registro

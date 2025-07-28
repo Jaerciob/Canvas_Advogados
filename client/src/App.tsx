@@ -31,9 +31,7 @@ function Router() {
       {/* Página principal - Canvas de Marketing */}
       <Route path="/" component={Planning} />
       
-      {/* Autenticação */}
-      <Route path="/login" component={Login} />
-      <Route path="/register" component={Register} />
+      {/* Autenticação - rotas removidas (login não é mais necessário) */}
       
       {/* Ferramentas dos botões "Aplique" */}
       <Route path="/swot-analysis" component={SwotAnalysis} />

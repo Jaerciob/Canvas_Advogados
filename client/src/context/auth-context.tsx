@@ -22,8 +22,8 @@ const AuthContext = createContext<AuthContextType | undefined>(undefined);
 
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [user, setUser] = useState<User | null>(null);
-  const [isAuthenticated, setIsAuthenticated] = useState(false);
-  const [isLoading, setIsLoading] = useState(true);
+  const [isAuthenticated, setIsAuthenticated] = useState(true); // Sempre autenticado
+  const [isLoading, setIsLoading] = useState(false); // Sem loading de auth
   const { toast } = useToast();
   const [, navigate] = useLocation();
   
@@ -34,53 +34,16 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   const checkAuthStatus = async () => {
-    try {
-      console.log("[auth-context] Verificando status de autenticação...");
-      const response = await fetch("/api/auth/status", {
-        method: "GET",
-        credentials: "include", // Importante para incluir cookies de sessão
-        headers: {
-          "Content-Type": "application/json"
-        }
-      });
-      
-      console.log("[auth-context] Status HTTP:", response.status);
-      
-      if (response.ok) {
-        const userData = await response.json();
-        console.log("[auth-context] Status de autenticação recebido:", userData);
-        
-        if (userData && userData.id) {
-          setUser(userData);
-          setIsAuthenticated(true);
-          console.log("[auth-context] Usuário autenticado:", userData.username);
-        } else {
-          setUser(null);
-          setIsAuthenticated(false);
-          console.log("[auth-context] Resposta inválida, usuário não autenticado");
-        }
-      } else {
-        console.log("[auth-context] Status não OK:", response.status);
-        setUser(null);
-        setIsAuthenticated(false);
-      }
-    } catch (error) {
-      console.error("[auth-context] Erro ao verificar status:", error);
-      setIsAuthenticated(false);
-      setUser(null);
-    } finally {
-      setIsLoading(false);
-    }
+    // Sem necessidade de verificar autenticação - acesso liberado
+    console.log("[auth-context] Acesso liberado sem autenticação");
+    setUser({ id: 1, username: "Usuário" }); // Usuário fictício para compatibilidade
+    setIsAuthenticated(true);
+    setIsLoading(false);
   };
 
   useEffect(() => {
     checkAuthStatus();
-    
-    // Verificar a autenticação a cada 5 minutos para manter a sessão atualizada
-    const intervalId = setInterval(checkAuthStatus, 300000);
-    
-    // Limpar o intervalo quando o componente for desmontado
-    return () => clearInterval(intervalId);
+    // Sem necessidade de intervalo para verificar autenticação
   }, []);
 
   const login = async (username: string, password: string, redirectTo?: string) => {

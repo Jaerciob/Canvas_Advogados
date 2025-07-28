@@ -24,7 +24,8 @@ import { Canvas } from "@shared/schema";
 
 export default function Planning() {
   const [, navigate] = useLocation();
-  const { isAuthenticated } = useAuth();
+  // Removido requisito de autenticação
+  const isAuthenticated = true;
   const { toast } = useToast();
   const [selectedExample, setSelectedExample] = useState<string | null>(null);
   
