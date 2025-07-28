@@ -43,6 +43,12 @@ A comprehensive digital marketing strategy development platform that leverages A
 ✓ Added authentication gates for interactive tools - users must login to use "Apply" features
 ✓ Integrated planning page link in header navigation for both desktop and mobile
 ✓ Implemented visual feedback showing lock icons for restricted features
+✓ Implemented canvas data persistence before and after login (28/07/2025)
+✓ Created useCanvasPersistence hook for managing temporary data in localStorage
+✓ Canvas automatically saves data for non-authenticated users
+✓ Data is automatically migrated to user's plan after login
+✓ Added visual feedback for temporary saves and data recovery
+✓ Updated CanvasMarketing component to auto-save on text changes and channel selection
 
 ## User Preferences
 - Language: Portuguese (Brazilian)

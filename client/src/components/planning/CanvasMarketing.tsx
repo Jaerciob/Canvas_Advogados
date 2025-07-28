@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import { useMarketingPlan } from "@/hooks/use-marketing-plan";
+import { useCanvasPersistence } from "@/hooks/use-canvas-persistence";
 import { Canvas } from "@shared/schema";
 import { useToast } from "@/hooks/use-toast";
 import { apiRequest } from "@/lib/queryClient";
@@ -57,6 +58,15 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
   const { toast } = useToast();
   const canvasRef = useRef<HTMLDivElement>(null);
   const [localCanvas, setLocalCanvas] = useState<Canvas>(canvasData);
+  
+  // Hook para persistência do canvas antes e após login
+  const { 
+    saveTemporaryCanvas, 
+    getTemporaryCanvas, 
+    migrateTemporaryData, 
+    hasTemporaryData,
+    isAuthenticated 
+  } = useCanvasPersistence();
   const [brandPersonality, setBrandPersonality] = useState<string>("");
   const [isCompetitorDialogOpen, setIsCompetitorDialogOpen] = useState<boolean>(false);
   const [isPersonaDialogOpen, setIsPersonaDialogOpen] = useState<boolean>(false);
@@ -137,6 +147,45 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
     setChannelsCompleted(Boolean(canvasData.strategyBlockCompleted));
   }, [canvasData]);
 
+  // Efeito para migrar dados temporários após login
+  useEffect(() => {
+    const migrateDataAfterLogin = async () => {
+      // Só executar se o usuário acabou de fazer login e há dados temporários
+      if (isAuthenticated && hasTemporaryData()) {
+        console.log('[Canvas Persistence] Usuário autenticado, migrando dados temporários');
+        try {
+          const success = await migrateTemporaryData(planId);
+          if (success) {
+            // Recuperar os dados migrados e atualizar o canvas local
+            const temporaryData = getTemporaryCanvas();
+            if (temporaryData) {
+              setLocalCanvas(temporaryData);
+              toast({
+                title: "Dados recuperados!",
+                description: "Seus dados do canvas foram recuperados e salvos com sucesso.",
+              });
+            }
+          } else {
+            toast({
+              title: "Erro na migração",
+              description: "Não foi possível recuperar seus dados anteriores.",
+              variant: "destructive"
+            });
+          }
+        } catch (error) {
+          console.error('[Canvas Persistence] Erro na migração:', error);
+          toast({
+            title: "Erro na migração",
+            description: "Ocorreu um erro ao recuperar seus dados anteriores.",
+            variant: "destructive"
+          });
+        }
+      }
+    };
+
+    migrateDataAfterLogin();
+  }, [isAuthenticated, hasTemporaryData, migrateTemporaryData, planId, getTemporaryCanvas, toast]);
+
   // Efeito para verificar e carregar dados do SWOT enviados da análise SWOT
   useEffect(() => {
     const swotDataFromStorage = localStorage.getItem('swotDataForCanvas');
@@ -204,19 +253,39 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
   }, [selectedChannels]);
 
   const handleTextChange = (field: keyof Canvas, value: string) => {
-    setLocalCanvas(prev => ({
-      ...prev,
+    const updatedCanvas = {
+      ...localCanvas,
       [field]: value
-    }));
+    };
+    
+    setLocalCanvas(updatedCanvas);
+    
+    // Se o usuário não está autenticado, salvar automaticamente no localStorage
+    if (!isAuthenticated) {
+      saveTemporaryCanvas(updatedCanvas);
+    }
   };
 
   const handleToggleChannel = (channel: string) => {
     setSelectedChannels(prev => {
-      if (prev.includes(channel)) {
-        return prev.filter(c => c !== channel);
-      } else {
-        return [...prev, channel];
+      const newChannels = prev.includes(channel) 
+        ? prev.filter(c => c !== channel)
+        : [...prev, channel];
+      
+      // Atualizar canvas com os novos canais
+      const updatedCanvas = {
+        ...localCanvas,
+        channels: newChannels
+      };
+      
+      setLocalCanvas(updatedCanvas);
+      
+      // Se o usuário não está autenticado, salvar automaticamente no localStorage
+      if (!isAuthenticated) {
+        saveTemporaryCanvas(updatedCanvas);
       }
+      
+      return newChannels;
     });
   };
 
@@ -291,6 +360,17 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
   };
 
   const handleSaveCanvas = () => {
+    // Se o usuário não está autenticado, salvar temporariamente no localStorage
+    if (!isAuthenticated) {
+      saveTemporaryCanvas(localCanvas);
+      toast({
+        title: "Canvas salvo temporariamente!",
+        description: "Seus dados foram salvos. Faça login para salvar permanentemente.",
+      });
+      return;
+    }
+
+    // Se o usuário está autenticado, salvar normalmente
     onSave(localCanvas);
     toast({
       title: "Canvas salvo com sucesso!",

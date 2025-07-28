@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useLocation } from "wouter";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
@@ -17,6 +17,7 @@ import {
   TrendingUp
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
+import { useCanvasPersistence } from "@/hooks/use-canvas-persistence";
 import { useToast } from "@/hooks/use-toast";
 import CanvasMarketing from "@/components/planning/CanvasMarketing";
 import { Canvas } from "@shared/schema";
@@ -26,6 +27,9 @@ export default function Planning() {
   const { isAuthenticated } = useAuth();
   const { toast } = useToast();
   const [selectedExample, setSelectedExample] = useState<string | null>(null);
+  
+  // Hook para persistência do canvas
+  const { getTemporaryCanvas, hasTemporaryData } = useCanvasPersistence();
 
   const examples = [
     {
@@ -54,8 +58,8 @@ export default function Planning() {
     }
   ];
 
-  // Canvas de exemplo para visitantes
-  const [canvasData] = useState<Canvas>({
+  // Canvas inicialmente vazio, será preenchido com dados temporários ou dados de exemplo
+  const [canvasData, setCanvasData] = useState<Canvas>({
     marketBlockCompleted: true,
     objectivesBlockCompleted: true,
     strategyBlockCompleted: true,
@@ -106,6 +110,22 @@ export default function Planning() {
     budget: "",
     callsToAction: ""
   });
+
+  // Carregar dados temporários quando a página carrega
+  useEffect(() => {
+    // Se há dados temporários salvos, usá-los ao invés dos exemplos
+    if (hasTemporaryData()) {
+      const temporaryData = getTemporaryCanvas();
+      if (temporaryData) {
+        console.log('[Planning] Carregando dados temporários:', temporaryData);
+        setCanvasData(temporaryData);
+        toast({
+          title: "Dados recuperados!",
+          description: "Seus dados anteriores foram carregados automaticamente.",
+        });
+      }
+    }
+  }, [hasTemporaryData, getTemporaryCanvas, toast]);
 
   const handleApplyTool = (toolName: string) => {
     if (!isAuthenticated) {
