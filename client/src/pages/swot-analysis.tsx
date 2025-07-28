@@ -186,7 +186,7 @@ export default function SwotAnalysis() {
 
       // Redireciona para a página de planejamento de marketing
       setTimeout(() => {
-        window.location.href = '/marketing-planning';
+        window.location.href = '/planning';
       }, 1500);
       
     } catch (error) {
