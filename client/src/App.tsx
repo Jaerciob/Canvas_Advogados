@@ -30,6 +30,7 @@ function Router() {
     <Switch>
       {/* Página principal - Canvas de Marketing */}
       <Route path="/" component={Planning} />
+      <Route path="/planning" component={Planning} />
       
       {/* Autenticação - rotas removidas (login não é mais necessário) */}
       

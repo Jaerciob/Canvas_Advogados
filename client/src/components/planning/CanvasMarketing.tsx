@@ -199,10 +199,10 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
           ...localCanvas,
           business: swotData.companyDescription || localCanvas.business,
           mainCompetitors: swotData.competitors?.map((c: any) => c.name).filter(Boolean).join(', ') || localCanvas.mainCompetitors,
-          strengths: swotData.swotAnalysis?.strengths?.join('\n• ') ? `• ${swotData.swotAnalysis.strengths.join('\n• ')}` : localCanvas.strengths,
-          weaknesses: swotData.swotAnalysis?.weaknesses?.join('\n• ') ? `• ${swotData.swotAnalysis.weaknesses.join('\n• ')}` : localCanvas.weaknesses,
-          opportunities: swotData.swotAnalysis?.opportunities?.join('\n• ') ? `• ${swotData.swotAnalysis.opportunities.join('\n• ')}` : localCanvas.opportunities,
-          threats: swotData.swotAnalysis?.threats?.join('\n• ') ? `• ${swotData.swotAnalysis.threats.join('\n• ')}` : localCanvas.threats,
+          strengths: swotData.swotAnalysis?.strengths?.length > 0 ? `• ${swotData.swotAnalysis.strengths.join('\n• ')}` : localCanvas.strengths,
+          weaknesses: swotData.swotAnalysis?.weaknesses?.length > 0 ? `• ${swotData.swotAnalysis.weaknesses.join('\n• ')}` : localCanvas.weaknesses,
+          opportunities: swotData.swotAnalysis?.opportunities?.length > 0 ? `• ${swotData.swotAnalysis.opportunities.join('\n• ')}` : localCanvas.opportunities,
+          threats: swotData.swotAnalysis?.threats?.length > 0 ? `• ${swotData.swotAnalysis.threats.join('\n• ')}` : localCanvas.threats,
           marketBlockCompleted: true // Marcar como concluído pois tem dados do SWOT
         };
 
@@ -242,7 +242,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
         localStorage.removeItem('swotDataForCanvas'); // Limpar dados corrompidos
       }
     }
-  }, [localCanvas, onSave, toast]);
+  }, [toast]); // Removido localCanvas e onSave das dependências para evitar loops infinitos
 
   // Efeito para atualizar canais no estado local quando selectedChannels muda
   useEffect(() => {
