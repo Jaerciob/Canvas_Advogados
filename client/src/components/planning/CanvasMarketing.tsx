@@ -435,32 +435,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
     <div className="canvas-marketing-wrapper" ref={canvasRef}>
       <div className="canvas-actions mb-6 flex flex-col space-y-4 sm:space-y-0 sm:flex-row sm:justify-between sm:items-center">
         <div>
-          <h2 className="text-2xl font-bold text-primary">Canvas de Marketing Exponencial</h2>
-
-          {/* Passos da Metodologia */}
-          <div className="mt-2 flex items-center text-sm">
-            <div className="step-indicator flex">
-              <div className="step active flex items-center">
-                <span className="step-number bg-blue-500 text-white rounded-full w-6 h-6 flex items-center justify-center text-xs mr-1">1</span>
-                <span className="step-name font-medium">Planeje</span>
-              </div>
-              <div className="separator mx-2 border-t-2 w-8 border-gray-300"></div>
-              <div className="step flex items-center">
-                <span className="step-number bg-gray-300 text-gray-700 rounded-full w-6 h-6 flex items-center justify-center text-xs mr-1">2</span>
-                <span className="step-name text-gray-600">Campanhas</span>
-              </div>
-              <div className="separator mx-2 border-t-2 w-8 border-gray-300"></div>
-              <div className="step flex items-center">
-                <span className="step-number bg-gray-300 text-gray-700 rounded-full w-6 h-6 flex items-center justify-center text-xs mr-1">3</span>
-                <span className="step-name text-gray-600">Implemente</span>
-              </div>
-              <div className="separator mx-2 border-t-2 w-8 border-gray-300"></div>
-              <div className="step flex items-center">
-                <span className="step-number bg-gray-300 text-gray-700 rounded-full w-6 h-6 flex items-center justify-center text-xs mr-1">4</span>
-                <span className="step-name text-gray-600">Avalie</span>
-              </div>
-            </div>
-          </div>
+          <h2 className="text-2xl font-bold text-primary">Canvas de Marketing</h2>
         </div>
 
         <div className="flex flex-wrap gap-2">
@@ -505,15 +480,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
             </Tooltip>
           </TooltipProvider>
 
-          <Button 
-            variant="default" 
-            size="sm"
-            className="flex items-center gap-1"
-            onClick={handleSaveCanvas}
-          >
-            <Save className="h-4 w-4" />
-            Salvar Canvas
-          </Button>
+
         </div>
       </div>
 

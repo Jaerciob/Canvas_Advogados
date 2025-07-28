@@ -274,7 +274,10 @@ export default function Planning() {
                     />
                   </div>
                   
-                  <div className="text-center">
+                  <div className="text-center space-y-4">
+                    <p className="text-gray-600 text-sm">
+                      Após preencher a descrição do seu negócio, clique no botão para que o seu Canvas seja preenchido automaticamente pela nossa IA
+                    </p>
                     <Button 
                       onClick={handleFillCanvasWithAI}
                       className="bg-[#0367A6] hover:bg-[#022859] text-white px-8 py-3"
@@ -285,6 +288,9 @@ export default function Planning() {
                         <img src="/images/iam_icon.png" alt="IAM" className="w-5 h-5" />
                       </div>
                     </Button>
+                    <p className="text-gray-600 text-sm">
+                      ou comece o preenchimento do seu Canvas e Aprenda em cada uma das etapas como criar uma Estratégia de Marketing de Sucesso.
+                    </p>
                   </div>
 
                   <div className="mt-6">
@@ -325,55 +331,18 @@ export default function Planning() {
           </div>
         </section>
 
-        {/* Canvas Introduction */}
-        <section className="py-8">
-          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <Card className="mb-8 border-l-4 border-l-[#F2A007]">
-              <CardHeader>
-                <CardTitle className="flex items-center text-[#010D26]">
-                  <Lightbulb className="mr-2 h-6 w-6 text-[#F2A007]" />
-                  Inicie o seu Canvas com IAM ✏️
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <p className="text-gray-600 text-center">
-                  Após preencher a descrição do seu negócio acima, o canvas será automaticamente preenchido pela IA.
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-        </section>
+
 
         {/* Canvas Tools Section */}
         <section className="py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Card className="bg-white shadow-lg">
               <CardHeader className="bg-gradient-to-r from-[#0367A6] to-[#022859] text-white rounded-t-lg">
-                <CardTitle className="text-center text-2xl">
-                  Canvas de Marketing Exponencial
+                <CardTitle className="text-center text-2xl text-white">
+                  Canvas de Marketing
                 </CardTitle>
-                <div className="flex justify-center space-x-4 mt-4">
-                  <Badge variant="secondary" className="bg-white/20 text-white">
-                    <Target className="w-4 h-4 mr-1" />
-                    1. Planejamento
-                  </Badge>
-                  <Badge variant="secondary" className="bg-white/20 text-white">
-                    <TrendingUp className="w-4 h-4 mr-1" />
-                    2. Campanhas
-                  </Badge>
-                </div>
               </CardHeader>
               <CardContent className="p-6">
-                {/* Canvas Button */}
-                <div className="text-center mb-6">
-                  <Button 
-                    onClick={() => handleApplyTool("canvas")}
-                    className="bg-[#0367A6] hover:bg-[#022859] text-white flex items-center mx-auto"
-                  >
-                    {!isAuthenticated && <Lock className="w-4 h-4 mr-2" />}
-                    Inicie o seu Canvas com IAM ✏️
-                  </Button>
-                </div>
 
                 {/* Canvas Component */}
                 <div className="canvas-container">
@@ -401,7 +370,7 @@ export default function Planning() {
         {/* CTA Section */}
         <section className="py-12 bg-gradient-to-r from-[#010D26] to-[#022859] text-white">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-            <h2 className="text-3xl font-bold mb-4">
+            <h2 className="text-3xl font-bold mb-4 text-white">
               Pronto para Acelerar seu Marketing?
             </h2>
             <p className="text-xl mb-8 max-w-2xl mx-auto">
