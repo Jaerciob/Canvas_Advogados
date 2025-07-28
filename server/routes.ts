@@ -61,10 +61,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }),
     cookie: {
       maxAge: 24 * 60 * 60 * 1000, // 24 horas
-      secure: false, // Mesmo em produção, usar false para garantir compatibilidade com Replit
-      httpOnly: true,
-      sameSite: 'lax', // Ajuda a melhorar a segurança mantendo compatibilidade
-      path: '/' // Garantir que o cookie esteja disponível em toda a aplicação
+      secure: false,
+      httpOnly: true
     }
   }));
   

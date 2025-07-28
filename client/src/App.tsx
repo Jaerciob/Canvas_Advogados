@@ -5,7 +5,7 @@ import { Toaster } from "@/components/ui/toaster";
 import { CelebrationProvider } from "./context/celebration-context";
 import { BadgeNotificationProvider } from "./context/badge-notification-context";
 import { AuthProvider } from "./context/auth-context";
-import CookieConsent from "@/components/ui/cookie-consent";
+
 import React, { Suspense } from "react";
 import NotFound from "@/pages/not-found";
 import Home from "@/pages/home";
@@ -87,20 +87,7 @@ function Router() {
 }
 
 function App() {
-  const handleAcceptAllCookies = () => {
-    console.log('Aceitou todos os cookies');
-    // Aqui poderia ativar scripts de analytics, etc
-  };
 
-  const handleRejectNonEssentialCookies = () => {
-    console.log('Rejeitou cookies não essenciais');
-    // Aqui poderia desativar scripts não essenciais
-  };
-
-  const handleManageCookies = () => {
-    console.log('Gerenciar cookies');
-    // Aqui poderia abrir modal com configurações detalhadas
-  };
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -109,11 +96,7 @@ function App() {
           <BadgeNotificationProvider>
             <Router />
             <Toaster />
-            <CookieConsent 
-              onAcceptAll={handleAcceptAllCookies}
-              onRejectNonEssential={handleRejectNonEssentialCookies}
-              onManageCookies={handleManageCookies}
-            />
+
           </BadgeNotificationProvider>
         </CelebrationProvider>
       </AuthProvider>
