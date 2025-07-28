@@ -176,8 +176,12 @@ export default function SwotAnalysis() {
         competitors: competitors.filter(c => c.name || c.description)
       };
 
+      console.log("Enviando dados SWOT para Canvas:", swotData);
+
       // Salva os dados no localStorage para serem acessados pelo Canvas
       localStorage.setItem('swotDataForCanvas', JSON.stringify(swotData));
+      
+      console.log("Dados salvos no localStorage:", localStorage.getItem('swotDataForCanvas'));
       
       toast({
         title: "Enviado para o Canvas!",

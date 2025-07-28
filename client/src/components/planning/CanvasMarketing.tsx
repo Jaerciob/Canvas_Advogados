@@ -145,17 +145,25 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
         const swotData = JSON.parse(swotDataFromStorage);
         console.log("Dados SWOT recebidos:", swotData);
         
-        // Atualizar o canvas local com os dados do SWOT
-        setLocalCanvas(prev => ({
-          ...prev,
-          business: swotData.companyDescription || prev.business,
-          mainCompetitors: swotData.competitors?.map((c: any) => c.name).join(', ') || prev.mainCompetitors,
-          strengths: swotData.swotAnalysis?.strengths?.join(', ') || prev.strengths,
-          weaknesses: swotData.swotAnalysis?.weaknesses?.join(', ') || prev.weaknesses,
-          opportunities: swotData.swotAnalysis?.opportunities?.join(', ') || prev.opportunities,
-          threats: swotData.swotAnalysis?.threats?.join(', ') || prev.threats,
+        // Criar o canvas atualizado com os dados do SWOT
+        const updatedCanvas = {
+          ...localCanvas,
+          business: swotData.companyDescription || localCanvas.business,
+          mainCompetitors: swotData.competitors?.map((c: any) => c.name).join(', ') || localCanvas.mainCompetitors,
+          strengths: swotData.swotAnalysis?.strengths?.join(', ') || localCanvas.strengths,
+          weaknesses: swotData.swotAnalysis?.weaknesses?.join(', ') || localCanvas.weaknesses,
+          opportunities: swotData.swotAnalysis?.opportunities?.join(', ') || localCanvas.opportunities,
+          threats: swotData.swotAnalysis?.threats?.join(', ') || localCanvas.threats,
           marketBlockCompleted: true // Marcar como concluído pois tem dados do SWOT
-        }));
+        };
+
+        console.log("Canvas atualizado com SWOT:", updatedCanvas);
+        
+        // Atualizar o estado local
+        setLocalCanvas(updatedCanvas);
+
+        // Salvar automaticamente o canvas com os novos dados
+        onSave(updatedCanvas);
 
         // Marcar estados de conclusão relacionados ao mercado
         setSwotCompleted(true);
