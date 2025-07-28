@@ -18,6 +18,8 @@ import {
 } from "lucide-react";
 import { useAuth } from "@/hooks/use-auth";
 import { useToast } from "@/hooks/use-toast";
+import CanvasMarketing from "@/components/planning/CanvasMarketing";
+import { Canvas } from "@shared/schema";
 
 export default function Planning() {
   const [, navigate] = useLocation();
@@ -52,6 +54,59 @@ export default function Planning() {
     }
   ];
 
+  // Canvas de exemplo para visitantes
+  const [canvasData] = useState<Canvas>({
+    marketBlockCompleted: true,
+    objectivesBlockCompleted: true,
+    strategyBlockCompleted: true,
+    
+    // SWOT Analysis
+    strengths: "Marca com presença digital consolidada, variedade de produtos, logística eficiente, atendimento ao cliente diferenciado, parcerias com influenciadores.",
+    weaknesses: "Alta competitividade no setor, margens de lucro reduzidas, dependência de plataformas de terceiros, dificuldade em fidelizar clientes.",
+    opportunities: "Crescimento do mercado de moda online, aumento do uso de redes sociais para compras, possibilidade de expansão para novos nichos (moda sustentável, plus size), uso de tecnologia para personalização.",
+    threats: "Concorrência de grandes marketplaces, mudanças nas tendências de moda, instabilidade econômica, aumento de custos logísticos.",
+
+    // Competidores
+    mainCompetitors: "Grandes marketplaces (ex: Mercado Livre, Amazon), outros e-commerces de moda (ex: Dafiti, Zattini), lojas físicas com presença online.",
+    competitiveEdge: "Curadoria exclusiva de produtos, atendimento personalizado, experiência de compra diferenciada, programas de fidelidade, foco em moda sustentável.",
+
+    // Persona
+    personas: "Mulheres de 25 a 40 anos, classe média/alta, que valorizam moda sustentável",
+    personaName: "Ana Silva",
+    demographics: "Mulher, 32 anos, formada em administração, renda mensal de R$ 8.000, mora em São Paulo",
+    behaviors: "Ativa nas redes sociais, busca produtos de qualidade, preocupa-se com sustentabilidade, faz compras online frequentemente",
+    pains: "Dificuldade de encontrar roupas que combinem estilo e sustentabilidade, falta de tempo para ir a lojas físicas, incerteza sobre qualidade ao comprar online",
+
+    // Objetivos
+    objectives: "Aumentar vendas online em 30% nos próximos 6 meses, melhorar reconhecimento da marca, expandir base de clientes para o público jovem (18-25 anos)",
+    awarenessGoals: "Aumentar reconhecimento da marca em 40% no público-alvo, gerar 500 mil impressões mensais",
+    considerationGoals: "Obter 50 mil visitantes únicos no site por mês, conseguir 10 mil seguidores nas redes sociais",
+    purchaseGoals: "Converter 3% dos visitantes em compradores, aumentar ticket médio em 20%",
+
+    // Estratégia de Posicionamento
+    positioning: "Para mulheres modernas que buscam estilo sem abrir mão da sustentabilidade, nossa marca é a opção de moda online que oferece peças exclusivas e eco-friendly, ao contrário da fast fashion, garantindo qualidade e responsabilidade ambiental.",
+    mainMessage: "Moda consciente para mulheres que fazem a diferença no mundo",
+    secondaryMessages: "Estilo único, planeta preservado; Qualidade que você vê, sustentabilidade que você sente; Sua moda, nossa responsabilidade",
+
+    // Métricas e Canais
+    acquisitionKPIs: "CAC (Custo de Aquisição de Cliente), taxa de conversão, número de novos clientes",
+    engagementKPIs: "Taxa de engajamento nas redes sociais, tempo no site, taxa de rejeição",
+    channels: ["Instagram", "Facebook", "Google Ads", "E-mail Marketing", "Influencers"],
+
+    // Personalidade da Marca
+    brandPersonality: "Autêntica, responsável, inovadora, próxima, inspiradora",
+    brandLanguage: "Tom conversacional, próximo e inspirador, com foco em empoderamento feminino e consciência ambiental",
+    brandTone: "Positivo, encorajador e educativo",
+    brandPurpose: "Democratizar a moda sustentável e empoderar mulheres através de escolhas conscientes",
+
+    // Campos obrigatórios
+    content: "",
+    differentiator: "",
+    metrics: "",
+    budget: "",
+    callsToAction: ""
+  });
+
   const handleApplyTool = (toolName: string) => {
     if (!isAuthenticated) {
       toast({
@@ -63,25 +118,18 @@ export default function Planning() {
       return;
     }
     
-    // Redirecionar para a ferramenta específica
-    switch (toolName) {
-      case "canvas":
-        navigate("/new-canvas");
-        break;
-      case "export":
-        toast({
-          title: "Exportar Canvas",
-          description: "Funcionalidade de exportação em desenvolvimento",
-        });
-        break;
-      case "save":
-        toast({
-          title: "Salvar Canvas",
-          description: "Faça login e crie um canvas para salvar",
-        });
-        break;
-      default:
-        break;
+    navigate("/new-canvas");
+  };
+
+  const handleSaveCanvas = () => {
+    if (!isAuthenticated) {
+      toast({
+        title: "Login necessário",
+        description: "Faça login para salvar o canvas",
+        variant: "destructive",
+      });
+      navigate("/login");
+      return;
     }
   };
 
@@ -170,257 +218,29 @@ export default function Planning() {
                   </Badge>
                 </div>
               </CardHeader>
-              <CardContent className="p-0">
+              <CardContent className="p-6">
                 {/* Canvas Button */}
-                <div className="p-6 border-b">
-                  <div className="text-center">
-                    <Button 
-                      onClick={() => handleApplyTool("canvas")}
-                      className="bg-[#0367A6] hover:bg-[#022859] text-white flex items-center mx-auto"
-                    >
-                      {!isAuthenticated && <Lock className="w-4 h-4 mr-2" />}
-                      Inicie o seu Canvas com IAM ✏️
-                    </Button>
-                  </div>
-                </div>
-
-                {/* Canvas Sections Grid */}
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
-                  {/* Mercado Section */}
-                  <div className="bg-blue-50 rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-4">
-                      <div>
-                        <h3 className="font-semibold text-blue-900">Mercado</h3>
-                        <p className="text-sm text-blue-700">Entenda o Mercado</p>
-                      </div>
-                      <Badge variant="secondary" className="bg-blue-200 text-blue-800">
-                        Progresso: 0%
-                      </Badge>
-                    </div>
-
-                    {/* Matriz SWOT */}
-                    <Card className="mb-4">
-                      <CardHeader className="pb-2">
-                        <div className="flex items-center text-sm font-medium">
-                          <Target className="w-4 h-4 mr-1" />
-                          Matriz SWOT
-                        </div>
-                      </CardHeader>
-                      <CardContent className="pt-0">
-                        <p className="text-sm text-gray-600 mb-3">
-                          Análise SWOT (Forças, Fraquezas, Oportunidades e Ameaças)
-                        </p>
-                        
-                        <div className="space-y-2 mb-3">
-                          <div>
-                            <label className="text-xs font-medium text-gray-700">Forças (Strengths):</label>
-                            <div className="bg-gray-50 p-2 rounded text-xs text-gray-600">
-                              Ex: Equipe qualificada, tecnologia proprietária, base de clientes fiel
-                            </div>
-                          </div>
-                          <div>
-                            <label className="text-xs font-medium text-gray-700">Fraquezas (Weaknesses):</label>
-                            <div className="bg-gray-50 p-2 rounded text-xs text-gray-600">
-                              Ex: Recursos limitados, baixa presença digital, processos manuais
-                            </div>
-                          </div>
-                        </div>
-
-                        <div className="flex gap-2">
-                          <Button size="sm" variant="outline" className="text-xs flex-1">
-                            <Play className="w-3 h-3 mr-1" />
-                            Aprenda
-                          </Button>
-                          <Button 
-                            size="sm" 
-                            onClick={() => handleApplyTool("swot")}
-                            className="text-xs flex-1 bg-blue-600 hover:bg-blue-700"
-                          >
-                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
-                            Aplique
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-
-                  {/* Objetivos Section */}
-                  <div className="bg-red-50 rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-4">
-                      <div>
-                        <h3 className="font-semibold text-red-900">Objetivos</h3>
-                        <p className="text-sm text-red-700">Defina Onde Quer Chegar</p>
-                      </div>
-                      <Badge variant="secondary" className="bg-red-200 text-red-800">
-                        Progresso: 25%
-                      </Badge>
-                    </div>
-
-                    {/* Objetivo do Plano */}
-                    <Card className="mb-4">
-                      <CardHeader className="pb-2">
-                        <div className="flex items-center text-sm font-medium">
-                          <Target className="w-4 h-4 mr-1 text-red-600" />
-                          Objetivo do Plano
-                        </div>
-                      </CardHeader>
-                      <CardContent className="pt-0">
-                        <label className="text-xs font-medium text-gray-700">Objetivo Principal do Plano</label>
-                        <div className="bg-blue-100 p-2 rounded text-xs text-gray-700 mb-3">
-                          Aumentar exposição da marca
-                        </div>
-
-                        <div className="flex gap-2">
-                          <Button size="sm" variant="outline" className="text-xs flex-1">
-                            <Play className="w-3 h-3 mr-1" />
-                            Aprenda
-                          </Button>
-                          <Button 
-                            size="sm" 
-                            onClick={() => handleApplyTool("objective")}
-                            className="text-xs flex-1 bg-red-600 hover:bg-red-700"
-                          >
-                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
-                            Aplique
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    {/* Objetivos Principais */}
-                    <Card>
-                      <CardHeader className="pb-2">
-                        <div className="flex items-center text-sm font-medium">
-                          <Users className="w-4 h-4 mr-1 text-red-600" />
-                          Objetivos Principais
-                        </div>
-                      </CardHeader>
-                      <CardContent className="pt-0">
-                        <label className="text-xs font-medium text-gray-700">Objetivos Principais</label>
-                        <div className="bg-blue-100 p-2 rounded text-xs text-gray-700 mb-3 max-h-16 overflow-y-auto">
-                          Ex:
-                          1. Aumentar vendas online em 30% nos próximos 6 meses
-                          2. Melhorar reconhecimento da marca
-                        </div>
-
-                        <div className="flex gap-2">
-                          <Button size="sm" variant="outline" className="text-xs flex-1">
-                            <Play className="w-3 h-3 mr-1" />
-                            Aprenda
-                          </Button>
-                          <Button 
-                            size="sm" 
-                            onClick={() => handleApplyTool("objectives")}
-                            className="text-xs flex-1 bg-red-600 hover:bg-red-700"
-                          >
-                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
-                            Aplique
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-
-                  {/* Estratégia Section */}
-                  <div className="bg-green-50 rounded-lg p-4">
-                    <div className="flex items-center justify-between mb-4">
-                      <div>
-                        <h3 className="font-semibold text-green-900">Estratégia</h3>
-                        <p className="text-sm text-green-700">Defina Como Chegar</p>
-                      </div>
-                      <Badge variant="secondary" className="bg-green-200 text-green-800">
-                        Progresso: 17%
-                      </Badge>
-                    </div>
-
-                    {/* Frase de Posicionamento */}
-                    <Card className="mb-4">
-                      <CardHeader className="pb-2">
-                        <div className="flex items-center text-sm font-medium">
-                          <Target className="w-4 h-4 mr-1 text-green-600" />
-                          Frase de Posicionamento
-                        </div>
-                      </CardHeader>
-                      <CardContent className="pt-0">
-                        <label className="text-xs font-medium text-gray-700">Frase de Posicionamento</label>
-                        <div className="bg-gray-50 p-2 rounded text-xs text-gray-600 mb-3 max-h-20 overflow-y-auto">
-                          Ex: Para [sua persona] que busca [necessidade principal], [sua marca/produto] é a [categoria] que oferece [benefício principal] ao contrário de [concorrência], [diferencial principal]
-                        </div>
-
-                        <div className="flex gap-2">
-                          <Button size="sm" variant="outline" className="text-xs flex-1">
-                            <Play className="w-3 h-3 mr-1" />
-                            Aprenda
-                          </Button>
-                          <Button 
-                            size="sm" 
-                            onClick={() => handleApplyTool("positioning")}
-                            className="text-xs flex-1 bg-green-600 hover:bg-green-700"
-                          >
-                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
-                            Aplique
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-
-                    {/* Mensagem */}
-                    <Card>
-                      <CardHeader className="pb-2">
-                        <div className="flex items-center text-sm font-medium">
-                          <TrendingUp className="w-4 h-4 mr-1 text-green-600" />
-                          Mensagem
-                        </div>
-                      </CardHeader>
-                      <CardContent className="pt-0">
-                        <label className="text-xs font-medium text-gray-700">Mensagem da Marca</label>
-                        <div className="bg-gray-50 p-2 rounded text-xs text-gray-600 mb-3">
-                          Mensagem Principal:
-                          Ex: Transforme resultados com estratégias de marketing que realmente funcionam
-                        </div>
-
-                        <div className="flex gap-2">
-                          <Button size="sm" variant="outline" className="text-xs flex-1">
-                            <Play className="w-3 h-3 mr-1" />
-                            Aprenda
-                          </Button>
-                          <Button 
-                            size="sm" 
-                            onClick={() => handleApplyTool("message")}
-                            className="text-xs flex-1 bg-green-600 hover:bg-green-700"
-                          >
-                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
-                            Aplique
-                          </Button>
-                        </div>
-                      </CardContent>
-                    </Card>
-                  </div>
-                </div>
-
-                {/* Action Buttons */}
-                <div className="flex flex-wrap justify-center gap-4 p-6 border-t">
+                <div className="text-center mb-6">
                   <Button 
-                    variant="outline"
-                    onClick={() => handleApplyTool("export")}
-                    className="border-[#0367A6] text-[#0367A6] hover:bg-[#0367A6] hover:text-white flex items-center"
+                    onClick={() => handleApplyTool("canvas")}
+                    className="bg-[#0367A6] hover:bg-[#022859] text-white flex items-center mx-auto"
                   >
                     {!isAuthenticated && <Lock className="w-4 h-4 mr-2" />}
-                    Exportar PDF
+                    Inicie o seu Canvas com IAM ✏️
                   </Button>
+                </div>
 
-                  <Button 
-                    variant="outline"
-                    onClick={() => handleApplyTool("save")}
-                    className="border-[#0367A6] text-[#0367A6] hover:bg-[#0367A6] hover:text-white flex items-center"
-                  >
-                    {!isAuthenticated && <Lock className="w-4 h-4 mr-2" />}
-                    Salvar Canvas
-                  </Button>
+                {/* Canvas Component */}
+                <div className="canvas-container">
+                  <CanvasMarketing 
+                    onSave={handleSaveCanvas}
+                    canvasData={canvasData}
+                    planId={undefined}
+                  />
                 </div>
 
                 {!isAuthenticated && (
-                  <div className="mx-6 mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                  <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
                     <p className="text-sm text-yellow-800 text-center">
                       💡 <strong>Dica:</strong> Faça login para acessar todas as ferramentas interativas do canvas (botões "Aplique")
                     </p>
