@@ -24,7 +24,7 @@ export default function Methodology() {
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center">
               <h1 className="text-4xl md:text-5xl font-bold mb-6">
-                <span className="text-[#0367A6]">Metodologia em</span> <span className="text-[#F2A007]">4 Passos</span>
+                <span className="text-[#0367A6]">Metodologia em</span> <span className="text-[#F2A007]">2 Passos</span>
               </h1>
               <p className="text-xl mb-8 text-gray-200 max-w-3xl mx-auto">
                 Uma abordagem estruturada e orientada por resultados para transformar
@@ -47,7 +47,7 @@ export default function Methodology() {
               </p>
             </div>
             
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
               <Card className="border-t-4 border-t-[#F2A007] hover:shadow-lg transition-shadow">
                 <CardContent className="pt-6">
                   <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
@@ -74,36 +74,12 @@ export default function Methodology() {
                 </CardContent>
               </Card>
               
-              <Card className="border-t-4 border-t-[#0367A6] hover:shadow-lg transition-shadow">
-                <CardContent className="pt-6">
-                  <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
-                    <Rocket className="h-6 w-6 text-[#0367A6]" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-2 text-[#010D26]">3. Implementação</h3>
-                  <p className="text-gray-600">
-                    Acompanhe a execução de suas campanhas com checklists organizados 
-                    e cronogramas detalhados.
-                  </p>
-                </CardContent>
-              </Card>
-              
-              <Card className="border-t-4 border-t-[#F2A007] hover:shadow-lg transition-shadow">
-                <CardContent className="pt-6">
-                  <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
-                    <BarChart2 className="h-6 w-6 text-[#0367A6]" />
-                  </div>
-                  <h3 className="text-xl font-bold mb-2 text-[#010D26]">4. Avaliação</h3>
-                  <p className="text-gray-600">
-                    Meça e analise os resultados das suas campanhas com métricas personalizadas
-                    e relatórios detalhados.
-                  </p>
-                </CardContent>
-              </Card>
+
             </div>
           </div>
         </section>
 
-        {/* Detalhes dos 4 Passos */}
+        {/* Detalhes dos 2 Passos */}
         <section className="py-20 bg-gray-50">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-16">
@@ -239,166 +215,8 @@ export default function Methodology() {
                 </div>
               </div>
               
-              {/* Passo 3: Implementação */}
-              <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-                <div className="grid grid-cols-1 md:grid-cols-2">
-                  <div className="p-8 flex flex-col justify-center">
-                    <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
-                      <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">3</span>
-                      Implementação Prática
-                    </h3>
-                    <p className="text-gray-600 mb-4">
-                      Transforme planos em ações com nossa metodologia de execução estruturada:
-                    </p>
-                    <ul className="space-y-3">
-                      <li className="flex items-start">
-                        <span className="text-[#F2A007] font-bold mr-2">•</span>
-                        <div>
-                          <span className="font-semibold text-[#010D26]">Checklists dinâmicos:</span> Crie e gerencie listas de tarefas com status, prazos e responsáveis.
-                        </div>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-[#F2A007] font-bold mr-2">•</span>
-                        <div>
-                          <span className="font-semibold text-[#010D26]">Matriz de priorização:</span> Organize suas atividades conforme impacto e urgência.
-                        </div>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-[#F2A007] font-bold mr-2">•</span>
-                        <div>
-                          <span className="font-semibold text-[#010D26]">Cronograma visual:</span> Visualize todas as etapas em um calendário integrado.
-                        </div>
-                      </li>
-                    </ul>
-                    <div className="mt-6">
-                      <Button 
-                        onClick={() => navigate("/")}
-                        className="flex items-center text-[#0367A6] hover:text-[#022859] transition-colors"
-                        variant="link"
-                      >
-                        Gerenciar implementação <ChevronRight className="ml-1 h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                  <div className="bg-[#f5f7fa] p-8 flex items-center justify-center">
-                    <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
-                      <h4 className="text-xl font-bold text-[#0367A6] mb-4 flex justify-between">
-                        <span>Checklist de Implementação</span>
-                        <span className="text-sm bg-green-100 text-green-800 py-1 px-2 rounded">70% concluído</span>
-                      </h4>
-                      <ul className="space-y-3">
-                        <li className="flex items-center text-gray-600">
-                          <input type="checkbox" checked={true} readOnly className="mr-2 h-4 w-4 rounded border-gray-300 text-[#0367A6] focus:ring-[#0367A6]" />
-                          <span className="line-through">Configurar Google Analytics</span>
-                        </li>
-                        <li className="flex items-center text-gray-600">
-                          <input type="checkbox" checked={true} readOnly className="mr-2 h-4 w-4 rounded border-gray-300 text-[#0367A6] focus:ring-[#0367A6]" />
-                          <span className="line-through">Criar landing page para campanha</span>
-                        </li>
-                        <li className="flex items-center text-gray-600">
-                          <input type="checkbox" checked={false} readOnly className="mr-2 h-4 w-4 rounded border-gray-300 text-[#0367A6] focus:ring-[#0367A6]" />
-                          <span>Configurar automações de email</span>
-                        </li>
-                        <li className="flex items-center text-gray-600">
-                          <input type="checkbox" checked={true} readOnly className="mr-2 h-4 w-4 rounded border-gray-300 text-[#0367A6] focus:ring-[#0367A6]" />
-                          <span className="line-through">Criar anúncios para LinkedIn</span>
-                        </li>
-                        <li className="flex items-center text-gray-600">
-                          <input type="checkbox" checked={false} readOnly className="mr-2 h-4 w-4 rounded border-gray-300 text-[#0367A6] focus:ring-[#0367A6]" />
-                          <span>Agendar posts no Instagram</span>
-                        </li>
-                      </ul>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              
-              {/* Passo 4: Avaliação */}
-              <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-                <div className="grid grid-cols-1 md:grid-cols-2">
-                  <div className="bg-[#f5f7fa] p-8 flex items-center justify-center order-2 md:order-1">
-                    <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
-                      <h4 className="text-xl font-bold text-[#0367A6] mb-4">Painel de Resultados</h4>
-                      <div className="space-y-4">
-                        <div>
-                          <div className="flex justify-between mb-1">
-                            <span className="text-sm font-medium text-gray-700">Novos Leads</span>
-                            <span className="text-sm font-medium text-gray-700">128/100 (+28%)</span>
-                          </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2.5">
-                            <div className="bg-green-600 h-2.5 rounded-full" style={{ width: '128%' }}></div>
-                          </div>
-                        </div>
-                        <div>
-                          <div className="flex justify-between mb-1">
-                            <span className="text-sm font-medium text-gray-700">Taxa de Conversão</span>
-                            <span className="text-sm font-medium text-gray-700">2.4%/3.0% (-20%)</span>
-                          </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2.5">
-                            <div className="bg-yellow-500 h-2.5 rounded-full" style={{ width: '80%' }}></div>
-                          </div>
-                        </div>
-                        <div>
-                          <div className="flex justify-between mb-1">
-                            <span className="text-sm font-medium text-gray-700">Custo por Aquisição</span>
-                            <span className="text-sm font-medium text-gray-700">R$42/R$50 (-16%)</span>
-                          </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2.5">
-                            <div className="bg-green-600 h-2.5 rounded-full" style={{ width: '84%' }}></div>
-                          </div>
-                        </div>
-                        <div>
-                          <div className="flex justify-between mb-1">
-                            <span className="text-sm font-medium text-gray-700">Engajamento</span>
-                            <span className="text-sm font-medium text-gray-700">3.2%/5.0% (-36%)</span>
-                          </div>
-                          <div className="w-full bg-gray-200 rounded-full h-2.5">
-                            <div className="bg-red-600 h-2.5 rounded-full" style={{ width: '64%' }}></div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                  </div>
-                  <div className="p-8 flex flex-col justify-center order-1 md:order-2">
-                    <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
-                      <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">4</span>
-                      Avaliação de Resultados
-                    </h3>
-                    <p className="text-gray-600 mb-4">
-                      Feche o ciclo de sua estratégia analisando os resultados e extraindo insights valiosos:
-                    </p>
-                    <ul className="space-y-3">
-                      <li className="flex items-start">
-                        <span className="text-[#F2A007] font-bold mr-2">•</span>
-                        <div>
-                          <span className="font-semibold text-[#010D26]">Painéis personalizados:</span> Visualize seus KPIs mais importantes em tempo real, comparando resultados com metas.
-                        </div>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-[#F2A007] font-bold mr-2">•</span>
-                        <div>
-                          <span className="font-semibold text-[#010D26]">Análise de atribuição:</span> Entenda quais canais e ações geraram mais resultados para seu negócio.
-                        </div>
-                      </li>
-                      <li className="flex items-start">
-                        <span className="text-[#F2A007] font-bold mr-2">•</span>
-                        <div>
-                          <span className="font-semibold text-[#010D26]">Registro de aprendizados:</span> Documente insights e oportunidades de melhoria para futuras campanhas.
-                        </div>
-                      </li>
-                    </ul>
-                    <div className="mt-6">
-                      <Button 
-                        onClick={() => navigate("/")}
-                        className="flex items-center text-[#0367A6] hover:text-[#022859] transition-colors"
-                        variant="link"
-                      >
-                        Analisar resultados <ChevronRight className="ml-1 h-4 w-4" />
-                      </Button>
-                    </div>
-                  </div>
-                </div>
-              </div>
+
+
             </div>
           </div>
         </section>
@@ -410,7 +228,7 @@ export default function Methodology() {
               Comece Sua Jornada de Marketing Exponencial
             </h2>
             <p className="text-xl mb-8 max-w-3xl mx-auto">
-              Aplique a metodologia de 4 passos e veja seus resultados crescerem exponencialmente
+              Aplique a metodologia de 2 passos e veja seus resultados crescerem exponencialmente
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <Button 

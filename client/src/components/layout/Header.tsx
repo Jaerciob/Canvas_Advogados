@@ -59,12 +59,6 @@ export default function Header() {
                   <Link href="/my-campaigns" className={`${location === "/my-campaigns" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
                     Campanhas
                   </Link>
-                  <Link href="/implementation" className={`${location === "/implementation" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Implementação
-                  </Link>
-                  <Link href="/evaluation" className={`${location === "/evaluation" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    Avaliação
-                  </Link>
                   <Link href="/tools" className={`${location === "/tools" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
                     Ferramentas
                   </Link>
@@ -79,7 +73,7 @@ export default function Header() {
                     IAM
                   </Link>
                   <Link href="/methodology" className={`${location === "/methodology" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
-                    4Passos
+                    2Passos
                   </Link>
                   <Link href="/tools" className={`${location === "/tools" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
                     Ferramentas
@@ -180,12 +174,6 @@ export default function Header() {
                 <Link href="/my-campaigns" className={`${location === "/my-campaigns" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
                   Campanhas
                 </Link>
-                <Link href="/implementation" className={`${location === "/implementation" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Implementação
-                </Link>
-                <Link href="/evaluation" className={`${location === "/evaluation" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  Avaliação
-                </Link>
                 <Link href="/tools" className={`${location === "/tools" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
                   Ferramentas
                 </Link>
@@ -200,7 +188,7 @@ export default function Header() {
                   IAM
                 </Link>
                 <Link href="/methodology" className={`${location === "/methodology" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
-                  4Passos
+                  2Passos
                 </Link>
                 <Link href="/tools" className={`${location === "/tools" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
                   Ferramentas
