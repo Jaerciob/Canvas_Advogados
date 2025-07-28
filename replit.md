@@ -53,6 +53,10 @@ A comprehensive digital marketing strategy development platform that leverages A
 ✓ Deleted story-mode.tsx page and removed all references
 ✓ Removed "Visualizar" button from dashboard that linked to Story Mode
 ✓ Cleaned up imports and routes to remove Story Mode dependencies
+✓ Simplified application to focus only on Marketing Canvas and "Aplique" tools (28/07/2025)
+✓ Removed all unnecessary pages: home, dashboard, campaigns, about, pricing, etc.
+✓ Updated main route to go directly to Marketing Canvas (Planning page)
+✓ Kept only essential pages: Planning, Login, Register, SWOT Analysis, Competitor Analysis, Persona Generator, Channel Planner
 
 ## User Preferences
 - Language: Portuguese (Brazilian)
