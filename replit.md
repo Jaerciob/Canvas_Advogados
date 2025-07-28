@@ -39,6 +39,10 @@ A comprehensive digital marketing strategy development platform that leverages A
 ✓ Fixed header component to prevent showing login buttons during authentication loading state
 ✓ Added loading spinner for smooth authentication state transitions
 ✓ Improved condition checking with isAuthenticated && user for authenticated menu display
+✓ Created public planning page accessible to non-logged users (28/07/2025)
+✓ Added authentication gates for interactive tools - users must login to use "Apply" features
+✓ Integrated planning page link in header navigation for both desktop and mobile
+✓ Implemented visual feedback showing lock icons for restricted features
 
 ## User Preferences
 - Language: Portuguese (Brazilian)
