@@ -35,8 +35,7 @@ import {
   MessageSquare,
   Megaphone,
   ChevronDown,
-  ChevronUp,
-  Share2
+  ChevronUp
 } from "lucide-react";
 import { formatDistanceToNow } from "date-fns";
 import { ptBR } from "date-fns/locale";
@@ -390,26 +389,15 @@ export default function Dashboard() {
                       <Trash2 className="h-4 w-4 mr-1" />
                       Excluir Plano
                     </Button>
-                    <div className="flex gap-2">
-                      <Button 
-                        variant="outline" 
-                        size="sm"
-                        className="flex items-center"
-                        onClick={() => navigate(`/story/${plan.id}`)}
-                      >
-                        <Share2 className="h-4 w-4 mr-1" />
-                        Visualizar
-                      </Button>
-                      <Button 
-                        variant="default" 
-                        size="sm"
-                        className="flex items-center"
-                        onClick={() => handleContinuePlan(plan.id)}
-                      >
-                        Continuar Plano
-                        <ArrowRight className="h-4 w-4 ml-1" />
-                      </Button>
-                    </div>
+                    <Button 
+                      variant="default" 
+                      size="sm"
+                      className="flex items-center"
+                      onClick={() => handleContinuePlan(plan.id)}
+                    >
+                      Continuar Plano
+                      <ArrowRight className="h-4 w-4 ml-1" />
+                    </Button>
                   </CardFooter>
                 </Card>
               ))}

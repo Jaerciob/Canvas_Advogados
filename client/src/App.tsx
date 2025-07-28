@@ -27,7 +27,7 @@ import IAM from "@/pages/iam";
 import Methodology from "@/pages/methodology";
 import Pricing from "@/pages/pricing";
 import Tools from "@/pages/tools";
-import StoryMode from "@/pages/story-mode";
+
 import UserProfile from "@/pages/user-profile";
 import LearningModule from "@/pages/learning-module";
 import LearningPath from "@/pages/learning-path";
@@ -62,7 +62,7 @@ function Router() {
       <Route path="/persona-generator" component={PersonaGenerator} />
       <Route path="/swot-learning" component={SwotLearningPage} />
       <Route path="/tools" component={Tools} />
-      <Route path="/story/:id" component={StoryMode} />
+
       <Route path="/channel-planner/:id" component={ChannelPlanner} />
       <Route path="/campaign-creator" component={CampaignCreatorNew} />
       <Route path="/campaign-creator/:id" component={CampaignCreatorNew} />

@@ -49,6 +49,10 @@ A comprehensive digital marketing strategy development platform that leverages A
 ✓ Data is automatically migrated to user's plan after login
 ✓ Added visual feedback for temporary saves and data recovery
 ✓ Updated CanvasMarketing component to auto-save on text changes and channel selection
+✓ Completely removed Story Mode functionality from the application (28/07/2025)
+✓ Deleted story-mode.tsx page and removed all references
+✓ Removed "Visualizar" button from dashboard that linked to Story Mode
+✓ Cleaned up imports and routes to remove Story Mode dependencies
 
 ## User Preferences
 - Language: Portuguese (Brazilian)
