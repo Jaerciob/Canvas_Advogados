@@ -170,47 +170,236 @@ export default function Planning() {
                   </Badge>
                 </div>
               </CardHeader>
-              <CardContent className="p-8">
-                {/* Canvas Preview Area */}
-                <div className="bg-gray-50 rounded-lg p-8 mb-6 min-h-[400px] flex items-center justify-center">
+              <CardContent className="p-0">
+                {/* Canvas Button */}
+                <div className="p-6 border-b">
                   <div className="text-center">
-                    <div className="bg-[#0367A6]/10 w-20 h-20 rounded-full flex items-center justify-center mx-auto mb-4">
-                      <Play className="h-10 w-10 text-[#0367A6]" />
+                    <Button 
+                      onClick={() => handleApplyTool("canvas")}
+                      className="bg-[#0367A6] hover:bg-[#022859] text-white flex items-center mx-auto"
+                    >
+                      {!isAuthenticated && <Lock className="w-4 h-4 mr-2" />}
+                      Inicie o seu Canvas com IAM ✏️
+                    </Button>
+                  </div>
+                </div>
+
+                {/* Canvas Sections Grid */}
+                <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 p-6">
+                  {/* Mercado Section */}
+                  <div className="bg-blue-50 rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="font-semibold text-blue-900">Mercado</h3>
+                        <p className="text-sm text-blue-700">Entenda o Mercado</p>
+                      </div>
+                      <Badge variant="secondary" className="bg-blue-200 text-blue-800">
+                        Progresso: 0%
+                      </Badge>
                     </div>
-                    <h3 className="text-xl font-semibold text-[#010D26] mb-2">
-                      Área do Canvas Interativo
-                    </h3>
-                    <p className="text-gray-600 mb-4">
-                      Aqui você desenvolverá sua estratégia de marketing usando nosso canvas estruturado
-                    </p>
-                    <div className="space-y-2 text-left max-w-md mx-auto">
-                      <div className="flex items-center text-sm text-gray-600">
-                        <div className="w-2 h-2 bg-[#F2A007] rounded-full mr-2"></div>
-                        Análise de mercado e concorrência
+
+                    {/* Matriz SWOT */}
+                    <Card className="mb-4">
+                      <CardHeader className="pb-2">
+                        <div className="flex items-center text-sm font-medium">
+                          <Target className="w-4 h-4 mr-1" />
+                          Matriz SWOT
+                        </div>
+                      </CardHeader>
+                      <CardContent className="pt-0">
+                        <p className="text-sm text-gray-600 mb-3">
+                          Análise SWOT (Forças, Fraquezas, Oportunidades e Ameaças)
+                        </p>
+                        
+                        <div className="space-y-2 mb-3">
+                          <div>
+                            <label className="text-xs font-medium text-gray-700">Forças (Strengths):</label>
+                            <div className="bg-gray-50 p-2 rounded text-xs text-gray-600">
+                              Ex: Equipe qualificada, tecnologia proprietária, base de clientes fiel
+                            </div>
+                          </div>
+                          <div>
+                            <label className="text-xs font-medium text-gray-700">Fraquezas (Weaknesses):</label>
+                            <div className="bg-gray-50 p-2 rounded text-xs text-gray-600">
+                              Ex: Recursos limitados, baixa presença digital, processos manuais
+                            </div>
+                          </div>
+                        </div>
+
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" className="text-xs flex-1">
+                            <Play className="w-3 h-3 mr-1" />
+                            Aprenda
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            onClick={() => handleApplyTool("swot")}
+                            className="text-xs flex-1 bg-blue-600 hover:bg-blue-700"
+                          >
+                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
+                            Aplique
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Objetivos Section */}
+                  <div className="bg-red-50 rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="font-semibold text-red-900">Objetivos</h3>
+                        <p className="text-sm text-red-700">Defina Onde Quer Chegar</p>
                       </div>
-                      <div className="flex items-center text-sm text-gray-600">
-                        <div className="w-2 h-2 bg-[#F2A007] rounded-full mr-2"></div>
-                        Definição de personas e objetivos
-                      </div>
-                      <div className="flex items-center text-sm text-gray-600">
-                        <div className="w-2 h-2 bg-[#F2A007] rounded-full mr-2"></div>
-                        Estratégia de posicionamento
-                      </div>
+                      <Badge variant="secondary" className="bg-red-200 text-red-800">
+                        Progresso: 25%
+                      </Badge>
                     </div>
+
+                    {/* Objetivo do Plano */}
+                    <Card className="mb-4">
+                      <CardHeader className="pb-2">
+                        <div className="flex items-center text-sm font-medium">
+                          <Target className="w-4 h-4 mr-1 text-red-600" />
+                          Objetivo do Plano
+                        </div>
+                      </CardHeader>
+                      <CardContent className="pt-0">
+                        <label className="text-xs font-medium text-gray-700">Objetivo Principal do Plano</label>
+                        <div className="bg-blue-100 p-2 rounded text-xs text-gray-700 mb-3">
+                          Aumentar exposição da marca
+                        </div>
+
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" className="text-xs flex-1">
+                            <Play className="w-3 h-3 mr-1" />
+                            Aprenda
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            onClick={() => handleApplyTool("objective")}
+                            className="text-xs flex-1 bg-red-600 hover:bg-red-700"
+                          >
+                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
+                            Aplique
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Objetivos Principais */}
+                    <Card>
+                      <CardHeader className="pb-2">
+                        <div className="flex items-center text-sm font-medium">
+                          <Users className="w-4 h-4 mr-1 text-red-600" />
+                          Objetivos Principais
+                        </div>
+                      </CardHeader>
+                      <CardContent className="pt-0">
+                        <label className="text-xs font-medium text-gray-700">Objetivos Principais</label>
+                        <div className="bg-blue-100 p-2 rounded text-xs text-gray-700 mb-3 max-h-16 overflow-y-auto">
+                          Ex:
+                          1. Aumentar vendas online em 30% nos próximos 6 meses
+                          2. Melhorar reconhecimento da marca
+                        </div>
+
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" className="text-xs flex-1">
+                            <Play className="w-3 h-3 mr-1" />
+                            Aprenda
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            onClick={() => handleApplyTool("objectives")}
+                            className="text-xs flex-1 bg-red-600 hover:bg-red-700"
+                          >
+                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
+                            Aplique
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+                  </div>
+
+                  {/* Estratégia Section */}
+                  <div className="bg-green-50 rounded-lg p-4">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="font-semibold text-green-900">Estratégia</h3>
+                        <p className="text-sm text-green-700">Defina Como Chegar</p>
+                      </div>
+                      <Badge variant="secondary" className="bg-green-200 text-green-800">
+                        Progresso: 17%
+                      </Badge>
+                    </div>
+
+                    {/* Frase de Posicionamento */}
+                    <Card className="mb-4">
+                      <CardHeader className="pb-2">
+                        <div className="flex items-center text-sm font-medium">
+                          <Target className="w-4 h-4 mr-1 text-green-600" />
+                          Frase de Posicionamento
+                        </div>
+                      </CardHeader>
+                      <CardContent className="pt-0">
+                        <label className="text-xs font-medium text-gray-700">Frase de Posicionamento</label>
+                        <div className="bg-gray-50 p-2 rounded text-xs text-gray-600 mb-3 max-h-20 overflow-y-auto">
+                          Ex: Para [sua persona] que busca [necessidade principal], [sua marca/produto] é a [categoria] que oferece [benefício principal] ao contrário de [concorrência], [diferencial principal]
+                        </div>
+
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" className="text-xs flex-1">
+                            <Play className="w-3 h-3 mr-1" />
+                            Aprenda
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            onClick={() => handleApplyTool("positioning")}
+                            className="text-xs flex-1 bg-green-600 hover:bg-green-700"
+                          >
+                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
+                            Aplique
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
+
+                    {/* Mensagem */}
+                    <Card>
+                      <CardHeader className="pb-2">
+                        <div className="flex items-center text-sm font-medium">
+                          <TrendingUp className="w-4 h-4 mr-1 text-green-600" />
+                          Mensagem
+                        </div>
+                      </CardHeader>
+                      <CardContent className="pt-0">
+                        <label className="text-xs font-medium text-gray-700">Mensagem da Marca</label>
+                        <div className="bg-gray-50 p-2 rounded text-xs text-gray-600 mb-3">
+                          Mensagem Principal:
+                          Ex: Transforme resultados com estratégias de marketing que realmente funcionam
+                        </div>
+
+                        <div className="flex gap-2">
+                          <Button size="sm" variant="outline" className="text-xs flex-1">
+                            <Play className="w-3 h-3 mr-1" />
+                            Aprenda
+                          </Button>
+                          <Button 
+                            size="sm" 
+                            onClick={() => handleApplyTool("message")}
+                            className="text-xs flex-1 bg-green-600 hover:bg-green-700"
+                          >
+                            {!isAuthenticated && <Lock className="w-3 h-3 mr-1" />}
+                            Aplique
+                          </Button>
+                        </div>
+                      </CardContent>
+                    </Card>
                   </div>
                 </div>
 
                 {/* Action Buttons */}
-                <div className="flex flex-wrap justify-center gap-4">
-                  <Button 
-                    onClick={() => handleApplyTool("canvas")}
-                    className="bg-[#F2A007] hover:bg-[#BF5B04] text-white flex items-center"
-                  >
-                    {!isAuthenticated && <Lock className="w-4 h-4 mr-2" />}
-                    <Play className="w-4 h-4 mr-2" />
-                    Criar Canvas
-                  </Button>
-                  
+                <div className="flex flex-wrap justify-center gap-4 p-6 border-t">
                   <Button 
                     variant="outline"
                     onClick={() => handleApplyTool("export")}
@@ -231,9 +420,9 @@ export default function Planning() {
                 </div>
 
                 {!isAuthenticated && (
-                  <div className="mt-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
+                  <div className="mx-6 mb-6 p-4 bg-yellow-50 border border-yellow-200 rounded-lg">
                     <p className="text-sm text-yellow-800 text-center">
-                      💡 <strong>Dica:</strong> Faça login para acessar todas as ferramentas de criação e personalização do canvas
+                      💡 <strong>Dica:</strong> Faça login para acessar todas as ferramentas interativas do canvas (botões "Aplique")
                     </p>
                   </div>
                 )}
