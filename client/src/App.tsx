@@ -39,8 +39,6 @@ import { apiRequest } from "./lib/queryClient";
 // Páginas das etapas do processo
 import Planning from "@/pages/planning";
 import Campaigns from "@/pages/campaigns";
-import Implementation from "@/pages/implementation";
-import Evaluation from "@/pages/evaluation";
 
 function Router() {
   const [location] = useLocation();
@@ -77,8 +75,6 @@ function Router() {
       {/* Rotas das etapas do processo */}
       <Route path="/planning" component={Planning} />
       <Route path="/campaigns" component={Campaigns} />
-      <Route path="/implementation" component={Implementation} />
-      <Route path="/evaluation" component={Evaluation} />
       <Route path="/content-performance" component={ContentPerformancePage} />
       <Route path="/my-campaigns" component={MyCampaigns} />
       <Route component={NotFound} />

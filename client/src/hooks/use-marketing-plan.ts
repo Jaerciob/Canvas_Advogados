@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { Canvas, Campaign, Implementation, Evaluation, MarketingPlan } from "@shared/schema";
+import { Canvas, Campaign, MarketingPlan } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { useToast } from "@/hooks/use-toast";
 

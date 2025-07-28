@@ -6,9 +6,7 @@ type StepProgressProps = {
 export default function StepProgress({ currentStep, onStepClick }: StepProgressProps) {
   const steps = [
     { number: 1, name: "Planejamento" },
-    { number: 2, name: "Construção" },
-    { number: 3, name: "Implantação" },
-    { number: 4, name: "Avaliação" },
+    { number: 2, name: "Campanhas" },
   ];
 
   return (
@@ -16,14 +14,14 @@ export default function StepProgress({ currentStep, onStepClick }: StepProgressP
       <div className="max-w-7xl mx-auto px-4 py-4 sm:px-6 lg:px-8">
         <div className="mb-4">
           <h1 className="text-2xl font-semibold text-neutral-800">Estratégia de Marketing Digital</h1>
-          <p className="text-neutral-500">Desenvolva seu plano completo em 4 etapas</p>
+          <p className="text-neutral-500">Desenvolva seu plano completo em 2 etapas</p>
         </div>
         <div className="relative">
           {/* Step Progress Bar */}
           <div className="overflow-hidden h-2 mb-6 text-xs flex rounded bg-neutral-100">
             <div 
               className="bg-primary transition-all duration-300 ease-in-out" 
-              style={{ width: `${currentStep * 25}%` }}
+              style={{ width: `${currentStep * 50}%` }}
             />
           </div>
           <div className="flex justify-between">

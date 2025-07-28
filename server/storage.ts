@@ -1,7 +1,7 @@
 import { 
   users, type User, type InsertUser, 
   marketingPlans, type MarketingPlan, type InsertMarketingPlan,
-  type Canvas, type Campaign, type Implementation, type Evaluation,
+  type Canvas, type Campaign,
   type Badge, type LearningModule, type LearningProgress 
 } from "@shared/schema";
 
@@ -80,7 +80,7 @@ export class MemStorage implements IStorage {
       googleId: null,
       avatar: null,
       email: 'demo@example.com',
-      name: 'Usuário Demo'
+      name: 'Usuário Demo' as string
     };
     
     console.log('[Storage] Criando usuário demo:', demoUser.username);
@@ -107,24 +107,7 @@ export class MemStorage implements IStorage {
         requiredXP: 30,
         unlockCriteria: "Crie sua primeira campanha de marketing"
       },
-      {
-        id: "implementation-guru",
-        name: "Guru da Implementação",
-        description: "Completou todos os itens do checklist de implementação",
-        iconPath: "/badges/implementation-guru.svg",
-        category: "implementation",
-        requiredXP: 80,
-        unlockCriteria: "Complete todos os itens do checklist de implementação"
-      },
-      {
-        id: "analytics-pro",
-        name: "Profissional de Análise",
-        description: "Avaliou uma campanha usando métricas de desempenho",
-        iconPath: "/badges/analytics-pro.svg",
-        category: "evaluation",
-        requiredXP: 60,
-        unlockCriteria: "Avalie uma campanha com métricas de desempenho"
-      },
+
       {
         id: "marketing-strategist",
         name: "Estrategista de Marketing",
@@ -290,9 +273,7 @@ export class MemStorage implements IStorage {
       updatedAt: now,
       userId: planData.userId || null,
       currentStep: planData.currentStep || 1,
-      campaigns: planData.campaigns || null,
-      implementation: planData.implementation || null,
-      evaluation: planData.evaluation || null
+      campaigns: planData.campaigns || null
     };
 
     this.plans.set(id, plan);

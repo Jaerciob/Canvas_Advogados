@@ -13,7 +13,7 @@ export function useSteps() {
 
   // Go to next step
   const nextStep = useCallback(async () => {
-    if (currentStep < 4) {
+    if (currentStep < 2) {
       const newStep = currentStep + 1;
       setCurrentStep(newStep);
       await updateStep(newStep);
@@ -30,7 +30,7 @@ export function useSteps() {
   }, [currentStep, updateStep]);
 
   // Initialize step from plan when plan data loads
-  if (marketingPlan && marketingPlan.currentStep !== currentStep) {
+  if (marketingPlan && marketingPlan.currentStep && marketingPlan.currentStep !== currentStep) {
     setCurrentStep(marketingPlan.currentStep);
   }
 
@@ -40,6 +40,6 @@ export function useSteps() {
     nextStep,
     prevStep,
     isFirstStep: currentStep === 1,
-    isLastStep: currentStep === 4,
+    isLastStep: currentStep === 2,
   };
 }

@@ -7,8 +7,7 @@ import Footer from "@/components/layout/Footer";
 import StepProgress from "@/components/layout/StepProgress";
 import PlanningSection from "@/components/planning/PlanningSection";
 import CampaignSection from "@/components/campaigns/CampaignSection";
-import ImplementationSection from "@/components/implementation/ImplementationSection";
-import EvaluationSection from "@/components/evaluation/EvaluationSection";
+
 import { 
   Dialog,
   DialogContent,
@@ -177,14 +176,14 @@ export default function Home() {
           <section className="py-20 bg-gray-50">
             <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
               <div className="text-center mb-16">
-                <h2 className="text-3xl font-bold text-[#010D26] mb-4">Metodologia Simplificada em 4 Etapas</h2>
+                <h2 className="text-3xl font-bold text-[#010D26] mb-4">Metodologia Simplificada em 2 Etapas</h2>
                 <p className="text-lg text-gray-600 max-w-3xl mx-auto">
                   Nossa plataforma guia você por todo o processo de marketing digital, 
-                  desde o planejamento inicial até a avaliação de resultados.
+                  desde o planejamento estratégico até as campanhas específicas.
                 </p>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
                 <Card className="border-t-4 border-t-[#F2A007] hover:shadow-lg transition-shadow">
                   <CardContent className="pt-6">
                     <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
@@ -211,31 +210,7 @@ export default function Home() {
                   </CardContent>
                 </Card>
 
-                <Card className="border-t-4 border-t-[#0367A6] hover:shadow-lg transition-shadow">
-                  <CardContent className="pt-6">
-                    <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
-                      <Rocket className="h-6 w-6 text-[#0367A6]" />
-                    </div>
-                    <h3 className="text-xl font-bold mb-2 text-[#010D26]">3. Implementação</h3>
-                    <p className="text-gray-600">
-                      Acompanhe a execução de suas campanhas com checklists organizados 
-                      e cronogramas detalhados.
-                    </p>
-                  </CardContent>
-                </Card>
 
-                <Card className="border-t-4 border-t-[#F2A007] hover:shadow-lg transition-shadow">
-                  <CardContent className="pt-6">
-                    <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
-                      <BarChart2 className="h-6 w-6 text-[#0367A6]" />
-                    </div>
-                    <h3 className="text-xl font-bold mb-2 text-[#010D26]">4. Avaliação</h3>
-                    <p className="text-gray-600">
-                      Meça e analise os resultados das suas campanhas com métricas personalizadas
-                      e relatórios detalhados.
-                    </p>
-                  </CardContent>
-                </Card>
               </div>
 
               <div className="mt-12 bg-white p-6 rounded-lg shadow-lg">
@@ -383,174 +358,7 @@ export default function Home() {
                   </div>
                 </div>
 
-                {/* Etapa 3 - Implementação */}
-                <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-                  <div className="grid grid-cols-1 md:grid-cols-2">
-                    <div className="p-8 flex flex-col justify-center">
-                      <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
-                        <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">3</span>
-                        Implementação Prática
-                      </h3>
-                      <p className="text-gray-600 mb-4">
-                        Transforme planos em ações com nossa metodologia de execução estruturada:
-                      </p>
-                      <ul className="space-y-3">
-                        <li className="flex items-start">
-                          <span className="text-[#F2A007] font-bold mr-2">•</span>
-                          <div>
-                            <span className="font-semibold text-[#010D26]">Checklists dinâmicos:</span> Crie e gerencie listas de tarefas com status, prazos e responsáveis.
-                          </div>
-                        </li>
-                        <li className="flex items-start">
-                          <span className="text-[#F2A007] font-bold mr-2">•</span>
-                          <div>
-                            <span className="font-semibold text-[#010D26]">Matriz de priorização:</span> Organize suas atividades conforme impacto e urgência.
-                          </div>
-                        </li>
-                        <li className="flex items-start">
-                          <span className="text-[#F2A007] font-bold mr-2">•</span>
-                          <div>
-                            <span className="font-semibold text-[#010D26]">Cronograma visual:</span> Visualize todas as etapas em um calendário integrado.
-                          </div>
-                        </li>
-                      </ul>
-                      <p className="text-gray-600 mt-4">
-                        Nosso sistema de notificações e lembretes mantém todos no time alinhados e focados nos prazos.
-                      </p>
-                    </div>
-                    <div className="bg-[#f5f7fa] p-8 flex items-center justify-center">
-                      <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
-                        <h4 className="text-xl font-bold text-[#0367A6] mb-4 flex justify-between">
-                          <span>Checklist de Implementação</span>
-                          <span className="text-sm text-[#F2A007]">75% concluído</span>
-                        </h4>
-                        <ul className="space-y-3">
-                          <li className="flex items-center">
-                            <div className="bg-green-100 text-green-500 p-1 rounded-md mr-3">
-                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                              </svg>
-                            </div>
-                            <span className="line-through text-gray-500">Criar conteúdos para Instagram</span>
-                          </li>
-                          <li className="flex items-center">
-                            <div className="bg-green-100 text-green-500 p-1 rounded-md mr-3">
-                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                              </svg>
-                            </div>
-                            <span className="line-through text-gray-500">Configurar anúncios LinkedIn</span>
-                          </li>
-                          <li className="flex items-center">
-                            <div className="bg-green-100 text-green-500 p-1 rounded-md mr-3">
-                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                                <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                              </svg>
-                            </div>
-                            <span className="line-through text-gray-500">Preparar sequência de emails</span>
-                          </li>
-                          <li className="flex items-center">
-                            <div className="bg-gray-200 p-1 rounded-md mr-3">
-                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
-                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM9.555 7.168A1 1 0 008 8v4a1 1 0 001.555.832l3-2a1 1 0 000-1.664l-3-2z" clipRule="evenodd" />
-                              </svg>
-                            </div>
-                            <span>Criar landing page de conversão</span>
-                          </li>
-                          <li className="flex items-center opacity-50">
-                            <div className="bg-gray-200 p-1 rounded-md mr-3">
-                              <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-gray-400" viewBox="0 0 20 20" fill="currentColor">
-                                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8 9a1 1 0 00-1 1v2a1 1 0 001 1h4a1 1 0 001-1v-2a1 1 0 00-1-1H8z" clipRule="evenodd" />
-                              </svg>
-                            </div>
-                            <span>Configurar automações de CRM</span>
-                          </li>
-                        </ul>
-                      </div>
-                    </div>
-                  </div>
-                </div>
 
-                {/* Etapa 4 - Avaliação */}
-                <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-                  <div className="grid grid-cols-1 md:grid-cols-2">
-                    <div className="bg-[#f5f7fa] p-8 flex items-center justify-center order-2 md:order-1">
-                      <div className="bg-white p-6 rounded-lg shadow-md w-full max-w-md">
-                        <h4 className="text-xl font-bold text-[#0367A6] mb-4">Painel de Resultados</h4>
-                        <div className="space-y-4">
-                          <div>
-                            <div className="flex justify-between text-sm mb-1">
-                              <span className="font-medium">Novos Leads</span>
-                              <span className="text-green-600 font-medium">128/100 (↑28%)</span>
-                            </div>
-                            <div className="w-full bg-gray-200 rounded-full h-2.5">
-                              <div className="bg-green-600 h-2.5 rounded-full" style={{width: '100%'}}></div>
-                            </div>
-                          </div>
-                          <div>
-                            <div className="flex justify-between text-sm mb-1">
-                              <span className="font-medium">Taxa de Conversão</span>
-                              <span className="text-yellow-500 font-medium">2.4%/3.0% (↓20%)</span>
-                            </div>
-                            <div className="w-full bg-gray-200 rounded-full h-2.5">
-                              <div className="bg-yellow-500 h-2.5 rounded-full" style={{width: '80%'}}></div>
-                            </div>
-                          </div>
-                          <div>
-                            <div className="flex justify-between text-sm mb-1">
-                              <span className="font-medium">Custo por Aquisição</span>
-                              <span className="text-green-600 font-medium">R$42/R$50 (↓16%)</span>
-                            </div>
-                            <div className="w-full bg-gray-200 rounded-full h-2.5">
-                              <div className="bg-green-600 h-2.5 rounded-full" style={{width: '84%'}}></div>
-                            </div>
-                          </div>
-                          <div>
-                            <div className="flex justify-between text-sm mb-1">
-                              <span className="font-medium">Engajamento</span>
-                              <span className="text-red-500 font-medium">3.2%/5.0% (↓36%)</span>
-                            </div>
-                            <div className="w-full bg-gray-200 rounded-full h-2.5">
-                              <div className="bg-red-500 h-2.5 rounded-full" style={{width: '64%'}}></div>
-                            </div>
-                          </div>
-                        </div>
-                      </div>
-                    </div>
-                    <div className="p-8 flex flex-col justify-center order-1 md:order-2">
-                      <h3 className="text-2xl font-bold text-[#010D26] mb-4 flex items-center">
-                        <span className="bg-[#0367A6] text-white rounded-full w-8 h-8 flex items-center justify-center mr-3">4</span>
-                        Avaliação de Resultados
-                      </h3>
-                      <p className="text-gray-600 mb-4">
-                        Feche o ciclo de sua estratégia analisando os resultados e extraindo insights valiosos:
-                      </p>
-                      <ul className="space-y-3">
-                        <li className="flex items-start">
-                          <span className="text-[#F2A007] font-bold mr-2">•</span>
-                          <div>
-                            <span className="font-semibold text-[#010D26]">Painéis personalizados:</span> Visualize seus KPIs mais importantes em tempo real, comparando resultados com metas.
-                          </div>
-                        </li>
-                        <li className="flex items-start">
-                          <span className="text-[#F2A007] font-bold mr-2">•</span>
-                          <div>
-                            <span className="font-semibold text-[#010D26]">Análise de atribuição:</span> Entenda quais canais e ações geraram mais resultados para seu negócio.
-                          </div>
-                        </li>
-                        <li className="flex items-start">
-                          <span className="text-[#F2A007] font-bold mr-2">•</span>
-                          <div>
-                            <span className="font-semibold text-[#010D26]">Registro de aprendizados:</span> Documente insights e oportunidades de melhoria para futuras campanhas.
-                          </div>
-                        </li>
-                      </ul>
-                      <p className="text-gray-600 mt-4">
-                        Exporte relatórios completos para apresentações ou compartilhe diretamente com stakeholders.
-                      </p>
-                    </div>
-                  </div>
-                </div>
               </div>
             </div>
           </section>
@@ -708,18 +516,7 @@ export default function Home() {
                         </svg>
                         <span>Campanhas</span>
                       </li>
-                      <li className="flex items-start">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>Implementação</span>
-                      </li>
-                      <li className="flex items-start">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
-                          <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
-                        </svg>
-                        <span>Avaliação</span>
-                      </li>
+
                       <li className="flex items-start">
                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 text-green-500 mr-2 mt-0.5" viewBox="0 0 20 20" fill="currentColor">
                           <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
@@ -1105,134 +902,7 @@ export default function Home() {
             </div>
           </section>
           
-          {/* Processo de Avaliação */}
-          <section className="py-20 bg-white">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-              <div className="text-center mb-16">
-                <h2 className="text-3xl font-bold text-[#010D26] mb-4">Processo de Avaliação Completo</h2>
-                <p className="text-lg text-gray-600 max-w-3xl mx-auto">
-                  Visualize o desempenho de suas estratégias com métricas claras e relatórios detalhados,
-                  transformando dados em decisões estratégicas.
-                </p>
-              </div>
-              
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-                <Card className="hover:shadow-lg transition-all border-t-4 border-t-[#0367A6]">
-                  <CardHeader>
-                    <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <line x1="18" y1="20" x2="18" y2="10"></line>
-                        <line x1="12" y1="20" x2="12" y2="4"></line>
-                        <line x1="6" y1="20" x2="6" y2="14"></line>
-                      </svg>
-                    </div>
-                    <CardTitle>KPIs Personalizáveis</CardTitle>
-                    <CardDescription>
-                      Configure e acompanhe indicadores de desempenho alinhados aos seus objetivos específicos
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-gray-600">
-                      Defina suas métricas de sucesso com base em seus objetivos de negócio e 
-                      acompanhe sua evolução em tempo real. Visualize tendências e tome decisões 
-                      baseadas em dados concretos.                      
-                    </p>
-                  </CardContent>
-                </Card>
-                
-                <Card className="hover:shadow-lg transition-all border-t-4 border-t-[#F2A007]">
-                  <CardHeader>
-                    <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 20a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z"></path>
-                        <path d="m17.8 19.2-2.8-2.8"></path>
-                        <path d="m6.2 19.2 2.8-2.8"></path>
-                        <path d="m6.2 4.8 2.8 2.8"></path>
-                        <path d="m17.8 4.8-2.8 2.8"></path>
-                      </svg>
-                    </div>
-                    <CardTitle>Análise Multichannel</CardTitle>
-                    <CardDescription>
-                      Compare o desempenho entre diferentes canais e campanhas em uma única interface
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-gray-600">
-                      Identifique quais canais geram melhor ROI e otimize sua distribuição de recursos. 
-                      Entenda como as diferentes plataformas se complementam na jornada do cliente.
-                    </p>
-                  </CardContent>
-                </Card>
-                
-                <Card className="hover:shadow-lg transition-all border-t-4 border-t-[#0367A6]">
-                  <CardHeader>
-                    <div className="rounded-full bg-[#0367A6]/10 w-12 h-12 flex items-center justify-center mb-4">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="m3 7 5 5 5-5"></path>
-                        <path d="m16 7 5 5-5-5"></path>
-                        <path d="m3 17 5-5 5 5"></path>
-                        <path d="m16 17 5-5-5 5"></path>
-                      </svg>
-                    </div>
-                    <CardTitle>Relatórios Automatizados</CardTitle>
-                    <CardDescription>
-                      Receba relatórios periódicos com insights acionáveis sobre suas campanhas
-                    </CardDescription>
-                  </CardHeader>
-                  <CardContent>
-                    <p className="text-sm text-gray-600">
-                      Economize tempo com relatórios gerados automaticamente e personalizados para 
-                      diferentes stakeholders. Transforme dados em narrativas estratégicas para 
-                      apresentar resultados.
-                    </p>
-                  </CardContent>
-                </Card>
-              </div>
-              
-              <div className="mt-12 p-8 bg-gradient-to-r from-[#010D26] to-[#022859] rounded-lg shadow-lg text-white">
-                <div className="flex flex-col md:flex-row items-center gap-8">
-                  <div className="md:w-2/3">
-                    <h3 className="text-xl font-bold mb-4">Análise Inteligente com IA</h3>
-                    <p className="mb-4">
-                      Nossa inteligência artificial analisa dados de suas campanhas e sugere otimizações 
-                      baseadas em padrões de desempenho e melhores práticas do mercado.
-                    </p>
-                    <ul className="space-y-2">
-                      <li className="flex items-start">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#F2A007]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                        </svg>
-                        <span>Detecta padrões e tendências que passariam despercebidos</span>
-                      </li>
-                      <li className="flex items-start">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#F2A007]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                        </svg>
-                        <span>Recomenda ajustes específicos para melhorar o desempenho</span>
-                      </li>
-                      <li className="flex items-start">
-                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-2 text-[#F2A007]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                          <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                          <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                        </svg>
-                        <span>Prevê resultados futuros com base em dados históricos</span>
-                      </li>
-                    </ul>
-                  </div>
-                  <div className="md:w-1/3 flex justify-center">
-                    <div className="bg-white/10 p-5 rounded-full w-48 h-48 flex items-center justify-center">
-                      <svg xmlns="http://www.w3.org/2000/svg" className="h-24 w-24 text-[#F2A007]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M12 2a8 8 0 0 1 8 8v12H4V10a8 8 0 0 1 8-8z"></path>
-                        <path d="M10 16v-3a2 2 0 1 1 4 0v3"></path>
-                      </svg>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </section>
+
 
           {/* CTA Section */}
           <section className="bg-[#022859] text-white py-16">
@@ -1275,22 +945,8 @@ export default function Home() {
 
           {currentStep === 2 && (
             <CampaignSection 
-              onNextStep={nextStep} 
+              onNextStep={() => handleComplete()} 
               onPrevStep={prevStep} 
-            />
-          )}
-
-          {currentStep === 3 && (
-            <ImplementationSection 
-              onNextStep={nextStep} 
-              onPrevStep={prevStep} 
-            />
-          )}
-
-          {currentStep === 4 && (
-<EvaluationSection 
-              onPrevStep={prevStep}
-              onComplete={handleComplete} 
             />
           )}
         </div>
