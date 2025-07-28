@@ -11,8 +11,12 @@ type PlanningProps = {
 };
 
 export default function PlanningSection({ onNextStep }: PlanningProps) {
-  const { marketingPlan, saveCanvas, isPlanLoading, activePlanId } = useMarketingPlan();
+  const { marketingPlans, updateCanvas, isPlansLoading, createNewPlan } = useMarketingPlan();
   const { toast } = useToast();
+  
+  // Usar o primeiro plano disponível ou criar um novo se não existir
+  const marketingPlan = marketingPlans?.[0];
+  const activePlanId = marketingPlan?.id;
 
   // Define o nome do plano com fallback
   const planName = "Novo Canvas";
@@ -53,7 +57,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
 
   useEffect(() => {
     // Só atualiza se não estiver carregando e tiver dados de marketingPlan
-    if (!isPlanLoading && marketingPlan) {
+    if (!isPlansLoading && marketingPlan) {
       // Garantir que marketingPlan é um objeto e tem a propriedade canvas
       try {
         // @ts-ignore - Ignoramos o erro de TypeScript aqui já que sabemos que a estrutura está correta
@@ -65,10 +69,15 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
         console.error("Erro ao acessar canvas:", error);
       }
     }
-  }, [marketingPlan, isPlanLoading]);
+  }, [marketingPlan, isPlansLoading]);
 
   const handleSaveCanvas = async (updatedCanvas: Canvas) => {
-    await saveCanvas(updatedCanvas);
+    if (activePlanId) {
+      await updateCanvas(updatedCanvas);
+    } else {
+      // Se não há plano ativo, criar um novo
+      await createNewPlan("Meu Plano de Marketing");
+    }
   };
 
   // Exemplos de canvas pré-definidos

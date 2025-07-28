@@ -163,7 +163,12 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
         setLocalCanvas(updatedCanvas);
 
         // Salvar automaticamente o canvas com os novos dados
-        onSave(updatedCanvas);
+        try {
+          onSave(updatedCanvas);
+          console.log("Canvas salvo com sucesso com dados SWOT");
+        } catch (error: any) {
+          console.error("Erro ao salvar canvas:", error);
+        }
 
         // Marcar estados de conclusão relacionados ao mercado
         setSwotCompleted(true);

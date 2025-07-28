@@ -148,6 +148,16 @@ export function useMarketingPlan(id?: number | null) {
   };
 
   const updateCanvas = (canvas: Canvas) => {
+    if (!id) {
+      // Se não há ID, buscar o primeiro plano disponível ou criar um novo
+      const firstPlan = marketingPlans?.[0];
+      if (firstPlan) {
+        // Usar o primeiro plano disponível
+        return apiRequest("PATCH", `/api/marketing-plans/${firstPlan.id}/canvas`, { canvas });
+      } else {
+        throw new Error("No active plan");
+      }
+    }
     return updateCanvasMutation.mutateAsync(canvas);
   };
 
