@@ -147,13 +147,18 @@ export function useMarketingPlan(id?: number | null) {
     });
   };
 
-  const updateCanvas = (canvas: Canvas) => {
+  const updateCanvas = async (canvas: Canvas) => {
     if (!id) {
       // Se não há ID, buscar o primeiro plano disponível ou criar um novo
       const firstPlan = marketingPlans?.[0];
       if (firstPlan) {
         // Usar o primeiro plano disponível
-        return apiRequest("PATCH", `/api/marketing-plans/${firstPlan.id}/canvas`, { canvas });
+        console.log("Atualizando canvas do plano ID:", firstPlan.id);
+        const result = await apiRequest("PATCH", `/api/marketing-plans/${firstPlan.id}/canvas`, { canvas });
+        // Invalidar cache após atualização
+        queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans"] });
+        queryClient.invalidateQueries({ queryKey: ["/api/marketing-plans", firstPlan.id] });
+        return result;
       } else {
         throw new Error("No active plan");
       }
