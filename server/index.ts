@@ -12,21 +12,21 @@ app.use(express.urlencoded({ extended: false }));
 app.get("/templates/generated/:filename", (req, res) => {
   const filename = req.params.filename;
   const filePath = path.join(process.cwd(), "public", "templates", "generated", filename);
-  
+
   // Verificar se o arquivo existe
   if (!fs.existsSync(filePath)) {
     return res.status(404).send("Imagem não encontrada");
   }
-  
+
   // Detectar o tipo de conteúdo com base na extensão
   const ext = path.extname(filename).toLowerCase();
   let contentType = "application/octet-stream";
-  
+
   if (ext === ".png") contentType = "image/png";
   else if (ext === ".jpg" || ext === ".jpeg") contentType = "image/jpeg";
   else if (ext === ".gif") contentType = "image/gif";
   else if (ext === ".webp") contentType = "image/webp";
-  
+
   // Definir o tipo de conteúdo e enviar o arquivo
   res.setHeader("Content-Type", contentType);
   fs.createReadStream(filePath).pipe(res);
@@ -36,19 +36,19 @@ app.get("/templates/generated/:filename", (req, res) => {
 app.get("/templates/uploads/:filename", (req, res) => {
   const filename = req.params.filename;
   const filePath = path.join(process.cwd(), "public", "templates", "uploads", filename);
-  
+
   if (!fs.existsSync(filePath)) {
     return res.status(404).send("Imagem não encontrada");
   }
-  
+
   const ext = path.extname(filename).toLowerCase();
   let contentType = "application/octet-stream";
-  
+
   if (ext === ".png") contentType = "image/png";
   else if (ext === ".jpg" || ext === ".jpeg") contentType = "image/jpeg";
   else if (ext === ".gif") contentType = "image/gif";
   else if (ext === ".webp") contentType = "image/webp";
-  
+
   res.setHeader("Content-Type", contentType);
   fs.createReadStream(filePath).pipe(res);
 });
