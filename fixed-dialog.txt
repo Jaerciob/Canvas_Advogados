@@ -1,0 +1,64 @@
+      {/* Diálogo para ideias de conteúdo */}
+      <Dialog open={isContentIdeasDialogOpen} onOpenChange={setIsContentIdeasDialogOpen}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader>
+            <DialogTitle>Conteúdo para {selectedChannel.charAt(0).toUpperCase() + selectedChannel.slice(1)}</DialogTitle>
+            <DialogDescription>
+              Crie uma ideia completa com todos os elementos necessários para maximizar resultados.
+            </DialogDescription>
+          </DialogHeader>
+          
+          {/* Usando o componente ContentIdeaForm especializado para cada canal */}
+          <ContentIdeaForm
+            channel={selectedChannel}
+            strategyType={strategyType}
+            onSubmit={(formData) => {
+              // Validação básica
+              if (!formData.topic.trim() || !formData.type) {
+                toast({
+                  title: "Campos obrigatórios",
+                  description: "Por favor, defina o tema e tipo da ideia de conteúdo.",
+                  variant: "destructive"
+                });
+                return;
+              }
+              
+              // Simular geração com IA (usando Qwen-Plus em vez de OpenAI)
+              toast({
+                title: "Gerando conteúdo completo",
+                description: `Criando elementos otimizados para ${selectedChannel}...`,
+              });
+              
+              setTimeout(() => {
+                // Criar ideia com base nos dados do formulário
+                const newIdea = {
+                  type: formData.type,
+                  topic: formData.topic,
+                  caption: `🔍 IDEIA PARA ${selectedChannel.toUpperCase()} (${formData.type.toUpperCase()}):\n\n📌 TEMA: ${formData.topic}\n\n${formData.brandVoice ? `🎭 TOM DE VOZ: ${formData.brandVoice}\n\n` : ''}✨ Ideia gerada especificamente para ${selectedChannel}, otimizada para o formato ${formData.type}.`,
+                  hashtags: [formData.type, selectedChannel, ...generateRandomTags(5, selectedChannel)],
+                  notes: formData.brandVoice || ""
+                };
+                
+                // Adicionar à lista de ideias
+                setStrategy(prev => ({
+                  ...prev,
+                  contentIdeas: [...(prev.contentIdeas || []), newIdea]
+                }));
+                
+                toast({
+                  title: "Ideia completa gerada",
+                  description: `Conteúdo otimizado para ${selectedChannel} criado com sucesso.`
+                });
+                
+                setIsContentIdeasDialogOpen(false);
+              }, 1500);
+            }}
+            isGenerating={false}
+          />
+          
+          {/* Botões de ação */}
+          <div className="flex justify-end space-x-2 mt-4">
+            <Button variant="outline" onClick={() => setIsContentIdeasDialogOpen(false)}>Cancelar</Button>
+          </div>
+        </DialogContent>
+      </Dialog>

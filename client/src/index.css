@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --dark-blue: #010D26;
+  --navy-blue: #022859;
+  --primary-blue: #0367A6;
+  --accent-yellow: #F2A007;
+  --accent-orange: #BF5B04;
+  --text-gray: #555555;
+  --white: #ffffff;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply font-sans antialiased bg-background text-foreground;
+  }
+  
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--navy-blue);
+  }
+  
+  a {
+    color: var(--primary-blue);
+    transition: color 0.2s ease;
+  }
+  
+  a:hover {
+    color: var(--navy-blue);
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-[#0367A6] hover:bg-[#022859] text-white;
+  }
+  
+  .btn-secondary {
+    @apply bg-[#F2A007] hover:bg-[#BF5B04] text-white;
+  }
+  
+  .card-hover {
+    @apply transition-all duration-300 hover:shadow-lg hover:-translate-y-1;
+  }
+  
+  .gradient-bg {
+    background: linear-gradient(135deg, var(--navy-blue), var(--primary-blue));
+  }
+  
+  .text-gradient {
+    background: linear-gradient(90deg, var(--primary-blue), var(--accent-yellow));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  .header-shadow {
+    box-shadow: 0 2px 10px rgba(1, 13, 38, 0.1);
+  }
+  
+  .section-padding {
+    @apply py-16 md:py-24;
+  }
+  
+  .custom-focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-[#0367A6] focus:ring-offset-2;
+  }
+}

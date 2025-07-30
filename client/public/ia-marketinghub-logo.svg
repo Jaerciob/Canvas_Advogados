@@ -1,0 +1,27 @@
+
+<svg viewBox="0 0 500 200" xmlns="http://www.w3.org/2000/svg">
+  <!-- Transparent background -->
+  <rect width="500" height="200" fill="transparent" />
+  
+  <!-- Pixelized blue square with pattern -->
+  <g>
+    <!-- Base square -->
+    <rect x="100" y="70" width="60" height="60" rx="5" fill="#14b8e4" />
+    
+    <!-- Pixel effect with slightly different blue shades -->
+    <rect x="100" y="70" width="12" height="12" fill="#13a8d2" opacity="0.7" />
+    <rect x="124" y="70" width="12" height="12" fill="#15c8f4" opacity="0.7" />
+    <rect x="148" y="70" width="12" height="12" fill="#13a8d2" opacity="0.7" />
+    
+    <rect x="100" y="94" width="12" height="12" fill="#15c8f4" opacity="0.7" />
+    <rect x="148" y="94" width="12" height="12" fill="#15c8f4" opacity="0.7" />
+    
+    <rect x="100" y="118" width="12" height="12" fill="#13a8d2" opacity="0.7" />
+    <rect x="124" y="118" width="12" height="12" fill="#15c8f4" opacity="0.7" />
+    <rect x="148" y="118" width="12" height="12" fill="#13a8d2" opacity="0.7" />
+  </g>
+  <text x="130" y="100" font-family="Arial, sans-serif" font-size="34" font-weight="bold" fill="#0b1121" text-anchor="middle" dominant-baseline="middle">IA</text>
+  
+  <!-- MarketingHub text -->
+  <text x="170" y="115" font-family="Arial, sans-serif" font-size="42" font-weight="400" fill="white">MarketingHub</text>
+</svg>

@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Canvas de Marketing Digital</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --primary-dark: #2980b9;
+            --secondary-color: #2ecc71;
+            --text-color: #333;
+            --light-bg: #f5f5f5;
+            --card-bg: white;
+            --border-radius: 8px;
+            --box-shadow: 0 3px 10px rgba(0, 0, 0, 0.1);
+            --box-shadow-hover: 0 5px 15px rgba(0, 0, 0, 0.2);
+            --transition: all 0.3s ease;
+            
+            /* Cores para os blocos */
+            --market-color: #3498db; /* Azul para o bloco Mercado */
+            --goals-color: #e74c3c; /* Vermelho para o bloco Objetivos */
+            --strategy-color: #2ecc71; /* Verde para o bloco Estratégia */
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 20px;
+            background-color: var(--light-bg);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3 {
+            color: var(--text-color);
+        }
+
+        .page-wrapper {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        /* Novo layout horizontal para os blocos */
+        .blocks-container {
+            display: flex;
+            flex-direction: row;
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        @media (max-width: 1200px) {
+            .blocks-container {
+                flex-direction: column;
+            }
+        }
+
+        .block {
+            flex: 1;
+            margin-bottom: 20px;
+            border-radius: var(--border-radius);
+            padding: 20px;
+            box-shadow: var(--box-shadow);
+            display: flex;
+            flex-direction: column;
+            max-height: 100%;
+            overflow-y: auto;
+        }
+
+        .block-header {
+            text-align: center;
+            color: white;
+            padding: 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+        }
+
+        .block-subtitle {
+            font-size: 1.2rem;
+            text-align: center;
+            margin-bottom: 20px;
+            font-weight: normal;
+            color: white;
+        }
+
+        .block-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            overflow-y: auto;
+        }
+
+        /* Blocos coloridos específicos */
+        .market-block {
+            background-color: rgba(52, 152, 219, 0.1);
+            border: 2px solid var(--market-color);
+        }
+        .market-block .block-header {
+            background-color: var(--market-color);
+        }
+
+        .goals-block {
+            background-color: rgba(231, 76, 60, 0.1);
+            border: 2px solid var(--goals-color);
+        }
+        .goals-block .block-header {
+            background-color: var(--goals-color);
+        }
+
+        .strategy-block {
+            background-color: rgba(46, 204, 113, 0.1);
+            border: 2px solid var(--strategy-color);
+        }
+        .strategy-block .block-header {
+            background-color: var(--strategy-color);
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+            transition: var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--box-shadow-hover);
+        }
+
+        .card h3 {
+            border-bottom: 2px solid var(--primary-color);
+            padding-bottom: 10px;
+            margin-top: 0;
+            color: var(--primary-dark);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+
+        .icon {
+            font-size: 20px;
+            color: var(--primary-color);
+        }
+
+        /* CORREÇÃO - Estilo para elementos editáveis */
+        .editable {
+            min-height: 20px;
+            border: 1px solid #ddd;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 8px;
+            margin-bottom: 12px;
+            background-color: #ffffff; /* Mudado de #f9f9f9 para branco */
+            transition: var(--transition);
+            color: var(--text-color); /* Garantir que a cor do texto seja sempre a de texto padrão */
+        }
+
+        .editable:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            background-color: #fff;
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        /* CORREÇÃO específica para seções do funil */
+        .funnel-section .editable {
+            color: #333 !important; /* Forçar cor escura */
+            background-color: rgba(255, 255, 255, 0.9); /* Fundo branco semitransparente */
+            border-color: rgba(0, 0, 0, 0.1); /* Borda sutil */
+        }
+
+        .voice-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .voice-select {
+            width: 100%;
+            padding: 8px;
+            border-radius: 4px;
+            border: 1px solid #ccc;
+            background-color: #fff;
+            transition: var(--transition);
+        }
+
+        .voice-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 5px rgba(52, 152, 219, 0.3);
+        }
+
+        .three-cards-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .three-cards-row .card {
+            flex: 1;
+            min-width: 250px;
+        }
+
+        .funnel-section {
+            color: white;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-radius: var(--border-radius);
+            transition: var(--transition);
+        }
+
+        .funnel-section:hover {
+            transform: translateX(5px);
+        }
+
+        .awareness { background-color: #3498db; }
+        .consideration { background-color: #1abc9c; }
+        .purchase { background-color: #e67e22; }
+
+        .header {
+            text-align: center;
+            background-color: var(--primary-dark);
+            color: white;
+            padding: 40px 20px;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .header h1 {
+            color: white;
+            margin-bottom: 15px;
+            font-size: 2.2rem;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        label {
+            font-weight: bold;
+            margin-top: 12px;
+            margin-bottom: 6px;
+            display: block;
+            color: #555;
+        }
+
+        .btn {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+        }
+
+        .btn:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary-color);
+        }
+
+        .btn-secondary:hover {
+            background-color: #27ae60;
+        }
+
+        .actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .loading {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.6);
+            z-index: 9999;
+            justify-content: center;
+            align-items: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-direction: column;
+        }
+
+        .spinner {
+            border: 6px solid rgba(255, 255, 255, 0.3);
+            border-radius: 50%;
+            border-top: 6px solid white;
+            width: 50px;
+            height: 50px;
+            animation: spin 1.5s linear infinite;
+            margin-bottom: 15px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .tooltip {
+            position: relative;
+            display: inline-block;
+            margin-left: 5px;
+            cursor: help;
+        }
+
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 200px;
+            background-color: #555;
+            color: #fff;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+            font-size: 14px;
+            font-weight: normal;
+        }
+
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+
+        .save-confirmation {
+            display: none;
+            padding: 15px;
+            background-color: #dff0d8;
+            border: 1px solid #d6e9c6;
+            color: #3c763d;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        /* Adicionando uma nova seção para indicadores */
+        .indicators-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Novas seções para ameaças/oportunidades e competidores */
+        .market-analysis {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* Nova seção para mensagem */
+        .message-card {
+            background-color: var(--card-bg);
+            border-radius: var(--border-radius);
+            box-shadow: var(--box-shadow);
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        /* Estilo para canais de marketing */
+        .channel-item {
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .channel-item:last-child {
+            border-bottom: none;
+        }
+
+        .channel-label {
+            font-size: 0.9rem;
+            margin-top: 5px;
+            color: #666;
+        }
+
+        /* Novos estilos para o dropdown de canais */
+        .channels-container {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .add-channel-btn {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            background-color: var(--strategy-color);
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 8px 12px;
+            cursor: pointer;
+            font-weight: 500;
+            margin-top: 10px;
+            transition: var(--transition);
+        }
+
+        .add-channel-btn:hover {
+            background-color: #27ae60;
+        }
+
+        .channel-dropdown {
+            display: none;
+            margin-top: 10px;
+            background-color: white;
+            border-radius: 4px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+            width: 100%;
+        }
+
+        .channel-option {
+            padding: 8px 15px;
+            cursor: pointer;
+            transition: background-color 0.2s;
+        }
+
+        .channel-option:hover {
+            background-color: #f0f0f0;
+        }
+
+        .channel-option i {
+            margin-right: 8px;
+            width: 20px;
+            text-align: center;
+        }
+        
+        /* Ocultar os ícones que estavam aparecendo no topo esquerdo */
+        .sidebar-icons {
+            display: none; /* Adicione esta classe aos ícones no canto superior esquerdo */
+        }
+
+        /* NOVA SEÇÃO: Estratégia de Canais */
+        .channels-strategy-section {
+            margin-top: 20px;
+            margin-bottom: 40px;
+            border-radius: var(--border-radius);
+            border: 2px solid var(--strategy-color);
+            background-color: rgba(46, 204, 113, 0.1);
+            overflow: hidden;
+        }
+
+        .channels-strategy-header {
+            background-color: var(--strategy-color);
+            color: white;
+            text-align: center;
+            padding: 15px;
+        }
+
+        .channels-strategy-content {
+            padding: 20px;
+        }
+    </style>
+</head>
+<body>
+    <div class="loading">
+        <div class="spinner"></div>
+        <div>Gerando PDF...</div>
+    </div>
+
+    <div class="save-confirmation" id="saveConfirmation">
+        Canvas salvo com sucesso!
+    </div>
+
+    <div class="page-wrapper" id="canvasContent">
+        <div class="header">
+            <h1>Canvas de Marketing Digital</h1>
+            <p>Planeje sua estratégia de marketing digital de forma visual e integrada</p>
+        </div>
+
+        <div class="actions">
+            <button id="saveAsPdf" class="btn">
+                <i class="fas fa-file-pdf"></i> Gerar PDF
+            </button>
+        </div>
+
+        <!-- NOVA ESTRUTURA: Blocos lado a lado -->
+        <div class="blocks-container">
+            <!-- BLOCO 1: MERCADO -->
+            <div class="block market-block">
+                <div class="block-header">
+                    <h2>Mercado</h2>
+                    <div class="block-subtitle">Entenda o Mercado</div>
+                </div>
+                
+                <div class="block-content">
+                    <!-- Ameaças e Oportunidades -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon"><i class="fas fa-chart-line"></i></span><h3>Ameaças e Oportunidades</h3></div>
+                        <label>Oportunidades:</label>
+                        <div class="editable" contenteditable="true" data-field="opportunities">Exemplo: Crescimento do mercado digital, novas tecnologias emergentes, demanda por soluções personalizadas</div>
+                        <label>Ameaças:</label>
+                        <div class="editable" contenteditable="true" data-field="threats">Exemplo: Aumento da concorrência, mudanças regulatórias, instabilidade econômica</div>
+                    </div>
+
+                    <!-- Principal Competidor e Diferenciais -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon"><i class="fas fa-trophy"></i></span><h3>Principal Competidor e Diferenciais</h3></div>
+                        <label>Principais Competidores:</label>
+                        <div class="editable" contenteditable="true" data-field="mainCompetitors">Exemplo: Empresa X, Empresa Y, Empresa Z</div>
+                        <label>Diferenciais Competitivos:</label>
+                        <div class="editable" contenteditable="true" data-field="competitiveEdge">Exemplo: Atendimento personalizado, tecnologia proprietária, equipe especializada, preço competitivo</div>
+                    </div>
+
+                    <!-- Persona -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon">👤</span><h3>Persona</h3></div>
+                        <label>Nome da Persona:
+                            <span class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Defina um nome fictício que represente seu cliente ideal</span>
+                            </span>
+                        </label>
+                        <div class="editable" contenteditable="true" data-field="personaName">Exemplo: Maria, 35 anos, gerente de marketing</div>
+                        <label>Dados Demográficos:</label>
+                        <div class="editable" contenteditable="true" data-field="demographics">Exemplo: Mulher, 30-40 anos, renda média-alta, área urbana</div>
+                        <label>Comportamentos:</label>
+                        <div class="editable" contenteditable="true" data-field="behaviors">Exemplo: Busca constantemente conhecimento, prioriza eficiência, valoriza qualidade</div>
+                        <label>Dores e Necessidades:</label>
+                        <div class="editable" contenteditable="true" data-field="pains">Exemplo: Precisa de resultados rápidos, dificuldade em mensurar ROI, falta de tempo</div>
+                        <label>Objetivos:</label>
+                        <div class="editable" contenteditable="true" data-field="goals">Exemplo: Aumentar conversões, otimizar investimentos, demonstrar resultados</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCO 2: OBJETIVOS -->
+            <div class="block goals-block">
+                <div class="block-header">
+                    <h2>Objetivos</h2>
+                    <div class="block-subtitle">Defina Onde Quer Chegar</div>
+                </div>
+                
+                <div class="block-content">
+                    <!-- Objetivos Principais -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon">🏆</span><h3>Objetivos Principais</h3></div>
+                        <div class="editable" contenteditable="true" data-field="mainObjectives">
+                            Exemplo:<br>
+                            1. Aumentar vendas online em 30% nos próximos 6 meses<br>
+                            2. Melhorar reconhecimento da marca em 40%<br>
+                            3. Expandir base de clientes em novos segmentos<br>
+                            4. Lançar 2 novos produtos/serviços no mercado
+                        </div>
+                    </div>
+
+                    <!-- Funil de Vendas -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon">⏳</span><h3>Funil de Vendas</h3></div>
+                        <label>Orçamento:</label>
+                        <div class="editable" contenteditable="true" data-field="budget">Exemplo: R$ 10.000/mês</div>
+                        <div class="funnel-section awareness">
+                            <strong>Atrair</strong>
+                            <label>Objetivos:</label>
+                            <div class="editable" contenteditable="true" data-field="awarenessGoals">Gerar tráfego, Aumentar alcance</div>
+                        </div>
+                        <div class="funnel-section consideration">
+                            <strong>Construir Relacionamento</strong>
+                            <label>Objetivos:</label>
+                            <div class="editable" contenteditable="true" data-field="considerationGoals">Nutrir leads, Construir autoridade</div>
+                        </div>
+                        <div class="funnel-section purchase">
+                            <strong>Vender</strong>
+                            <label>Objetivos:</label>
+                            <div class="editable" contenteditable="true" data-field="purchaseGoals">Converter leads, Aumentar ticket médio</div>
+                        </div>
+                    </div>
+
+                    <!-- Indicadores (Nova seção) -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon"><i class="fas fa-chart-bar"></i></span><h3>Indicadores</h3></div>
+                        <label>KPIs de Aquisição:</label>
+                        <div class="editable" contenteditable="true" data-field="acquisitionKPIs">Exemplo: Custo por lead, Taxa de conversão, CTR, Alcance</div>
+                        <label>KPIs de Engajamento:</label>
+                        <div class="editable" contenteditable="true" data-field="engagementKPIs">Exemplo: Tempo no site, Taxa de abertura, Taxa de cliques, Comentários</div>
+                        <label>KPIs de Conversão:</label>
+                        <div class="editable" contenteditable="true" data-field="conversionKPIs">Exemplo: Taxa de conversão, ROI, Custo por aquisição, LTV</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- BLOCO 3: ESTRATÉGIA -->
+            <div class="block strategy-block">
+                <div class="block-header">
+                    <h2>Estratégia</h2>
+                    <div class="block-subtitle">Defina Como Chegar</div>
+                </div>
+                
+                <div class="block-content">
+                    <!-- Frase de Posicionamento -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon">🎯</span><h3>Frase de Posicionamento</h3></div>
+                        <div class="editable" contenteditable="true" data-field="positioning">Exemplo: Para [sua persona] que busca [necessidade principal], [sua marca/produto] é a [categoria] que oferece [benefício principal] ao contrário de [concorrência] porque [diferencial único].</div>
+                    </div>
+
+                    <!-- Mensagem (Nova seção) -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon"><i class="fas fa-comment-alt"></i></span><h3>Mensagem</h3></div>
+                        <label>Mensagem Principal:</label>
+                        <div class="editable" contenteditable="true" data-field="mainMessage">Exemplo: "Transforme resultados com estratégias de marketing baseadas em dados"</div>
+                        <label>Mensagens Secundárias:</label>
+                        <div class="editable" contenteditable="true" data-field="secondaryMessages">Exemplo: "Aumente suas vendas em 30% com nossas estratégias", "Reduza custos de aquisição", "Decisões baseadas em dados reais"</div>
+                        <label>Chamadas para Ação (CTAs):</label>
+                        <div class="editable" contenteditable="true" data-field="callsToAction">Exemplo: "Comece agora", "Agende uma demonstração", "Baixe o guia gratuito"</div>
+                    </div>
+
+                    <!-- Voz da Marca -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon">🔊</span><h3>Voz da Marca</h3></div>
+                        <div class="voice-grid">
+                            <div>
+                                <label>Personalidade:</label>
+                                <select class="voice-select" data-field="brandPersonality">
+                                    <option value="">Selecione...</option>
+                                    <option value="Confiável">Confiável</option>
+                                    <option value="Inovadora">Inovadora</option>
+                                    <option value="Empática">Empática</option>
+                                    <option value="Divertida">Divertida</option>
+                                    <option value="Séria">Séria</option>
+                                    <option value="Desafiadora">Desafiadora</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Linguagem:</label>
+                                <select class="voice-select" data-field="brandLanguage">
+                                    <option value="">Selecione...</option>
+                                    <option value="Técnica">Técnica</option>
+                                    <option value="Simples">Simples</option>
+                                    <option value="Direta">Direta</option>
+                                    <option value="Elaborada">Elaborada</option>
+                                    <option value="Informal">Informal</option>
+                                    <option value="Formal">Formal</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Tom:</label>
+                                <select class="voice-select" data-field="brandTone">
+                                    <option value="">Selecione...</option>
+                                    <option value="Profissional">Profissional</option>
+                                    <option value="Amigável">Amigável</option>
+                                    <option value="Inspirador">Inspirador</option>
+                                    <option value="Provocativo">Provocativo</option>
+                                    <option value="Educacional">Educacional</option>
+                                    <option value="Motivacional">Motivacional</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label>Propósito:</label>
+                                <div class="editable" contenteditable="true" data-field="brandPurpose">Exemplo: Capacitar clientes a alcançarem resultados transformadores</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Arquétipo da Marca -->
+                    <div class="card">
+                        <div class="card-header"><span class="icon">⭐</span><h3>Arquétipo da Marca</h3></div>
+                        <label>Arquétipo Principal:</label>
+                        <div class="editable" contenteditable="true" data-field="primaryArchetype">Exemplo: Sábio (especialista que compartilha conhecimentos)</div>
+                        <label>Arquétipo Secundário:</label>
+                        <div class="editable" contenteditable="true" data-field="secondaryArchetype">Exemplo: Criador (inovador que busca soluções)</div>
+                        <label>Características do Arquétipo:</label>
+                        <div class="editable" contenteditable="true" data-field="archetypeCharacteristics">Exemplo: Analítico, Visionário, Transformador, Orientado a conhecimento</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOVA SEÇÃO: Estratégia de Canais -->
+        <div class="channels-strategy-section">
+            <div class="channels-strategy-header">
+                <h2>Estratégia de Canais</h2>
+            </div>
+            <div class="channels-strategy-content">
+                <div class="card">
+                    <div class="channels-container" id="channelsContainer">
+                        <!-- Instagram (mantido como padrão) -->
+                        <div class="channel-item" data-channel="instagram">
+                            <label><i class="fab fa-instagram"></i> Instagram:</label>
+                            <div>
+                                <label class="channel-label">Objetivo:</label>
+                                <div class="editable" contenteditable="true" data-field="instagramObjective">Exemplo: Engajamento, Alcance, Reconhecimento de marca</div>
+                                <label class="channel-label">Estratégia:</label>
+                                <div class="editable" contenteditable="true" data-field="instagramStrategy">Exemplo: Reels educativos, Stories diários, Conteúdo de bastidores, Lives semanais</div>
+                            </div>
+                        </div>
+                        
+                        <!-- Facebook (mantido como padrão) -->
+                        <div class="channel-item" data-channel="facebook">
+                            <label><i class="fab fa-facebook"></i> Facebook:</label>
+                            <div>
+                                <label class="channel-label">Objetivo:</label>
+                                <div class="editable" contenteditable="true" data-field="facebookObjective">Exemplo: Geração de leads, Tráfego para site, Vendas</div>
+                                <label class="channel-label">Estratégia:</label>
+                                <div class="editable" contenteditable="true" data-field="facebookStrategy">Exemplo: Anúncios segmentados, Conteúdo em grupos, Eventos online</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botão para adicionar mais canais -->
+                    <button class="add-channel-btn" id="addChannelBtn">
+                        <i class="fas fa-plus"></i> Adicionar Canal
+                    </button>
+                    
+                    <!-- Dropdown para seleção de novos canais -->
+                    <div class="channel-dropdown" id="channelDropdown">
+                        <div class="channel-option" data-channel="linkedin">
+                            <i class="fab fa-linkedin"></i> LinkedIn
+                        </div>
+                        <div class="channel-option" data-channel="email">
+                            <i class="fas fa-envelope"></i> Email Marketing
+                        </div>
+                        <div class="channel-option" data-channel="tiktok">
+                            <i class="fab fa-tiktok"></i> TikTok
+                        </div>
+                        <div class="channel-option" data-channel="youtube">
+                            <i class="fab fa-youtube"></i> YouTube
+                        </div>
+                        <div class="channel-option" data-channel="google">
+                            <i class="fab fa-google"></i> Google Ads
+                        </div>
+                        <div class="channel-option" data-channel="pinterest">
+                            <i class="fab fa-pinterest"></i> Pinterest
+                        </div>
+                        <div class="channel-option" data-channel="twitter">
+                            <i class="fab fa-twitter"></i> Twitter
+                        </div>
+                        <div class="channel-option" data-channel="podcast">
+                            <i class="fas fa-podcast"></i> Podcast
+                        </div>
+                        <div class="channel-option" data-channel="blog">
+                            <i class="fas fa-rss"></i> Blog
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Código JavaScript para adicionar funcionalidade ao canvas
+        document.addEventListener('DOMContentLoaded', function() {
+            // Funcionalidade para adicionar novos canais
+            const addChannelBtn = document.getElementById('addChannelBtn');
+            const channelDropdown = document.getElementById('channelDropdown');
+            const channelsContainer = document.getElementById('channelsContainer');
+            
+            // Mostrar/ocultar dropdown de canais
+            addChannelBtn.addEventListener('click', function() {
+                channelDropdown.style.display = channelDropdown.style.display === 'none' || 
+                                               channelDropdown.style.display === '' ? 'block' : 'none';
+            });
+            
+            // Adicionar um novo canal quando selecionado do dropdown
+            const channelOptions = document.querySelectorAll('.channel-option');
+            channelOptions.forEach(option => {
+                option.addEventListener('click', function() {
+                    const channel = this.getAttribute('data-channel');
+                    const icon = this.querySelector('i').className;
+                    const channelName = this.textContent.trim();
+                    
+                    // Verificar se o canal já existe
+                    if (!document.querySelector(`.channel-item[data-channel="${channel}"]`)) {
+                        const newChannelHTML = `
+                            <div class="channel-item" data-channel="${channel}">
+                                <label><i class="${icon}"></i> ${channelName}:</label>
+                                <div>
+                                    <label class="channel-label">Objetivo:</label>
+                                    <div class="editable" contenteditable="true" data-field="${channel}Objective">Defina o objetivo...</div>
+                                    <label class="channel-label">Estratégia:</label>
+                                    <div class="editable" contenteditable="true" data-field="${channel}Strategy">Defina a estratégia...</div>
+                                </div>
+                            </div>
+                        `;
+                        channelsContainer.insertAdjacentHTML('beforeend', newChannelHTML);
+                    }
+                    
+                    // Esconder o dropdown
+                    channelDropdown.style.display = 'none';
+                });
+            });
+            
+            // Funcionalidade para gerar PDF
+            const saveAsPdfBtn = document.getElementById('saveAsPdf');
+            const loading = document.querySelector('.loading');
+            
+            saveAsPdfBtn.addEventListener('click', function() {
+                // Mostrar indicador de carregamento
+                loading.style.display = 'flex';
+                
+                // Pequeno atraso para garantir que a UI do carregamento seja mostrada
+                setTimeout(function() {
+                    // Gerar PDF usando html2canvas e jsPDF
+                    const { jsPDF } = window.jspdf;
+                    const canvasContent = document.getElementById('canvasContent');
+                    
+                    html2canvas(canvasContent, {
+                        scale: 1,
+                        useCORS: true,
+                        logging: false
+                    }).then(canvas => {
+                        const imgData = canvas.toDataURL('image/jpeg', 1.0);
+                        const pdf = new jsPDF('p', 'mm', 'a4');
+                        const pdfWidth = pdf.internal.pageSize.getWidth();
+                        const pdfHeight = pdf.internal.pageSize.getHeight();
+                        const ratio = canvas.width / canvas.height;
+                        const imgWidth = pdfWidth;
+                        const imgHeight = imgWidth / ratio;
+                        
+                        let heightLeft = imgHeight;
+                        let position = 0;
+                        
+                        pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+                        heightLeft -= pdfHeight;
+                        
+                        // Adicionar novas páginas se o conteúdo for muito grande
+                        while (heightLeft >= 0) {
+                            position = heightLeft - imgHeight;
+                            pdf.addPage();
+                            pdf.addImage(imgData, 'JPEG', 0, position, imgWidth, imgHeight);
+                            heightLeft -= pdfHeight;
+                        }
+                        
+                        pdf.save('canvas-marketing-digital.pdf');
+                        
+                        // Ocultar indicador de carregamento
+                        loading.style.display = 'none';
+                    });
+                }, 200);
+            });
+        });
+    </script>
+</body>
+</html>

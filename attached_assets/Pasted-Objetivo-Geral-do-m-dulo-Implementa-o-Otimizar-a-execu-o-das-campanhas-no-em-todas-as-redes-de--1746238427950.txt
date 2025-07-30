@@ -1,0 +1,74 @@
+Objetivo Geral do módulo: Implementação
+"Otimizar a execução das campanhas no em todas as redes de forma prática, didática e baseada em dados,– especialmente para usuários iniciantes." Vamos iniciar com o Instagram.
+Tela 1: Introdução ao Diagnóstico
+Design: Fundo clean com ilustração de um questionário e título em destaque.
+Texto:
+"Vamos personalizar sua estratégia! Responda 4 perguntas rápidas."
+Elementos:
+•	Botão grande: "Começar" (com ícone de seta →).
+•	Link opcional: "Por que isso é importante?" (abre pop-up com exemplo: "Sem diagnóstico, 70% das campanhas falham na segmentação").
+________________________________________
+Tela 2: Escolha do Objetivo (Exemplo interativo)
+Layout: Cards com ícones e cores diferentes para cada objetivo.
+Card "Branding (Awareness)"
+•	Ícone: 🎯
+•	Prós:
+✅ Alcance maior
+✅ Custo baixo por impressão
+•	Contras:
+❌ Dificuldade em medir vendas diretas
+•	Exemplo Real:
+"Post da @MarcaX mostrando o processo artesanal de produção (alto engajamento, mas sem link de compra)."
+•	Botão: "Selecionar" + "Ver case completo" (link para estudo de caso).
+Card "Conversão (Vendas/Leads)"
+•	Ícone: 💰
+•	Dica em Destaque:
+"Use ofertas exclusivas (ex: '10% OFF nos primeiros 50 pedidos')"
+•	Exemplo Real:
+"Anúncio da @LojaY com produto em promoção + botão 'Compre Agora' direto no Instagram."
+________________________________________
+Tela 3: Comparativo de Tipos de Conta
+Design: Tabela side-by-side com toggle para alternar entre Pessoal, Business e Creator.
+Recurso	Pessoal	Business	Creator
+Anúncios	❌	✔️	✔️
+Métricas	❌	✔️	✔️
+Links no Stories	❌	✔️	✔️
+Alcance Orgânico	✔️	❌	➖
+Nota explicativa:
+"Contas pessoais têm mais alcance orgânico, mas sem ferramentas profissionais."
+________________________________________
+Tela 4: Nível de Conhecimento (Com opções lúdicas)
+Pergunta: "Você se considera..."
+Opções:
+1.	"👶 Iniciante – Sei postar, mas não entendo de anúncios."
+o	Exemplo de ajuda: "Vamos te guiar desde o básico!"
+2.	"🚀 Intermediário – Já testei impulsionar posts."
+o	Exemplo de ajuda: "Focaremos em otimização."
+3.	"🧠 Avançado – Uso Meta Ads Manager."
+o	Exemplo de ajuda: "Mostrarei configurações profissionais."
+Visual: Barra de progresso indicando complexidade crescente.
+________________________________________
+Tela 5: Resultado do Diagnóstico (Personalizado)
+Layout: Relatório visual com emojis e cores.
+Exemplo para um usuário iniciante com objetivo de vendas:
+📌 Seu Perfil:
+•	Objetivo: Conversão (Vendas)
+•	Conta: Pessoal → Recomendação: Migre para Business! [Botão]
+•	Orçamento: Baixo → Estratégia: Impulsionar posts top + tráfego para link na bio.
+🎯 3 Ações Imediatas:
+1.	Teste um post com desconto (ex: "Use o cupom PRIMEIRACOMPRA").
+2.	Ative o botão "Compre Agora" no perfil.
+3.	Segmentação: Mulheres 25-40, interesse em moda sustentável.
+Botões:
+•	"Criar Campanha Guiada" (inicia tutorial passo a passo).
+•	"Baixar PDF com Resumo".
+________________________________________
+Extras: Telas de Exemplos Reais
+Inclua telas com:
+1.	Side-by-Side de Anúncios
+o	Exemplo bom vs. ruim (ex: imagem pixelada vs. alta qualidade).
+2.	Popup de Glossário
+o	Ao clicar em termos como "CPC", mostrar:
+"Custo por Clique: valor pago cada vez que alguém clica no seu anúncio. Meta: abaixo de R$ 1,00."
+
+

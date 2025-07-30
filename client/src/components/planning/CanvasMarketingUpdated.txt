@@ -1,0 +1,29 @@
+Alterações a serem aplicadas:
+
+1. Botão Aprenda para Persona:
+```javascript
+<Button 
+  type="button" 
+  variant="outline" 
+  size="sm"
+  className="flex items-center gap-1"
+  onClick={() => setIsPersonaDialogOpen(true)}
+>
+  <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+  Aprenda
+</Button>
+```
+
+2. Botão Aprenda para Competidores:
+```javascript
+<Button 
+  type="button" 
+  variant="outline" 
+  size="sm"
+  className="flex items-center gap-1"
+  onClick={() => setIsCompetitorDialogOpen(true)}
+>
+  <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+  Aprenda
+</Button>
+```

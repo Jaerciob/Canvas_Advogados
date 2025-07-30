@@ -1,0 +1,65 @@
+# Mudanças para implementar no CanvasMarketing.tsx
+
+## 1. Botão Aprenda para Persona (linha 644)
+
+Localizado na seção Persona, por volta da linha 644. Alterar de:
+
+```jsx
+<Button 
+  type="button" 
+  variant="outline" 
+  size="sm"
+  className="flex items-center gap-1"
+  onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+>
+  <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+  Aprenda
+</Button>
+```
+
+Para:
+
+```jsx
+<Button 
+  type="button" 
+  variant="outline" 
+  size="sm"
+  className="flex items-center gap-1"
+  onClick={() => setIsPersonaDialogOpen(true)}
+>
+  <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+  Aprenda
+</Button>
+```
+
+## 2. Botão Aprenda para Competidores (linha 591)
+
+Localizado na seção de Competidores, por volta da linha 591. Alterar de:
+
+```jsx
+<Button 
+  type="button" 
+  variant="outline" 
+  size="sm"
+  className="flex items-center gap-1"
+  onClick={() => window.open('https://www.youtube.com/watch?v=q_NrzJBS7QI', '_blank')}
+>
+  <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+  Aprenda
+</Button>
+```
+
+Para:
+
+```jsx
+<Button 
+  type="button" 
+  variant="outline" 
+  size="sm"
+  className="flex items-center gap-1"
+  onClick={() => setIsCompetitorDialogOpen(true)}
+>
+  <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+  Aprenda
+</Button>
+```
