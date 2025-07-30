@@ -1,8 +1,0 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" width="48px" height="48px">
-  <rect x="2" y="2" width="44" height="44" rx="4" fill="#14C4F5" />
-  <g fill="#0A111F">
-    <path d="M14.5 12h3v24h-3z"/>
-    <path d="M20 12h3l9 15V12h3v24h-3l-9-15v15h-3z"/>
-  </g>
-</svg>
