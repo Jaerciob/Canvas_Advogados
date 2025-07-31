@@ -1,0 +1,721 @@
+// Estado global da aplicação
+let currentStep = 0;
+const totalSteps = 7;
+let userData = {};
+
+// Inicialização da aplicação
+document.addEventListener('DOMContentLoaded', function() {
+    console.log('DOM carregado, inicializando aplicação...');
+    initializeApp();
+});
+
+function initializeApp() {
+    console.log('Inicializando aplicação...');
+    // Verificar se há dados salvos
+    loadSavedData();
+    
+    // Configurar event listeners
+    setupEventListeners();
+    
+    // Mostrar tela de boas-vindas
+    showWelcomeScreen();
+    
+    console.log('Aplicação inicializada com sucesso');
+}
+
+// Função global para iniciar a aplicação (chamada pelo onclick)
+window.startApp = function() {
+    console.log('Iniciando aplicação...');
+    currentStep = 1;
+    showStep(currentStep);
+    document.getElementById('progress-bar').classList.remove('hidden');
+    updateProgressBar();
+};
+
+// Função global para navegação
+window.nextStep = function() {
+    console.log('Próximo passo...');
+    if (validateCurrentStep()) {
+        saveCurrentStepData();
+        
+        if (currentStep < totalSteps) {
+            currentStep++;
+            showLoadingTransition(() => {
+                showStep(currentStep);
+            });
+        }
+    }
+};
+
+window.previousStep = function() {
+    console.log('Passo anterior...');
+    if (currentStep > 1) {
+        saveCurrentStepData();
+        currentStep--;
+        showLoadingTransition(() => {
+            showStep(currentStep);
+        });
+    }
+};
+
+window.finishApp = function() {
+    console.log('Finalizando aplicação...');
+    if (validateCurrentStep()) {
+        saveCurrentStepData();
+        showLoadingTransition(() => {
+            showSummary();
+        });
+    }
+};
+
+window.downloadSummary = function() {
+    console.log('Baixando resumo...');
+    window.print();
+};
+
+window.restartApp = function() {
+    console.log('Reiniciando aplicação...');
+    // Limpar dados salvos
+    localStorage.removeItem('marketingDigitalApp');
+    userData = {};
+    currentStep = 0;
+    
+    // Limpar todos os formulários
+    const forms = document.querySelectorAll('input, textarea');
+    forms.forEach(input => {
+        if (input.type === 'checkbox' || input.type === 'radio') {
+            input.checked = false;
+        } else {
+            input.value = '';
+        }
+    });
+    
+    // Resetar contadores
+    const metricsCounter = document.getElementById('metrics-counter');
+    const channelsCounter = document.getElementById('channels-counter');
+    const charCount = document.getElementById('char-count');
+    
+    if (metricsCounter) metricsCounter.textContent = '0';
+    if (channelsCounter) channelsCounter.textContent = '0';
+    if (charCount) charCount.textContent = '0';
+    
+    // Esconder campo "outro objetivo"
+    const outroContainer = document.getElementById('outro-objetivo-container');
+    if (outroContainer) outroContainer.style.display = 'none';
+    
+    // Reabilitar checkboxes
+    const allCheckboxes = document.querySelectorAll('input[type="checkbox"]');
+    allCheckboxes.forEach(checkbox => {
+        checkbox.disabled = false;
+        if (checkbox.closest('.checkbox-option')) {
+            checkbox.closest('.checkbox-option').classList.remove('disabled');
+        }
+    });
+    
+    // Voltar à tela de boas-vindas
+    showWelcomeScreen();
+};
+
+function setupEventListeners() {
+    console.log('Configurando event listeners...');
+    
+    // Listener para o campo "outro objetivo"
+    const outroObjetivoRadio = document.querySelector('input[name="objetivo-principal"][value="outro"]');
+    if (outroObjetivoRadio) {
+        outroObjetivoRadio.addEventListener('change', function() {
+            const container = document.getElementById('outro-objetivo-container');
+            if (container) {
+                container.style.display = this.checked ? 'block' : 'none';
+            }
+        });
+    }
+    
+    // Listeners para limitar seleções múltiplas
+    setupMultipleSelectionLimits();
+    
+    // Listener para contador de caracteres
+    const diferencialText = document.getElementById('diferencial-text');
+    if (diferencialText) {
+        diferencialText.addEventListener('input', updateCharCounter);
+    }
+    
+    // Listeners para salvar dados automaticamente
+    setupAutoSave();
+}
+
+function setupMultipleSelectionLimits() {
+    // Limitar métricas a 3 seleções
+    const metricsCheckboxes = document.querySelectorAll('input[name="metricas"]');
+    metricsCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            limitCheckboxSelection('metricas', 3, 'metrics-counter');
+        });
+    });
+    
+    // Limitar canais a 4 seleções
+    const channelsCheckboxes = document.querySelectorAll('input[name="canais"]');
+    channelsCheckboxes.forEach(checkbox => {
+        checkbox.addEventListener('change', function() {
+            limitCheckboxSelection('canais', 4, 'channels-counter');
+        });
+    });
+}
+
+function limitCheckboxSelection(name, maxSelections, counterId) {
+    const checkboxes = document.querySelectorAll(`input[name="${name}"]`);
+    const checkedBoxes = document.querySelectorAll(`input[name="${name}"]:checked`);
+    const counter = document.getElementById(counterId);
+    
+    if (counter) {
+        counter.textContent = checkedBoxes.length;
+    }
+    
+    if (checkedBoxes.length >= maxSelections) {
+        checkboxes.forEach(checkbox => {
+            if (!checkbox.checked) {
+                const option = checkbox.closest('.checkbox-option');
+                if (option) {
+                    option.classList.add('disabled');
+                }
+                checkbox.disabled = true;
+            }
+        });
+    } else {
+        checkboxes.forEach(checkbox => {
+            const option = checkbox.closest('.checkbox-option');
+            if (option) {
+                option.classList.remove('disabled');
+            }
+            checkbox.disabled = false;
+        });
+    }
+}
+
+function updateCharCounter() {
+    const textarea = document.getElementById('diferencial-text');
+    const counter = document.getElementById('char-count');
+    if (textarea && counter) {
+        counter.textContent = textarea.value.length;
+    }
+}
+
+function setupAutoSave() {
+    // Salvar dados quando houver mudanças
+    document.addEventListener('change', function(e) {
+        if (e.target.matches('input, textarea, select')) {
+            saveCurrentStepData();
+        }
+    });
+}
+
+function showWelcomeScreen() {
+    console.log('Mostrando tela de boas-vindas...');
+    hideAllScreens();
+    const welcomeScreen = document.getElementById('welcome-screen');
+    const progressBar = document.getElementById('progress-bar');
+    
+    if (welcomeScreen) {
+        welcomeScreen.classList.add('active');
+    }
+    if (progressBar) {
+        progressBar.classList.add('hidden');
+    }
+}
+
+function showStep(stepNumber) {
+    console.log(`Mostrando etapa ${stepNumber}...`);
+    hideAllScreens();
+    const stepElement = document.getElementById(`step-${stepNumber}`);
+    if (stepElement) {
+        stepElement.classList.add('active');
+    }
+    updateProgressBar();
+    
+    // Restaurar dados salvos para esta etapa
+    restoreStepData(stepNumber);
+}
+
+function hideAllScreens() {
+    const screens = document.querySelectorAll('.screen');
+    screens.forEach(screen => screen.classList.remove('active'));
+}
+
+function updateProgressBar() {
+    const progressFill = document.getElementById('progress-fill');
+    const currentStepSpan = document.getElementById('current-step');
+    
+    if (progressFill && currentStepSpan) {
+        const percentage = (currentStep / totalSteps) * 100;
+        progressFill.style.width = percentage + '%';
+        currentStepSpan.textContent = currentStep;
+    }
+}
+
+function validateCurrentStep() {
+    const stepDiv = document.getElementById(`step-${currentStep}`);
+    if (!stepDiv) return false;
+    
+    let isValid = true;
+    let errorMessage = '';
+    
+    switch (currentStep) {
+        case 1:
+            const objetivoPrincipal = stepDiv.querySelector('input[name="objetivo-principal"]:checked');
+            if (!objetivoPrincipal) {
+                errorMessage = 'Por favor, selecione um objetivo principal.';
+                isValid = false;
+            } else if (objetivoPrincipal.value === 'outro') {
+                const outroTexto = document.getElementById('outro-objetivo-text');
+                if (!outroTexto || !outroTexto.value.trim()) {
+                    errorMessage = 'Por favor, descreva seu objetivo específico.';
+                    isValid = false;
+                }
+            }
+            break;
+            
+        case 2:
+            const tipoPublico = stepDiv.querySelector('input[name="tipo-publico"]:checked');
+            const faixaEtaria = stepDiv.querySelectorAll('input[name="faixa-etaria"]:checked');
+            const regiao = stepDiv.querySelector('input[name="regiao"]:checked');
+            
+            if (!tipoPublico) {
+                errorMessage = 'Por favor, selecione o tipo de público.';
+                isValid = false;
+            } else if (faixaEtaria.length === 0) {
+                errorMessage = 'Por favor, selecione pelo menos uma faixa etária.';
+                isValid = false;
+            } else if (!regiao) {
+                errorMessage = 'Por favor, selecione a região de atuação.';
+                isValid = false;
+            }
+            break;
+            
+        case 3:
+            const metricas = stepDiv.querySelectorAll('input[name="metricas"]:checked');
+            if (metricas.length === 0) {
+                errorMessage = 'Por favor, selecione pelo menos uma métrica importante.';
+                isValid = false;
+            }
+            break;
+            
+        case 4:
+            const prazoResultados = stepDiv.querySelector('input[name="prazo-resultados"]:checked');
+            const prazoObjetivo = stepDiv.querySelector('input[name="prazo-objetivo"]:checked');
+            
+            if (!prazoResultados) {
+                errorMessage = 'Por favor, selecione o prazo para ver os primeiros resultados.';
+                isValid = false;
+            } else if (!prazoObjetivo) {
+                errorMessage = 'Por favor, selecione o prazo para atingir o objetivo principal.';
+                isValid = false;
+            }
+            break;
+            
+        case 5:
+            const orcamento = stepDiv.querySelector('input[name="orcamento"]:checked');
+            if (!orcamento) {
+                errorMessage = 'Por favor, selecione uma faixa de orçamento.';
+                isValid = false;
+            }
+            break;
+            
+        case 6:
+            const canais = stepDiv.querySelectorAll('input[name="canais"]:checked');
+            if (canais.length === 0) {
+                errorMessage = 'Por favor, selecione pelo menos um canal de marketing.';
+                isValid = false;
+            }
+            break;
+            
+        case 7:
+            const diferencial = document.getElementById('diferencial-text');
+            if (!diferencial || !diferencial.value.trim()) {
+                errorMessage = 'Por favor, descreva o diferencial do seu negócio.';
+                isValid = false;
+            }
+            break;
+    }
+    
+    if (!isValid) {
+        showError(errorMessage);
+    }
+    
+    return isValid;
+}
+
+function saveCurrentStepData() {
+    const stepDiv = document.getElementById(`step-${currentStep}`);
+    if (!stepDiv) return;
+    
+    switch (currentStep) {
+        case 1:
+            const objetivoPrincipal = stepDiv.querySelector('input[name="objetivo-principal"]:checked');
+            if (objetivoPrincipal) {
+                if (objetivoPrincipal.value === 'outro') {
+                    const outroTexto = document.getElementById('outro-objetivo-text');
+                    userData.objetivoPrincipal = outroTexto ? outroTexto.value.trim() : '';
+                } else {
+                    userData.objetivoPrincipal = objetivoPrincipal.value;
+                }
+            }
+            break;
+            
+        case 2:
+            const tipoPublico = stepDiv.querySelector('input[name="tipo-publico"]:checked');
+            const faixasEtarias = Array.from(stepDiv.querySelectorAll('input[name="faixa-etaria"]:checked')).map(cb => cb.value);
+            const regiao = stepDiv.querySelector('input[name="regiao"]:checked');
+            
+            if (tipoPublico) userData.tipoPublico = tipoPublico.value;
+            userData.faixasEtarias = faixasEtarias;
+            if (regiao) userData.regiao = regiao.value;
+            break;
+            
+        case 3:
+            const metricas = Array.from(stepDiv.querySelectorAll('input[name="metricas"]:checked')).map(cb => cb.value);
+            userData.metricas = metricas;
+            break;
+            
+        case 4:
+            const prazoResultados = stepDiv.querySelector('input[name="prazo-resultados"]:checked');
+            const prazoObjetivo = stepDiv.querySelector('input[name="prazo-objetivo"]:checked');
+            
+            if (prazoResultados) userData.prazoResultados = prazoResultados.value;
+            if (prazoObjetivo) userData.prazoObjetivo = prazoObjetivo.value;
+            break;
+            
+        case 5:
+            const orcamento = stepDiv.querySelector('input[name="orcamento"]:checked');
+            if (orcamento) userData.orcamento = orcamento.value;
+            break;
+            
+        case 6:
+            const canais = Array.from(stepDiv.querySelectorAll('input[name="canais"]:checked')).map(cb => cb.value);
+            userData.canais = canais;
+            break;
+            
+        case 7:
+            const diferencial = document.getElementById('diferencial-text');
+            userData.diferencial = diferencial ? diferencial.value.trim() : '';
+            break;
+    }
+    
+    // Salvar no localStorage
+    if (typeof Storage !== "undefined") {
+        localStorage.setItem('marketingDigitalApp', JSON.stringify(userData));
+    }
+}
+
+function restoreStepData(stepNumber) {
+    const stepDiv = document.getElementById(`step-${stepNumber}`);
+    if (!stepDiv || !userData) return;
+    
+    switch (stepNumber) {
+        case 1:
+            if (userData.objetivoPrincipal) {
+                // Verificar se é um objetivo customizado
+                const objetivoInput = stepDiv.querySelector(`input[name="objetivo-principal"][value="${userData.objetivoPrincipal}"]`);
+                if (objetivoInput) {
+                    objetivoInput.checked = true;
+                } else {
+                    // É um objetivo customizado
+                    const outroRadio = stepDiv.querySelector('input[name="objetivo-principal"][value="outro"]');
+                    const outroContainer = document.getElementById('outro-objetivo-container');
+                    const outroText = document.getElementById('outro-objetivo-text');
+                    
+                    if (outroRadio) outroRadio.checked = true;
+                    if (outroContainer) outroContainer.style.display = 'block';
+                    if (outroText) outroText.value = userData.objetivoPrincipal;
+                }
+            }
+            break;
+            
+        case 2:
+            if (userData.tipoPublico) {
+                const tipoInput = stepDiv.querySelector(`input[name="tipo-publico"][value="${userData.tipoPublico}"]`);
+                if (tipoInput) tipoInput.checked = true;
+            }
+            
+            if (userData.faixasEtarias && Array.isArray(userData.faixasEtarias)) {
+                userData.faixasEtarias.forEach(faixa => {
+                    const faixaInput = stepDiv.querySelector(`input[name="faixa-etaria"][value="${faixa}"]`);
+                    if (faixaInput) faixaInput.checked = true;
+                });
+            }
+            
+            if (userData.regiao) {
+                const regiaoInput = stepDiv.querySelector(`input[name="regiao"][value="${userData.regiao}"]`);
+                if (regiaoInput) regiaoInput.checked = true;
+            }
+            break;
+            
+        case 3:
+            if (userData.metricas && Array.isArray(userData.metricas)) {
+                userData.metricas.forEach(metrica => {
+                    const metricaInput = stepDiv.querySelector(`input[name="metricas"][value="${metrica}"]`);
+                    if (metricaInput) metricaInput.checked = true;
+                });
+                limitCheckboxSelection('metricas', 3, 'metrics-counter');
+            }
+            break;
+            
+        case 4:
+            if (userData.prazoResultados) {
+                const prazoResultadosInput = stepDiv.querySelector(`input[name="prazo-resultados"][value="${userData.prazoResultados}"]`);
+                if (prazoResultadosInput) prazoResultadosInput.checked = true;
+            }
+            
+            if (userData.prazoObjetivo) {
+                const prazoObjetivoInput = stepDiv.querySelector(`input[name="prazo-objetivo"][value="${userData.prazoObjetivo}"]`);
+                if (prazoObjetivoInput) prazoObjetivoInput.checked = true;
+            }
+            break;
+            
+        case 5:
+            if (userData.orcamento) {
+                const orcamentoInput = stepDiv.querySelector(`input[name="orcamento"][value="${userData.orcamento}"]`);
+                if (orcamentoInput) orcamentoInput.checked = true;
+            }
+            break;
+            
+        case 6:
+            if (userData.canais && Array.isArray(userData.canais)) {
+                userData.canais.forEach(canal => {
+                    const canalInput = stepDiv.querySelector(`input[name="canais"][value="${canal}"]`);
+                    if (canalInput) canalInput.checked = true;
+                });
+                limitCheckboxSelection('canais', 4, 'channels-counter');
+            }
+            break;
+            
+        case 7:
+            if (userData.diferencial) {
+                const diferencialInput = document.getElementById('diferencial-text');
+                if (diferencialInput) {
+                    diferencialInput.value = userData.diferencial;
+                    updateCharCounter();
+                }
+            }
+            break;
+    }
+}
+
+function loadSavedData() {
+    if (typeof Storage !== "undefined") {
+        const savedData = localStorage.getItem('marketingDigitalApp');
+        if (savedData) {
+            try {
+                userData = JSON.parse(savedData);
+            } catch (e) {
+                console.warn('Dados salvos corrompidos, iniciando aplicação limpa.');
+                userData = {};
+            }
+        }
+    }
+}
+
+function showLoadingTransition(callback) {
+    const loading = document.getElementById('loading');
+    if (loading) {
+        loading.classList.remove('hidden');
+        
+        setTimeout(() => {
+            loading.classList.add('hidden');
+            if (callback) callback();
+        }, 800);
+    } else {
+        if (callback) callback();
+    }
+}
+
+function showError(message) {
+    const errorDiv = document.getElementById('error-message');
+    const errorText = document.getElementById('error-text');
+    
+    if (errorDiv && errorText) {
+        errorText.textContent = message;
+        errorDiv.classList.remove('hidden');
+        
+        setTimeout(() => {
+            errorDiv.classList.add('hidden');
+        }, 4000);
+    } else {
+        alert(message); // Fallback
+    }
+}
+
+function showSummary() {
+    hideAllScreens();
+    const summaryScreen = document.getElementById('summary-screen');
+    const progressBar = document.getElementById('progress-bar');
+    
+    if (summaryScreen) {
+        summaryScreen.classList.add('active');
+    }
+    if (progressBar) {
+        progressBar.classList.add('hidden');
+    }
+    
+    generateSummary();
+    generateRecommendations();
+}
+
+function generateSummary() {
+    const summaryData = document.getElementById('summary-data');
+    if (!summaryData) return;
+    
+    let html = '';
+    
+    // Objetivo Principal
+    html += `
+        <div class="summary-section">
+            <h3>🎯 Objetivo Principal</h3>
+            <div class="summary-value">${userData.objetivoPrincipal || 'Não informado'}</div>
+        </div>
+    `;
+    
+    // Público-Alvo
+    html += `
+        <div class="summary-section">
+            <h3>👥 Público-Alvo</h3>
+            <div class="summary-value">
+                <strong>Tipo:</strong> ${userData.tipoPublico || 'Não informado'}<br>
+                <strong>Faixa Etária:</strong> ${userData.faixasEtarias && userData.faixasEtarias.length > 0 ? userData.faixasEtarias.join(', ') : 'Não informado'}<br>
+                <strong>Região:</strong> ${userData.regiao || 'Não informado'}
+            </div>
+        </div>
+    `;
+    
+    // Métricas
+    html += `
+        <div class="summary-section">
+            <h3>📊 Métricas Importantes</h3>
+            <ul class="summary-list">
+                ${userData.metricas && userData.metricas.length > 0 ? userData.metricas.map(metrica => `<li>${metrica}</li>`).join('') : '<li>Não informado</li>'}
+            </ul>
+        </div>
+    `;
+    
+    // Prazos
+    html += `
+        <div class="summary-section">
+            <h3>⏰ Prazos</h3>
+            <div class="summary-value">
+                <strong>Primeiros resultados:</strong> ${userData.prazoResultados || 'Não informado'}<br>
+                <strong>Objetivo principal:</strong> ${userData.prazoObjetivo || 'Não informado'}
+            </div>
+        </div>
+    `;
+    
+    // Orçamento
+    html += `
+        <div class="summary-section">
+            <h3>💰 Orçamento Mensal</h3>
+            <div class="summary-value">${userData.orcamento || 'Não informado'}</div>
+        </div>
+    `;
+    
+    // Canais
+    html += `
+        <div class="summary-section">
+            <h3>📱 Canais Preferenciais</h3>
+            <ul class="summary-list">
+                ${userData.canais && userData.canais.length > 0 ? userData.canais.map(canal => `<li>${canal}</li>`).join('') : '<li>Não informado</li>'}
+            </ul>
+        </div>
+    `;
+    
+    // Diferencial
+    html += `
+        <div class="summary-section">
+            <h3>⭐ Diferencial Competitivo</h3>
+            <div class="summary-value">${userData.diferencial || 'Não informado'}</div>
+        </div>
+    `;
+    
+    summaryData.innerHTML = html;
+}
+
+function generateRecommendations() {
+    const recommendationsList = document.getElementById('recommendations-list');
+    if (!recommendationsList) return;
+    
+    const recommendations = getPersonalizedRecommendations();
+    
+    let html = '';
+    recommendations.forEach(rec => {
+        html += `
+            <div class="recommendation-item">
+                <h4>${rec.title}</h4>
+                <p>${rec.description}</p>
+            </div>
+        `;
+    });
+    
+    recommendationsList.innerHTML = html;
+}
+
+function getPersonalizedRecommendations() {
+    const recommendations = [];
+    
+    // Recomendação baseada no objetivo
+    if (userData.objetivoPrincipal && userData.objetivoPrincipal.toLowerCase().includes('vendas')) {
+        recommendations.push({
+            title: 'Foque em Conversão',
+            description: 'Com foco em vendas, priorize anúncios pagos (Google Ads, Facebook Ads) e otimize suas páginas de produto para conversão. Implemente ferramentas de tracking para acompanhar todo o funil de vendas.'
+        });
+    } else if (userData.objetivoPrincipal && userData.objetivoPrincipal.toLowerCase().includes('leads')) {
+        recommendations.push({
+            title: 'Estratégia de Captura de Leads',
+            description: 'Crie materiais ricos (ebooks, webinars) para capturar leads qualificados. Use formulários otimizados e automação de email marketing para nutrir os contatos.'
+        });
+    } else if (userData.objetivoPrincipal && userData.objetivoPrincipal.toLowerCase().includes('marca')) {
+        recommendations.push({
+            title: 'Construção de Brand Awareness',
+            description: 'Invista em marketing de conteúdo e redes sociais para aumentar o reconhecimento da marca. Consistência visual e de mensagem é fundamental para criar lembrança.'
+        });
+    }
+    
+    // Recomendação baseada no prazo
+    if (userData.prazoResultados === '1-3 meses') {
+        recommendations.push({
+            title: 'Estratégias de Resultado Rápido',
+            description: 'Para resultados em curto prazo, foque em anúncios pagos e email marketing para sua base atual. Otimize campanhas existentes antes de criar novas.'
+        });
+    } else if (userData.prazoResultados === '6-12 meses' || userData.prazoResultados === 'Mais de 1 ano') {
+        recommendations.push({
+            title: 'Investimento em SEO e Conteúdo',
+            description: 'Com prazo mais longo, invista em SEO e marketing de conteúdo. Estes canais trazem resultados sustentáveis e custos menores a longo prazo.'
+        });
+    }
+    
+    // Recomendação baseada no orçamento
+    if (userData.orcamento === 'Até R$ 500' || userData.orcamento === 'R$ 500 - R$ 2.000') {
+        recommendations.push({
+            title: 'Maximize o Orçamento Limitado',
+            description: 'Com orçamento mais restrito, foque em marketing orgânico: SEO, redes sociais orgânicas e email marketing. Teste pequenos valores em anúncios para validar canais.'
+        });
+    } else if (userData.orcamento && userData.orcamento !== 'Prefiro não informar') {
+        recommendations.push({
+            title: 'Diversifique os Investimentos',
+            description: 'Com orçamento mais robusto, teste múltiplos canais simultaneamente. Aloque 70% em canais comprovados e 30% em testes de novos canais.'
+        });
+    }
+    
+    // Recomendação baseada nos canais escolhidos
+    if (userData.canais && userData.canais.includes('Google Ads (anúncios pagos)')) {
+        recommendations.push({
+            title: 'Otimização do Google Ads',
+            description: 'Configure conversões adequadamente, use extensões de anúncios e implemente remarketing. Teste diferentes tipos de correspondência de palavras-chave.'
+        });
+    }
+    
+    // Garantir pelo menos uma recomendação genérica
+    if (recommendations.length === 0) {
+        recommendations.push({
+            title: 'Comece com o Básico',
+            description: 'Defina personas detalhadas, crie conteúdo de valor e estabeleça presença consistente nas redes sociais. Meça tudo e otimize baseado em dados.'
+        });
+    }
+    
+    return recommendations.slice(0, 4); // Limitar a 4 recomendações
+}

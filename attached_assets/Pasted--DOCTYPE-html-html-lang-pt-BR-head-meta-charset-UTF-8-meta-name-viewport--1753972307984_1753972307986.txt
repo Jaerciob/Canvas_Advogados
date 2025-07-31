@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definidor de Objetivos de Marketing Digital</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Tela de Boas-vindas -->
+        <div id="welcome-screen" class="screen active">
+            <div class="welcome-content">
+                <h1>📈 Definidor de Objetivos de Marketing Digital</h1>
+                <p>Descubra como criar uma estratégia de marketing digital eficaz para o seu negócio em apenas 7 passos simples.</p>
+                <div class="benefits">
+                    <div class="benefit">
+                        <span class="icon">🎯</span>
+                        <span>Objetivos claros e mensuráveis</span>
+                    </div>
+                    <div class="benefit">
+                        <span class="icon">📊</span>
+                        <span>Métricas personalizadas</span>
+                    </div>
+                    <div class="benefit">
+                        <span class="icon">💡</span>
+                        <span>Recomendações práticas</span>
+                    </div>
+                </div>
+                <button class="btn btn--primary btn--lg" onclick="startApp()">Começar Agora</button>
+            </div>
+        </div>
+
+        <!-- Barra de Progresso -->
+        <div id="progress-bar" class="progress-container hidden">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progress-fill"></div>
+            </div>
+            <div class="progress-text">
+                <span id="current-step">1</span> de <span id="total-steps">7</span>
+            </div>
+        </div>
+
+        <!-- Etapa 1: Objetivo Principal -->
+        <div id="step-1" class="screen step-screen">
+            <h2>🎯 Qual é o seu objetivo principal com marketing digital?</h2>
+            <p class="step-description">Escolha o objetivo que melhor representa o que você deseja alcançar:</p>
+            <div class="options-container">
+                <label class="radio-option">
+                    <input type="radio" name="objetivo-principal" value="Aumentar vendas online">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Aumentar vendas online</strong>
+                        <small>Foco em conversões e receita</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="objetivo-principal" value="Gerar mais leads qualificados">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Gerar mais leads qualificados</strong>
+                        <small>Capturar potenciais clientes interessados</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="objetivo-principal" value="Melhorar reconhecimento da marca">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Melhorar reconhecimento da marca</strong>
+                        <small>Aumentar visibilidade e awareness</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="objetivo-principal" value="Aumentar engajamento nas redes sociais">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Aumentar engajamento nas redes sociais</strong>
+                        <small>Mais interações e comunidade ativa</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="objetivo-principal" value="Fidelizar clientes existentes">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Fidelizar clientes existentes</strong>
+                        <small>Manter e fortalecer relacionamentos</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="objetivo-principal" value="Expandir para novos mercados">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Expandir para novos mercados</strong>
+                        <small>Alcançar novos públicos e regiões</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="objetivo-principal" value="outro">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Outro objetivo</strong>
+                        <small>Especifique seu objetivo personalizado</small>
+                    </span>
+                </label>
+                <div class="text-input-container" id="outro-objetivo-container" style="display: none;">
+                    <input type="text" id="outro-objetivo-text" placeholder="Descreva seu objetivo específico..." class="form-control">
+                </div>
+            </div>
+            <div class="step-navigation">
+                <button class="btn btn--outline" onclick="previousStep()" style="visibility: hidden;">Voltar</button>
+                <button class="btn btn--primary" onclick="nextStep()">Próximo</button>
+            </div>
+        </div>
+
+        <!-- Etapa 2: Público-Alvo -->
+        <div id="step-2" class="screen step-screen">
+            <h2>👥 Quem é o seu público-alvo principal?</h2>
+            <p class="step-description">Identifique o tipo de público que deseja atingir:</p>
+            
+            <div class="section">
+                <h3>Tipo de Público:</h3>
+                <div class="options-container">
+                    <label class="radio-option">
+                        <input type="radio" name="tipo-publico" value="Empresas (B2B)">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">
+                            <strong>Empresas (B2B)</strong>
+                            <small>Vendas para outras empresas</small>
+                        </span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="tipo-publico" value="Consumidores finais (B2C)">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">
+                            <strong>Consumidores finais (B2C)</strong>
+                            <small>Vendas diretas ao consumidor</small>
+                        </span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="tipo-publico" value="Ambos (B2B e B2C)">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">
+                            <strong>Ambos (B2B e B2C)</strong>
+                            <small>Atendimento a empresas e consumidores</small>
+                        </span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Faixa Etária do Público (selecione todas que se aplicam):</h3>
+                <div class="options-container">
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="faixa-etaria" value="18-25 anos">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">18-25 anos</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="faixa-etaria" value="26-35 anos">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">26-35 anos</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="faixa-etaria" value="36-45 anos">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">36-45 anos</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="faixa-etaria" value="46-55 anos">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">46-55 anos</span>
+                    </label>
+                    <label class="checkbox-option">
+                        <input type="checkbox" name="faixa-etaria" value="55+ anos">
+                        <span class="checkbox-custom"></span>
+                        <span class="option-text">55+ anos</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Região de Atuação:</h3>
+                <div class="options-container">
+                    <label class="radio-option">
+                        <input type="radio" name="regiao" value="Local/Regional">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">Local/Regional</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="regiao" value="Nacional">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">Nacional</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="regiao" value="Internacional">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">Internacional</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="step-navigation">
+                <button class="btn btn--outline" onclick="previousStep()">Voltar</button>
+                <button class="btn btn--primary" onclick="nextStep()">Próximo</button>
+            </div>
+        </div>
+
+        <!-- Etapa 3: Métricas -->
+        <div id="step-3" class="screen step-screen">
+            <h2>📊 Quais métricas são mais importantes para você?</h2>
+            <p class="step-description">Selecione até 3 métricas que melhor avaliarão seu sucesso:</p>
+            
+            <div class="selection-counter">
+                <span id="metrics-counter">0</span>/3 selecionadas
+            </div>
+
+            <div class="options-container">
+                <label class="checkbox-option">
+                    <input type="checkbox" name="metricas" value="ROI (Retorno sobre Investimento)">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>ROI (Retorno sobre Investimento)</strong>
+                        <small>Quanto lucro cada real investido gera</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="metricas" value="Número de leads gerados">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Número de leads gerados</strong>
+                        <small>Quantidade de potenciais clientes captados</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="metricas" value="Taxa de conversão">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Taxa de conversão</strong>
+                        <small>Percentual de visitantes que se tornam clientes</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="metricas" value="Tráfego do site">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Tráfego do site</strong>
+                        <small>Número de visitantes no site</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="metricas" value="Engajamento nas redes sociais">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Engajamento nas redes sociais</strong>
+                        <small>Curtidas, comentários e compartilhamentos</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="metricas" value="Vendas realizadas">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Vendas realizadas</strong>
+                        <small>Número total de transações concluídas</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="metricas" value="Custo por aquisição (CAC)">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Custo por aquisição (CAC)</strong>
+                        <small>Quanto custa adquirir cada novo cliente</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="metricas" value="Taxa de retenção de clientes">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Taxa de retenção de clientes</strong>
+                        <small>Percentual de clientes que continuam comprando</small>
+                    </span>
+                </label>
+            </div>
+
+            <div class="step-navigation">
+                <button class="btn btn--outline" onclick="previousStep()">Voltar</button>
+                <button class="btn btn--primary" onclick="nextStep()">Próximo</button>
+            </div>
+        </div>
+
+        <!-- Etapa 4: Prazos -->
+        <div id="step-4" class="screen step-screen">
+            <h2>⏰ Defina seus prazos e expectativas</h2>
+            
+            <div class="section">
+                <h3>Em quanto tempo espera ver os primeiros resultados?</h3>
+                <div class="options-container">
+                    <label class="radio-option">
+                        <input type="radio" name="prazo-resultados" value="1-3 meses">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">1-3 meses</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="prazo-resultados" value="3-6 meses">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">3-6 meses</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="prazo-resultados" value="6-12 meses">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">6-12 meses</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="prazo-resultados" value="Mais de 1 ano">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">Mais de 1 ano</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="section">
+                <h3>Qual o prazo para atingir o objetivo principal?</h3>
+                <div class="options-container">
+                    <label class="radio-option">
+                        <input type="radio" name="prazo-objetivo" value="3 meses">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">3 meses</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="prazo-objetivo" value="6 meses">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">6 meses</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="prazo-objetivo" value="1 ano">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">1 ano</span>
+                    </label>
+                    <label class="radio-option">
+                        <input type="radio" name="prazo-objetivo" value="2 anos ou mais">
+                        <span class="radio-custom"></span>
+                        <span class="option-text">2 anos ou mais</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="step-navigation">
+                <button class="btn btn--outline" onclick="previousStep()">Voltar</button>
+                <button class="btn btn--primary" onclick="nextStep()">Próximo</button>
+            </div>
+        </div>
+
+        <!-- Etapa 5: Orçamento -->
+        <div id="step-5" class="screen step-screen">
+            <h2>💰 Qual o orçamento mensal disponível para marketing digital?</h2>
+            <p class="step-description">Selecione a faixa que melhor representa seu investimento mensal:</p>
+            
+            <div class="options-container">
+                <label class="radio-option">
+                    <input type="radio" name="orcamento" value="Até R$ 500">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Até R$ 500</strong>
+                        <small>Ideal para começar com estratégias básicas</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="orcamento" value="R$ 500 - R$ 2.000">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>R$ 500 - R$ 2.000</strong>
+                        <small>Permite diversificar canais e estratégias</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="orcamento" value="R$ 2.000 - R$ 5.000">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>R$ 2.000 - R$ 5.000</strong>
+                        <small>Invesimento robusto em múltiplos canais</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="orcamento" value="R$ 5.000 - R$ 10.000">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>R$ 5.000 - R$ 10.000</strong>
+                        <small>Estratégias avançadas e otimizações</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="orcamento" value="Acima de R$ 10.000">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Acima de R$ 10.000</strong>
+                        <small>Campanhas premium e multi-canal</small>
+                    </span>
+                </label>
+                <label class="radio-option">
+                    <input type="radio" name="orcamento" value="Prefiro não informar">
+                    <span class="radio-custom"></span>
+                    <span class="option-text">
+                        <strong>Prefiro não informar</strong>
+                        <small>Vou definir posteriormente</small>
+                    </span>
+                </label>
+            </div>
+
+            <div class="step-navigation">
+                <button class="btn btn--outline" onclick="previousStep()">Voltar</button>
+                <button class="btn btn--primary" onclick="nextStep()">Próximo</button>
+            </div>
+        </div>
+
+        <!-- Etapa 6: Canais -->
+        <div id="step-6" class="screen step-screen">
+            <h2>📱 Quais canais de marketing digital prefere utilizar?</h2>
+            <p class="step-description">Selecione até 4 canais que considera mais adequados para seu negócio:</p>
+            
+            <div class="selection-counter">
+                <span id="channels-counter">0</span>/4 selecionados
+            </div>
+
+            <div class="options-container">
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="Google Ads (anúncios pagos)">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Google Ads (anúncios pagos)</strong>
+                        <small>Apareça nas primeiras posições do Google</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="SEO (otimização para buscas)">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>SEO (otimização para buscas)</strong>
+                        <small>Rankeamento orgânico no Google</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="Facebook e Instagram">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Facebook e Instagram</strong>
+                        <small>Redes sociais com maior alcance</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="LinkedIn">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>LinkedIn</strong>
+                        <small>Rede profissional ideal para B2B</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="Email Marketing">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Email Marketing</strong>
+                        <small>Comunicação direta com sua base</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="Marketing de Conteúdo/Blog">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Marketing de Conteúdo/Blog</strong>
+                        <small>Educação e autoridade no mercado</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="YouTube">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>YouTube</strong>
+                        <small>Marketing em vídeo e tutoriais</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="WhatsApp Business">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>WhatsApp Business</strong>
+                        <small>Atendimento e vendas pelo WhatsApp</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="TikTok">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>TikTok</strong>
+                        <small>Vídeos curtos para público jovem</small>
+                    </span>
+                </label>
+                <label class="checkbox-option">
+                    <input type="checkbox" name="canais" value="Outros">
+                    <span class="checkbox-custom"></span>
+                    <span class="option-text">
+                        <strong>Outros canais</strong>
+                        <small>Estratégias específicas do seu setor</small>
+                    </span>
+                </label>
+            </div>
+
+            <div class="step-navigation">
+                <button class="btn btn--outline" onclick="previousStep()">Voltar</button>
+                <button class="btn btn--primary" onclick="nextStep()">Próximo</button>
+            </div>
+        </div>
+
+        <!-- Etapa 7: Diferencial -->
+        <div id="step-7" class="screen step-screen">
+            <h2>⭐ Qual o principal diferencial do seu negócio?</h2>
+            <p class="step-description">Descreva em poucas palavras o que torna sua empresa única no mercado:</p>
+            
+            <div class="text-area-container">
+                <textarea 
+                    id="diferencial-text"
+                    name="diferencial"
+                    placeholder="Ex: Atendimento personalizado 24h, preços 30% menores que a concorrência, produtos 100% orgânicos, entrega no mesmo dia..."
+                    maxlength="200"
+                    class="form-control"
+                    rows="4"
+                ></textarea>
+                <div class="char-counter">
+                    <span id="char-count">0</span>/200 caracteres
+                </div>
+            </div>
+
+            <div class="step-navigation">
+                <button class="btn btn--outline" onclick="previousStep()">Voltar</button>
+                <button class="btn btn--primary" onclick="finishApp()">Finalizar</button>
+            </div>
+        </div>
+
+        <!-- Tela de Resumo -->
+        <div id="summary-screen" class="screen">
+            <div class="summary-content">
+                <h1>🎯 Seus Objetivos de Marketing Digital - Resumo</h1>
+                <div id="summary-data" class="summary-sections"></div>
+                
+                <div class="recommendations">
+                    <h2>💡 Recomendações Personalizadas</h2>
+                    <div id="recommendations-list"></div>
+                </div>
+
+                <div class="summary-actions">
+                    <button class="btn btn--primary btn--lg" onclick="downloadSummary()">📄 Baixar Resumo</button>
+                    <button class="btn btn--outline btn--lg" onclick="restartApp()">🔄 Começar Novamente</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading overlay -->
+        <div id="loading" class="loading-overlay hidden">
+            <div class="loading-spinner"></div>
+            <p>Processando suas informações...</p>
+        </div>
+
+        <!-- Error messages -->
+        <div id="error-message" class="error-message hidden">
+            <span id="error-text"></span>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
