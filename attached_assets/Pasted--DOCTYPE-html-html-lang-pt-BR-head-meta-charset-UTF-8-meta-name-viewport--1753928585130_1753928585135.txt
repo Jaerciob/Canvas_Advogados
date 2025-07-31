@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IA EmpreendaHub - Criação de Personas com Inteligência Artificial</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --dark-blue: #010D26;
+            --medium-blue: #022859;
+            --light-blue: #0367A6;
+            --yellow: #F2A007;
+            --orange: #BF5B04;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f8f9fa;
+            color: var(--dark-blue);
+        }
+        
+        .header-gradient {
+            background: linear-gradient(90deg, #7e3baf 0%, #d53a9d 100%);
+            height: 6px;
+        }
+        
+        .btn-primary {
+            background-color: var(--light-blue);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--medium-blue);
+            transform: translateY(-2px);
+        }
+        
+        .btn-secondary {
+            background-color: var(--yellow);
+            color: white;
+            transition: all 0.3s;
+        }
+        
+        .btn-secondary:hover {
+            background-color: var(--orange);
+            transform: translateY(-2px);
+        }
+        
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.12);
+        }
+        
+        .aprenda-card {
+            background-color: #f0f7ff;
+            border-left: 4px solid var(--light-blue);
+        }
+        
+        .aplique-card {
+            background-color: #fff0e8;
+            border-left: 4px solid var(--orange);
+        }
+        
+        .section-title {
+            border-bottom: 3px solid var(--yellow);
+            display: inline-block;
+            padding-bottom: 5px;
+        }
+        
+        .form-section {
+            background-color: white;
+            border-left: 4px solid var(--light-blue);
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .feature-icon {
+            background-color: var(--light-blue);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .form-input {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 8px 12px;
+            transition: all 0.3s;
+        }
+        
+        .form-input:focus {
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 3px rgba(3, 103, 166, 0.2);
+            outline: none;
+        }
+        
+        .tab-button {
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab-button.active {
+            border-bottom: 3px solid var(--yellow);
+            color: var(--dark-blue);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .persona-card {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 20px;
+            background-color: white;
+        }
+        
+        .ian-gradient {
+            background: linear-gradient(135deg, var(--medium-blue), var(--light-blue));
+        }
+        
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        
+        .tooltip .tooltiptext {
+            visibility: hidden;
+            width: 200px;
+            background-color: var(--dark-blue);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 8px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -100px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        
+        .tooltip:hover .tooltiptext {
+            visibility: visible;
+            opacity: 1;
+        }
+        
+        .persona-preview {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        #personas-list {
+            max-height: 400px;
+            overflow-y: auto;
+        }
+        
+        /* Logo específico */
+        .logo-container {
+            width: 220px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <div class="header-gradient"></div>
+    <header class="bg-white shadow-sm">
+        <div class="container mx-auto py-4 px-6 flex justify-between items-center">
+            <div class="flex items-center">
+                <div class="logo-container mr-2">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" class="w-full h-auto">
+                        <rect width="800" height="220" fill="#0a0c14" />
+                        <rect x="23" y="35" width="150" height="150" rx="10" fill="#00c2ff" />
+                        <text x="48" y="140" font-family="Arial, sans-serif" font-weight="bold" font-size="100" fill="#0a0c14">IA</text>
+                        <text x="200" y="135" font-family="Arial, sans-serif" font-weight="bold" font-size="80" fill="#ffffff">EmpreendaHub</text>
+                    </svg>
+                </div>
+                <span class="text-sm text-gray-500 ml-2">
+                    <a href="https://www.intents.com.br" target="_blank" class="hover:underline">Powered by Intents</a>
+                </span>
+            </div>
+            
+            <nav class="hidden md:flex space-x-6">
+                <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Planeje</a>
+                <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Construa</a>
+                <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Execute</a>
+                <a href="#" class="text-gray-700 hover:text-blue-600 font-medium">Sobre</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container mx-auto py-10 px-6">
+        <!-- Página Inicial -->
+        <section id="home-page" class="mb-12">
+            <div class="text-center mb-10">
+                <h1 class="text-3xl md:text-4xl font-bold mb-4" style="color: var(--dark-blue);">Crie Personas que Transformam Negócios</h1>
+                <p class="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto">
+                    Desenvolva personas precisas para direcionar suas estratégias de marketing, 
+                    desenvolvimento de produto e comunicação, com o poder da inteligência artificial.
+                </p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="card aprenda-card p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-blue-500 rounded-full p-3 mr-3">
+                            <i class="fas fa-graduation-cap text-white text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-semibold">Aprenda</h2>
+                    </div>
+                    <p class="text-gray-600 mb-4">Conteúdo educacional gratuito</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Como identificar problemas reais do mercado</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Técnicas de validação de personas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Análise de viabilidade e potencial</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Casos reais de startups de sucesso</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center mb-6">
+                        <i class="far fa-clock text-gray-500 mr-2"></i>
+                        <span class="text-gray-500">Tempo estimado: 15-20 min</span>
+                        <span class="ml-2 bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">5 passos interativos</span>
+                    </div>
+                    <button id="btn-aprenda" class="btn-primary w-full py-3 rounded-lg text-center font-medium">
+                        Começar a Aprender
+                    </button>
+                    <div class="mt-3 text-center">
+                        <span class="text-green-600 font-medium">100% Gratuito</span>
+                    </div>
+                </div>
+                
+                <div class="card aplique-card p-6">
+                    <div class="flex items-center mb-4">
+                        <div class="bg-purple-500 rounded-full p-3 mr-3">
+                            <i class="fas fa-tools text-white text-xl"></i>
+                        </div>
+                        <h2 class="text-2xl font-semibold">Aplique</h2>
+                    </div>
+                    <p class="text-gray-600 mb-4">Ferramenta prática premium</p>
+                    <ul class="space-y-3 mb-6">
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Criar e salvar personas detalhadas</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Interagir com a IAN (IA de Negócios)</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Gerar relatórios detalhados</span>
+                        </li>
+                        <li class="flex items-start">
+                            <i class="fas fa-check-circle text-green-500 mt-1 mr-2"></i>
+                            <span>Acompanhar métricas de viabilidade</span>
+                        </li>
+                    </ul>
+                    <div class="flex items-center justify-center mb-6">
+                        <i class="fas fa-lock text-gray-500 mr-2"></i>
+                        <span class="text-gray-500">Requer login para salvar progresso</span>
+                    </div>
+                    <button id="btn-aplique" class="btn-secondary w-full py-3 rounded-lg text-center font-medium">
+                        Usar Ferramenta
+                    </button>
+                    <div class="mt-3 text-center">
+                        <span class="text-purple-600 font-medium">Premium</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Aprenda (Jornada Educacional) -->
+        <section id="aprenda-section" class="hidden">
+            <div class="mb-8 flex items-center">
+                <button id="back-to-home" class="text-blue-600 mr-4">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </button>
+                <h2 class="text-2xl font-semibold section-title">Jornada Educacional - Personas</h2>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <h3 class="text-xl font-semibold mb-4">A história da Adriana: Transformando sua startup com personas</h3>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-medium mb-2" style="color: var(--medium-blue);">Quem é Adriana?</h4>
+                    <p class="text-gray-700">
+                        Adriana, 29 anos, é nutricionista e fundadora da "NutriGo", uma startup de delivery de alimentação saudável.
+                        Formada em nutrição com especialização em gastronomia funcional, ela iniciou seu negócio há 1 ano
+                        com a missão de tornar a alimentação saudável mais acessível e conveniente.
+                    </p>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-medium mb-2" style="color: var(--medium-blue);">O Desafio</h4>
+                    <p class="text-gray-700 mb-3">
+                        Após seis meses de operação, Adriana percebeu que seus esforços de marketing não estavam gerando 
+                        os resultados esperados:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-gray-700">
+                        <li>Alto custo para adquirir novos clientes</li>
+                        <li>Dificuldade para criar conteúdo que engajasse seu público</li>
+                        <li>Incerteza sobre quais canais de marketing priorizar</li>
+                        <li>Taxa de conversão abaixo do esperado em suas campanhas</li>
+                    </ul>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-medium mb-2" style="color: var(--medium-blue);">A Descoberta das Personas</h4>
+                    <p class="text-gray-700">
+                        Em uma mentoria, Adriana aprendeu sobre a diferença entre ter um <strong>público-alvo amplo</strong> e 
+                        desenvolver <strong>personas detalhadas</strong>. Ela percebeu que estava tentando falar com "pessoas 
+                        interessadas em alimentação saudável" — um grupo genérico demais para criar conexões significativas.
+                    </p>
+                    
+                    <div class="bg-gray-100 p-4 rounded-lg my-4">
+                        <h5 class="font-medium mb-2">Público-alvo vs. Persona:</h5>
+                        <div class="grid md:grid-cols-2 gap-4">
+                            <div>
+                                <p class="font-medium">🎯 Público-alvo:</p>
+                                <p class="text-sm text-gray-600">"Pessoas entre 25-45 anos, classe A/B, interessadas em alimentação saudável"</p>
+                            </div>
+                            <div>
+                                <p class="font-medium">👤 Persona:</p>
+                                <p class="text-sm text-gray-600">"Marina, 32 anos, executiva de marketing, renda R$ 8.000, mãe de 1 filho, pratica yoga 3x semana, prioriza praticidade e qualidade, sem tempo para cozinhar"</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-medium mb-2" style="color: var(--medium-blue);">O Processo de Criação da Persona</h4>
+                    <p class="text-gray-700 mb-3">
+                        Adriana seguiu um processo estruturado para criar sua primeira persona:
+                    </p>
+                    
+                    <div class="grid md:grid-cols-2 gap-6 my-4">
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-medium mb-2">1. Coletou dados reais:</p>
+                            <ul class="list-disc pl-5 space-y-1 text-sm text-gray-600">
+                                <li>Entrevistou 15 clientes frequentes</li>
+                                <li>Analisou métricas do Instagram e site</li>
+                                <li>Enviou questionários para sua base</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-medium mb-2">2. Identificou padrões:</p>
+                            <ul class="list-disc pl-5 space-y-1 text-sm text-gray-600">
+                                <li>Maioria mulheres (75%)</li>
+                                <li>Entre 28-35 anos (68%)</li>
+                                <li>Profissionais com agenda lotada</li>
+                                <li>Preocupação com qualidade nutricional</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-medium mb-2">3. Mapeou dores e objetivos:</p>
+                            <ul class="list-disc pl-5 space-y-1 text-sm text-gray-600">
+                                <li>Falta de tempo para preparar refeições</li>
+                                <li>Dificuldade em encontrar opções saudáveis</li>
+                                <li>Preocupação com composição nutricional</li>
+                                <li>Desejo de manter saúde e disposição</li>
+                            </ul>
+                        </div>
+                        
+                        <div class="bg-blue-50 p-4 rounded-lg">
+                            <p class="font-medium mb-2">4. Estruturou a persona:</p>
+                            <ul class="list-disc pl-5 space-y-1 text-sm text-gray-600">
+                                <li>Dados demográficos</li>
+                                <li>Aspectos psicográficos</li>
+                                <li>Comportamento de compra</li>
+                                <li>Canais preferidos</li>
+                                <li>Criou história e contexto</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-medium mb-2" style="color: var(--medium-blue);">A Persona "Marina"</h4>
+                    
+                    <div class="border border-gray-200 rounded-lg p-4">
+                        <div class="flex flex-col md:flex-row">
+                            <div class="md:w-1/4 flex justify-center mb-4 md:mb-0">
+                                <div class="w-40 h-40 bg-gray-300 rounded-full flex items-center justify-center">
+                                    <i class="fas fa-user-circle text-gray-400 text-5xl"></i>
+                                </div>
+                            </div>
+                            <div class="md:w-3/4">
+                                <h5 class="text-xl font-semibold mb-2">Marina Silva</h5>
+                                <div class="grid grid-cols-2 gap-x-4 gap-y-2 mb-4">
+                                    <div>
+                                        <span class="text-gray-500 text-sm">Idade:</span>
+                                        <p class="font-medium">32 anos</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500 text-sm">Profissão:</span>
+                                        <p class="font-medium">Gerente de Marketing</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500 text-sm">Estado Civil:</span>
+                                        <p class="font-medium">Casada, 1 filho</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500 text-sm">Renda:</span>
+                                        <p class="font-medium">R$ 8.000 mensais</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500 text-sm">Local:</span>
+                                        <p class="font-medium">São Paulo, SP</p>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-500 text-sm">Rotina:</span>
+                                        <p class="font-medium">Trabalho remoto + presencial</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <h6 class="text-gray-500 text-sm mb-1">Objetivos:</h6>
+                                    <ul class="list-disc pl-5 space-y-1 text-sm">
+                                        <li>Alimentação saudável sem comprometer tempo</li>
+                                        <li>Manter energia para trabalho e família</li>
+                                        <li>Controlar peso após gravidez</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <h6 class="text-gray-500 text-sm mb-1">Dores:</h6>
+                                    <ul class="list-disc pl-5 space-y-1 text-sm">
+                                        <li>Falta tempo para preparar refeições saudáveis</li>
+                                        <li>Alimentação afeta seu desempenho</li>
+                                        <li>Difícil encontrar opções práticas e nutritivas</li>
+                                    </ul>
+                                </div>
+                                
+                                <div class="grid grid-cols-2 gap-x-4 gap-y-2">
+                                    <div>
+                                        <h6 class="text-gray-500 text-sm mb-1">Comportamento Digital:</h6>
+                                        <p class="text-sm">Instagram (2h/dia), WhatsApp, LinkedIn</p>
+                                    </div>
+                                    <div>
+                                        <h6 class="text-gray-500 text-sm mb-1">Valores:</h6>
+                                        <p class="text-sm">Saúde, eficiência, bem-estar familiar</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mb-6">
+                    <h4 class="text-lg font-medium mb-2" style="color: var(--medium-blue);">Resultados Obtidos</h4>
+                    <p class="text-gray-700 mb-3">
+                        Com a persona claramente definida, Adriana conseguiu transformar sua abordagem:
+                    </p>
+                    <div class="grid md:grid-cols-2 gap-6 my-4">
+                        <div>
+                            <h5 class="font-medium flex items-center mb-2">
+                                <i class="fas fa-chart-line text-green-500 mr-2"></i>
+                                Marketing direcionado
+                            </h5>
+                            <p class="text-sm text-gray-600">
+                                Mensagens focadas nas dores específicas da "Marina", 
+                                comunicando os benefícios em termos de praticidade 
+                                e qualidade nutricional, resultando em 40% mais engajamento.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h5 class="font-medium flex items-center mb-2">
+                                <i class="fas fa-bullseye text-green-500 mr-2"></i>
+                                Canais optimizados
+                            </h5>
+                            <p class="text-sm text-gray-600">
+                                Concentrou esforços no Instagram e parcerias com empresas,
+                                períodos estratégicos de publicação (manhã cedo/noite),
+                                reduzindo o CAC em 35%.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h5 class="font-medium flex items-center mb-2">
+                                <i class="fas fa-puzzle-piece text-green-500 mr-2"></i>
+                                Produto aperfeiçoado
+                            </h5>
+                            <p class="text-sm text-gray-600">
+                                Criou opções de planos semanais com entrega programada,
+                                adicionou informações nutricionais detalhadas,
+                                aumentando retenção em 28%.
+                            </p>
+                        </div>
+                        
+                        <div>
+                            <h5 class="font-medium flex items-center mb-2">
+                                <i class="fas fa-users text-green-500 mr-2"></i>
+                                Expansão segmentada
+                            </h5>
+                            <p class="text-sm text-gray-600">
+                                Identificou novas personas complementares 
+                                (como "Rafael", executivo fitness), permitindo 
+                                expansão controlada e eficiente.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="mt-8 text-center">
+                    <p class="text-lg font-medium mb-4">Pronto para transformar seu negócio com personas detalhadas?</p>
+                    <button id="cta-aprenda-to-aplique" class="btn-secondary px-8 py-3 rounded-lg text-lg">
+                        CRIE SUA PERSONA AGORA!
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção Aplique (Ferramenta de Personas) -->
+        <section id="aplique-section" class="hidden">
+            <div class="mb-8 flex items-center">
+                <button id="back-to-home-from-aplique" class="text-blue-600 mr-4">
+                    <i class="fas fa-arrow-left"></i> Voltar
+                </button>
+                <h2 class="text-2xl font-semibold section-title">Ferramenta de Criação de Personas</h2>
+            </div>
+
+            <!-- Aviso Inicial em Destaque -->
+            <div class="bg-blue-50 border-l-4 border-blue-500 p-4 mb-8 rounded-md">
+                <p class="text-blue-800">
+                    <i class="fas fa-info-circle mr-2"></i>
+                    <strong>Todas as informações são opcionais!</strong> Você pode contar com a IAN (Inteligência Artificial de Negócios) 
+                    para complementar as informações que você forneceu e buscar dados reais de mercado para construir uma 
+                    Persona que efetivamente possa gerar campanhas, produtos e ações de mais impacto para o seu negócio.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-lg shadow-md p-6 mb-8">
+                <!-- Tabs de Navegação -->
+                <div class="mb-6 border-b">
+                    <div class="flex">
+                        <button class="tab-button active py-3 px-5 mr-4" data-tab="pessoa-fisica">
+                            <i class="fas fa-user mr-2"></i> Persona Física
+                        </button>
+                        <button class="tab-button py-3 px-5" data-tab="pessoa-juridica">
+                            <i class="fas fa-building mr-2"></i> Persona Jurídica
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Conteúdo Tab Pessoa Física -->
+                <div id="tab-pessoa-fisica" class="tab-content active">
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-xl font-semibold">Criar Persona Física</h3>
+                            <div class="tooltip ml-2">
+                                <i class="fas fa-question-circle text-blue-500"></i>
+                                <span class="tooltiptext">Uma persona física representa um cliente individual ideal para seu negócio</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm">Preencha os dados que conhece sobre seu público-alvo ideal.</p>
+                    </div>
+
+                    <form id="form-pessoa-fisica">
+                        <!-- Dados Básicos -->
+                        <div class="mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Dados Básicos</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Informações gerais para identificação da persona</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Nome da Persona</label>
+                                    <input type="text" name="nome" class="form-input w-full" placeholder="Ex: Maria Silva">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-1">
+                                        URL da Foto (opcional)
+                                        <span class="text-sm text-gray-500 ml-1">ou carregue do seu computador</span>
+                                    </label>
+                                    <div class="flex">
+                                        <input type="text" name="foto_url" class="form-input w-full rounded-r-none" placeholder="URL da imagem">
+                                        <label class="cursor-pointer bg-gray-200 text-gray-700 px-4 flex items-center justify-center rounded-r-md">
+                                            <i class="fas fa-upload"></i>
+                                            <input type="file" class="hidden" accept="image/*">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Objetivos e Dores -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Objetivos e Dores</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">O que sua persona busca resolver e quais são seus problemas?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-1">Objetivos principais</label>
+                                <textarea name="objetivos" class="form-input w-full" rows="3" placeholder="Quais os principais objetivos e metas desta persona? Ex: Economizar tempo, melhorar saúde, etc."></textarea>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-1">Dores e problemas</label>
+                                <textarea name="dores" class="form-input w-full" rows="3" placeholder="Quais são as principais dores, frustações e problemas que esta persona enfrenta?"></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações sobre necessidades</label>
+                                <textarea name="outras_necessidades" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação relevante sobre as necessidades desta persona"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Segmentação Demográfica -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Segmentação Demográfica</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Características objetivas e mensuráveis da persona</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Idade</label>
+                                    <input type="number" name="idade" class="form-input w-full" placeholder="Ex: 35">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Gênero</label>
+                                    <select name="genero" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="masculino">Masculino</option>
+                                        <option value="feminino">Feminino</option>
+                                        <option value="outro">Outro</option>
+                                        <option value="prefiro_nao_dizer">Prefiro não dizer</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Escolaridade</label>
+                                    <select name="escolaridade" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="fundamental">Ensino Fundamental</option>
+                                        <option value="medio">Ensino Médio</option>
+                                        <option value="tecnico">Ensino Técnico</option>
+                                        <option value="superior">Ensino Superior</option>
+                                        <option value="pos">Pós-graduação</option>
+                                        <option value="mestrado">Mestrado</option>
+                                        <option value="doutorado">Doutorado</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Estado Civil</label>
+                                    <select name="estado_civil" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="solteiro">Solteiro(a)</option>
+                                        <option value="casado">Casado(a)</option>
+                                        <option value="divorciado">Divorciado(a)</option>
+                                        <option value="viuvo">Viúvo(a)</option>
+                                        <option value="uniao_estavel">União Estável</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Profissão/Ocupação</label>
+                                    <input type="text" name="profissao" class="form-input w-full" placeholder="Ex: Gerente de Marketing">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Faixa de Renda</label>
+                                    <select name="renda" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="D/E">Classe D/E - Até R$ 1.087,77</option>
+                                        <option value="C2">Classe C2 - R$ 2.403,04</option>
+                                        <option value="C1">Classe C1 - R$ 3.980,38</option>
+                                        <option value="B2">Classe B2 - R$ 7.017,64</option>
+                                        <option value="B1">Classe B1 - R$ 12.683,34</option>
+                                        <option value="A">Classe A - Acima de R$ 28.240</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações demográficas</label>
+                                <textarea name="outras_demograficas" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação demográfica relevante"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Segmentação Geográfica -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Segmentação Geográfica</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Onde sua persona está localizada</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">País</label>
+                                    <input type="text" name="pais" class="form-input w-full" placeholder="Ex: Brasil">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Estado</label>
+                                    <input type="text" name="estado" class="form-input w-full" placeholder="Ex: São Paulo">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Região</label>
+                                    <select name="regiao" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="norte">Norte</option>
+                                        <option value="nordeste">Nordeste</option>
+                                        <option value="centro-oeste">Centro-Oeste</option>
+                                        <option value="sudeste">Sudeste</option>
+                                        <option value="sul">Sul</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Cidade</label>
+                                    <input type="text" name="cidade" class="form-input w-full" placeholder="Ex: São Paulo">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Tipo de Área</label>
+                                    <select name="tipo_area" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="urbana">Urbana</option>
+                                        <option value="suburbana">Suburbana</option>
+                                        <option value="rural">Rural</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Clima</label>
+                                    <select name="clima" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="tropical">Tropical</option>
+                                        <option value="subtropical">Subtropical</option>
+                                        <option value="temperado">Temperado</option>
+                                        <option value="frio">Frio</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações geográficas</label>
+                                <textarea name="outras_geograficas" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação geográfica relevante"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Segmentação Psicográfica -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Segmentação Psicográfica</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">O que sua persona pensa, sente e valoriza</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Interesses</label>
+                                    <textarea name="interesses" class="form-input w-full" rows="3" placeholder="Ex: Tecnologia, viagens, sustentabilidade..."></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Valores</label>
+                                    <textarea name="valores" class="form-input w-full" rows="3" placeholder="Ex: Família, honestidade, inovação..."></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Hábitos de Lazer</label>
+                                    <textarea name="lazer" class="form-input w-full" rows="3" placeholder="Ex: Leitura, fitness, streaming de filmes..."></textarea>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Personalidade</label>
+                                    <textarea name="personalidade" class="form-input w-full" rows="3" placeholder="Ex: Comunicativa, analítica, criativa..."></textarea>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações psicográficas</label>
+                                <textarea name="outras_psicograficas" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação psicográfica relevante"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Segmentação Comportamental -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Segmentação Comportamental</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Como sua persona age e se comporta em relação a produtos/serviços</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Frequência de Compra</label>
+                                    <select name="frequencia_compra" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="diaria">Diária</option>
+                                        <option value="semanal">Semanal</option>
+                                        <option value="quinzenal">Quinzenal</option>
+                                        <option value="mensal">Mensal</option>
+                                        <option value="trimestral">Trimestral</option>
+                                        <option value="semestral">Semestral</option>
+                                        <option value="anual">Anual</option>
+                                        <option value="ocasional">Ocasional</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Grau de Fidelidade</label>
+                                    <select name="fidelidade" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="nenhuma">Nenhuma fidelidade a marcas</option>
+                                        <option value="baixa">Baixa fidelidade</option>
+                                        <option value="media">Média fidelidade</option>
+                                        <option value="alta">Alta fidelidade</option>
+                                        <option value="exclusiva">Fidelidade exclusiva</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Status do Usuário</label>
+                                    <select name="status_usuario" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="potencial">Potencial</option>
+                                        <option value="primeira_vez">Primeira vez</option>
+                                        <option value="ocasional">Ocasional</option>
+                                        <option value="regular">Regular</option>
+                                        <option value="ex_usuario">Ex-usuário</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Fatores de Decisão</label>
+                                    <select name="fatores_decisao" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="preco">Preço</option>
+                                        <option value="qualidade">Qualidade</option>
+                                        <option value="comodidade">Comodidade</option>
+                                        <option value="status">Status</option>
+                                        <option value="sustentabilidade">Sustentabilidade</option>
+                                        <option value="inovacao">Inovação</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Etapa do Funil</label>
+                                    <select name="etapa_funil" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="consciencia">Consciência</option>
+                                        <option value="consideracao">Consideração</option>
+                                        <option value="decisao">Decisão</option>
+                                        <option value="fidelizacao">Fidelização</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Benefício Buscado</label>
+                                    <input type="text" name="beneficio" class="form-input w-full" placeholder="Ex: Economia de tempo, status, etc">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações comportamentais</label>
+                                <textarea name="outras_comportamentais" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação comportamental relevante"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Comportamento Digital -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Comportamento Digital</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Como sua persona interage com tecnologia e mídias sociais</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Redes Sociais Preferidas</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="rede_instagram" class="form-checkbox">
+                                            <span class="ml-2">Instagram</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="rede_facebook" class="form-checkbox">
+                                            <span class="ml-2">Facebook</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="rede_linkedin" class="form-checkbox">
+                                            <span class="ml-2">LinkedIn</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="rede_tiktok" class="form-checkbox">
+                                            <span class="ml-2">TikTok</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="rede_youtube" class="form-checkbox">
+                                            <span class="ml-2">YouTube</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="rede_twitter" class="form-checkbox">
+                                            <span class="ml-2">Twitter</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="rede_pinterest" class="form-checkbox">
+                                            <span class="ml-2">Pinterest</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="rede_reddit" class="form-checkbox">
+                                            <span class="ml-2">Reddit</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Tempo Diário em Redes Sociais</label>
+                                    <select name="tempo_redes" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="menos_1h">Menos de 1 hora</option>
+                                        <option value="1_2h">1-2 horas</option>
+                                        <option value="3_4h">3-4 horas</option>
+                                        <option value="mais_4h">Mais de 4 horas</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Influenciadores que Segue</label>
+                                    <select name="tipo_influenciadores" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="tech">Tecnologia</option>
+                                        <option value="moda">Moda e beleza</option>
+                                        <option value="fitness">Fitness e bem-estar</option>
+                                        <option value="viagens">Viagens</option>
+                                        <option value="gastronomia">Gastronomia</option>
+                                        <option value="financas">Finanças</option>
+                                        <option value="negocios">Negócios e empreendedorismo</option>
+                                        <option value="educacao">Educação</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Dispositivos Preferidos</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="disp_smartphone" class="form-checkbox">
+                                            <span class="ml-2">Smartphone</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="disp_tablet" class="form-checkbox">
+                                            <span class="ml-2">Tablet</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="disp_desktop" class="form-checkbox">
+                                            <span class="ml-2">Desktop</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="disp_notebook" class="form-checkbox">
+                                            <span class="ml-2">Notebook</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="disp_smarttv" class="form-checkbox">
+                                            <span class="ml-2">Smart TV</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Tipo de Conteúdo Preferido</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="cont_video" class="form-checkbox">
+                                            <span class="ml-2">Vídeos</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="cont_fotos" class="form-checkbox">
+                                            <span class="ml-2">Fotos/Imagens</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="cont_textos" class="form-checkbox">
+                                            <span class="ml-2">Textos longos</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="cont_audio" class="form-checkbox">
+                                            <span class="ml-2">Áudio/Podcasts</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="cont_infograficos" class="form-checkbox">
+                                            <span class="ml-2">Infográficos</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Comportamento de Compra Online</label>
+                                    <select name="compra_online" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="nao_compra">Não compra online</option>
+                                        <option value="raramente">Raramente compra online</option>
+                                        <option value="ocasionalmente">Ocasionalmente</option>
+                                        <option value="frequentemente">Frequentemente</option>
+                                        <option value="maioria">Maioria das compras são online</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações sobre comportamento digital</label>
+                                <textarea name="outras_digitais" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação sobre comportamento digital relevante"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="button" id="btn-gerar-persona-fisica" class="btn-secondary px-8 py-3 rounded-lg">
+                                <i class="fas fa-magic mr-2"></i> Gerar Persona
+                            </button>
+                        </div>
+                    </form>
+                </div>
+                
+                <!-- Conteúdo Tab Pessoa Jurídica -->
+                <div id="tab-pessoa-juridica" class="tab-content">
+                    <div class="mb-6">
+                        <div class="flex items-center mb-2">
+                            <h3 class="text-xl font-semibold">Criar Persona Jurídica</h3>
+                            <div class="tooltip ml-2">
+                                <i class="fas fa-question-circle text-blue-500"></i>
+                                <span class="tooltiptext">Uma persona jurídica representa uma empresa ideal como seu cliente</span>
+                            </div>
+                        </div>
+                        <p class="text-gray-600 text-sm">Preencha os dados que conhece sobre sua empresa-cliente ideal.</p>
+                    </div>
+                    
+                    <form id="form-pessoa-juridica">
+                        <!-- Dados Básicos -->
+                        <div class="mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Dados Básicos</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Informações gerais para identificação da empresa persona</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Nome da Empresa Persona</label>
+                                    <input type="text" name="nome_empresa" class="form-input w-full" placeholder="Ex: TechSolutions Ltda">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-700 mb-1">
+                                        URL do Logo (opcional)
+                                        <span class="text-sm text-gray-500 ml-1">ou carregue do seu computador</span>
+                                    </label>
+                                    <div class="flex">
+                                        <input type="text" name="logo_url" class="form-input w-full rounded-r-none" placeholder="URL da imagem">
+                                        <label class="cursor-pointer bg-gray-200 text-gray-700 px-4 flex items-center justify-center rounded-r-md">
+                                            <i class="fas fa-upload"></i>
+                                            <input type="file" class="hidden" accept="image/*">
+                                        </label>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Segmentação por Necessidade ou Problema -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Segmentação por Necessidade ou Problema</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Quais dores e necessidades esta empresa-cliente busca resolver?</span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-1">Principais Necessidades</label>
+                                <div class="flex flex-wrap gap-2 mb-2">
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" name="nec_vender_mais" class="form-checkbox">
+                                        <span class="ml-2">Vender mais online</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" name="nec_reduzir_custos" class="form-checkbox">
+                                        <span class="ml-2">Reduzir custos</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" name="nec_time_marketing" class="form-checkbox">
+                                        <span class="ml-2">Sem time interno de marketing</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" name="nec_presenca_digital" class="form-checkbox">
+                                        <span class="ml-2">Melhorar presença digital</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" name="nec_gerar_leads" class="form-checkbox">
+                                        <span class="ml-2">Gerar leads qualificados</span>
+                                    </label>
+                                    <label class="inline-flex items-center">
+                                        <input type="checkbox" name="nec_automacao" class="form-checkbox">
+                                        <span class="ml-2">Automatizar processos</span>
+                                    </label>
+                                </div>
+                                <textarea name="outras_necessidades" class="form-input w-full" rows="3" placeholder="Descreva outras necessidades específicas desta empresa"></textarea>
+                            </div>
+                            
+                            <div class="mb-4">
+                                <label class="block text-gray-700 mb-1">Problemas Principais</label>
+                                <textarea name="problemas" class="form-input w-full" rows="3" placeholder="Quais são os principais problemas e dores que esta empresa enfrenta no mercado?"></textarea>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações sobre necessidades e problemas</label>
+                                <textarea name="outras_info_necessidades" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação relevante sobre as necessidades desta empresa"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Segmentação Demográfica Empresarial -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Segmentação Demográfica Empresarial</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Características objetivas da empresa</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Setor / CNAE</label>
+                                    <select name="setor" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="tecnologia">Tecnologia</option>
+                                        <option value="saude">Saúde</option>
+                                        <option value="educacao">Educação</option>
+                                        <option value="varejo">Varejo</option>
+                                        <option value="industria">Indústria</option>
+                                        <option value="servicos">Serviços</option>
+                                        <option value="alimentacao">Alimentação</option>
+                                        <option value="construcao">Construção</option>
+                                        <option value="financeiro">Financeiro</option>
+                                        <option value="agronegocio">Agronegócio</option>
+                                        <option value="entretenimento">Entretenimento</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Porte da Empresa</label>
+                                    <select name="porte" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="mei">MEI</option>
+                                        <option value="micro">Microempresa</option>
+                                        <option value="pequena">Pequena Empresa</option>
+                                        <option value="media">Média Empresa</option>
+                                        <option value="grande">Grande Empresa</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Tempo de Atuação</label>
+                                    <select name="tempo_atuacao" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="startup">Startup (menos de 2 anos)</option>
+                                        <option value="2_5_anos">2-5 anos</option>
+                                        <option value="6_10_anos">6-10 anos</option>
+                                        <option value="mais_10_anos">Mais de 10 anos</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Modelo de Negócio</label>
+                                    <select name="modelo_negocio" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="b2b">B2B</option>
+                                        <option value="b2c">B2C</option>
+                                        <option value="b2b2c">B2B2C</option>
+                                        <option value="marketplace">Marketplace</option>
+                                        <option value="saas">SaaS</option>
+                                        <option value="ecommerce">E-commerce</option>
+                                        <option value="franquia">Franquia</option>
+                                        <option value="assinatura">Assinatura/Recorrência</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Número de Funcionários</label>
+                                    <select name="num_funcionarios" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="1_5">1-5</option>
+                                        <option value="6_20">6-20</option>
+                                        <option value="21_50">21-50</option>
+                                        <option value="51_100">51-100</option>
+                                        <option value="101_500">101-500</option>
+                                        <option value="mais_500">Mais de 500</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Faturamento Anual</label>
+                                    <select name="faturamento" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="ate_360k">Até R$ 360 mil</option>
+                                        <option value="360k_4.8m">R$ 360 mil a R$ 4,8 milhões</option>
+                                        <option value="4.8m_300m">R$ 4,8 milhões a R$ 300 milhões</option>
+                                        <option value="acima_300m">Acima de R$ 300 milhões</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-3 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">País</label>
+                                    <input type="text" name="pais_empresa" class="form-input w-full" placeholder="Ex: Brasil">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Estado</label>
+                                    <input type="text" name="estado_empresa" class="form-input w-full" placeholder="Ex: São Paulo">
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Cidade</label>
+                                    <input type="text" name="cidade_empresa" class="form-input w-full" placeholder="Ex: São Paulo">
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações demográficas empresariais</label>
+                                <textarea name="outras_demograficas_empresa" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação demográfica empresarial relevante"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Segmentação Comportamental -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Segmentação Comportamental</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Como a empresa se comporta como cliente</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Frequência de Compra/Contratação</label>
+                                    <select name="freq_compra_empresa" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="semanal">Semanal</option>
+                                        <option value="mensal">Mensal</option>
+                                        <option value="trimestral">Trimestral</option>
+                                        <option value="semestral">Semestral</option>
+                                        <option value="anual">Anual</option>
+                                        <option value="projeto">Por projeto</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Ciclo de Vendas Médio</label>
+                                    <select name="ciclo_vendas" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="imediato">Imediato (até 1 semana)</option>
+                                        <option value="curto">Curto (1-4 semanas)</option>
+                                        <option value="medio">Médio (1-3 meses)</option>
+                                        <option value="longo">Longo (3-6 meses)</option>
+                                        <option value="complexo">Complexo (mais de 6 meses)</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Grau de Digitalização</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="dig_crm" class="form-checkbox">
+                                            <span class="ml-2">Usa CRM</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="dig_redes" class="form-checkbox">
+                                            <span class="ml-2">Redes Sociais</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="dig_anuncios" class="form-checkbox">
+                                            <span class="ml-2">Anúncios Pagos</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="dig_ecommerce" class="form-checkbox">
+                                            <span class="ml-2">E-commerce</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="dig_erp" class="form-checkbox">
+                                            <span class="ml-2">ERP</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="dig_automacao" class="form-checkbox">
+                                            <span class="ml-2">Automação</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Histórico de Interação</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_emails" class="form-checkbox">
+                                            <span class="ml-2">Responde e-mails</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_ebooks" class="form-checkbox">
+                                            <span class="ml-2">Baixa e-books</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_eventos" class="form-checkbox">
+                                            <span class="ml-2">Participa de eventos</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_webinars" class="form-checkbox">
+                                            <span class="ml-2">Assiste webinars</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Etapa do Funil</label>
+                                    <select name="etapa_funil_empresa" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="descoberta">Descoberta</option>
+                                        <option value="consideracao">Consideração</option>
+                                        <option value="decisao">Decisão</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Processo de Decisão</label>
+                                    <select name="processo_decisao" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="centralizado">Centralizado (1 decisor)</option>
+                                        <option value="pequeno_comite">Pequeno comitê (2-3 pessoas)</option>
+                                        <option value="departamental">Departamental</option>
+                                        <option value="multidepartamental">Multidepartamental</option>
+                                        <option value="hierarquico">Hierárquico complexo</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações comportamentais da empresa</label>
+                                <textarea name="outras_comportamentais_empresa" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação comportamental relevante sobre a empresa"></textarea>
+                            </div>
+                        </div>
+                        
+                        <!-- Segmentação Psicográfica do Decisor -->
+                        <div class="form-section p-5 mb-6">
+                            <div class="flex items-center mb-4">
+                                <h4 class="text-lg font-medium" style="color: var(--medium-blue);">Segmentação Psicográfica do Decisor</h4>
+                                <div class="tooltip ml-2">
+                                    <i class="fas fa-info-circle text-blue-500"></i>
+                                    <span class="tooltiptext">Características da pessoa responsável pela decisão na empresa</span>
+                                </div>
+                            </div>
+                            
+                            <div class="grid md:grid-cols-2 gap-4 mb-4">
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Cargo do Decisor</label>
+                                    <select name="cargo_decisor" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="dono_ceo">Dono/CEO</option>
+                                        <option value="diretor">Diretor</option>
+                                        <option value="gerente_marketing">Gerente de Marketing</option>
+                                        <option value="gerente_vendas">Gerente de Vendas</option>
+                                        <option value="gerente_ti">Gerente de TI</option>
+                                        <option value="gerente_operacoes">Gerente de Operações</option>
+                                        <option value="gerente_financeiro">Gerente Financeiro</option>
+                                        <option value="coordenador">Coordenador</option>
+                                        <option value="analista">Analista</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Interesses Profissionais</label>
+                                    <div class="flex flex-wrap gap-2">
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_inovacao" class="form-checkbox">
+                                            <span class="ml-2">Inovação</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_performance" class="form-checkbox">
+                                            <span class="ml-2">Performance</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_tecnologia" class="form-checkbox">
+                                            <span class="ml-2">Tecnologia</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_custos" class="form-checkbox">
+                                            <span class="ml-2">Redução de Custos</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_branding" class="form-checkbox">
+                                            <span class="ml-2">Branding</span>
+                                        </label>
+                                        <label class="inline-flex items-center">
+                                            <input type="checkbox" name="int_sustentabilidade" class="form-checkbox">
+                                            <span class="ml-2">Sustentabilidade</span>
+                                        </label>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Estilo de Compra</label>
+                                    <select name="estilo_compra" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="preco">Orientado por preço</option>
+                                        <option value="valor">Orientado por valor</option>
+                                        <option value="qualidade">Orientado por qualidade</option>
+                                        <option value="confianca">Orientado por confiança</option>
+                                        <option value="inovacao">Orientado por inovação</option>
+                                        <option value="resultado">Orientado por resultados</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Maturidade Digital</label>
+                                    <select name="maturidade_digital" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="iniciante">Iniciante (resistente à tecnologia)</option>
+                                        <option value="basico">Básico (usa o essencial)</option>
+                                        <option value="intermediario">Intermediário (aberto à inovação)</option>
+                                        <option value="avancado">Avançado (early adopter)</option>
+                                        <option value="expert">Expert (referência em tecnologia)</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Comportamento de Risco</label>
+                                    <select name="comportamento_risco" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="conservador">Conservador</option>
+                                        <option value="moderado">Moderado</option>
+                                        <option value="progressista">Progressista</option>
+                                        <option value="disruptor">Disruptor</option>
+                                    </select>
+                                </div>
+                                
+                                <div>
+                                    <label class="block text-gray-700 mb-1">Urgência nas Decisões</label>
+                                    <select name="urgencia_decisao" class="form-input w-full">
+                                        <option value="">Selecione...</option>
+                                        <option value="emergencial">Emergencial (precisa resolver já)</option>
+                                        <option value="urgente">Urgente (poucos dias)</option>
+                                        <option value="planejada">Planejada (semanas/meses)</option>
+                                        <option value="estrategica">Estratégica (longo prazo)</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div>
+                                <label class="block text-gray-700 mb-1">Outras informações sobre o decisor</label>
+                                <textarea name="outras_info_decisor" class="form-input w-full" rows="2" placeholder="Insira qualquer outra informação relevante sobre o decisor"></textarea>
+                            </div>
+                        </div>
+                        
+                        <div class="text-center">
+                            <button type="button" id="btn-gerar-persona-juridica" class="btn-secondary px-8 py-3 rounded-lg">
+                                <i class="fas fa-magic mr-2"></i> Gerar Persona
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Visualização da Persona (Após geração) -->
+        <section id="persona-preview-section" class="hidden">
+            <div class="mb-8 flex items-center justify-between">
+                <div class="flex items-center">
+                    <button id="back-to-form" class="text-blue-600 mr-4">
+                        <i class="fas fa-arrow-left"></i> Voltar
+                    </button>
+                    <h2 class="text-2xl font-semibold section-title">Persona Gerada</h2>
+                </div>
+                
+                <div class="flex space-x-3">
+                    <button id="btn-editar-persona" class="px-4 py-2 bg-blue-100 text-blue-700 rounded-lg hover:bg-blue-200 transition">
+                        <i class="fas fa-edit mr-1"></i> Editar
+                    </button>
+                    <button id="btn-salvar-persona" class="px-4 py-2 bg-green-100 text-green-700 rounded-lg hover:bg-green-200 transition">
+                        <i class="fas fa-save mr-1"></i> Salvar Persona
+                    </button>
+                    <button id="btn-exportar-pdf" class="px-4 py-2 bg-purple-100 text-purple-700 rounded-lg hover:bg-purple-200 transition">
+                        <i class="fas fa-file-pdf mr-1"></i> Exportar PDF
+                    </button>
+                </div>
+            </div>
+
+            <div class="mb-8 persona-preview">
+                <!-- Preview da Persona Aqui -->
+                <div id="persona-card" class="persona-card">
+                    <div class="flex flex-col md:flex-row">
+                        <div class="md:w-1/4 flex flex-col items-center mb-6 md:mb-0">
+                            <div id="persona-avatar" class="w-48 h-48 bg-gray-200 rounded-full flex items-center justify-center mb-4">
+                                <i class="fas fa-user-circle text-gray-400 text-5xl"></i>
+                            </div>
+                            <h3 id="persona-name" class="text-xl font-bold mb-1 text-center">Nome da Persona</h3>
+                            <p id="persona-title" class="text-gray-600 text-center">Título / Ocupação</p>
+                        </div>
+                        
+                        <div class="md:w-3/4 md:pl-8">
+                            <div class="grid md:grid-cols-2 gap-y-6 gap-x-8">
+                                <!-- Objetivos e Dores -->
+                                <div>
+                                    <h4 class="text-lg font-medium border-b-2 pb-2 mb-3" style="border-color: var(--yellow);">
+                                        <i class="fas fa-bullseye mr-2" style="color: var(--yellow);"></i> Objetivos
+                                    </h4>
+                                    <ul id="persona-objetivos" class="list-disc pl-5 space-y-1">
+                                        <!-- Objetivos serão inseridos aqui -->
+                                        <li class="text-gray-700">Será preenchido pela IAN</li>
+                                    </ul>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-lg font-medium border-b-2 pb-2 mb-3" style="border-color: var(--orange);">
+                                        <i class="fas fa-exclamation-circle mr-2" style="color: var(--orange);"></i> Dores
+                                    </h4>
+                                    <ul id="persona-dores" class="list-disc pl-5 space-y-1">
+                                        <!-- Dores serão inseridas aqui -->
+                                        <li class="text-gray-700">Será preenchido pela IAN</li>
+                                    </ul>
+                                </div>
+                                
+                                <!-- Informações Básicas e Comportamentos -->
+                                <div>
+                                    <h4 class="text-lg font-medium border-b-2 pb-2 mb-3" style="border-color: var(--light-blue);">
+                                        <i class="fas fa-info-circle mr-2" style="color: var(--light-blue);"></i> Informações Básicas
+                                    </h4>
+                                    <div id="persona-info-basicas" class="space-y-2">
+                                        <!-- Informações serão inseridas aqui -->
+                                        <p class="text-gray-700">Idade: <span class="font-medium">35 anos</span></p>
+                                        <p class="text-gray-700">Gênero: <span class="font-medium">Feminino</span></p>
+                                        <p class="text-gray-700">Localização: <span class="font-medium">São Paulo, SP</span></p>
+                                        <p class="text-gray-700">Escolaridade: <span class="font-medium">Ensino Superior</span></p>
+                                        <p class="text-gray-700">Renda: <span class="font-medium">Classe B1</span></p>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-lg font-medium border-b-2 pb-2 mb-3" style="border-color: var(--medium-blue);">
+                                        <i class="fas fa-chart-line mr-2" style="color: var(--medium-blue);"></i> Comportamento
+                                    </h4>
+                                    <div id="persona-comportamento" class="space-y-2">
+                                        <!-- Comportamentos serão inseridos aqui -->
+                                        <p class="text-gray-700">Frequência de Compra: <span class="font-medium">Mensal</span></p>
+                                        <p class="text-gray-700">Canais: <span class="font-medium">E-commerce e Lojas Físicas</span></p>
+                                        <p class="text-gray-700">Decisão de Compra: <span class="font-medium">Orientada por Qualidade</span></p>
+                                    </div>
+                                </div>
+                                
+                                <!-- Digital e Psicográfico -->
+                                <div>
+                                    <h4 class="text-lg font-medium border-b-2 pb-2 mb-3" style="border-color: var(--yellow);">
+                                        <i class="fas fa-mobile-alt mr-2" style="color: var(--yellow);"></i> Comportamento Digital
+                                    </h4>
+                                    <div id="persona-digital" class="space-y-2">
+                                        <!-- Digital será inserido aqui -->
+                                        <p class="text-gray-700">Redes Sociais: <span class="font-medium">Instagram, LinkedIn</span></p>
+                                        <p class="text-gray-700">Dispositivos: <span class="font-medium">Smartphone, Notebook</span></p>
+                                        <p class="text-gray-700">Conteúdo: <span class="font-medium">Vídeos, Posts</span></p>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-lg font-medium border-b-2 pb-2 mb-3" style="border-color: var(--light-blue);">
+                                        <i class="fas fa-brain mr-2" style="color: var(--light-blue);"></i> Psicográfico
+                                    </h4>
+                                    <div id="persona-psicografico" class="space-y-2">
+                                        <!-- Psicográfico será inserido aqui -->
+                                        <p class="text-gray-700">Personalidade: <span class="font-medium">Ambiciosa, Prática</span></p>
+                                        <p class="text-gray-700">Valores: <span class="font-medium">Família, Carreira, Saúde</span></p>
+                                        <p class="text-gray-700">Hobbies: <span class="font-medium">Academia, Séries, Viagens</span></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Geração com IAN -->
+            <div class="mt-10 mb-8 bg-gradient-to-r from-blue-50 to-purple-50 rounded-lg p-6 border border-blue-100">
+                <h3 class="text-xl font-semibold mb-4" style="color: var(--dark-blue);">
+                    <i class="fas fa-robot text-blue-500 mr-2"></i> Potencialize seus resultados com IAN
+                </h3>
+                
+                <p class="mb-4">
+                    A IAN (Inteligência Artificial de Negócios) pode completar e aprimorar sua persona com dados reais de mercado, 
+                    gerando insights muito mais profundos para seu negócio.
+                </p>
+                
+                <div class="grid md:grid-cols-2 gap-6 mb-6">
+                    <div class="bg-white p-4 rounded-md shadow-sm">
+                        <h4 class="font-medium flex items-center mb-2" style="color: var(--medium-blue);">
+                            <i class="fas fa-user-friends text-yellow-500 mr-2"></i>
+                            Geração de Personas Avançadas
+                        </h4>
+                        <p class="text-sm text-gray-600">
+                            A partir das informações iniciais que você fornece, a IAN constrói uma persona detalhada, com perfil 
+                            demográfico, gostos, dores e motivações profundas.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-md shadow-sm">
+                        <h4 class="font-medium flex items-center mb-2" style="color: var(--medium-blue);">
+                            <i class="fas fa-search-dollar text-green-500 mr-2"></i>
+                            Mapeamento de Concorrentes
+                        </h4>
+                        <p class="text-sm text-gray-600">
+                            Identifica os principais competidores que a sua persona usa, fornecendo insights 
+                            valiosos sobre o mercado e oportunidades de diferenciação.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-md shadow-sm">
+                        <h4 class="font-medium flex items-center mb-2" style="color: var(--medium-blue);">
+                            <i class="fas fa-chart-bar text-purple-500 mr-2"></i>
+                            Detecção de Influenciadores-Relevância
+                        </h4>
+                        <p class="text-sm text-gray-600">
+                            Indica influenciadores-chave que impactam sua audiência, avaliando alcance, 
+                            engajamento e adequação à sua marca.
+                        </p>
+                    </div>
+                    
+                    <div class="bg-white p-4 rounded-md shadow-sm">
+                        <h4 class="font-medium flex items-center mb-2" style="color: var(--medium-blue);">
+                            <i class="fas fa-lightbulb text-orange-500 mr-2"></i>
+                            Recomendações Personalizadas
+                        </h4>
+                        <p class="text-sm text-gray-600">
+                            Sugere ações de marketing, formatos de conteúdo e ofertas sob medida para 
+                            cada segmento de persona, aumentando a efetividade das campanhas e reduzindo custos.
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="text-center">
+                    <button id="btn-ian-login" class="ian-gradient px-6 py-3 text-white rounded-lg font-medium shadow-md hover:shadow-lg transition">
+                        <i class="fas fa-lock mr-2"></i> Faça o seu login e construa resultados diferenciados
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Seção de Personas Salvas -->
+        <section id="saved-personas-section" class="hidden">
+            <div class="mb-8 flex items-center justify-between">
+                <div class="flex items-center">
+                    <button id="back-from-saved" class="text-blue-600 mr-4">
+                        <i class="fas fa-arrow-left"></i> Voltar
+                    </button>
+                    <h2 class="text-2xl font-semibold section-title">Personas Salvas</h2>
+                </div>
+                
+                <button id="btn-nova-persona" class="btn-primary px-4 py-2 rounded-lg">
+                    <i class="fas fa-plus mr-1"></i> Nova Persona
+                </button>
+            </div>
+            
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6" id="personas-list">
+                <!-- Personas salvas serão listadas aqui -->
+                <div class="persona-card hover:shadow-lg cursor-pointer">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-user-circle text-gray-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium">Maria Silva</h3>
+                            <p class="text-gray-500 text-sm">Gerente de Marketing</p>
+                            <p class="text-xs text-gray-400">Criada em: 15/05/2023</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="bg-blue-100 text-blue-800 text-xs px-2 py-1 rounded-full">Persona Física</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-500 hover:text-blue-500">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-500 hover:text-red-500">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="text-gray-500 hover:text-green-500">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="persona-card hover:shadow-lg cursor-pointer">
+                    <div class="flex items-center mb-4">
+                        <div class="w-16 h-16 bg-gray-200 rounded-full flex items-center justify-center mr-4">
+                            <i class="fas fa-building text-gray-400 text-2xl"></i>
+                        </div>
+                        <div>
+                            <h3 class="text-lg font-medium">TechSolutions Ltda</h3>
+                            <p class="text-gray-500 text-sm">Empresa de TI</p>
+                            <p class="text-xs text-gray-400">Criada em: 20/05/2023</p>
+                        </div>
+                    </div>
+                    <div class="flex justify-between items-center">
+                        <span class="bg-purple-100 text-purple-800 text-xs px-2 py-1 rounded-full">Persona Jurídica</span>
+                        <div class="flex space-x-2">
+                            <button class="text-gray-500 hover:text-blue-500">
+                                <i class="fas fa-edit"></i>
+                            </button>
+                            <button class="text-gray-500 hover:text-red-500">
+                                <i class="fas fa-trash"></i>
+                            </button>
+                            <button class="text-gray-500 hover:text-green-500">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-100 py-6 border-t border-gray-200 mt-12">
+        <div class="container mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center">
+                <div class="flex items-center mb-4 md:mb-0">
+                    <div class="w-32 mr-2">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 220" class="w-full h-auto">
+                            <rect width="800" height="220" fill="#0a0c14" />
+                            <rect x="23" y="35" width="150" height="150" rx="10" fill="#00c2ff" />
+                            <text x="48" y="140" font-family="Arial, sans-serif" font-weight="bold" font-size="100" fill="#0a0c14">IA</text>
+                            <text x="200" y="135" font-family="Arial, sans-serif" font-weight="bold" font-size="80" fill="#ffffff">EmpreendaHub</text>
+                        </svg>
+                    </div>
+                    <span class="text-sm text-gray-500 ml-2">
+                        <a href="https://www.intents.com.br" target="_blank" class="hover:underline">Powered by Intents</a>
+                    </span>
+                </div>
+                <div>
+                    <p class="text-sm text-gray-600">&copy; 2023 IA EmpreendaHub. Todos os direitos reservados.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Variáveis para controle de navegação
+            const homePage = document.getElementById('home-page');
+            const aprendaSection = document.getElementById('aprenda-section');
+            const apliqueSection = document.getElementById('aplique-section');
+            const personaPreviewSection = document.getElementById('persona-preview-section');
+            const savedPersonasSection = document.getElementById('saved-personas-section');
+            
+            // Botões de navegação principal
+            const btnAprenda = document.getElementById('btn-aprenda');
+            const btnAplique = document.getElementById('btn-aplique');
+            const backToHome = document.getElementById('back-to-home');
+            const backToHomeFromAplique = document.getElementById('back-to-home-from-aplique');
+            const ctaAprendaToAplique = document.getElementById('cta-aprenda-to-aplique');
+            const backToForm = document.getElementById('back-to-form');
+            const backFromSaved = document.getElementById('back-from-saved');
+            const btnNovaPersona = document.getElementById('btn-nova-persona');
+            
+            // Botões de ação de personas
+            const btnGerarPersonaFisica = document.getElementById('btn-gerar-persona-fisica');
+            const btnGerarPersonaJuridica = document.getElementById('btn-gerar-persona-juridica');
+            const btnEditarPersona = document.getElementById('btn-editar-persona');
+            const btnSalvarPersona = document.getElementById('btn-salvar-persona');
+            const btnExportarPdf = document.getElementById('btn-exportar-pdf');
+            const btnIanLogin = document.getElementById('btn-ian-login');
+            
+            // Controle de tabs de formulário
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            
+            // Navegação principal
+            btnAprenda.addEventListener('click', () => {
+                homePage.classList.add('hidden');
+                aprendaSection.classList.remove('hidden');
+                apliqueSection.classList.add('hidden');
+                personaPreviewSection.classList.add('hidden');
+                savedPersonasSection.classList.add('hidden');
+            });
+            
+            btnAplique.addEventListener('click', () => {
+                homePage.classList.add('hidden');
+                aprendaSection.classList.add('hidden');
+                apliqueSection.classList.remove('hidden');
+                personaPreviewSection.classList.add('hidden');
+                savedPersonasSection.classList.add('hidden');
+            });
+            
+            backToHome.addEventListener('click', () => {
+                homePage.classList.remove('hidden');
+                aprendaSection.classList.add('hidden');
+                apliqueSection.classList.add('hidden');
+                personaPreviewSection.classList.add('hidden');
+                savedPersonasSection.classList.add('hidden');
+            });
+            
+            backToHomeFromAplique.addEventListener('click', () => {
+                homePage.classList.remove('hidden');
+                aprendaSection.classList.add('hidden');
+                apliqueSection.classList.add('hidden');
+                personaPreviewSection.classList.add('hidden');
+                savedPersonasSection.classList.add('hidden');
+            });
+            
+            ctaAprendaToAplique.addEventListener('click', () => {
+                homePage.classList.add('hidden');
+                aprendaSection.classList.add('hidden');
+                apliqueSection.classList.remove('hidden');
+                personaPreviewSection.classList.add('hidden');
+                savedPersonasSection.classList.add('hidden');
+            });
+            
+            backToForm.addEventListener('click', () => {
+                apliqueSection.classList.remove('hidden');
+                personaPreviewSection.classList.add('hidden');
+            });
+            
+            backFromSaved.addEventListener('click', () => {
+                apliqueSection.classList.remove('hidden');
+                savedPersonasSection.classList.add('hidden');
+            });
+            
+            btnNovaPersona.addEventListener('click', () => {
+                apliqueSection.classList.remove('hidden');
+                savedPersonasSection.classList.add('hidden');
+            });
+            
+            // Controle de tabs do formulário
+            tabButtons.forEach(button => {
+                button.addEventListener('click', () => {
+                    // Remove active class from all buttons
+                    tabButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    button.classList.add('active');
+                    
+                    // Hide all tab contents
+                    tabContents.forEach(content => content.classList.remove('active'));
+                    
+                    // Show the corresponding tab content
+                    const tabId = 'tab-' + button.getAttribute('data-tab');
+                    document.getElementById(tabId).classList.add('active');
+                });
+            });
+            
+            // Gerar persona
+            btnGerarPersonaFisica.addEventListener('click', () => {
+                apliqueSection.classList.add('hidden');
+                personaPreviewSection.classList.remove('hidden');
+                generatePersonaPreview('fisica'); // Função para simular a geração
+            });
+            
+            btnGerarPersonaJuridica.addEventListener('click', () => {
+                apliqueSection.classList.add('hidden');
+                personaPreviewSection.classList.remove('hidden');
+                generatePersonaPreview('juridica'); // Função para simular a geração
+            });
+            
+            btnEditarPersona.addEventListener('click', () => {
+                personaPreviewSection.classList.add('hidden');
+                apliqueSection.classList.remove('hidden');
+            });
+            
+            btnSalvarPersona.addEventListener('click', () => {
+                // Simula o salvamento e mostra mensagem
+                alert('Persona salva com sucesso!');
+            });
+            
+            btnExportarPdf.addEventListener('click', () => {
+                // Simula a exportação para PDF
+                alert('Exportando persona para PDF...');
+            });
+            
+            btnIanLogin.addEventListener('click', () => {
+                // Simula tela de login
+                alert('Redirecionando para tela de login...');
+            });
+            
+            // Funções auxiliares para simulação
+            function generatePersonaPreview(tipo) {
+                // Aqui você poderia implementar a lógica real para preencher
+                // a preview com dados do formulário. Esta é uma simulação.
+                
+                const personaName = document.getElementById('persona-name');
+                const personaTitle = document.getElementById('persona-title');
+                const personaObjetivos = document.getElementById('persona-objetivos');
+                const personaDores = document.getElementById('persona-dores');
+                const personaInfoBasicas = document.getElementById('persona-info-basicas');
+                const personaComportamento = document.getElementById('persona-comportamento');
+                const personaDigital = document.getElementById('persona-digital');
+                const personaPsicografico = document.getElementById('persona-psicografico');
+                
+                if (tipo === 'fisica') {
+                    personaName.textContent = 'Maria Silva';
+                    personaTitle.textContent = 'Gerente de Marketing';
+                    
+                    personaObjetivos.innerHTML = `
+                        <li class="text-gray-700">Encontrar soluções que aumentem o ROI das campanhas de marketing</li>
+                        <li class="text-gray-700">Melhorar a presença digital da empresa</li>
+                        <li class="text-gray-700">Automatizar processos para economizar tempo</li>
+                    `;
+                    
+                    personaDores.innerHTML = `
+                        <li class="text-gray-700">Dificuldade para medir retorno das ações de marketing</li>
+                        <li class="text-gray-700">Orçamento limitado para atingir objetivos ambiciosos</li>
+                        <li class="text-gray-700">Falta de tempo para implementar estratégias completas</li>
+                    `;
+                    
+                    personaInfoBasicas.innerHTML = `
+                        <p class="text-gray-700">Idade: <span class="font-medium">35 anos</span></p>
+                        <p class="text-gray-700">Gênero: <span class="font-medium">Feminino</span></p>
+                        <p class="text-gray-700">Localização: <span class="font-medium">São Paulo, SP</span></p>
+                        <p class="text-gray-700">Escolaridade: <span class="font-medium">Pós-graduação</span></p>
+                        <p class="text-gray-700">Renda: <span class="font-medium">Classe B1</span></p>
+                    `;
+                } else {
+                    personaName.textContent = 'TechSolutions Ltda';
+                    personaTitle.textContent = 'Empresa de TI';
+                    
+                    personaObjetivos.innerHTML = `
+                        <li class="text-gray-700">Aumentar vendas do produto SaaS</li>
+                        <li class="text-gray-700">Reduzir custo de aquisição de clientes</li>
+                        <li class="text-gray-700">Expandir para novos mercados</li>
+                    `;
+                    
+                    personaDores.innerHTML = `
+                        <li class="text-gray-700">Alto custo em marketing sem retorno claro</li>
+                        <li class="text-gray-700">Dificuldade em converter leads qualificados</li>
+                        <li class="text-gray-700">Falta de estratégia de conteúdo eficiente</li>
+                    `;
+                    
+                    personaInfoBasicas.innerHTML = `
+                        <p class="text-gray-700">Setor: <span class="font-medium">Tecnologia</span></p>
+                        <p class="text-gray-700">Porte: <span class="font-medium">Média Empresa</span></p>
+                        <p class="text-gray-700">Localização: <span class="font-medium">São Paulo, SP</span></p>
+                        <p class="text-gray-700">Tempo de atuação: <span class="font-medium">6-10 anos</span></p>
+                        <p class="text-gray-700">Modelo de negócio: <span class="font-medium">SaaS B2B</span></p>
+                    `;
+                }
+                
+                // Estes são genéricos para ambos os tipos nesta simulação
+                personaComportamento.innerHTML = `
+                    <p class="text-gray-700">Frequência de Compra: <span class="font-medium">Trimestral</span></p>
+                    <p class="text-gray-700">Ciclo de Vendas: <span class="font-medium">30-60 dias</span></p>
+                    <p class="text-gray-700">Fatores de Decisão: <span class="font-medium">Qualidade e ROI</span></p>
+                `;
+                
+                personaDigital.innerHTML = `
+                    <p class="text-gray-700">Redes Sociais: <span class="font-medium">LinkedIn, Instagram</span></p>
+                    <p class="text-gray-700">Dispositivos: <span class="font-medium">Notebook, Smartphone</span></p>
+                    <p class="text-gray-700">Conteúdo: <span class="font-medium">Webinars, E-books, Artigos</span></p>
+                `;
+                
+                personaPsicografico.innerHTML = `
+                    <p class="text-gray-700">Personalidade: <span class="font-medium">Analítica, Inovadora</span></p>
+                    <p class="text-gray-700">Valores: <span class="font-medium">Eficiência, Resultados, Inovação</span></p>
+                    <p class="text-gray-700">Interesses: <span class="font-medium">Marketing Digital, Tecnologia, Dados</span></p>
+                `;
+            }
+            
+            // Upload de imagem
+            const fileInputs = document.querySelectorAll('input[type="file"]');
+            fileInputs.forEach(input => {
+                input.addEventListener('change', function() {
+                    const file = this.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = function(e) {
+                            // Atualiza o campo de URL com "Arquivo carregado"
+                            const urlField = input.closest('div.flex').querySelector('input[type="text"]');
+                            if (urlField) {
+                                urlField.value = "Arquivo carregado: " + file.name;
+                                urlField.disabled = true;
+                            }
+                        }
+                        reader.readAsDataURL(file);
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
