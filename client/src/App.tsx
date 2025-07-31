@@ -13,6 +13,7 @@ import Register from "@/pages/register";
 import SwotAnalysis from "@/pages/swot-analysis";
 import CompetitorAnalysis from "@/pages/competitor-analysis";
 import PersonaGenerator from "@/pages/persona-generator";
+import PersonasPage from "@/pages/personas";
 import ChannelPlanner from "@/pages/channel-planner";
 import { useEffect } from "react";
 
@@ -38,6 +39,7 @@ function Router() {
       <Route path="/swot-analysis" component={SwotAnalysis} />
       <Route path="/competitor-analysis" component={CompetitorAnalysis} />
       <Route path="/persona-generator" component={PersonaGenerator} />
+      <Route path="/personas" component={PersonasPage} />
       <Route path="/channel-planner/:id" component={ChannelPlanner} />
       
       {/* Página não encontrada */}
