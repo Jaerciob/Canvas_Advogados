@@ -316,8 +316,9 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
   // Funções para calcular o progresso de cada bloco
   const getMarketBlockProgress = () => {
     let completedItems = 0;
-    let totalItems = 6; // SWOT (4), Competidores, Personas
+    let totalItems = 7; // Descrição do Negócio, SWOT (4), Competidores, Personas
 
+    if (localCanvas.business && localCanvas.business.trim() !== '') completedItems++;
     if (localCanvas.strengths && localCanvas.strengths.trim() !== '') completedItems++;
     if (localCanvas.weaknesses && localCanvas.weaknesses.trim() !== '') completedItems++;
     if (localCanvas.opportunities && localCanvas.opportunities.trim() !== '') completedItems++;
@@ -498,6 +499,46 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
           </div>
 
           <div className="block-content">
+            {/* Descrição do Negócio */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon">🏢</span>
+                <h4>Descrição do Negócio</h4>
+              </div>
+              <Label>Descreva seu negócio ou projeto:</Label>
+              <Textarea
+                value={localCanvas.business || ""}
+                onChange={(e) => handleTextChange("business", e.target.value)}
+                placeholder="Ex: Uma empresa de tecnologia que oferece soluções de automação para pequenas e médias empresas..."
+                className="mt-1 mb-2 min-h-[100px]"
+              />
+              <div className="flex gap-2 mt-3">
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm"
+                  className="flex items-center gap-1"
+                  onClick={() => setLocation("/examples")}
+                >
+                  <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                  Veja Exemplos
+                </Button>
+                <Button 
+                  type="button" 
+                  variant="outline" 
+                  size="sm"
+                  className="flex items-center gap-1"
+                  onClick={() => setLocation("/ai-canvas")}
+                >
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                    <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                  </svg>
+                  Preencha o Canvas com IA
+                </Button>
+              </div>
+            </div>
+
             {/* Matriz SWOT */}
             <div className="card">
               <div className="card-header">
@@ -1399,6 +1440,42 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
           <div className="channel-strategy-container">
 
           </div>
+        </div>
+      </div>
+
+      {/* Bloco de Inspiração - após Estratégia de Canais */}
+      <div className="mt-6 p-4 bg-amber-50 rounded-lg border border-amber-200">
+        <div className="flex items-center gap-2 mb-3">
+          <span className="text-2xl">💡</span>
+          <h3 className="text-amber-800 font-semibold text-lg">Precisa de inspiração? Use um dos nossos exemplos</h3>
+        </div>
+        <p className="text-amber-700 mb-4">
+          Explore exemplos práticos de Canvas de Marketing preenchidos para diferentes tipos de negócios e obtenha insights para o seu próprio projeto.
+        </p>
+        <div className="flex gap-3">
+          <Button 
+            type="button" 
+            variant="default" 
+            size="sm"
+            className="bg-amber-600 hover:bg-amber-700 text-white"
+            onClick={() => setLocation("/examples")}
+          >
+            <FontAwesomeIcon icon={faPlay} className="h-4 w-4 mr-2" />
+            Ver Exemplos Práticos
+          </Button>
+          <Button 
+            type="button" 
+            variant="outline" 
+            size="sm"
+            className="border-amber-600 text-amber-700 hover:bg-amber-100"
+            onClick={() => setLocation("/ai-canvas")}
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+              <polyline points="22 4 12 14.01 9 11.01"></polyline>
+            </svg>
+            Gerar com Inteligência Artificial
+          </Button>
         </div>
       </div>
 
