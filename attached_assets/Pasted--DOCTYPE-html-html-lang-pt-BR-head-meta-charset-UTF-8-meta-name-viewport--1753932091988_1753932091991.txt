@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Funil de Marketing Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .funnel-stage {
+            transition: all 0.3s ease-in-out;
+        }
+        .funnel-stage:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .loader {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #3498db;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+        }
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        .form-checkbox:checked {
+            background-color: #2563eb;
+            border-color: #2563eb;
+        }
+        /* Estilos do Funil Visual Melhorados */
+        .visual-funnel-container {
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            gap: 10px;
+            height: 300px;
+            margin-top: 20px;
+            padding: 0 10px;
+        }
+        .visual-funnel-stage {
+            width: clamp(100px, 30%, 150px);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-end;
+            color: white;
+            padding: 10px;
+            border-radius: 8px 8px 0 0;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+        .visual-funnel-stage:hover {
+            transform: translateY(-5px);
+        }
+        .visual-funnel-stage .number,
+        .visual-funnel-stage .label {
+            text-shadow: 0 1px 3px rgba(0,0,0,0.6);
+        }
+        .visual-funnel-stage .number {
+            font-size: clamp(1.1rem, 3vw, 1.5rem);
+            font-weight: bold;
+            margin-bottom: 5px;
+            word-break: break-all;
+        }
+        .visual-funnel-stage .label {
+            font-size: clamp(0.8rem, 2vw, 0.9rem);
+            font-weight: 500;
+        }
+        .stage-visitors { background-color: #3b82f6; } /* blue-500 */
+        .stage-leads { background-color: #10b981; } /* emerald-500 */
+        .stage-sales { background-color: #ef4444; } /* red-500 */
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <div class="container mx-auto p-4 md:p-8 max-w-6xl">
+        
+        <header class="text-center mb-8">
+            <h1 class="text-3xl md:text-4xl font-bold text-gray-900">Gerador de Estratégia de Marketing Digital</h1>
+            <p class="mt-2 text-lg text-gray-600">Defina seus objetivos e estruture seu funil de vendas com base no seu negócio e orçamento.</p>
+        </header>
+
+        <div class="bg-white p-6 rounded-xl shadow-md mb-8">
+            <div class="grid md:grid-cols-3 gap-8">
+                <div>
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800">1. Tipo de Negócio</h2>
+                     <label for="business-type" class="sr-only">Tipo de negócio digital:</label>
+                    <select id="business-type" class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition">
+                        <option value="e-commerce">E-commerce</option>
+                        <option value="saas">SaaS (Software as a Service)</option>
+                        <option value="infoproduto">Infoproduto (Cursos, E-books)</option>
+                        <option value="consultoria">Consultoria Online</option>
+                        <option value="afiliados">Marketing de Afiliados</option>
+                        <option value="marketplace">Marketplace</option>
+                        <option value="aplicativos">Aplicativos e Softwares</option>
+                        <option value="webinarios">Webinários e Eventos Online</option>
+                        <option value="membros">Membros/Assinaturas</option>
+                        <option value="dropshipping">Dropshipping</option>
+                        <option value="outro">Outro</option>
+                    </select>
+                </div>
+                <div>
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800">2. Orçamento</h2>
+                    <div class="relative">
+                        <span class="absolute inset-y-0 left-0 flex items-center pl-3 text-gray-500">R$</span>
+                        <input type="number" id="budget" placeholder="Ex: 5000" class="w-full pl-10 pr-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                </div>
+                <div>
+                    <h2 class="text-xl font-semibold mb-4 text-gray-800">3. Meta de Vendas</h2>
+                    <div class="space-y-3">
+                        <div>
+                            <label for="sales-goal" class="sr-only">Meta de Vendas (unidades)</label>
+                            <input type="number" id="sales-goal" placeholder="Ex: 50" value="50" class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition">
+                        </div>
+                    </div>
+                </div>
+                <!-- Campos de Detalhes do Negócio -->
+                <div id="business-details-container" class="md:col-span-3 grid md:grid-cols-3 gap-8">
+                    <div>
+                        <label for="business-name-input" class="font-medium text-gray-700">Nome do Negócio</label>
+                        <input type="text" id="business-name-input" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                     <div>
+                        <label for="lead-rate-input" class="font-medium text-gray-700">Taxa de Leads (%)</label>
+                        <input type="number" id="lead-rate-input" step="0.1" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                     <div>
+                        <label for="sale-rate-input" class="font-medium text-gray-700">Taxa de Vendas (%)</label>
+                        <input type="number" id="sale-rate-input" step="0.1" class="mt-1 w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition">
+                    </div>
+                </div>
+
+                 <div class="md:col-span-3">
+                     <label class="font-medium text-gray-700">Outros objetivos de apoio</label>
+                     <div class="mt-2 grid grid-cols-2 md:grid-cols-5 gap-x-4 gap-y-2">
+                         <label class="flex items-center space-x-3">
+                             <input type="checkbox" name="other_objectives" value="Aumentar Reconhecimento da Marca" class="form-checkbox h-5 w-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                             <span class="text-gray-700">Reconhecimento da Marca</span>
+                         </label>
+                         <label class="flex items-center space-x-3">
+                             <input type="checkbox" name="other_objectives" value="Gerar Leads Qualificados" class="form-checkbox h-5 w-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                             <span class="text-gray-700">Geração de Leads</span>
+                         </label>
+                         <label class="flex items-center space-x-3">
+                             <input type="checkbox" name="other_objectives" value="Aumentar o Tráfego do Site" class="form-checkbox h-5 w-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                             <span class="text-gray-700">Tráfego para o Site</span>
+                         </label>
+                         <label class="flex items-center space-x-3">
+                             <input type="checkbox" name="other_objectives" value="Aumentar Engajamento nas Redes Sociais" class="form-checkbox h-5 w-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                             <span class="text-gray-700">Engajamento Social</span>
+                         </label>
+                          <label class="flex items-center space-x-3">
+                             <input type="checkbox" id="other-objective-checkbox" class="form-checkbox h-5 w-5 text-blue-600 rounded border-gray-300 focus:ring-blue-500">
+                             <span class="text-gray-700">Outro</span>
+                         </label>
+                     </div>
+                     <div id="custom-objective-container" class="mt-2 hidden">
+                         <input type="text" id="custom-objective-input" placeholder="Digite seu objetivo personalizado" class="w-full md:w-1/2 p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 transition">
+                     </div>
+                 </div>
+            </div>
+
+            <div class="mt-8 pt-6 border-t">
+                <h2 class="text-2xl font-bold text-gray-900 mb-2 text-center">📊 Projeção do Funil de Conversão</h2>
+                <div id="conversion-rates-info" class="text-center text-gray-600 mb-4"></div>
+                <div id="visual-funnel" class="visual-funnel-container"></div>
+            </div>
+
+            <div class="mt-8 text-center">
+                <button id="generate-strategy" class="w-full sm:w-auto bg-blue-600 text-white font-bold py-3 px-8 rounded-lg hover:bg-blue-700 transition-colors duration-300 shadow-lg hover:shadow-xl focus:outline-none focus:ring-4 focus:ring-blue-300 text-lg">
+                    Gerar Estratégia com IA
+                </button>
+            </div>
+        </div>
+
+        <div id="results" class="hidden">
+            <div id="loader" class="flex justify-center items-center my-10 hidden">
+                <div class="loader"></div>
+                <p class="ml-4 text-gray-600">Analisando e construindo a melhor estratégia para você...</p>
+            </div>
+            
+            <div id="strategy-content">
+                <div class="mb-8">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">🎯 Seus Objetivos Estratégicos</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-blue-500 col-span-1 md:col-span-1">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Objetivo Principal</h3>
+                            <p id="primary-objective" class="text-gray-600"></p>
+                        </div>
+                        <div class="bg-white p-6 rounded-xl shadow-md border-l-4 border-green-500 col-span-1 md:col-span-2">
+                            <h3 class="text-lg font-semibold text-gray-800 mb-2">Objetivos Secundários</h3>
+                            <ul id="secondary-objectives" class="list-disc list-inside text-gray-600 space-y-1"></ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mb-12">
+                    <h2 class="text-2xl font-bold text-gray-900 mb-4">🔻 Funil de Vendas Sugerido pela IA</h2>
+                    <div class="grid md:grid-cols-3 gap-6">
+                        <div id="tofu" class="funnel-stage bg-white p-6 rounded-xl shadow-md"></div>
+                        <div id="mofu" class="funnel-stage bg-white p-6 rounded-xl shadow-md"></div>
+                        <div id="bofu" class="funnel-stage bg-white p-6 rounded-xl shadow-md"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div id="error-message" class="hidden bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded-lg relative mt-6" role="alert">
+            <strong class="font-bold">Ocorreu um erro!</strong>
+            <span class="block sm:inline" id="error-text"></span>
+        </div>
+    </div>
+
+    <script type="module">
+        // --- Elementos do DOM ---
+        const generateButton = document.getElementById('generate-strategy');
+        const budgetInput = document.getElementById('budget');
+        const salesGoalInput = document.getElementById('sales-goal');
+        const businessTypeSelect = document.getElementById('business-type');
+        const businessNameInput = document.getElementById('business-name-input');
+        const leadRateInput = document.getElementById('lead-rate-input');
+        const saleRateInput = document.getElementById('sale-rate-input');
+        const otherObjectiveCheckbox = document.getElementById('other-objective-checkbox');
+        const customObjectiveContainer = document.getElementById('custom-objective-container');
+        const resultsSection = document.getElementById('results');
+        const loader = document.getElementById('loader');
+        const strategyContent = document.getElementById('strategy-content');
+        const errorMessage = document.getElementById('error-message');
+        const errorText = document.getElementById('error-text');
+
+        // --- Dados ---
+        const conversionRates = {
+            'e-commerce': { leads: 20.0, sales: 2.0 },
+            'saas': { leads: 15.0, sales: 5.0 },
+            'infoproduto': { leads: 30.0, sales: 4.0 },
+            'consultoria': { leads: 25.0, sales: 10.0 },
+            'afiliados': { leads: 17.5, sales: 2.5 },
+            'marketplace': { leads: 11.5, sales: 2.0 },
+            'aplicativos': { leads: 17.5, sales: 3.0 },
+            'webinarios': { leads: 37.5, sales: 8.5 },
+            'membros': { leads: 25.0, sales: 6.0 },
+            'dropshipping': { leads: 17.5, sales: 2.0 }
+        };
+
+        // --- Event Listeners ---
+        generateButton.addEventListener('click', handleGenerateStrategy);
+        businessTypeSelect.addEventListener('change', updateBusinessDetails);
+        salesGoalInput.addEventListener('input', calculateAndDisplayProjection);
+        businessNameInput.addEventListener('input', calculateAndDisplayProjection);
+        leadRateInput.addEventListener('input', calculateAndDisplayProjection);
+        saleRateInput.addEventListener('input', calculateAndDisplayProjection);
+        otherObjectiveCheckbox.addEventListener('change', () => {
+            customObjectiveContainer.classList.toggle('hidden', !otherObjectiveCheckbox.checked);
+        });
+
+        // --- Funções ---
+        function updateBusinessDetails() {
+            const businessType = businessTypeSelect.value;
+            if (businessType === 'outro') {
+                businessNameInput.value = '';
+                leadRateInput.value = '10.0';
+                saleRateInput.value = '5.0';
+                businessNameInput.focus();
+            } else {
+                const rates = conversionRates[businessType];
+                businessNameInput.value = businessTypeSelect.options[businessTypeSelect.selectedIndex].text;
+                leadRateInput.value = rates.leads.toFixed(1);
+                saleRateInput.value = rates.sales.toFixed(1);
+            }
+            calculateAndDisplayProjection();
+        }
+
+        function getProjectionData() {
+            const rates = {
+                leads: parseFloat(leadRateInput.value) || 0,
+                sales: parseFloat(saleRateInput.value) || 0
+            };
+            const businessTypeName = businessNameInput.value || "Negócio não definido";
+            return { rates, businessTypeName };
+        }
+
+        function calculateAndDisplayProjection() {
+            const salesGoal = parseFloat(salesGoalInput.value) || 0;
+            const { rates, businessTypeName } = getProjectionData();
+
+            if (salesGoal <= 0) {
+                document.getElementById('visual-funnel').innerHTML = `<p class="text-gray-500 w-full text-center">Insira uma meta de vendas para ver a projeção.</p>`;
+                document.getElementById('conversion-rates-info').innerHTML = '';
+                return;
+            }
+
+            if (rates.leads <= 0 || rates.sales <= 0) {
+                 document.getElementById('visual-funnel').innerHTML = `<p class="text-gray-500 w-full text-center">Por favor, insira taxas de conversão válidas.</p>`;
+                 document.getElementById('conversion-rates-info').innerHTML = `Taxas de conversão para <strong>${businessTypeName}</strong>`;
+                 return;
+            }
+
+            const leadsNeeded = Math.ceil(salesGoal / (rates.sales / 100));
+            const visitorsNeeded = Math.ceil(leadsNeeded / (rates.leads / 100));
+
+            const maxVal = visitorsNeeded > 0 ? visitorsNeeded : 1;
+            const visitorHeight = 100;
+            const leadHeight = Math.max(10, (leadsNeeded / maxVal) * 100);
+            const saleHeight = Math.max(5, (salesGoal / maxVal) * 100);
+
+            document.getElementById('conversion-rates-info').innerHTML = `
+                Taxas de conversão para <strong>${businessTypeName}</strong>: 
+                <strong>${rates.leads}%</strong> (Visitantes para Leads) e <strong>${rates.sales}%</strong> (Leads para Vendas).
+            `;
+
+            document.getElementById('visual-funnel').innerHTML = `
+                <div class="visual-funnel-stage stage-visitors" style="height: ${visitorHeight}%;">
+                    <div class="number">${formatNumber(visitorsNeeded)}</div>
+                    <div class="label">Visitantes</div>
+                </div>
+                <div class="visual-funnel-stage stage-leads" style="height: ${leadHeight}%;">
+                    <div class="number">${formatNumber(leadsNeeded)}</div>
+                    <div class="label">Leads</div>
+                </div>
+                <div class="visual-funnel-stage stage-sales" style="height: ${saleHeight}%;">
+                    <div class="number">${formatNumber(salesGoal)}</div>
+                    <div class="label">Vendas</div>
+                </div>
+            `;
+        }
+        
+        async function handleGenerateStrategy() {
+            const budget = budgetInput.value;
+            const salesGoal = salesGoalInput.value;
+            const { rates, businessTypeName } = getProjectionData();
+            
+            const otherObjectives = Array.from(document.querySelectorAll('input[name="other_objectives"]:checked')).map(cb => cb.value);
+            if(otherObjectiveCheckbox.checked) {
+                const customObjective = document.getElementById('custom-objective-input').value;
+                if(customObjective) otherObjectives.push(customObjective);
+            }
+
+            if (!budget || isNaN(budget) || budget <= 0) { showError("Por favor, insira um valor de orçamento válido."); return; }
+            if (!salesGoal || isNaN(salesGoal) || salesGoal <= 0) { showError("Por favor, insira uma meta de vendas válida."); return; }
+            if (!businessTypeName || businessTypeName.trim() === 'Negócio não definido' || businessTypeName.trim() === '') { showError("Por favor, defina o nome do seu negócio."); return; }
+            if (!rates || rates.leads <= 0 || rates.sales <= 0) { showError("Por favor, insira taxas de conversão válidas."); return; }
+
+
+            hideError();
+            resultsSection.classList.remove('hidden');
+            strategyContent.classList.add('hidden');
+            loader.classList.remove('hidden');
+
+            try {
+                const prompt = `
+                    Como um especialista em marketing digital, crie uma estratégia completa com base nas seguintes informações:
+                    - Tipo de Negócio: ${businessTypeName}
+                    - Orçamento Total: R$ ${budget}
+                    - Objetivo Principal: Gerar ${salesGoal} vendas.
+                    - Outros Objetivos de Apoio: ${otherObjectives.join(', ') || 'Nenhum'}
+                    - Taxas de Conversão do Negócio: ${rates.leads}% de Visitantes para Leads, e ${rates.sales}% de Leads para Vendas.
+
+                    A resposta DEVE ser um objeto JSON.
+                    Com base em TODOS os dados acima, defina um 'primaryObjective' (objetivo principal) claro e conciso.
+                    Defina de 2 a 3 'secondaryObjectives' (objetivos secundários).
+                    Estruture um 'salesFunnel' (funil de vendas) com as etapas Topo (ToFu), Meio (MoFu) e Fundo (BoFu). A alocação de verba deve ser inteligente e considerar as taxas de conversão do setor.
+                    Para cada etapa do funil, forneça:
+                    1.  'title': O nome da etapa.
+                    2.  'strategy': Uma descrição da estratégia para aquela etapa.
+                    3.  'budgetPercentage': A porcentagem do orçamento a ser alocada (soma deve ser 100).
+                    4.  'channels': Um array com os canais de marketing recomendados.
+                `;
+
+                const payload = createApiPayload(prompt);
+                const apiKey = ""; 
+                const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${apiKey}`;
+                
+                const response = await fetch(apiUrl, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+
+                if (!response.ok) {
+                    const errorData = await response.json();
+                    throw new Error(errorData.error?.message || "Falha ao comunicar com a API.");
+                }
+
+                const result = await response.json();
+                
+                if (result.candidates?.[0]?.content?.parts?.[0]?.text) {
+                    const strategyData = JSON.parse(result.candidates[0].content.parts[0].text);
+                    displayAiStrategy(strategyData, parseFloat(budget));
+                } else {
+                    throw new Error("A API retornou uma resposta inesperada ou vazia.");
+                }
+
+            } catch (error) {
+                console.error("Erro ao gerar estratégia:", error);
+                showError(`Não foi possível gerar a estratégia. Detalhes: ${error.message}`);
+            } finally {
+                loader.classList.add('hidden');
+                strategyContent.classList.remove('hidden');
+            }
+        }
+
+        function displayAiStrategy(strategyData, totalBudget) {
+            document.getElementById('primary-objective').textContent = strategyData.primaryObjective;
+            const secondaryObjectivesList = document.getElementById('secondary-objectives');
+            secondaryObjectivesList.innerHTML = '';
+            strategyData.secondaryObjectives.forEach(obj => {
+                const li = document.createElement('li');
+                li.textContent = obj;
+                secondaryObjectivesList.appendChild(li);
+            });
+
+            const { tofu, mofu, bofu } = strategyData.salesFunnel;
+            displayFunnelStage('tofu', tofu, totalBudget, 'border-t-4 border-cyan-400');
+            displayFunnelStage('mofu', mofu, totalBudget, 'border-t-4 border-teal-400');
+            displayFunnelStage('bofu', bofu, totalBudget, 'border-t-4 border-emerald-400');
+        }
+        
+        function displayFunnelStage(elementId, stageData, totalBudget, borderColor) {
+            const stageElement = document.getElementById(elementId);
+            const stageBudget = (totalBudget * (stageData.budgetPercentage / 100)).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+            
+            stageElement.className = `funnel-stage bg-white p-6 rounded-xl shadow-md ${borderColor}`;
+            stageElement.innerHTML = `
+                <h3 class="text-xl font-bold text-gray-800 mb-3">${stageData.title}</h3>
+                <div class="mb-4">
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-sm font-medium text-gray-700">Orçamento: ${stageBudget}</span>
+                        <span class="text-sm font-medium text-blue-700">${stageData.budgetPercentage}%</span>
+                    </div>
+                    <div class="w-full bg-gray-200 rounded-full h-2.5">
+                        <div class="bg-blue-600 h-2.5 rounded-full" style="width: ${stageData.budgetPercentage}%"></div>
+                    </div>
+                </div>
+                <div class="mb-4">
+                    <h4 class="font-semibold text-gray-700 mb-2">Estratégia:</h4>
+                    <p class="text-gray-600 text-sm">${stageData.strategy}</p>
+                </div>
+                <div>
+                    <h4 class="font-semibold text-gray-700 mb-2">Canais Sugeridos:</h4>
+                    <div class="flex flex-wrap gap-2">
+                        ${stageData.channels.map(channel => `<span class="bg-gray-200 text-gray-800 text-xs font-medium px-2.5 py-1 rounded-full">${channel}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+        }
+
+        function createApiPayload(prompt) {
+             return {
+                contents: [{ role: "user", parts: [{ text: prompt }] }],
+                generationConfig: {
+                    responseMimeType: "application/json",
+                    responseSchema: {
+                        type: "OBJECT",
+                        properties: {
+                            primaryObjective: { type: "STRING" },
+                            secondaryObjectives: { type: "ARRAY", items: { type: "STRING" } },
+                            salesFunnel: {
+                                type: "OBJECT",
+                                properties: {
+                                    tofu: { type: "OBJECT", properties: { title: { type: "STRING" }, strategy: { type: "STRING" }, budgetPercentage: { type: "NUMBER" }, channels: { type: "ARRAY", items: { type: "STRING" } } }, required: ["title", "strategy", "budgetPercentage", "channels"] },
+                                    mofu: { type: "OBJECT", properties: { title: { type: "STRING" }, strategy: { type: "STRING" }, budgetPercentage: { type: "NUMBER" }, channels: { type: "ARRAY", items: { type: "STRING" } } }, required: ["title", "strategy", "budgetPercentage", "channels"] },
+                                    bofu: { type: "OBJECT", properties: { title: { type: "STRING" }, strategy: { type: "STRING" }, budgetPercentage: { type: "NUMBER" }, channels: { type: "ARRAY", items: { type: "STRING" } } }, required: ["title", "strategy", "budgetPercentage", "channels"] }
+                                }
+                            }
+                        },
+                        required: ["primaryObjective", "secondaryObjectives", "salesFunnel"]
+                    }
+                }
+            };
+        }
+
+        function formatNumber(num) {
+            return new Intl.NumberFormat('pt-BR').format(Math.round(num));
+        }
+
+        function showError(message) {
+            errorText.textContent = message;
+            errorMessage.classList.remove('hidden');
+        }
+
+        function hideError() {
+            errorMessage.classList.add('hidden');
+        }
+        
+        // --- Inicialização ---
+        updateBusinessDetails();
+    </script>
+</body>
+</html>
