@@ -274,44 +274,24 @@ export default function Planning() {
                     />
                   </div>
                   
+                  <div className="flex justify-center gap-4 my-4">
+                    <Button variant="outline">
+                      <Lightbulb className="w-4 h-4 mr-2" />
+                      Ver Exemplos Práticos
+                    </Button>
+                    <Button onClick={handleFillCanvasWithAI}>
+                      <Rocket className="w-4 h-4 mr-2" />
+                      Gerar Com Inteligência Artificial
+                    </Button>
+                  </div>
+                  
                   <div className="text-center space-y-4">
                     <p className="text-gray-600 text-sm">
                       Ou comece o preenchimento do seu Canvas e aprenda em cada uma das etapas como criar uma Estratégia de Marketing de Sucesso.
                     </p>
                   </div>
 
-                  <div className="mt-6">
-                    <p className="text-gray-600 mb-4 text-center">
-                      💡 Precisa de inspiração? Use um dos nossos exemplos:
-                    </p>
-                    
-                    <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                      {examples.map((example) => (
-                        <Card
-                          key={example.id}
-                          className={`cursor-pointer transition-all duration-200 hover:shadow-lg ${
-                            selectedExample === example.id ? 'ring-2 ring-[#0367A6]' : ''
-                          }`}
-                          onClick={() => handleExampleSelect(example.id)}
-                        >
-                          <CardContent className="p-4 text-center">
-                            <div className={`${example.color} w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-3`}>
-                              <example.icon className="h-6 w-6 text-white" />
-                            </div>
-                            <h3 className="font-semibold text-[#010D26] mb-2">{example.title}</h3>
-                            <p className="text-sm text-gray-600 mb-3">{example.description}</p>
-                            <div className="flex flex-wrap gap-1 justify-center">
-                              {example.tags.map((tag) => (
-                                <Badge key={tag} variant="secondary" className="text-xs">
-                                  {tag}
-                                </Badge>
-                              ))}
-                            </div>
-                          </CardContent>
-                        </Card>
-                      ))}
-                    </div>
-                  </div>
+                  
                 </div>
               </CardContent>
             </Card>
