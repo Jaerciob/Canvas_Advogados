@@ -46,7 +46,7 @@ import MessagesLearnContent from "@/components/learning/MessagesLearnContent";
 import ChannelsLearnContent from "@/components/learning/ChannelsLearnContent";
 import SwotLearning from "@/components/learning/SwotLearning";
 
-// Estilos CSS específicos para o componente
+// Estilos CSS específicos para o componente - Updated with new buttons layout
 import "./CanvasMarketing.css";
 
 type CanvasMarketingProps = {
@@ -58,6 +58,9 @@ type CanvasMarketingProps = {
 export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMarketingProps) {
   const { toast } = useToast();
   const [, setLocation] = useLocation();
+  
+  // Debug log to verify component reload
+  console.log("CanvasMarketing component loaded with new button layout");
   const canvasRef = useRef<HTMLDivElement>(null);
   const [localCanvas, setLocalCanvas] = useState<Canvas>(canvasData);
   
@@ -512,6 +515,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 placeholder="Ex: Uma empresa de tecnologia que oferece soluções de automação para pequenas e médias empresas..."
                 className="mt-1 mb-2 min-h-[100px]"
               />
+              {/* Botões de ação abaixo da descrição do negócio */}
               <div className="flex gap-3 mt-3">
                 <Button 
                   type="button" 
