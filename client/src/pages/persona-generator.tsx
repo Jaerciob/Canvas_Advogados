@@ -1,7 +1,7 @@
 import { useState, useEffect } from "react";
-import Header from "@/components/layout/Header";
-import Footer from "@/components/layout/Footer";
+import { useLocation } from "wouter";
 import { Button } from "@/components/ui/button";
+import { ChevronLeft } from "lucide-react";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -11,6 +11,7 @@ import { check_secrets, ask_secrets } from "@/utils/secretsHelper";
 
 export default function PersonaGenerator() {
   const { toast } = useToast();
+  const [, setLocation] = useLocation();
   const [loading, setLoading] = useState(false);
   const [showResult, setShowResult] = useState(false);
   const [error, setError] = useState("");
@@ -141,90 +142,95 @@ Sofia trabalha há 8 anos com marketing digital e se especializou em estratégia
   };
 
   return (
-    <div className="min-h-screen flex flex-col">
-      <Header />
-      
-      <main className="flex-grow">
-        <div className="container mx-auto px-4 py-8 max-w-4xl">
-          <h1 className="text-3xl font-bold text-center mb-6">Gerador de Personas</h1>
-          
-          <form onSubmit={handleGeneratePersona}>
-            <Card>
-              <CardHeader>
-                <CardTitle>Informações da Persona</CardTitle>
-                <CardDescription>Preencha os dados para gerar uma persona personalizada</CardDescription>
-              </CardHeader>
-              <CardContent className="space-y-4">
-                <div>
-                  <Label htmlFor="currentMarket">Mercado atual</Label>
-                  <Input 
-                    id="currentMarket" 
-                    placeholder="Ex: Marketing digital, E-commerce, SaaS..." 
-                    value={formData.currentMarket}
-                    onChange={handleInputChange}
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="personaInfo">Informações sobre a possível persona</Label>
-                  <Textarea 
-                    id="personaInfo" 
-                    placeholder="Descreva o que você já sabe sobre sua persona ideal..." 
-                    rows={3}
-                    value={formData.personaInfo}
-                    onChange={handleInputChange}
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="site1">Site que a persona utiliza</Label>
-                  <Input 
-                    id="site1" 
-                    placeholder="https://exemplo.com" 
-                    value={formData.site1}
-                    onChange={handleInputChange}
-                  />
-                </div>
-                
-                <div>
-                  <Label htmlFor="site2">Site do principal concorrente</Label>
-                  <Input 
-                    id="site2" 
-                    placeholder="https://concorrente.com" 
-                    value={formData.site2}
-                    onChange={handleInputChange}
-                  />
-                </div>
-                
-                {error && <p className="text-red-500 text-sm">{error}</p>}
-                
-                <div className="flex justify-center pt-4">
-                  <Button type="submit" disabled={loading}>
-                    {loading ? "Gerando..." : "Gerar Persona"}
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-          </form>
-          
-          {showResult && (
-            <Card className="mt-8">
-              <CardHeader>
-                <CardTitle>Persona Gerada</CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="prose max-w-none">
-                  <div dangerouslySetInnerHTML={{ 
-                    __html: resultContent.replace(/\n/g, '<br />') 
-                  }} />
-                </div>
-              </CardContent>
-            </Card>
-          )}
+    <div className="min-h-screen bg-neutral-50">
+      <div className="container mx-auto px-4 py-8 max-w-4xl">
+        <div className="mb-6">
+          <Button 
+            variant="ghost" 
+            onClick={() => setLocation("/")}
+            className="flex items-center gap-2"
+          >
+            <ChevronLeft className="h-4 w-4" />
+            Voltar ao Canvas
+          </Button>
         </div>
-      </main>
-      
-      <Footer />
+        
+        <h1 className="text-3xl font-bold text-center mb-6">Ferramenta de Criação de Personas</h1>
+        
+        <form onSubmit={handleGeneratePersona}>
+          <Card>
+            <CardHeader>
+              <CardTitle>Informações da Persona</CardTitle>
+              <CardDescription>Preencha os dados para gerar uma persona personalizada</CardDescription>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <Label htmlFor="currentMarket">Mercado atual</Label>
+                <Input 
+                  id="currentMarket" 
+                  placeholder="Ex: Marketing digital, E-commerce, SaaS..." 
+                  value={formData.currentMarket}
+                  onChange={handleInputChange}
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="personaInfo">Informações sobre a possível persona</Label>
+                <Textarea 
+                  id="personaInfo" 
+                  placeholder="Descreva o que você já sabe sobre sua persona ideal..." 
+                  rows={3}
+                  value={formData.personaInfo}
+                  onChange={handleInputChange}
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="site1">Site que a persona utiliza</Label>
+                <Input 
+                  id="site1" 
+                  placeholder="https://exemplo.com" 
+                  value={formData.site1}
+                  onChange={handleInputChange}
+                />
+              </div>
+              
+              <div>
+                <Label htmlFor="site2">Site do principal concorrente</Label>
+                <Input 
+                  id="site2" 
+                  placeholder="https://concorrente.com" 
+                  value={formData.site2}
+                  onChange={handleInputChange}
+                />
+              </div>
+              
+              {error && <p className="text-red-500 text-sm">{error}</p>}
+              
+              <div className="flex justify-center pt-4">
+                <Button type="submit" disabled={loading}>
+                  {loading ? "Gerando..." : "Gerar Persona"}
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        </form>
+        
+        {showResult && (
+          <Card className="mt-8">
+            <CardHeader>
+              <CardTitle>Persona Gerada</CardTitle>
+            </CardHeader>
+            <CardContent>
+              <div className="prose max-w-none">
+                <div dangerouslySetInnerHTML={{ 
+                  __html: resultContent.replace(/\n/g, '<br />') 
+                }} />
+              </div>
+            </CardContent>
+          </Card>
+        )}
+      </div>
     </div>
   );
 }
