@@ -67,6 +67,12 @@ A comprehensive digital marketing strategy development platform that leverages A
 ✓ Improved SWOT data formatting with bullet points for better readability
 ✓ Fixed useEffect dependencies for proper data transfer lifecycle
 ✓ Added competitor name filtering to prevent empty entries in Canvas
+✓ Created Digital Marketing Objectives Definition tool (31/07/2025)
+✓ Implemented comprehensive 7-step objectives definition workflow
+✓ Added route /objectives-definer for the new tool
+✓ Updated "Aplique" button in "Objetivos Principais" section to open the tool
+✓ Tool includes: objective selection, target audience, metrics, timelines, budget, channels, and differentiators
+✓ Features data persistence via localStorage and summary generation
 
 ## User Preferences
 - Language: Portuguese (Brazilian)
