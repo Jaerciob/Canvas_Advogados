@@ -828,11 +828,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Rota para gerar ideias de conteúdo para Instagram
+  // Rota para gerar conteúdo com IA (Instagram ou outros tipos)
   app.post("/api/generate-content", async (req, res) => {
     try {
-      const { contentType, topic, strategyType, brandVoice } = req.body;
+      const { contentType, topic, strategyType, brandVoice, prompt } = req.body;
       
+      // Se for um prompt direto, usar o serviço Gemini
+      if (prompt) {
+        console.log('Gerando conteúdo com Gemini usando prompt direto');
+        const content = await geminiService.generateText(prompt);
+        return res.json({ content });
+      }
+      
+      // Se não for prompt direto, usar o serviço de geração de conteúdo Instagram
       if (!contentType || !topic) {
         return res.status(400).json({ error: "Tipo de conteúdo e tópico são obrigatórios" });
       }
@@ -852,7 +860,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.json(result);
     } catch (error) {
       console.error('Erro ao gerar conteúdo:', error);
-      res.status(500).json({ error: "Falha ao gerar ideias de conteúdo" });
+      res.status(500).json({ error: "Falha ao gerar conteúdo" });
     }
   });
   

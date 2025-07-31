@@ -15,6 +15,7 @@ import CompetitorAnalysis from "@/pages/competitor-analysis";
 import PersonaGenerator from "@/pages/persona-generator";
 import PersonasPage from "@/pages/personas";
 import ChannelPlanner from "@/pages/channel-planner";
+import SalesFunnel from "@/pages/sales-funnel";
 import { useEffect } from "react";
 
 // Página principal - Canvas de Marketing
@@ -41,6 +42,7 @@ function Router() {
       <Route path="/persona-generator" component={PersonaGenerator} />
       <Route path="/personas" component={PersonasPage} />
       <Route path="/channel-planner/:id" component={ChannelPlanner} />
+      <Route path="/sales-funnel" component={SalesFunnel} />
       
       {/* Página não encontrada */}
       <Route component={NotFound} />
