@@ -1452,30 +1452,57 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
         <p className="text-amber-700 mb-4">
           Explore exemplos práticos de Canvas de Marketing preenchidos para diferentes tipos de negócios e obtenha insights para o seu próprio projeto.
         </p>
-        <div className="flex gap-3">
-          <Button 
-            type="button" 
-            variant="default" 
-            size="sm"
-            className="bg-amber-600 hover:bg-amber-700 text-white"
-            onClick={() => setLocation("/examples")}
-          >
-            <FontAwesomeIcon icon={faPlay} className="h-4 w-4 mr-2" />
-            Ver Exemplos Práticos
-          </Button>
-          <Button 
-            type="button" 
-            variant="outline" 
-            size="sm"
-            className="border-amber-600 text-amber-700 hover:bg-amber-100"
-            onClick={() => setLocation("/ai-canvas")}
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-              <polyline points="22 4 12 14.01 9 11.01"></polyline>
-            </svg>
-            Gerar com Inteligência Artificial
-          </Button>
+        
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-4">
+          <div className="flex bg-white rounded-lg border border-[#0367A6]/30 shadow-sm hover:shadow-md hover:border-[#0367A6]/80 transition-all h-full">
+            <Button 
+              className="p-6 h-full w-full flex flex-col items-center justify-center bg-transparent hover:bg-blue-50/50 text-[#0367A6] rounded-lg"
+              variant="ghost"
+              onClick={() => alert("Exemplo E-commerce será aplicado")}
+            >
+              <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z" />
+                </svg>
+              </div>
+              <h4 className="font-medium text-[#0367A6] mb-2">E-commerce de Moda</h4>
+              <p className="text-sm text-[#0367A6]/70 text-center">Estratégia completa para loja online de moda sustentável</p>
+            </Button>
+          </div>
+
+          <div className="flex bg-white rounded-lg border border-[#0367A6]/30 shadow-sm hover:shadow-md hover:border-[#0367A6]/80 transition-all h-full">
+            <Button 
+              className="p-6 h-full w-full flex flex-col items-center justify-center bg-transparent hover:bg-blue-50/50 text-[#0367A6] rounded-lg"
+              variant="ghost"
+              onClick={() => alert("Exemplo EdTech será aplicado")}
+            >
+              <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path d="M12 14l9-5-9-5-9 5 9 5z" />
+                  <path d="M12 14l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998 12.078 12.078 0 01.665-6.479L12 14z" />
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 14l9-5-9-5-9 5 9 5zm0 0l6.16-3.422a12.083 12.083 0 01.665 6.479A11.952 11.952 0 0012 20.055a11.952 11.952 0 00-6.824-2.998a12.078 12.078 0 01.665-6.479L12 14zm-4 6v-7.5l4-2.222" />
+                </svg>
+              </div>
+              <h4 className="font-medium text-[#0367A6] mb-2">Startup de EdTech</h4>
+              <p className="text-sm text-[#0367A6]/70 text-center">Plano de lançamento para plataforma educacional</p>
+            </Button>
+          </div>
+
+          <div className="flex bg-white rounded-lg border border-[#0367A6]/30 shadow-sm hover:shadow-md hover:border-[#0367A6]/80 transition-all h-full">
+            <Button 
+              className="p-6 h-full w-full flex flex-col items-center justify-center bg-transparent hover:bg-blue-50/50 text-[#0367A6] rounded-lg"
+              variant="ghost"
+              onClick={() => alert("Exemplo SaaS será aplicado")}
+            >
+              <div className="w-12 h-12 bg-[#0367A6]/10 rounded-full flex items-center justify-center mb-3">
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-[#0367A6]" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+                </svg>
+              </div>
+              <h4 className="font-medium text-[#0367A6] mb-2">SaaS de Gestão</h4>
+              <p className="text-sm text-[#0367A6]/70 text-center">Estratégia de crescimento para software empresarial</p>  
+            </Button>
+          </div>
         </div>
       </div>
 
