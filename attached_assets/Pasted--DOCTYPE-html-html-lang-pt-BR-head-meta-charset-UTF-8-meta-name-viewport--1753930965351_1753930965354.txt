@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ferramenta de Criação de Personas - IA EmpreendaHub</title>
+    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <style>
+        :root {
+            --dark-blue: #010D26;
+            --medium-blue: #022859;
+            --light-blue: #0367A6;
+            --yellow: #F2A007;
+            --orange: #BF5B04;
+        }
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f5f8fa;
+            color: var(--dark-blue);
+        }
+        .header {
+            background-color: var(--dark-blue);
+            color: white;
+        }
+        .tab-active {
+            background-color: var(--light-blue);
+            color: white;
+        }
+        .tab {
+            background-color: #e5e7eb;
+            color: var(--dark-blue);
+        }
+        .btn-primary {
+            background-color: var(--light-blue);
+            color: white;
+        }
+        .btn-secondary {
+            background-color: var(--yellow);
+            color: var(--dark-blue);
+        }
+        .btn-tertiary {
+            background-color: var(--orange);
+            color: white;
+        }
+        .section-header {
+            background-color: var(--medium-blue);
+            color: white;
+        }
+        .form-section {
+            border-left: 4px solid var(--light-blue);
+        }
+        .tooltip {
+            position: relative;
+            display: inline-block;
+        }
+        .tooltip .tooltip-text {
+            visibility: hidden;
+            width: 250px;
+            background-color: var(--dark-blue);
+            color: white;
+            text-align: center;
+            border-radius: 6px;
+            padding: 10px;
+            position: absolute;
+            z-index: 1;
+            bottom: 125%;
+            left: 50%;
+            margin-left: -125px;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+        .tooltip:hover .tooltip-text {
+            visibility: visible;
+            opacity: 1;
+        }
+        .card {
+            border-radius: 8px;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            background-color: white;
+            overflow: hidden;
+        }
+        .persona-card {
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+        }
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        .input-field {
+            border: 1px solid #d1d5db;
+            border-radius: 0.375rem;
+            padding: 0.5rem 0.75rem;
+            width: 100%;
+        }
+        .input-field:focus {
+            outline: none;
+            border-color: var(--light-blue);
+            box-shadow: 0 0 0 3px rgba(3, 103, 166, 0.2);
+        }
+        .label-required:after {
+            content: " *";
+            color: var(--orange);
+        }
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #f9f9f9;
+            min-width: 160px;
+            box-shadow: 0px 8px 16px 0px rgba(0,0,0,0.2);
+            z-index: 1;
+        }
+        .dropdown:hover .dropdown-content {
+            display: block;
+        }
+        .ian-section {
+            background: linear-gradient(to right, var(--medium-blue), var(--light-blue));
+            color: white;
+        }
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: inline-block;
+        }
+        .file-input-wrapper input[type=file] {
+            font-size: 100px;
+            position: absolute;
+            left: 0;
+            top: 0;
+            opacity: 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="header py-4 px-6 flex justify-between items-center">
+        <div class="flex items-center">
+            <div class="bg-blue-400 h-10 w-10 flex items-center justify-center rounded mr-2">
+                <span class="font-bold text-dark-blue">IA</span>
+            </div>
+            <h1 class="text-xl font-bold">EmpreendaHub</h1>
+        </div>
+        <div class="text-sm">Powered by <a href="https://www.intents.com.br" target="_blank" class="underline">Intents</a></div>
+    </div>
+
+    <div class="container mx-auto p-4 max-w-6xl">
+        <div class="bg-white rounded-lg shadow p-6 mb-6">
+            <div class="mb-6 p-4 bg-blue-50 rounded-lg border-l-4 border-blue-500">
+                <p class="text-gray-700">
+                    <strong>Importante:</strong> Todas as informações são opcionais. Você pode contar com a IAN (Inteligência Artificial de Negócios) para complementar às informações que você forneceu e buscar dados reais de mercado para construir uma Persona que efetivamente possa gerar campanhas, produtos e ações de mais impacto para o seu negócio.
+                </p>
+            </div>
+
+            <div class="mb-8">
+                <div class="flex border-b">
+                    <button id="tab-fisica" class="tab-active py-2 px-4 w-1/2 font-medium text-center">Pessoa Física</button>
+                    <button id="tab-juridica" class="tab py-2 px-4 w-1/2 font-medium text-center">Pessoa Jurídica</button>
+                </div>
+            </div>
+
+            <!-- Formulário Pessoa Física -->
+            <div id="form-fisica" class="form-container">
+                <form id="persona-fisica-form">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h2 class="text-xl font-semibold">Dados Básicos</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label for="pf-nome" class="block text-sm font-medium mb-1">Nome da Persona</label>
+                                <input type="text" id="pf-nome" class="input-field" placeholder="Ex: Maria Silva">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-foto" class="block text-sm font-medium mb-1">URL da Foto (opcional)</label>
+                                <div class="flex">
+                                    <input type="text" id="pf-foto-url" class="input-field rounded-r-none" placeholder="URL da imagem ou faça upload">
+                                    <div class="file-input-wrapper">
+                                        <button class="bg-gray-200 px-3 py-2 rounded-r-md" type="button">
+                                            <i class="fas fa-upload"></i>
+                                        </button>
+                                        <input type="file" id="pf-foto-upload" accept="image/*">
+                                    </div>
+                                </div>
+                                <div id="pf-foto-preview" class="mt-2 hidden">
+                                    <img src="" alt="Preview" class="h-20 w-20 object-cover rounded">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Objetivos e Dores -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Objetivos e Dores</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Os objetivos são o que a persona quer alcançar. As dores são os problemas e desafios que ela enfrenta. Esta é a parte mais importante para seu negócio.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 gap-4">
+                            <div class="input-group">
+                                <label for="pf-objetivos" class="block text-sm font-medium mb-1">Principais objetivos</label>
+                                <textarea id="pf-objetivos" class="input-field" rows="3" placeholder="O que a persona busca alcançar? Ex: Ter mais tempo livre, economizar dinheiro..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-dores" class="block text-sm font-medium mb-1">Principais dores e desafios</label>
+                                <textarea id="pf-dores" class="input-field" rows="3" placeholder="Quais problemas a persona enfrenta? Ex: Falta de tempo, dificuldade em encontrar produtos de qualidade..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-obs-objetivos" class="block text-sm font-medium mb-1">Outras informações importantes</label>
+                                <textarea id="pf-obs-objetivos" class="input-field" rows="2" placeholder="Qualquer outra informação relevante sobre objetivos e dores"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segmentação Demográfica -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Segmentação Demográfica</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Características básicas e mensuráveis da sua persona como idade, gênero, renda, etc.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="input-group">
+                                <label for="pf-idade" class="block text-sm font-medium mb-1">Idade</label>
+                                <input type="number" id="pf-idade" class="input-field" placeholder="Ex: 35">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-genero" class="block text-sm font-medium mb-1">Gênero</label>
+                                <select id="pf-genero" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Masculino">Masculino</option>
+                                    <option value="Feminino">Feminino</option>
+                                    <option value="Não-binário">Não-binário</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-estado-civil" class="block text-sm font-medium mb-1">Estado Civil</label>
+                                <select id="pf-estado-civil" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Solteiro(a)">Solteiro(a)</option>
+                                    <option value="Casado(a)">Casado(a)</option>
+                                    <option value="União estável">União estável</option>
+                                    <option value="Divorciado(a)">Divorciado(a)</option>
+                                    <option value="Viúvo(a)">Viúvo(a)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-filhos" class="block text-sm font-medium mb-1">Filhos</label>
+                                <select id="pf-filhos" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Não possui">Não possui</option>
+                                    <option value="1 filho">1 filho</option>
+                                    <option value="2 filhos">2 filhos</option>
+                                    <option value="3 ou mais filhos">3 ou mais filhos</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-escolaridade" class="block text-sm font-medium mb-1">Escolaridade</label>
+                                <select id="pf-escolaridade" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Ensino Fundamental">Ensino Fundamental</option>
+                                    <option value="Ensino Médio">Ensino Médio</option>
+                                    <option value="Ensino Superior">Ensino Superior</option>
+                                    <option value="Pós-graduação">Pós-graduação</option>
+                                    <option value="Mestrado/Doutorado">Mestrado/Doutorado</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-profissao" class="block text-sm font-medium mb-1">Profissão/Ocupação</label>
+                                <input type="text" id="pf-profissao" class="input-field" placeholder="Ex: Engenheiro, Professor...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-renda" class="block text-sm font-medium mb-1">Classe Socioeconômica</label>
+                                <select id="pf-renda" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="A">Classe A (Acima de R$ 28.240)</option>
+                                    <option value="B1">Classe B1 (R$ 12.683,34)</option>
+                                    <option value="B2">Classe B2 (R$ 7.017,64)</option>
+                                    <option value="C1">Classe C1 (R$ 3.980,38)</option>
+                                    <option value="C2">Classe C2 (R$ 2.403,04)</option>
+                                    <option value="D-E">Classe D/E (Até R$ 1.087,77)</option>
+                                </select>
+                            </div>
+                            <div class="input-group md:col-span-3">
+                                <label for="pf-obs-demografica" class="block text-sm font-medium mb-1">Outras informações demográficas</label>
+                                <textarea id="pf-obs-demografica" class="input-field" rows="2" placeholder="Qualquer outra informação demográfica relevante"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segmentação Geográfica -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Segmentação Geográfica</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Localização onde sua persona vive ou trabalha.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div class="input-group">
+                                <label for="pf-pais" class="block text-sm font-medium mb-1">País</label>
+                                <input type="text" id="pf-pais" class="input-field" placeholder="Ex: Brasil" value="Brasil">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-regiao" class="block text-sm font-medium mb-1">Região</label>
+                                <select id="pf-regiao" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Norte">Norte</option>
+                                    <option value="Nordeste">Nordeste</option>
+                                    <option value="Centro-Oeste">Centro-Oeste</option>
+                                    <option value="Sudeste">Sudeste</option>
+                                    <option value="Sul">Sul</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-cidade" class="block text-sm font-medium mb-1">Cidade</label>
+                                <input type="text" id="pf-cidade" class="input-field" placeholder="Ex: São Paulo">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-tipo-moradia" class="block text-sm font-medium mb-1">Tipo de Área</label>
+                                <select id="pf-tipo-moradia" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Urbana">Urbana</option>
+                                    <option value="Suburbana">Suburbana</option>
+                                    <option value="Rural">Rural</option>
+                                </select>
+                            </div>
+                            <div class="input-group md:col-span-3">
+                                <label for="pf-obs-geografica" class="block text-sm font-medium mb-1">Outras informações geográficas</label>
+                                <textarea id="pf-obs-geografica" class="input-field" rows="2" placeholder="Qualquer outra informação geográfica relevante"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segmentação Psicográfica -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Segmentação Psicográfica</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Características psicológicas como personalidade, valores, interesses, estilo de vida.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 gap-4">
+                            <div class="input-group">
+                                <label for="pf-interesses" class="block text-sm font-medium mb-1">Interesses e Hobbies</label>
+                                <input type="text" id="pf-interesses" class="input-field" placeholder="Ex: Fotografia, esportes ao ar livre, culinária...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-valores" class="block text-sm font-medium mb-1">Valores e Crenças</label>
+                                <input type="text" id="pf-valores" class="input-field" placeholder="Ex: Sustentabilidade, família, desenvolvimento pessoal...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-personalidade" class="block text-sm font-medium mb-1">Traços de Personalidade</label>
+                                <input type="text" id="pf-personalidade" class="input-field" placeholder="Ex: Extrovertido, analítico, perfeccionista...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-estilo-vida" class="block text-sm font-medium mb-1">Estilo de Vida</label>
+                                <input type="text" id="pf-estilo-vida" class="input-field" placeholder="Ex: Urbano, saudável, familiar...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-obs-psicografica" class="block text-sm font-medium mb-1">Outras informações psicográficas</label>
+                                <textarea id="pf-obs-psicografica" class="input-field" rows="2" placeholder="Qualquer outra informação psicográfica relevante"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segmentação Comportamental -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Segmentação Comportamental</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Como sua persona se comporta em relação ao consumo de produtos/serviços.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label for="pf-freq-compra" class="block text-sm font-medium mb-1">Frequência de Compra</label>
+                                <select id="pf-freq-compra" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Diariamente">Diariamente</option>
+                                    <option value="Semanalmente">Semanalmente</option>
+                                    <option value="Mensalmente">Mensalmente</option>
+                                    <option value="Trimestralmente">Trimestralmente</option>
+                                    <option value="Anualmente">Anualmente</option>
+                                    <option value="Raramente">Raramente</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-beneficios" class="block text-sm font-medium mb-1">Benefícios Buscados</label>
+                                <input type="text" id="pf-beneficios" class="input-field" placeholder="Ex: Qualidade, conveniência, status...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-decisao" class="block text-sm font-medium mb-1">Processo de Decisão</label>
+                                <select id="pf-decisao" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Impulsivo">Impulsivo</option>
+                                    <option value="Planejado">Planejado</option>
+                                    <option value="Por indicação">Por indicação</option>
+                                    <option value="Pesquisa extensa">Pesquisa extensa</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-lealdade" class="block text-sm font-medium mb-1">Nível de Lealdade</label>
+                                <select id="pf-lealdade" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Fiel à marca">Fiel à marca</option>
+                                    <option value="Alternância ocasional">Alternância ocasional</option>
+                                    <option value="Alternância frequente">Alternância frequente</option>
+                                    <option value="Sem preferência">Sem preferência</option>
+                                </select>
+                            </div>
+                            <div class="input-group md:col-span-2">
+                                <label for="pf-obs-comportamental" class="block text-sm font-medium mb-1">Outras informações comportamentais</label>
+                                <textarea id="pf-obs-comportamental" class="input-field" rows="2" placeholder="Qualquer outra informação comportamental relevante"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Comportamento Digital -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Comportamento Digital</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Como sua persona se comporta no ambiente online, redes sociais e consumo digital.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label for="pf-redes-sociais" class="block text-sm font-medium mb-1">Redes Sociais Preferidas</label>
+                                <input type="text" id="pf-redes-sociais" class="input-field" placeholder="Ex: Instagram, TikTok, LinkedIn...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-freq-redes" class="block text-sm font-medium mb-1">Frequência de Uso de Redes Sociais</label>
+                                <select id="pf-freq-redes" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Várias vezes ao dia">Várias vezes ao dia</option>
+                                    <option value="Diariamente">Diariamente</option>
+                                    <option value="Algumas vezes por semana">Algumas vezes por semana</option>
+                                    <option value="Raramente">Raramente</option>
+                                    <option value="Não utiliza">Não utiliza</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-influenciadores" class="block text-sm font-medium mb-1">Tipos de Influenciadores que Segue</label>
+                                <input type="text" id="pf-influenciadores" class="input-field" placeholder="Ex: Moda, fitness, finanças...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-dispositivos" class="block text-sm font-medium mb-1">Dispositivos Mais Utilizados</label>
+                                <select id="pf-dispositivos" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Principalmente smartphone">Principalmente smartphone</option>
+                                    <option value="Principalmente desktop/laptop">Principalmente desktop/laptop</option>
+                                    <option value="Tablet">Tablet</option>
+                                    <option value="Múltiplos dispositivos">Múltiplos dispositivos</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-compra-online" class="block text-sm font-medium mb-1">Comportamento de Compra Online</label>
+                                <select id="pf-compra-online" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Compra frequentemente online">Compra frequentemente online</option>
+                                    <option value="Pesquisa online, compra offline">Pesquisa online, compra offline</option>
+                                    <option value="Pesquisa offline, compra online">Pesquisa offline, compra online</option>
+                                    <option value="Raramente compra online">Raramente compra online</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pf-conteudo" class="block text-sm font-medium mb-1">Tipo de Conteúdo Preferido</label>
+                                <select id="pf-conteudo" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Vídeos">Vídeos</option>
+                                    <option value="Imagens/fotos">Imagens/fotos</option>
+                                    <option value="Textos/artigos">Textos/artigos</option>
+                                    <option value="Áudios/podcasts">Áudios/podcasts</option>
+                                    <option value="Misto">Misto</option>
+                                </select>
+                            </div>
+                            <div class="input-group md:col-span-2">
+                                <label for="pf-obs-digital" class="block text-sm font-medium mb-1">Outras informações sobre comportamento digital</label>
+                                <textarea id="pf-obs-digital" class="input-field" rows="2" placeholder="Qualquer outra informação sobre comportamento digital relevante"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center mt-8">
+                        <button type="button" id="gerar-persona-fisica" class="btn-primary px-8 py-3 rounded-lg font-semibold text-lg">Gerar Persona</button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Formulário Pessoa Jurídica -->
+            <div id="form-juridica" class="form-container hidden">
+                <form id="persona-juridica-form">
+                    <div class="mb-6">
+                        <div class="flex justify-between items-center mb-2">
+                            <h2 class="text-xl font-semibold">Dados Básicos</h2>
+                        </div>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label for="pj-nome" class="block text-sm font-medium mb-1">Nome da Empresa Persona</label>
+                                <input type="text" id="pj-nome" class="input-field" placeholder="Ex: TechSolutions">
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-foto" class="block text-sm font-medium mb-1">URL do Logo (opcional)</label>
+                                <div class="flex">
+                                    <input type="text" id="pj-foto-url" class="input-field rounded-r-none" placeholder="URL do logo ou faça upload">
+                                    <div class="file-input-wrapper">
+                                        <button class="bg-gray-200 px-3 py-2 rounded-r-md" type="button">
+                                            <i class="fas fa-upload"></i>
+                                        </button>
+                                        <input type="file" id="pj-foto-upload" accept="image/*">
+                                    </div>
+                                </div>
+                                <div id="pj-foto-preview" class="mt-2 hidden">
+                                    <img src="" alt="Preview" class="h-20 w-20 object-cover rounded">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segmentação por Necessidade ou Problema -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Segmentação por Necessidade ou Problema</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Foca nas dores reais que seu produto/serviço resolve para as empresas.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 gap-4">
+                            <div class="input-group">
+                                <label for="pj-necessidades" class="block text-sm font-medium mb-1">Principais necessidades</label>
+                                <textarea id="pj-necessidades" class="input-field" rows="3" placeholder="Ex: Empresas que precisam vender mais online, reduzir custos com marketing..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-problemas" class="block text-sm font-medium mb-1">Principais problemas enfrentados</label>
+                                <textarea id="pj-problemas" class="input-field" rows="3" placeholder="Ex: Dificuldade em captar leads, falta de presença digital eficiente..."></textarea>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-obs-necessidades" class="block text-sm font-medium mb-1">Outras informações importantes</label>
+                                <textarea id="pj-obs-necessidades" class="input-field" rows="2" placeholder="Qualquer outra informação relevante sobre necessidades e problemas"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segmentação Demográfica (Empresarial) -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Segmentação Demográfica (Empresarial)</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Características da empresa como setor, porte, localização, etc.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label for="pj-setor" class="block text-sm font-medium mb-1">Setor (CNAE / Indústria)</label>
+                                <input type="text" id="pj-setor" class="input-field" placeholder="Ex: Tecnologia, Varejo, Saúde...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-porte" class="block text-sm font-medium mb-1">Porte da Empresa</label>
+                                <select id="pj-porte" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="MEI">MEI</option>
+                                    <option value="Microempresa">Microempresa</option>
+                                    <option value="Pequena Empresa">Pequena Empresa</option>
+                                    <option value="Média Empresa">Média Empresa</option>
+                                    <option value="Grande Empresa">Grande Empresa</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-funcionarios" class="block text-sm font-medium mb-1">Número de Funcionários</label>
+                                <select id="pj-funcionarios" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="1-10">1-10</option>
+                                    <option value="11-50">11-50</option>
+                                    <option value="51-200">51-200</option>
+                                    <option value="201-500">201-500</option>
+                                    <option value="501-1000">501-1000</option>
+                                    <option value="Mais de 1000">Mais de 1000</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-faturamento" class="block text-sm font-medium mb-1">Faturamento Anual</label>
+                                <select id="pj-faturamento" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Até R$ 81 mil">Até R$ 81 mil</option>
+                                    <option value="De R$ 81 mil a R$ 360 mil">De R$ 81 mil a R$ 360 mil</option>
+                                    <option value="De R$ 360 mil a R$ 4,8 milhões">De R$ 360 mil a R$ 4,8 milhões</option>
+                                    <option value="De R$ 4,8 milhões a R$ 300 milhões">De R$ 4,8 milhões a R$ 300 milhões</option>
+                                    <option value="Acima de R$ 300 milhões">Acima de R$ 300 milhões</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-localizacao" class="block text-sm font-medium mb-1">Localização Geográfica</label>
+                                <input type="text" id="pj-localizacao" class="input-field" placeholder="Ex: São Paulo, Sudeste, Brasil">
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-tempo-atuacao" class="block text-sm font-medium mb-1">Tempo de Atuação</label>
+                                <select id="pj-tempo-atuacao" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Startup (menos de 2 anos)">Startup (menos de 2 anos)</option>
+                                    <option value="2-5 anos">2-5 anos</option>
+                                    <option value="6-10 anos">6-10 anos</option>
+                                    <option value="Mais de 10 anos">Mais de 10 anos</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-modelo-negocio" class="block text-sm font-medium mb-1">Modelo de Negócio</label>
+                                <select id="pj-modelo-negocio" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="B2B">B2B</option>
+                                    <option value="B2C">B2C</option>
+                                    <option value="B2B2C">B2B2C</option>
+                                    <option value="Marketplace">Marketplace</option>
+                                    <option value="SaaS">SaaS</option>
+                                    <option value="E-commerce">E-commerce</option>
+                                    <option value="Franquia">Franquia</option>
+                                    <option value="Outro">Outro</option>
+                                </select>
+                            </div>
+                            <div class="input-group md:col-span-2">
+                                <label for="pj-obs-demografica" class="block text-sm font-medium mb-1">Outras informações demográficas empresariais</label>
+                                <textarea id="pj-obs-demografica" class="input-field" rows="2" placeholder="Qualquer outra informação demográfica empresarial relevante"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segmentação Comportamental -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Segmentação Comportamental</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Como a empresa se comporta como cliente.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label for="pj-freq-compra" class="block text-sm font-medium mb-1">Frequência de Compra/Contratação</label>
+                                <select id="pj-freq-compra" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Semanal">Semanal</option>
+                                    <option value="Mensal">Mensal</option>
+                                    <option value="Trimestral">Trimestral</option>
+                                    <option value="Semestral">Semestral</option>
+                                    <option value="Anual">Anual</option>
+                                    <option value="Sob demanda">Sob demanda</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-ciclo-vendas" class="block text-sm font-medium mb-1">Ciclo de Vendas Médio</label>
+                                <select id="pj-ciclo-vendas" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Menos de 1 semana">Menos de 1 semana</option>
+                                    <option value="1-4 semanas">1-4 semanas</option>
+                                    <option value="1-3 meses">1-3 meses</option>
+                                    <option value="3-6 meses">3-6 meses</option>
+                                    <option value="Mais de 6 meses">Mais de 6 meses</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-digitalizacao" class="block text-sm font-medium mb-1">Grau de Digitalização</label>
+                                <select id="pj-digitalizacao" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Baixo (pouco uso de tecnologia)">Baixo (pouco uso de tecnologia)</option>
+                                    <option value="Médio (usa algumas ferramentas digitais)">Médio (usa algumas ferramentas digitais)</option>
+                                    <option value="Alto (empresa digital)">Alto (empresa digital)</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-interacao" class="block text-sm font-medium mb-1">Histórico de Interação</label>
+                                <select id="pj-interacao" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Responde e-mails">Responde e-mails</option>
+                                    <option value="Baixa e-books/materiais">Baixa e-books/materiais</option>
+                                    <option value="Participa de eventos">Participa de eventos</option>
+                                    <option value="Interação completa">Interação completa</option>
+                                    <option value="Pouca interação">Pouca interação</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-funil" class="block text-sm font-medium mb-1">Etapa do Funil</label>
+                                <select id="pj-funil" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Descoberta">Descoberta</option>
+                                    <option value="Consideração">Consideração</option>
+                                    <option value="Decisão">Decisão</option>
+                                    <option value="Cliente atual">Cliente atual</option>
+                                </select>
+                            </div>
+                            <div class="input-group md:col-span-2">
+                                <label for="pj-obs-comportamental" class="block text-sm font-medium mb-1">Outras informações comportamentais</label>
+                                <textarea id="pj-obs-comportamental" class="input-field" rows="2" placeholder="Qualquer outra informação comportamental relevante"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Segmentação Psicográfica (Decisor) -->
+                    <div class="section-header px-4 py-2 rounded-t-lg mb-2">
+                        <div class="flex justify-between items-center">
+                            <h2 class="text-lg font-semibold">Segmentação Psicográfica (Decisor)</h2>
+                            <div class="tooltip">
+                                <i class="fas fa-info-circle"></i>
+                                <span class="tooltip-text">Foca no perfil da pessoa responsável pela decisão de compra.</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="form-section p-4 bg-gray-50 rounded-b-lg mb-6">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div class="input-group">
+                                <label for="pj-cargo-decisor" class="block text-sm font-medium mb-1">Cargo do Decisor</label>
+                                <input type="text" id="pj-cargo-decisor" class="input-field" placeholder="Ex: CEO, Gerente de Marketing, Diretor Financeiro...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-interesses-decisor" class="block text-sm font-medium mb-1">Interesses do Decisor</label>
+                                <input type="text" id="pj-interesses-decisor" class="input-field" placeholder="Ex: Inovação, performance, tecnologia, branding...">
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-estilo-compra" class="block text-sm font-medium mb-1">Estilo de Compra</label>
+                                <select id="pj-estilo-compra" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Orientado por preço">Orientado por preço</option>
+                                    <option value="Orientado por valor">Orientado por valor</option>
+                                    <option value="Orientado por confiança">Orientado por confiança</option>
+                                    <option value="Orientado por inovação">Orientado por inovação</option>
+                                </select>
+                            </div>
+                            <div class="input-group">
+                                <label for="pj-maturidade-digital" class="block text-sm font-medium mb-1">Maturidade Digital</label>
+                                <select id="pj-maturidade-digital" class="input-field">
+                                    <option value="">Selecione</option>
+                                    <option value="Aberta à inovação">Aberta à inovação</option>
+                                    <option value="Adotante inicial">Adotante inicial</option>
+                                    <option value="Maioria precoce">Maioria precoce</option>
+                                    <option value="Maioria tardia">Maioria tardia</option>
+                                    <option value="Tradicional/conservadora">Tradicional/conservadora</option>
+                                </select>
+                            </div>
+                            <div class="input-group md:col-span-2">
+                                <label for="pj-obs-psicografica" class="block text-sm font-medium mb-1">Outras informações sobre o decisor</label>
+                                <textarea id="pj-obs-psicografica" class="input-field" rows="2" placeholder="Qualquer outra informação relevante sobre o perfil do decisor"></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-center mt-8">
+                        <button type="button" id="gerar-persona-juridica" class="btn-primary px-8 py-3 rounded-lg font-semibold text-lg">Gerar Persona</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Resultado da Persona -->
+        <div id="resultado-persona" class="hidden bg-white rounded-lg shadow-lg p-6 mb-6">
+            <h2 class="text-2xl font-bold mb-4 text-center">Persona Gerada</h2>
+            
+            <div id="persona-preview" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="md:col-span-1">
+                    <div class="persona-card p-4 text-center">
+                        <div class="mb-4">
+                            <img id="persona-foto" src="https://via.placeholder.com/200" alt="Avatar da Persona" class="w-40 h-40 object-cover rounded-full mx-auto">
+                        </div>
+                        <h3 id="persona-nome" class="text-xl font-bold"></h3>
+                        <p id="persona-subtitulo" class="text-gray-600"></p>
+                    </div>
+                </div>
+                
+                <div class="md:col-span-2">
+                    <div class="persona-card p-4">
+                        <div id="persona-info-container">
+                            <!-- Conteúdo será preenchido dinamicamente -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex flex-wrap justify-center gap-4 mt-8">
+                <button id="salvar-persona" class="btn-secondary px-5 py-2 rounded-md font-medium">
+                    <i class="fas fa-save mr-2"></i> Salvar Persona
+                </button>
+                <button id="editar-persona" class="px-5 py-2 bg-gray-200 rounded-md font-medium">
+                    <i class="fas fa-edit mr-2"></i> Editar
+                </button>
+                <button id="exportar-pdf" class="px-5 py-2 bg-gray-200 rounded-md font-medium">
+                    <i class="fas fa-file-pdf mr-2"></i> Exportar PDF
+                </button>
+            </div>
+            
+            <!-- Seção IAN -->
+            <div class="ian-section mt-10 p-6 rounded-lg">
+                <h3 class="text-xl font-bold mb-4">Potencialize seu negócio com a IAN</h3>
+                <p class="mb-6">A IAN (Inteligência Artificial de Negócios) pode gerar insights mais profundos a partir da sua persona.</p>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+                    <div>
+                        <h4 class="font-semibold mb-2"><i class="fas fa-robot mr-2"></i> Geração de Personas Avançadas</h4>
+                        <p class="text-sm">A partir das informações iniciais que você fornece, a IAN constrói uma persona detalhada, com perfil demográfico, gostos, dores e motivações profundas.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2"><i class="fas fa-search mr-2"></i> Mapeamento de Concorrentes</h4>
+                        <p class="text-sm">Identifica os principais competidores que a sua persona usa.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2"><i class="fas fa-users mr-2"></i> Detecção de Influenciadores-Relevância</h4>
+                        <p class="text-sm">Indica influenciadores-chave que impactam sua audiência, avaliando alcance, engajamento e adequação à sua marca.</p>
+                    </div>
+                    <div>
+                        <h4 class="font-semibold mb-2"><i class="fas fa-chart-line mr-2"></i> Análise de Comportamentos e Tendências</h4>
+                        <p class="text-sm">Explora hábitos de consumo, padrões de navegação e gatilhos de compra, revelando insights sobre como e quando seu público realmente toma decisões.</p>
+                    </div>
+                </div>
+                
+                <div class="flex justify-center">
+                    <button id="gerar-ian" class="btn-tertiary px-6 py-3 rounded-lg font-semibold">
+                        <i class="fas fa-magic mr-2"></i> Faça o seu login e construa resultados diferenciados
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Variáveis globais
+        let currentForm = 'fisica';
+        let personaData = {};
+
+        // Inicialização
+        document.addEventListener('DOMContentLoaded', function() {
+            // Event listeners para as abas
+            document.getElementById('tab-fisica').addEventListener('click', () => switchTab('fisica'));
+            document.getElementById('tab-juridica').addEventListener('click', () => switchTab('juridica'));
+            
+            // Event listeners para os botões de gerar persona
+            document.getElementById('gerar-persona-fisica').addEventListener('click', () => gerarPersona('fisica'));
+            document.getElementById('gerar-persona-juridica').addEventListener('click', () => gerarPersona('juridica'));
+            
+            // Event listeners para os botões de resultado
+            document.getElementById('salvar-persona').addEventListener('click', salvarPersona);
+            document.getElementById('editar-persona').addEventListener('click', editarPersona);
+            document.getElementById('exportar-pdf').addEventListener('click', exportarPDF);
+            document.getElementById('gerar-ian').addEventListener('click', gerarIAN);
+
+            // Event listeners para upload de foto
+            setupFileUpload('pf-foto-upload', 'pf-foto-url', 'pf-foto-preview');
+            setupFileUpload('pj-foto-upload', 'pj-foto-url', 'pj-foto-preview');
+        });
+
+        // Troca entre as abas
+        function switchTab(tab) {
+            currentForm = tab;
+            
+            // Atualiza as classes das abas
+            document.getElementById('tab-fisica').className = tab === 'fisica' ? 'tab-active py-2 px-4 w-1/2 font-medium text-center' : 'tab py-2 px-4 w-1/2 font-medium text-center';
+            document.getElementById('tab-juridica').className = tab === 'juridica' ? 'tab-active py-2 px-4 w-1/2 font-medium text-center' : 'tab py-2 px-4 w-1/2 font-medium text-center';
+            
+            // Mostra o formulário selecionado
+            document.getElementById('form-fisica').className = tab === 'fisica' ? 'form-container' : 'form-container hidden';
+            document.getElementById('form-juridica').className = tab === 'juridica' ? 'form-container' : 'form-container hidden';
+            
+            // Esconde o resultado ao trocar de aba
+            document.getElementById('resultado-persona').className = 'hidden bg-white rounded-lg shadow-lg p-6 mb-6';
+        }
+
+        // Configuração do upload de arquivos
+        function setupFileUpload(inputId, urlInputId, previewId) {
+            const fileInput = document.getElementById(inputId);
+            const urlInput = document.getElementById(urlInputId);
+            const preview = document.getElementById(previewId);
+            const previewImg = preview.querySelector('img');
+            
+            fileInput.addEventListener('change', function(e) {
+                const file = e.target.files[0];
+                if (file) {
+                    const reader = new FileReader();
+                    reader.onload = function(event) {
+                        urlInput.value = '(Arquivo local)';
+                        previewImg.src = event.target.result;
+                        preview.classList.remove('hidden');
+                    };
+                    reader.readAsDataURL(file);
+                }
+            });
+            
+            urlInput.addEventListener('input', function() {
+                if (this.value && this.value !== '(Arquivo local)') {
+                    previewImg.src = this.value;
+                    preview.classList.remove('hidden');
+                } else if (!fileInput.files[0]) {
+                    preview.classList.add('hidden');
+                }
+            });
+        }
+
+        // Gerar a persona a partir do formulário
+        function gerarPersona(tipo) {
+            personaData = {};
+            let formValid = true;
+            
+            if (tipo === 'fisica') {
+                // Coleta os dados do formulário de pessoa física
+                personaData = {
+                    tipo: 'fisica',
+                    nome: document.getElementById('pf-nome').value || 'Persona Física',
+                    foto: document.getElementById('pf-foto-url').value || 'https://via.placeholder.com/200?text=Persona',
+                    objetivos: document.getElementById('pf-objetivos').value,
+                    dores: document.getElementById('pf-dores').value,
+                    obsObjetivos: document.getElementById('pf-obs-objetivos').value,
+                    idade: document.getElementById('pf-idade').value,
+                    genero: document.getElementById('pf-genero').value,
+                    estadoCivil: document.getElementById('pf-estado-civil').value,
+                    filhos: document.getElementById('pf-filhos').value,
+                    escolaridade: document.getElementById('pf-escolaridade').value,
+                    profissao: document.getElementById('pf-profissao').value,
+                    renda: document.getElementById('pf-renda').value,
+                    obsDemografica: document.getElementById('pf-obs-demografica').value,
+                    pais: document.getElementById('pf-pais').value,
+                    regiao: document.getElementById('pf-regiao').value,
+                    cidade: document.getElementById('pf-cidade').value,
+                    tipoMoradia: document.getElementById('pf-tipo-moradia').value,
+                    obsGeografica: document.getElementById('pf-obs-geografica').value,
+                    interesses: document.getElementById('pf-interesses').value,
+                    valores: document.getElementById('pf-valores').value,
+                    personalidade: document.getElementById('pf-personalidade').value,
+                    estiloVida: document.getElementById('pf-estilo-vida').value,
+                    obsPsicografica: document.getElementById('pf-obs-psicografica').value,
+                    freqCompra: document.getElementById('pf-freq-compra').value,
+                    beneficios: document.getElementById('pf-beneficios').value,
+                    decisao: document.getElementById('pf-decisao').value,
+                    lealdade: document.getElementById('pf-lealdade').value,
+                    obsComportamental: document.getElementById('pf-obs-comportamental').value,
+                    redesSociais: document.getElementById('pf-redes-sociais').value,
+                    freqRedes: document.getElementById('pf-freq-redes').value,
+                    influenciadores: document.getElementById('pf-influenciadores').value,
+                    dispositivos: document.getElementById('pf-dispositivos').value,
+                    compraOnline: document.getElementById('pf-compra-online').value,
+                    conteudo: document.getElementById('pf-conteudo').value,
+                    obsDigital: document.getElementById('pf-obs-digital').value,
+                    fileData: document.getElementById('pf-foto-upload').files[0] ? true : false
+                };
+            } else {
+                // Coleta os dados do formulário de pessoa jurídica
+                personaData = {
+                    tipo: 'juridica',
+                    nome: document.getElementById('pj-nome').value || 'Empresa Persona',
+                    foto: document.getElementById('pj-foto-url').value || 'https://via.placeholder.com/200?text=Empresa',
+                    necessidades: document.getElementById('pj-necessidades').value,
+                    problemas: document.getElementById('pj-problemas').value,
+                    obsNecessidades: document.getElementById('pj-obs-necessidades').value,
+                    setor: document.getElementById('pj-setor').value,
+                    porte: document.getElementById('pj-porte').value,
+                    funcionarios: document.getElementById('pj-funcionarios').value,
+                    faturamento: document.getElementById('pj-faturamento').value,
+                    localizacao: document.getElementById('pj-localizacao').value,
+                    tempoAtuacao: document.getElementById('pj-tempo-atuacao').value,
+                    modeloNegocio: document.getElementById('pj-modelo-negocio').value,
+                    obsDemografica: document.getElementById('pj-obs-demografica').value,
+                    freqCompra: document.getElementById('pj-freq-compra').value,
+                    cicloVendas: document.getElementById('pj-ciclo-vendas').value,
+                    digitalizacao: document.getElementById('pj-digitalizacao').value,
+                    interacao: document.getElementById('pj-interacao').value,
+                    funil: document.getElementById('pj-funil').value,
+                    obsComportamental: document.getElementById('pj-obs-comportamental').value,
+                    cargoDecisor: document.getElementById('pj-cargo-decisor').value,
+                    interessesDecisor: document.getElementById('pj-interesses-decisor').value,
+                    estiloCompra: document.getElementById('pj-estilo-compra').value,
+                    maturidadeDigital: document.getElementById('pj-maturidade-digital').value,
+                    obsPsicografica: document.getElementById('pj-obs-psicografica').value,
+                    fileData: document.getElementById('pj-foto-upload').files[0] ? true : false
+                };
+            }
+            
+            if (formValid) {
+                mostrarResultado();
+            } else {
+                alert('Por favor, preencha todos os campos obrigatórios.');
+            }
+        }
+
+        // Mostrar o resultado da persona
+        function mostrarResultado() {
+            // Atualiza a seção de resultado
+            document.getElementById('persona-nome').textContent = personaData.nome;
+            
+            // Definir o subtítulo com base no tipo de persona
+            if (personaData.tipo === 'fisica') {
+                let subtitulo = [];
+                if (personaData.idade) subtitulo.push(personaData.idade + ' anos');
+                if (personaData.profissao) subtitulo.push(personaData.profissao);
+                if (personaData.cidade) subtitulo.push(personaData.cidade);
+                document.getElementById('persona-subtitulo').textContent = subtitulo.join(' • ');
+            } else {
+                let subtitulo = [];
+                if (personaData.setor) subtitulo.push(personaData.setor);
+                if (personaData.porte) subtitulo.push(personaData.porte);
+                if (personaData.localizacao) subtitulo.push(personaData.localizacao);
+                document.getElementById('persona-subtitulo').textContent = subtitulo.join(' • ');
+            }
+            
+            // Atualiza a foto
+            if (personaData.fileData) {
+                // Se for um arquivo local, usa o preview
+                const previewId = personaData.tipo === 'fisica' ? 'pf-foto-preview' : 'pj-foto-preview';
+                const previewImg = document.getElementById(previewId).querySelector('img');
+                document.getElementById('persona-foto').src = previewImg.src;
+            } else {
+                // Se for URL
+                document.getElementById('persona-foto').src = personaData.foto || 'https://via.placeholder.com/200?text=Persona';
+            }
+            
+            // Gera o conteúdo das informações da persona
+            const infoContainer = document.getElementById('persona-info-container');
+            infoContainer.innerHTML = '';
+            
+            if (personaData.tipo === 'fisica') {
+                // Seções de informação para pessoa física
+                if (personaData.objetivos || personaData.dores) {
+                    addInfoSection(infoContainer, 'Objetivos e Dores', [
+                        {label: 'Objetivos', value: personaData.objetivos},
+                        {label: 'Dores', value: personaData.dores},
+                        {label: 'Outras informações', value: personaData.obsObjetivos}
+                    ]);
+                }
+                
+                const demInfo = [
+                    {label: 'Idade', value: personaData.idade},
+                    {label: 'Gênero', value: personaData.genero},
+                    {label: 'Estado Civil', value: personaData.estadoCivil},
+                    {label: 'Filhos', value: personaData.filhos},
+                    {label: 'Escolaridade', value: personaData.escolaridade},
+                    {label: 'Profissão', value: personaData.profissao},
+                    {label: 'Classe Socioeconômica', value: personaData.renda},
+                    {label: 'Outras informações', value: personaData.obsDemografica}
+                ];
+                addInfoSection(infoContainer, 'Segmentação Demográfica', demInfo);
+                
+                const geoInfo = [
+                    {label: 'País', value: personaData.pais},
+                    {label: 'Região', value: personaData.regiao},
+                    {label: 'Cidade', value: personaData.cidade},
+                    {label: 'Tipo de Área', value: personaData.tipoMoradia},
+                    {label: 'Outras informações', value: personaData.obsGeografica}
+                ];
+                addInfoSection(infoContainer, 'Segmentação Geográfica', geoInfo);
+                
+                const psiInfo = [
+                    {label: 'Interesses', value: personaData.interesses},
+                    {label: 'Valores', value: personaData.valores},
+                    {label: 'Personalidade', value: personaData.personalidade},
+                    {label: 'Estilo de Vida', value: personaData.estiloVida},
+                    {label: 'Outras informações', value: personaData.obsPsicografica}
+                ];
+                addInfoSection(infoContainer, 'Segmentação Psicográfica', psiInfo);
+                
+                const compInfo = [
+                    {label: 'Frequência de Compra', value: personaData.freqCompra},
+                    {label: 'Benefícios Buscados', value: personaData.beneficios},
+                    {label: 'Processo de Decisão', value: personaData.decisao},
+                    {label: 'Nível de Lealdade', value: personaData.lealdade},
+                    {label: 'Outras informações', value: personaData.obsComportamental}
+                ];
+                addInfoSection(infoContainer, 'Segmentação Comportamental', compInfo);
+                
+                const digInfo = [
+                    {label: 'Redes Sociais', value: personaData.redesSociais},
+                    {label: 'Frequência de Uso', value: personaData.freqRedes},
+                    {label: 'Influenciadores', value: personaData.influenciadores},
+                    {label: 'Dispositivos', value: personaData.dispositivos},
+                    {label: 'Compra Online', value: personaData.compraOnline},
+                    {label: 'Conteúdo Preferido', value: personaData.conteudo},
+                    {label: 'Outras informações', value: personaData.obsDigital}
+                ];
+                addInfoSection(infoContainer, 'Comportamento Digital', digInfo);
+                
+            } else {
+                // Seções de informação para pessoa jurídica
+                if (personaData.necessidades || personaData.problemas) {
+                    addInfoSection(infoContainer, 'Necessidades e Problemas', [
+                        {label: 'Necessidades', value: personaData.necessidades},
+                        {label: 'Problemas', value: personaData.problemas},
+                        {label: 'Outras informações', value: personaData.obsNecessidades}
+                    ]);
+                }
+                
+                const demInfo = [
+                    {label: 'Setor', value: personaData.setor},
+                    {label: 'Porte', value: personaData.porte},
+                    {label: 'Funcionários', value: personaData.funcionarios},
+                    {label: 'Faturamento', value: personaData.faturamento},
+                    {label: 'Localização', value: personaData.localizacao},
+                    {label: 'Tempo de Atuação', value: personaData.tempoAtuacao},
+                    {label: 'Modelo de Negócio', value: personaData.modeloNegocio},
+                    {label: 'Outras informações', value: personaData.obsDemografica}
+                ];
+                addInfoSection(infoContainer, 'Segmentação Demográfica (Empresarial)', demInfo);
+                
+                const compInfo = [
+                    {label: 'Frequência de Compra', value: personaData.freqCompra},
+                    {label: 'Ciclo de Vendas', value: personaData.cicloVendas},
+                    {label: 'Grau de Digitalização', value: personaData.digitalizacao},
+                    {label: 'Histórico de Interação', value: personaData.interacao},
+                    {label: 'Etapa do Funil', value: personaData.funil},
+                    {label: 'Outras informações', value: personaData.obsComportamental}
+                ];
+                addInfoSection(infoContainer, 'Segmentação Comportamental', compInfo);
+                
+                const psiInfo = [
+                    {label: 'Cargo do Decisor', value: personaData.cargoDecisor},
+                    {label: 'Interesses', value: personaData.interessesDecisor},
+                    {label: 'Estilo de Compra', value: personaData.estiloCompra},
+                    {label: 'Maturidade Digital', value: personaData.maturidadeDigital},
+                    {label: 'Outras informações', value: personaData.obsPsicografica}
+                ];
+                addInfoSection(infoContainer, 'Segmentação Psicográfica (Decisor)', psiInfo);
+            }
+            
+            // Mostra a seção de resultado
+            document.getElementById('resultado-persona').className = 'bg-white rounded-lg shadow-lg p-6 mb-6';
+            
+            // Esconde os formulários
+            document.getElementById('form-fisica').className = 'form-container hidden';
+            document.getElementById('form-juridica').className = 'form-container hidden';
+            
+            // Scroll até o resultado
+            document.getElementById('resultado-persona').scrollIntoView({behavior: 'smooth'});
+        }
+
+        // Adiciona uma seção de informações ao container
+        function addInfoSection(container, title, items) {
+            const section = document.createElement('div');
+            section.className = 'mb-4';
+            
+            const titleEl = document.createElement('h3');
+            titleEl.className = 'font-bold text-lg mb-2 pb-1 border-b';
+            titleEl.textContent = title;
+            section.appendChild(titleEl);
+            
+            const infoContainer = document.createElement('div');
+            infoContainer.className = 'grid grid-cols-1 gap-2';
+            
+            items.forEach(item => {
+                if (item.value) {
+                    const infoItem = document.createElement('div');
+                    infoItem.className = 'mb-1';
+                    
+                    const label = document.createElement('span');
+                    label.className = 'font-medium';
+                    label.textContent = item.label + ': ';
+                    
+                    const value = document.createElement('span');
+                    value.textContent = item.value;
+                    
+                    infoItem.appendChild(label);
+                    infoItem.appendChild(value);
+                    infoContainer.appendChild(infoItem);
+                }
+            });
+            
+            section.appendChild(infoContainer);
+            container.appendChild(section);
+        }
+
+        // Funções para os botões de resultado
+        function salvarPersona() {
+            alert('Persona salva com sucesso!');
+        }
+        
+        function editarPersona() {
+            // Volta para o formulário adequado
+            switchTab(personaData.tipo);
+            
+            // Esconde o resultado
+            document.getElementById('resultado-persona').className = 'hidden bg-white rounded-lg shadow-lg p-6 mb-6';
+        }
+        
+        function exportarPDF() {
+            alert('Preparando o PDF para download...');
+            
+            // Simulação de download do PDF
+            setTimeout(() => {
+                alert('PDF gerado com sucesso!');
+            }, 1500);
+        }
+        
+        function gerarIAN() {
+            alert('Para utilizar a IAN (Inteligência Artificial de Negócios), é necessário fazer login. Esta funcionalidade estará disponível em breve!');
+        }
+    </script>
+</body>
+</html>
