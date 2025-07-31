@@ -242,14 +242,7 @@ export default function SwotAnalysis() {
       <div className="max-w-5xl mx-auto">
         <h1 className="text-3xl font-bold mb-8 text-center">Gerador de Análise SWOT Completo</h1>
         
-        <Tabs value={activeTab} onValueChange={setActiveTab}>
-          <TabsList className="w-full mb-6">
-            <TabsTrigger value="company" className="flex-1">Descrição da Empresa</TabsTrigger>
-            <TabsTrigger value="swot" className="flex-1">Análise SWOT</TabsTrigger>
-            <TabsTrigger value="manual" className="flex-1">Adicionar Itens</TabsTrigger>
-          </TabsList>
-          
-          <TabsContent value="company">
+        <div>
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center">
@@ -280,115 +273,9 @@ export default function SwotAnalysis() {
                   maxLength={1000}
                 />
                 
-                <div className="mt-2">
-                  <p className="text-sm text-muted-foreground mb-2">Exemplos para preenchimento rápido:</p>
-                  <div className="flex flex-wrap gap-2">
-                    <Button variant="outline" size="sm" onClick={() => fillDescription("ecommerce")}>E-commerce</Button>
-                    <Button variant="outline" size="sm" onClick={() => fillDescription("edtech")}>EdTech</Button>
-                    <Button variant="outline" size="sm" onClick={() => fillDescription("saas")}>SaaS</Button>
-                  </div>
-                </div>
-              </CardContent>
+                </CardContent>
             </Card>
             
-            <Card className="mt-6">
-              <CardHeader>
-                <CardTitle className="flex items-center">
-                  Informações sobre Concorrentes
-                  <TooltipProvider>
-                    <Tooltip>
-                      <TooltipTrigger>
-                        <Info className="h-4 w-4 ml-2" />
-                      </TooltipTrigger>
-                      <TooltipContent>
-                        Adicione detalhes sobre os principais concorrentes para uma análise mais completa
-                      </TooltipContent>
-                    </Tooltip>
-                  </TooltipProvider>
-                </CardTitle>
-              </CardHeader>
-              <CardContent>
-                <div className="space-y-4">
-                  {competitors.map((competitor, index) => (
-                    <div key={index} className="p-4 border rounded-md relative">
-                      {index > 0 && (
-                        <Button 
-                          variant="ghost" 
-                          size="icon" 
-                          className="absolute top-2 right-2 h-6 w-6"
-                          onClick={() => removeCompetitor(index)}
-                        >
-                          <X className="h-3 w-3" />
-                        </Button>
-                      )}
-                      
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                        <div>
-                          <label className="text-sm font-medium">Nome do Concorrente</label>
-                          <Input 
-                            value={competitor.name} 
-                            onChange={(e) => updateCompetitor(index, 'name', e.target.value)}
-                            className="mt-1"
-                          />
-                        </div>
-                        
-                        <div>
-                          <label className="text-sm font-medium">Site (opcional)</label>
-                          <Input 
-                            value={competitor.site} 
-                            onChange={(e) => updateCompetitor(index, 'site', e.target.value)}
-                            className="mt-1"
-                            placeholder="https://..."
-                          />
-                        </div>
-                        
-                        <div className="md:col-span-3">
-                          <label className="text-sm font-medium">Pontos fortes e diferenciais</label>
-                          <Textarea 
-                            value={competitor.description} 
-                            onChange={(e) => updateCompetitor(index, 'description', e.target.value)}
-                            className="mt-1"
-                            placeholder="Descreva os pontos fortes deste concorrente"
-                          />
-                        </div>
-                      </div>
-                    </div>
-                  ))}
-                  
-                  <Button 
-                    variant="outline" 
-                    onClick={addCompetitor}
-                    className="w-full flex items-center justify-center gap-1"
-                    disabled={competitors.length >= 5}
-                  >
-                    <Plus className="h-4 w-4" />
-                    Adicionar Concorrente
-                  </Button>
-                </div>
-              </CardContent>
-            </Card>
-            
-            <div className="mt-6">
-              <div className="mb-2 flex justify-between text-sm">
-                <span>Progresso da análise</span>
-                <span>{progress}%</span>
-              </div>
-              <Progress value={progress} className="h-2" />
-            </div>
-            
-            <div className="mt-6 flex justify-end">
-              <Button 
-                onClick={generateSwotAnalysis} 
-                disabled={loading || companyDescription.length < 20}
-                className="flex items-center gap-2"
-              >
-                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
-                Gerar análise swot completa
-              </Button>
-            </div>
-          </TabsContent>
-          
-          <TabsContent value="manual">
             <Card>
               <CardHeader>
                 <CardTitle>Adicionar Itens Manualmente</CardTitle>
@@ -541,10 +428,16 @@ export default function SwotAnalysis() {
                 </CardContent>
               </Card>
             </div>
-          </TabsContent>
-          
-          <TabsContent value="swot">
-            <div className="flex justify-end gap-2 mb-4">
+            
+            <div className="mt-6 flex justify-end gap-2">
+              <Button 
+                onClick={generateSwotAnalysis} 
+                disabled={loading || companyDescription.length < 20}
+                className="flex items-center gap-2"
+              >
+                {loading ? <Loader2 className="h-4 w-4 animate-spin" /> : null}
+                Gerar análise swot completa
+              </Button>
               <Button 
                 className="flex items-center gap-2"
                 onClick={sendToCanvas}
@@ -591,86 +484,21 @@ export default function SwotAnalysis() {
                 Reiniciar Análise
               </Button>
             </div>
-            
-            <div id="swot-analysis-content" className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <Card className="border-t-4 border-t-green-500 bg-green-50/50">
+            <div className="mt-6">
+              <Card>
                 <CardHeader>
-                  <CardTitle>Forças (Strengths)</CardTitle>
+                  <CardTitle>Exemplos para preenchimento rápido:</CardTitle>
                 </CardHeader>
                 <CardContent>
-                  {swotAnalysis.strengths.length > 0 ? (
-                    <ul className="list-disc pl-5 space-y-2">
-                      {swotAnalysis.strengths.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-muted-foreground">
-                      Nenhuma força identificada. Utilize a aba "Descrição da Empresa" para gerar a análise ou adicione itens manualmente.
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-              
-              <Card className="border-t-4 border-t-red-500 bg-red-50/50">
-                <CardHeader>
-                  <CardTitle>Fraquezas (Weaknesses)</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {swotAnalysis.weaknesses.length > 0 ? (
-                    <ul className="list-disc pl-5 space-y-2">
-                      {swotAnalysis.weaknesses.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-muted-foreground">
-                      Nenhuma fraqueza identificada. Utilize a aba "Descrição da Empresa" para gerar a análise ou adicione itens manualmente.
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-              
-              <Card className="border-t-4 border-t-blue-500 bg-blue-50/50">
-                <CardHeader>
-                  <CardTitle>Oportunidades (Opportunities)</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {swotAnalysis.opportunities.length > 0 ? (
-                    <ul className="list-disc pl-5 space-y-2">
-                      {swotAnalysis.opportunities.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-muted-foreground">
-                      Nenhuma oportunidade identificada. Utilize a aba "Descrição da Empresa" para gerar a análise ou adicione itens manualmente.
-                    </p>
-                  )}
-                </CardContent>
-              </Card>
-              
-              <Card className="border-t-4 border-t-amber-500 bg-amber-50/50">
-                <CardHeader>
-                  <CardTitle>Ameaças (Threats)</CardTitle>
-                </CardHeader>
-                <CardContent>
-                  {swotAnalysis.threats.length > 0 ? (
-                    <ul className="list-disc pl-5 space-y-2">
-                      {swotAnalysis.threats.map((item, index) => (
-                        <li key={index}>{item}</li>
-                      ))}
-                    </ul>
-                  ) : (
-                    <p className="text-muted-foreground">
-                      Nenhuma ameaça identificada. Utilize a aba "Descrição da Empresa" para gerar a análise ou adicione itens manualmente.
-                    </p>
-                  )}
+                  <div className="flex flex-wrap gap-2">
+                    <Button variant="outline" size="sm" onClick={() => fillDescription("ecommerce")}>E-commerce</Button>
+                    <Button variant="outline" size="sm" onClick={() => fillDescription("edtech")}>EdTech</Button>
+                    <Button variant="outline" size="sm" onClick={() => fillDescription("saas")}>SaaS</Button>
+                  </div>
                 </CardContent>
               </Card>
             </div>
-          </TabsContent>
-        </Tabs>
+        </div>
       </div>
     </div>
   );
