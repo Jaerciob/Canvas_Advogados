@@ -735,26 +735,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
             <div className="card">
               <div className="card-header">
                 <span className="icon-objective">🎯</span>
-                <h4>Objetivo do Plano</h4>
-              </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Objetivo Principal do Plano</Label>
-                </div>
-              </div>
-              <Textarea
-                value={localCanvas.planObjective || ""}
-                onChange={(e) => handleTextChange("planObjective", e.target.value)}
-                placeholder="Ex: Aumentar as vendas em 20% no próximo trimestre através de estratégias digitais integradas"
-                className="mt-1 mb-2"
-              />
-            </div>
-
-            {/* Objetivos Principais */}
-            <div className="card">
-              <div className="card-header">
-                <span className="icon-objective">🏆</span>
-                <h4>Objetivos Principais</h4>
+                <h4>Objetivo Principal</h4>
               </div>
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
@@ -782,6 +763,20 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                     Aplique
                   </Button>
                 </div>
+              </div>
+              <Textarea
+                value={localCanvas.planObjective || ""}
+                onChange={(e) => handleTextChange("planObjective", e.target.value)}
+                placeholder="Ex: Aumentar as vendas em 20% no próximo trimestre através de estratégias digitais integradas"
+                className="mt-1 mb-2"
+              />
+            </div>
+
+            {/* Objetivos Complementares */}
+            <div className="card">
+              <div className="card-header">
+                <span className="icon-objective">🏆</span>
+                <h4>Objetivos Complementares</h4>
               </div>
               <Textarea
                 value={localCanvas.objectives || ""}

@@ -22,12 +22,23 @@ export default {
           foreground: "hsl(var(--popover-foreground))",
         },
         primary: {
-          DEFAULT: "hsl(var(--primary))",
-          foreground: "hsl(var(--primary-foreground))",
+          DEFAULT: "#FF6F00",
+          foreground: "#FFFFFF",
         },
         secondary: {
-          DEFAULT: "hsl(var(--secondary))",
-          foreground: "hsl(var(--secondary-foreground))",
+          DEFAULT: "#F9A825",
+          foreground: "#FFFFFF",
+        },
+        highlight: {
+          DEFAULT: "#009688",
+          foreground: "#FFFFFF",
+        },
+        neutral: {
+          DEFAULT: "#FAFAFA",
+          foreground: "#212121",
+        },
+        text: {
+          DEFAULT: "#212121",
         },
         muted: {
           DEFAULT: "hsl(var(--muted))",
