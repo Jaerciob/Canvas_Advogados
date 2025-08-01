@@ -38,6 +38,9 @@ export default function Header() {
               <Link href="/persona-generator" className={`${location === "/persona-generator" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
                 Persona
               </Link>
+              <Link href="/planning-no-buttons" className={`${location === "/planning-no-buttons" ? "border-[#F2A007] text-[#F2A007]" : "border-transparent text-white hover:text-[#F2A007] hover:border-[#F2A007]"} inline-flex items-center px-1 py-2 border-b-2 text-sm font-medium transition-colors duration-200`}>
+                Canvas Sem Botões
+              </Link>
             </nav>
           </div>
 
@@ -78,6 +81,9 @@ export default function Header() {
             </Link>
             <Link href="/persona-generator" className={`${location === "/persona-generator" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
               Persona
+            </Link>
+            <Link href="/planning-no-buttons" className={`${location === "/planning-no-buttons" ? "bg-[#0367A6] text-white" : "text-white hover:bg-[#0367A6]/20"} block px-3 py-2 rounded-md text-base font-medium transition-colors`}>
+              Canvas Sem Botões
             </Link>
           </div>
         </div>

@@ -21,6 +21,7 @@ import { useEffect } from "react";
 
 // Página principal - Canvas de Marketing
 import Planning from "@/pages/planning";
+import PlanningNoButtons from "@/pages/planning-no-buttons";
 
 function Router() {
   const [location] = useLocation();
@@ -45,6 +46,9 @@ function Router() {
       <Route path="/channel-planner/:id" component={ChannelPlanner} />
       <Route path="/sales-funnel" component={SalesFunnel} />
       <Route path="/objectives-definer" component={ObjectivesDefiner} />
+      
+      {/* Canvas de Marketing sem botões */}
+      <Route path="/planning-no-buttons" component={PlanningNoButtons} />
       
       {/* Página não encontrada */}
       <Route component={NotFound} />

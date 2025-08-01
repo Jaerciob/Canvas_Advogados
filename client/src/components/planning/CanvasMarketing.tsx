@@ -415,6 +415,8 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
     }
   };
 
+  const isNoButtonsMode = window.location.pathname === '/planning-no-buttons';
+
   return (
     <div className="canvas-marketing-wrapper" ref={canvasRef}>
       <div className="canvas-actions mb-6 flex flex-col space-y-4 sm:space-y-0 sm:flex-row sm:justify-between sm:items-center">
@@ -510,33 +512,35 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 </span>
                 <h4>Competidores e Diferenciais</h4>
               </div>
-              <div className="flex justify-end items-center mb-3">
-                <div className="flex items-center gap-2">
-                  <Button 
-                    type="button" 
-                    variant="outline" 
-                    size="sm"
-                    className="flex items-center gap-1"
-                    onClick={() => setIsCompetitorDialogOpen(true)}
-                  >
-                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
-                    Aprenda
-                  </Button>
-                  <Button 
-                    type="button" 
-                    variant="outline" 
-                    size="sm"
-                    className="flex items-center gap-1"
-                    onClick={() => window.open('/competitor-analysis', '_blank')}
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                    </svg>
-                    Aplique
-                  </Button>
+              {!isNoButtonsMode && (
+                <div className="flex justify-end items-center mb-3">
+                  <div className="flex items-center gap-2">
+                    <Button 
+                      type="button" 
+                      variant="outline" 
+                      size="sm"
+                      className="flex items-center gap-1"
+                      onClick={() => setIsCompetitorDialogOpen(true)}
+                    >
+                      <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                      Aprenda
+                    </Button>
+                    <Button 
+                      type="button" 
+                      variant="outline" 
+                      size="sm"
+                      className="flex items-center gap-1"
+                      onClick={() => window.open('/competitor-analysis', '_blank')}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                      </svg>
+                      Aplique
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <Label>Principais Competidores:</Label>
               <Textarea
@@ -562,33 +566,35 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 </span>
                 <h4>Matriz SWOT</h4>
               </div>
-              <div className="flex justify-end items-center mb-3">
-                <div className="flex items-center gap-2">
-                  <Button 
-                    type="button" 
-                    variant="outline" 
-                    size="sm"
-                    className="flex items-center gap-1"
-                    onClick={() => setIsSwotDialogOpen(true)}
-                  >
-                    <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
-                    Aprenda
-                  </Button>
-                  <Button 
-                    type="button" 
-                    variant="outline" 
-                    size="sm"
-                    className="flex items-center gap-1"
-                    onClick={() => window.open('/swot-analysis', '_blank')}
-                  >
-                    <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-                      <polyline points="22 4 12 14.01 9 11.01"></polyline>
-                    </svg>
-                    Aplique
-                  </Button>
+              {!isNoButtonsMode && (
+                <div className="flex justify-end items-center mb-3">
+                  <div className="flex items-center gap-2">
+                    <Button 
+                      type="button" 
+                      variant="outline" 
+                      size="sm"
+                      className="flex items-center gap-1"
+                      onClick={() => setIsSwotDialogOpen(true)}
+                    >
+                      <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
+                      Aprenda
+                    </Button>
+                    <Button 
+                      type="button" 
+                      variant="outline" 
+                      size="sm"
+                      className="flex items-center gap-1"
+                      onClick={() => window.open('/swot-analysis', '_blank')}
+                    >
+                      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+                        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+                      </svg>
+                      Aplique
+                    </Button>
+                  </div>
                 </div>
-              </div>
+              )}
 
               <Label>Forças (Strengths):</Label>
               <Textarea
@@ -626,6 +632,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-persona">👤</span>
                 <h4>Persona</h4>
               </div>
+              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex items-center gap-2">
                   <Button 
@@ -653,6 +660,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                   </Button>
                 </div>
               </div>
+              )}
               <div className="flex items-center gap-1 mb-1">
                 <Label>Nome da Persona:</Label>
                 <TooltipProvider>
@@ -737,6 +745,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-objective">🎯</span>
                 <h4>Objetivo Principal</h4>
               </div>
+              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
@@ -764,6 +773,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                   </Button>
                 </div>
               </div>
+              )}
               <Textarea
                 value={localCanvas.planObjective || ""}
                 onChange={(e) => handleTextChange("planObjective", e.target.value)}
@@ -796,6 +806,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-funnel">⏳</span>
                 <h4>Funil de Vendas</h4>
               </div>
+              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
@@ -823,6 +834,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                   </Button>
                 </div>
               </div>
+              )}
               <Label>Orçamento:</Label>
               <Textarea
                 value={localCanvas.budget || ""}
@@ -870,6 +882,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 </span>
                 <h4>Indicadores</h4>
               </div>
+              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
@@ -897,6 +910,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                   </Button>
                 </div>
               </div>
+              )}
               <Label>KPIs de Aquisição:</Label>
               <Textarea
                 value={localCanvas.acquisitionKPIs || ""}
@@ -955,6 +969,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-positioning">🎯</span>
                 <h4>Frase de Posicionamento</h4>
               </div>
+              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
@@ -982,6 +997,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                   </Button>
                 </div>
               </div>
+              )}
               <Textarea
                 value={localCanvas.positioning || ""}
                 onChange={(e) => handleTextChange("positioning", e.target.value)}
@@ -998,6 +1014,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 </span>
                 <h4>Mensagem</h4>
               </div>
+              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
@@ -1025,6 +1042,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                   </Button>
                 </div>
               </div>
+              )}
               <Label>Mensagem Principal:</Label>
               <Textarea
                 value={localCanvas.mainMessage || ""}
@@ -1054,6 +1072,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-voice">🔊</span>
                 <h4>Voz da Marca</h4>
               </div>
+              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
@@ -1081,6 +1100,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                   </Button>
                 </div>
               </div>
+              )}
               <div className="voice-grid">
                 <div className="mb-4">
                   <Label className="mb-2">Personalidade:</Label>
@@ -1169,6 +1189,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-archetype">🎭</span>
                 <h4>Arquétipos da Marca</h4>
               </div>
+              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex items-center gap-2">
                   <Button 
@@ -1196,6 +1217,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                   </Button>
                 </div>
               </div>
+              )}
               <div className="mb-4">
                 <Label className="mb-2">Ao incorporar um arquétipo, a marca se posiciona de maneira mais clara e conecta-se emocionalmente com as pessoas:</Label>
 
