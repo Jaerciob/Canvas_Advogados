@@ -22,19 +22,19 @@ export default {
           foreground: "hsl(var(--popover-foreground))",
         },
         primary: {
-          DEFAULT: "#FF6F00",
+          DEFAULT: "#1A1F71",
           foreground: "#FFFFFF",
         },
         secondary: {
-          DEFAULT: "#F9A825",
+          DEFAULT: "#4FC3F7",
           foreground: "#FFFFFF",
         },
         highlight: {
-          DEFAULT: "#009688",
+          DEFAULT: "#FF4081",
           foreground: "#FFFFFF",
         },
         neutral: {
-          DEFAULT: "#FAFAFA",
+          DEFAULT: "#F5F7FA",
           foreground: "#212121",
         },
         text: {
