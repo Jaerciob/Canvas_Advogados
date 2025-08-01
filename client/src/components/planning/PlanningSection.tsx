@@ -329,7 +329,7 @@ export default function PlanningSection({ onNextStep }: PlanningProps) {
   return (
     <div className="max-w-7xl mx-auto py-6 space-y-10">
       <div className="border-b border-neutral-200 pb-4">
-        <h1 className="text-3xl font-bold text-neutral-900">Planejamento de Marketing</h1>
+        <h1 className="text-3xl font-bold text-neutral-900">Planeje Seus Resultados com o Canvas de Marketing Digital</h1>
       </div>
 
       <div className="space-y-6">

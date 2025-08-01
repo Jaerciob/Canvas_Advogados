@@ -237,11 +237,11 @@ export default function Planning() {
       
       <main className="flex-grow bg-gradient-to-br from-blue-50 to-indigo-100">
         {/* Hero Section */}
-        <section className="py-12">
+        <section className="pt-12 pb-4">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div className="text-center mb-8">
               <h1 className="text-4xl font-bold text-[#010D26] mb-4">
-                Planejamento de Marketing
+                Planeje Seus Resultados com o Canvas de Marketing Digital
               </h1>
               <p className="text-xl text-gray-600 max-w-3xl mx-auto">
                 Desenvolva estratégias de marketing exponencial com nosso Canvas interativo. 
@@ -255,7 +255,7 @@ export default function Planning() {
         <section className="py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <Card>
-              <CardHeader>
+              <CardHeader className="pb-2">
                 <CardTitle className="text-[#010D26]">Descreva o seu negócio</CardTitle>
                 <p className="text-gray-600">
                   Quanto mais detalhada for a sua descrição, mais vamos te ajudar a avançar o seu negócio.
@@ -264,7 +264,6 @@ export default function Planning() {
               <CardContent>
                 <div className="space-y-4">
                   <div>
-                    <Label htmlFor="business-description">Descrição do Negócio</Label>
                     <Textarea
                       id="business-description"
                       value={businessDescription}

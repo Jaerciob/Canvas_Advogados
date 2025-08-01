@@ -418,9 +418,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
   return (
     <div className="canvas-marketing-wrapper" ref={canvasRef}>
       <div className="canvas-actions mb-6 flex flex-col space-y-4 sm:space-y-0 sm:flex-row sm:justify-between sm:items-center">
-        <div>
-          <h2 className="text-2xl font-bold text-primary">Canvas de Marketing</h2>
-        </div>
+        
 
         <div className="flex flex-wrap gap-2">
           {/* Alternância de visualização */}
@@ -512,10 +510,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 </span>
                 <h4>Competidores e Diferenciais</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Competidores e Diferenciais</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex items-center gap-2">
                   <Button 
                     type="button" 
@@ -567,10 +562,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 </span>
                 <h4>Matriz SWOT</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Análise SWOT (Forças, Fraquezas, Oportunidades e Ameaças)</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex items-center gap-2">
                   <Button 
                     type="button" 
@@ -634,10 +626,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-persona">👤</span>
                 <h4>Persona</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Persona</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex items-center gap-2">
                   <Button 
                     type="button" 
@@ -767,10 +756,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-objective">🏆</span>
                 <h4>Objetivos Principais</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Objetivos Principais</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
                     type="button" 
@@ -815,10 +801,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-funnel">⏳</span>
                 <h4>Funil de Vendas</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Funil de Vendas</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
                     type="button" 
@@ -892,10 +875,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 </span>
                 <h4>Indicadores</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Indicadores</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
                     type="button" 
@@ -980,10 +960,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-positioning">🎯</span>
                 <h4>Frase de Posicionamento</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Frase de Posicionamento</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
                     type="button" 
@@ -1026,10 +1003,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 </span>
                 <h4>Mensagem</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Mensagem da Marca</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
                     type="button" 
@@ -1085,10 +1059,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-voice">🔊</span>
                 <h4>Voz da Marca</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Voz da Marca</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
                     type="button" 
@@ -1203,10 +1174,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-archetype">🎭</span>
                 <h4>Arquétipos da Marca</h4>
               </div>
-              <div className="flex justify-between items-center mb-3">
-                <div className="flex-1">
-                  <Label>Personalidade simbólica da marca</Label>
-                </div>
+              <div className="flex justify-end items-center mb-3">
                 <div className="flex items-center gap-2">
                   <Button 
                     type="button" 
