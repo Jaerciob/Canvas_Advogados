@@ -251,6 +251,52 @@ export default function Planning() {
           </div>
         </section>
 
+        {/* IA MarketingHub Description Section */}
+        <section className="py-8 bg-white">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div className="bg-gray-50 p-8 rounded-xl shadow-lg border border-gray-200">
+              <div className="max-w-4xl mx-auto text-center">
+                <h2 className="text-2xl text-[#010D26] mb-4">
+                  IA MarketingHub te ajuda a planejar cada passo para implementar estratégias de Marketing de impacto através de 3As:
+                </h2>
+                <div className="grid md:grid-cols-3 gap-8 my-8 text-left">
+                  <div className="flex items-start space-x-4">
+                    <div className="flex-shrink-0">
+                      <Lightbulb className="w-8 h-8 text-[#F2A007]" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-[#010D26]">Aprenda</h3>
+                      <p className="text-gray-600">Conteúdo rápido para entender como aquela etapa pode fazer diferença em seu negócio.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-4">
+                    <div className="flex-shrink-0">
+                      <Play className="w-8 h-8 text-[#F2A007]" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-[#010D26]">Aplique</h3>
+                      <p className="text-gray-600">Acesse ferramentas interativas com IA que vão construir cada passo.</p>
+                    </div>
+                  </div>
+                  <div className="flex items-start space-x-4">
+                    <div className="flex-shrink-0">
+                      <TrendingUp className="w-8 h-8 text-[#F2A007]" />
+                    </div>
+                    <div>
+                      <h3 className="text-lg font-bold text-[#010D26]">Avance</h3>
+                      <p className="text-gray-600">Dê o próximo passo.</p>
+                    </div>
+                  </div>
+                </div>
+                <blockquote className="mt-8 border-l-4 border-[#F2A007] pl-4 italic text-gray-700">
+                  <p>"Marketing é a arte de criar valor genuíno para o cliente. Isso começa com um bom planejamento"</p>
+                  <cite className="mt-2 block not-italic">Philip Kotler (Pai do Marketing Moderno)</cite>
+                </blockquote>
+              </div>
+            </div>
+          </div>
+        </section>
+
         {/* Business Description Section */}
         <section className="py-8">
           <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
