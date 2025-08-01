@@ -294,7 +294,7 @@ export default function SalesFunnel() {
             <ArrowLeft className="h-4 w-4" />
             Voltar ao Canvas
           </Button>
-          <h1 className="text-3xl font-bold text-gray-900">Gerador de Estratégia de Marketing Digital</h1>
+          <h1 className="text-3xl font-bold text-gray-900">Estruture o seu funil de vendas</h1>
         </div>
         
         <p className="text-lg text-gray-600 mb-8 text-center">
@@ -389,40 +389,7 @@ export default function SalesFunnel() {
                   className="mt-1"
                 />
               </div>
-
-              {/* Other Objectives */}
-              <div className="md:col-span-3">
-                <Label className="font-medium text-gray-700 mb-2 block">Outros objetivos de apoio</Label>
-                <div className="grid grid-cols-2 md:grid-cols-5 gap-4">
-                  {objectiveOptions.map(objective => (
-                    <div key={objective} className="flex items-center space-x-2">
-                      <Checkbox 
-                        checked={formData.otherObjectives.includes(objective)}
-                        onCheckedChange={(checked) => handleObjectiveChange(objective, checked as boolean)}
-                      />
-                      <span className="text-sm text-gray-700">{objective.replace('Aumentar ', '')}</span>
-                    </div>
-                  ))}
-                  <div className="flex items-center space-x-2">
-                    <Checkbox 
-                      checked={formData.customObjective.trim() !== ''}
-                      onCheckedChange={(checked) => {
-                        if (!checked) handleInputChange('customObjective', '');
-                      }}
-                    />
-                    <span className="text-sm text-gray-700">Outro</span>
-                  </div>
-                </div>
-                {formData.customObjective.trim() !== '' && (
-                  <Input 
-                    placeholder="Digite seu objetivo personalizado"
-                    value={formData.customObjective}
-                    onChange={(e) => handleInputChange('customObjective', e.target.value)}
-                    className="mt-2 md:w-1/2"
-                  />
-                )}
               </div>
-            </div>
 
             {/* Funnel Projection */}
             <div className="mt-8 pt-6 border-t">
