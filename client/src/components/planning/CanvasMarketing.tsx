@@ -969,7 +969,6 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-positioning">🎯</span>
                 <h4>Frase de Posicionamento</h4>
               </div>
-              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
@@ -982,6 +981,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  {!isNoButtonsMode && (
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -995,9 +995,9 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                     </svg>
                     Aplique
                   </Button>
+                  )}
                 </div>
               </div>
-              )}
               <Textarea
                 value={localCanvas.positioning || ""}
                 onChange={(e) => handleTextChange("positioning", e.target.value)}
@@ -1014,7 +1014,6 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 </span>
                 <h4>Mensagem</h4>
               </div>
-              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
@@ -1027,6 +1026,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  {!isNoButtonsMode && (
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -1040,9 +1040,9 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                     </svg>
                     Aplique
                   </Button>
+                  )}
                 </div>
               </div>
-              )}
               <Label>Mensagem Principal:</Label>
               <Textarea
                 value={localCanvas.mainMessage || ""}
@@ -1072,7 +1072,6 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-voice">🔊</span>
                 <h4>Voz da Marca</h4>
               </div>
-              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex gap-2">
                   <Button 
@@ -1085,6 +1084,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  {!isNoButtonsMode && (
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -1098,9 +1098,9 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                     </svg>
                     Aplique
                   </Button>
+                  )}
                 </div>
               </div>
-              )}
               <div className="voice-grid">
                 <div className="mb-4">
                   <Label className="mb-2">Personalidade:</Label>
@@ -1189,7 +1189,6 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                 <span className="icon-archetype">🎭</span>
                 <h4>Arquétipos da Marca</h4>
               </div>
-              {!isNoButtonsMode && (
               <div className="flex justify-end items-center mb-3">
                 <div className="flex items-center gap-2">
                   <Button 
@@ -1202,6 +1201,7 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                     <FontAwesomeIcon icon={faPlay} className="h-3 w-3" />
                     Aprenda
                   </Button>
+                  {!isNoButtonsMode && (
                   <Button 
                     type="button" 
                     variant="outline" 
@@ -1215,9 +1215,9 @@ export default function CanvasMarketing({ onSave, canvasData, planId }: CanvasMa
                     </svg>
                     Aplique
                   </Button>
+                  )}
                 </div>
               </div>
-              )}
               <div className="mb-4">
                 <Label className="mb-2">Ao incorporar um arquétipo, a marca se posiciona de maneira mais clara e conecta-se emocionalmente com as pessoas:</Label>
 

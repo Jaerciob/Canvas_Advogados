@@ -95,7 +95,7 @@ export default function PlanningNoButtons() {
             <Card className="bg-white shadow-lg">
               <CardHeader className="bg-gradient-to-r from-[#0367A6] to-[#022859] text-white rounded-t-lg">
                 <CardTitle className="text-center text-2xl text-white">
-                  Canvas de Marketing (Sem Botões)
+                  Canvas de Marketing
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-6">

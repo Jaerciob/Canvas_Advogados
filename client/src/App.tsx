@@ -47,7 +47,7 @@ function Router() {
       <Route path="/sales-funnel" component={SalesFunnel} />
       <Route path="/objectives-definer" component={ObjectivesDefiner} />
       
-      {/* Canvas de Marketing sem botões */}
+      {/* Canvas de Marketing */}
       <Route path="/planning-no-buttons" component={PlanningNoButtons} />
       
       {/* Página não encontrada */}
